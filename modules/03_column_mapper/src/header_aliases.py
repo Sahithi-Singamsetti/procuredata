@@ -1,3 +1,4 @@
+
 HEADER_ALIASES = {
     "description": [
         "Item Description",
@@ -6,16 +7,17 @@ HEADER_ALIASES = {
         "Product Name",
         "Material Description",
         "Goods Description",
+        "transaction_description",
     ],
 
     "quantity": [
-    "Qty",
-    "Qty Ordered",
-    "Quantity",
-    "Units",
-    "Order Quantity",
-    "Quantity (EA)",
-    "No. of Items",
+        "Qty",
+        "Qty Ordered",
+        "Quantity",
+        "Units",
+        "Order Quantity",
+        "Quantity (EA)",
+        "No. of Items",
     ],
 
     "unit_price": [
@@ -35,6 +37,7 @@ HEADER_ALIASES = {
         "Total Cost",
         "Line Amount",
         "Net Amount",
+        "federal_action_obligation",
     ],
 
     "supplier": [
@@ -44,6 +47,7 @@ HEADER_ALIASES = {
         "Supplier Name",
         "Seller",
         "Payee",
+        "recipient_name",
     ],
 
     "manufacturer": [
