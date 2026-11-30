@@ -7,7 +7,7 @@ The Smart Column Mapper is a procurement data standardization module developed a
 
 Procurement datasets from different organizations often use inconsistent column names for the same business concept. This module identifies and maps those variations to a predefined standard schema, making datasets easier to consolidate and analyze.
 
-The mapper also identifies ambiguous or uncertain headers and flags them for human review rather than making potentially incorrect assumptions.
+It combines rule-based matching, contextual validation, confidence scoring, and human review to produce reliable mappings. A Streamlit interface allows users to upload datasets, inspect suggested mappings, manually resolve ambiguous columns, and export the reviewed results.
 
 ## Objectives
 
@@ -16,7 +16,9 @@ The mapper also identifies ambiguous or uncertain headers and flags them for hum
 - Use rule-based matching and contextual validation.
 - Prevent multiple source columns from being assigned to the same standard field.
 - Flag uncertain mappings for manual review.
-- Evaluate mapping accuracy and coverage using generated test datasets.
+- Allow users to correct suggested mappings through an interactive interface.
+- Export reviewed mapping results.
+- Evaluate mapping accuracy and coverage using generated test datasets and validate behavior on real-world data.
 
 ## Standard Schema
 
@@ -54,18 +56,29 @@ Phrase-based and keyword-based rules identify additional header variations that 
 Certain ambiguous headers can be mapped using relationships between columns.
 
 For example:
+
 - An `Amount` column may represent `total_spend` when its values are consistent with `quantity × unit_price`.
 - A `Price` column may represent `unit_price` when its values are consistent with `total_spend ÷ quantity`.
 
 ### 5. Confidence and Human Review
 
-Mappings are assigned scores and confidence levels.
+Mappings are assigned confidence scores and categorized into confidence levels.
 
-Headers that do not meet the automatic matching threshold, or that are inherently ambiguous, are flagged for human review.
+Headers that do not meet the automatic matching threshold, or that are inherently ambiguous, are flagged for human review rather than being assigned potentially incorrect fields.
 
 ### 6. One-to-One Assignment
 
-Each standard field can be assigned to at most one source column within a dataset.
+Each standard field can be assigned to at most one source column within a dataset. Fields already assigned automatically are excluded from the available options during manual review.
+
+### 7. Manual Review and Export
+
+The Streamlit interface allows users to:
+
+- Upload procurement CSV files.
+- Inspect automatically suggested mappings.
+- Review ambiguous or unmatched headers.
+- Manually assign available standard fields.
+- Download the reviewed mapping results as a CSV file.
 
 ## Evaluation
 
@@ -91,6 +104,25 @@ The evaluation results are saved in:
 
 These results apply to the current generated test datasets and do not guarantee the same performance on unseen procurement datasets.
 
+## Real-World Validation
+
+The mapper was additionally tested using a 1,000-row sample extracted from a NASA USAspending procurement dataset.
+
+Four source columns were selected to represent different procurement concepts:
+
+| NASA Source Column | Mapped Standard Field |
+|---|---|
+| federal_action_obligation | total_spend |
+| action_date | date |
+| recipient_name | supplier |
+| transaction_description | description |
+
+All four columns were successfully mapped during the validation test.
+
+This demonstrates that the mapper can recognize selected real-world procurement headers beyond the generated test datasets.
+
+This validation is separate from the generated-dataset evaluation metrics. It represents a focused four-column sample test, not a comprehensive evaluation of the full NASA dataset.
+
 ## Testing
 
 The module includes automated tests covering:
@@ -101,10 +133,18 @@ The module includes automated tests covering:
 - Accuracy across all 20 generated datasets.
 - High-confidence phrase-based matching rules.
 
-Run the test suite from the project root:
+The Streamlit interface was also manually tested for:
+
+- CSV upload and mapping preview.
+- Automatic mapping and human-review behavior.
+- Prevention of duplicate standard-field assignments.
+- Manual correction of ambiguous mappings.
+- CSV export of reviewed results.
+
+Run the full project test suite from the project root:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest modules/03_column_mapper/tests/ -v
+.\.venv\Scripts\python.exe -m pytest -v
 ```
 
 ## Running the Evaluation
@@ -122,14 +162,25 @@ From the project root:
 │
 ├── data/
 │   ├── generated/
+│   ├── input/
 │   └── answer_key.csv
 │
+├── notebooks/
+│
+├── reports/
+│
 ├── results/
+│   ├── evaluation_results.csv
 │   └── rule_based_evaluation_results.csv
 │
 ├── src/
+│   ├── __init__.py
 │   ├── header_aliases.py
+│   ├── generate_data.py
 │   ├── normalize_headers.py
+│   ├── match_headers.py
+│   ├── map_columns.py
+│   ├── evaluate_mapper.py
 │   ├── rule_based_matcher.py
 │   ├── map_columns_rule_based.py
 │   └── evaluate_rule_based_mapper.py
@@ -144,13 +195,15 @@ From the project root:
 
 - The current matching approach is rule-based and depends on predefined aliases and matching rules.
 - Unseen or context-dependent headers may require manual review.
-- Evaluation has been performed on generated test datasets; further validation on real-world procurement files is necessary.
+- Generated-dataset evaluation does not guarantee performance on every real-world procurement dataset.
+- Real-world validation has so far covered a focused four-column NASA sample rather than the complete dataset.
 - The current schema is designed around the procurement fields defined for this project.
 
 ## Future Improvements
 
-- Expand alias coverage using real-world procurement datasets.
+- Expand alias coverage using additional real-world procurement datasets.
 - Improve contextual matching for ambiguous headers.
 - Add more diverse test cases and edge-case validation.
 - Explore fuzzy matching and machine-learning-assisted suggestions.
 - Improve the manual review workflow and user experience.
+- Evaluate the mapper on larger and more diverse real-world datasets.
