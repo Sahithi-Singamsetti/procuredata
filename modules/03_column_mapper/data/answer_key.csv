@@ -1,0 +1,161 @@
+file_name,original_header,standard_field
+file_01.csv,Goods Description,description
+file_01.csv,Qty,quantity
+file_01.csv,Price per Item,unit_price
+file_01.csv,Amount,total_spend
+file_01.csv,Vendor,supplier
+file_01.csv,Mfr,manufacturer
+file_01.csv,Catalog Number,part_number
+file_01.csv,Procurement Date,date
+file_02.csv,Material Description,description
+file_02.csv,Order Quantity,quantity
+file_02.csv,Individual Cost,unit_price
+file_02.csv,Net Amount,total_spend
+file_02.csv,Seller,supplier
+file_02.csv,Produced By,manufacturer
+file_02.csv,Code,part_number
+file_02.csv,Transaction Date,date
+file_03.csv,Goods Description,description
+file_03.csv,Qty,quantity
+file_03.csv,Price per Item,unit_price
+file_03.csv,Total Amount,total_spend
+file_03.csv,Supplier,supplier
+file_03.csv,Produced By,manufacturer
+file_03.csv,Part Number,part_number
+file_03.csv,Date Ordered,date
+file_04.csv,Material Description,description
+file_04.csv,No. of Items,quantity
+file_04.csv,Price,unit_price
+file_04.csv,Ext Amt,total_spend
+file_04.csv,Vendor,supplier
+file_04.csv,Brand Owner,manufacturer
+file_04.csv,Manufacturer Part No.,part_number
+file_04.csv,Transaction Date,date
+file_05.csv,Item Desc.,description
+file_05.csv,Purchase Qty,quantity
+file_05.csv,Unit Price,unit_price
+file_05.csv,Extended Cost,total_spend
+file_05.csv,Paying Party,supplier
+file_05.csv,Company,manufacturer
+file_05.csv,Item Number,part_number
+file_05.csv,Procurement Date,date
+file_06.csv,Item Desc.,description
+file_06.csv,No. of Items,quantity
+file_06.csv,Unit Price,unit_price
+file_06.csv,Ext Amt,total_spend
+file_06.csv,Paying Party,supplier
+file_06.csv,OEM,manufacturer
+file_06.csv,Manufacturer Part No.,part_number
+file_06.csv,Purchase Timestamp,date
+file_07.csv,Item Information,description
+file_07.csv,Count,quantity
+file_07.csv,Unit Cost,unit_price
+file_07.csv,Extended Cost,total_spend
+file_07.csv,Supplying Company,supplier
+file_07.csv,Brand,manufacturer
+file_07.csv,Item Number,part_number
+file_07.csv,PO Creation Date,date
+file_08.csv,Item Information,description
+file_08.csv,Quantity (EA),quantity
+file_08.csv,Price/Unit,unit_price
+file_08.csv,Final Line Value,total_spend
+file_08.csv,Name,supplier
+file_08.csv,OEM,manufacturer
+file_08.csv,Product Code,part_number
+file_08.csv,Purchase Timestamp,date
+file_09.csv,Item Information,description
+file_09.csv,Qty Ordered,quantity
+file_09.csv,Unit Price,unit_price
+file_09.csv,Final Line Value,total_spend
+file_09.csv,Supplier Name,supplier
+file_09.csv,Manufacturer,manufacturer
+file_09.csv,Catalog Number,part_number
+file_09.csv,Date,date
+file_10.csv,Details,description
+file_10.csv,Quantity,quantity
+file_10.csv,Price/Unit,unit_price
+file_10.csv,Extended Amount,total_spend
+file_10.csv,Supplier Name,supplier
+file_10.csv,OEM,manufacturer
+file_10.csv,Item Reference,part_number
+file_10.csv,Order Date,date
+file_11.csv,Product Name,description
+file_11.csv,Qty Ordered,quantity
+file_11.csv,Individual Cost,unit_price
+file_11.csv,Amount,total_spend
+file_11.csv,Vendor Name,supplier
+file_11.csv,OEM,manufacturer
+file_11.csv,Item Reference,part_number
+file_11.csv,Procurement Date,date
+file_12.csv,Product Name,description
+file_12.csv,Qty,quantity
+file_12.csv,Price per Item,unit_price
+file_12.csv,Total Cost,total_spend
+file_12.csv,Seller,supplier
+file_12.csv,Produced By,manufacturer
+file_12.csv,Code,part_number
+file_12.csv,Procurement Date,date
+file_13.csv,Item Desc.,description
+file_13.csv,Qty,quantity
+file_13.csv,Price per Item,unit_price
+file_13.csv,Ext Amt,total_spend
+file_13.csv,Supplier Name,supplier
+file_13.csv,Mfr Name,manufacturer
+file_13.csv,Part Number,part_number
+file_13.csv,Purchase Date,date
+file_14.csv,Product Name,description
+file_14.csv,Purchase Qty,quantity
+file_14.csv,Price,unit_price
+file_14.csv,Total Cost,total_spend
+file_14.csv,Payee,supplier
+file_14.csv,Produced By,manufacturer
+file_14.csv,Part Number,part_number
+file_14.csv,Order Date,date
+file_15.csv,Goods Description,description
+file_15.csv,No. of Items,quantity
+file_15.csv,Unit Price,unit_price
+file_15.csv,Total Amount,total_spend
+file_15.csv,Paying Party,supplier
+file_15.csv,Company,manufacturer
+file_15.csv,Item Number,part_number
+file_15.csv,PO Date,date
+file_16.csv,Item Desc.,description
+file_16.csv,Purchase Qty,quantity
+file_16.csv,Price/Unit,unit_price
+file_16.csv,Extended Cost,total_spend
+file_16.csv,Paying Party,supplier
+file_16.csv,Mfr,manufacturer
+file_16.csv,Manufacturer Part No.,part_number
+file_16.csv,PO Creation Date,date
+file_17.csv,Goods Details,description
+file_17.csv,Count,quantity
+file_17.csv,Price/Unit,unit_price
+file_17.csv,Net Amount,total_spend
+file_17.csv,Paying Party,supplier
+file_17.csv,OEM,manufacturer
+file_17.csv,Manufacturer Part No.,part_number
+file_17.csv,Purchase Timestamp,date
+file_18.csv,Goods Details,description
+file_18.csv,Quantity (EA),quantity
+file_18.csv,Cost Per Unit,unit_price
+file_18.csv,Overall Spend,total_spend
+file_18.csv,Name,supplier
+file_18.csv,Manufacturer,manufacturer
+file_18.csv,MPN,part_number
+file_18.csv,Order Timestamp,date
+file_19.csv,Item Information,description
+file_19.csv,Quantity,quantity
+file_19.csv,Unit Price,unit_price
+file_19.csv,Final Line Value,total_spend
+file_19.csv,Supplier Name,supplier
+file_19.csv,Brand,manufacturer
+file_19.csv,Mfr Code,part_number
+file_19.csv,Date,date
+file_20.csv,Details,description
+file_20.csv,Quantity,quantity
+file_20.csv,Price/Unit,unit_price
+file_20.csv,Extended Amount,total_spend
+file_20.csv,Payee,supplier
+file_20.csv,OEM,manufacturer
+file_20.csv,Mfr Code,part_number
+file_20.csv,Purchase Date,date
