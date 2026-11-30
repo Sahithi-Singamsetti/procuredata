@@ -3,43 +3,50 @@ from header_aliases import HEADER_ALIASES, AMBIGUOUS_HEADERS
 from normalize_headers import normalize_header
 
 
-# General procurement keywords associated with each standard field
+# Specific procurement phrases with clear field meanings
+HIGH_CONFIDENCE_PHRASES = {
+    "produced by": "manufacturer",
+    "paying party": "supplier",
+    "supplying company": "supplier",
+    "individual cost": "unit_price",
+    "purchase timestamp": "date",
+    "order timestamp": "date",
+    "stock keeping reference": "part_number",
+    "final line value": "total_spend",
+    "extended amount": "total_spend",
+    "overall spend": "total_spend",
+}
+
+
 FIELD_KEYWORDS = {
     "description": {
         "item", "product", "material", "goods",
         "description", "information"
     },
-
     "quantity": {
         "qty", "quantity", "unit", "units",
         "item", "items", "count", "ordered"
     },
-
     "unit_price": {
         "unit", "price", "cost", "rate",
         "individual", "each"
     },
-
     "total_spend": {
         "total", "amount", "spend", "extended",
         "line", "value", "net"
     },
-
     "supplier": {
         "supplier", "vendor", "seller", "payee",
         "supplying", "party"
     },
-
     "manufacturer": {
         "manufacturer", "manufacturing", "mfr",
         "brand", "produced", "made", "oem"
     },
-
     "part_number": {
         "part", "number", "catalog", "product",
         "mpn", "reference"
     },
-
     "date": {
         "date", "purchase", "order", "transaction",
         "procurement", "timestamp", "time"
@@ -48,12 +55,7 @@ FIELD_KEYWORDS = {
 
 
 def is_ambiguous_header(header):
-    """Check whether a header is intentionally ambiguous."""
     normalized_header = normalize_header(header)
-
-    # Protect headers whose meaning is uncertain.
-    if normalized_header == "mfr code":
-        return True
 
     for ambiguous_names in AMBIGUOUS_HEADERS.values():
         normalized_names = [
@@ -67,7 +69,6 @@ def is_ambiguous_header(header):
 
 
 def exact_match(header):
-    """Match a header against known aliases and standard fields."""
     normalized_header = normalize_header(header)
 
     for standard_field, aliases in HEADER_ALIASES.items():
@@ -86,7 +87,6 @@ def exact_match(header):
 
 
 def phrase_match(header):
-    """Find complete phrase matches against known aliases."""
     normalized_header = normalize_header(header)
 
     best_field = None
@@ -127,7 +127,6 @@ def phrase_match(header):
 
 
 def token_overlap_match(header):
-    """Compare header tokens with known aliases."""
     normalized_header = normalize_header(header)
     header_tokens = set(normalized_header.split())
 
@@ -176,15 +175,12 @@ def token_overlap_match(header):
 
 
 def keyword_match(header):
-    """Match a header using field-specific procurement keywords."""
     normalized_header = normalize_header(header)
 
-    # Specific procurement phrase with a clear part-number meaning.
     if normalized_header == "item reference":
         return "part_number", 85, "matched"
 
     header_tokens = set(normalized_header.split())
-
     field_scores = {}
 
     for standard_field, keywords in FIELD_KEYWORDS.items():
@@ -208,38 +204,45 @@ def keyword_match(header):
         return None, 0, "unmatched"
 
     best_field = best_fields[0]
-
     score = min(80, 50 + (highest_score - 1) * 15)
 
     return best_field, score, "matched"
 
 
 def rule_based_match(header):
-    """Apply matching methods in sequence."""
+    normalized_header = normalize_header(header)
 
-    # Rule 0: Protect intentionally ambiguous headers
+    # Protect ambiguous headers first
     if is_ambiguous_header(header):
         return None, 0, "needs_review"
 
-    # Rule 1: Exact matching
+    # Specific manufacturer identifier
+    if normalized_header == "mfr code":
+        return "part_number", 95, "matched"
+
+    # High-confidence procurement phrases
+    if normalized_header in HIGH_CONFIDENCE_PHRASES:
+        return HIGH_CONFIDENCE_PHRASES[normalized_header], 95, "matched"
+
+    # Exact matching
     field, score, status = exact_match(header)
 
     if status != "unmatched":
         return field, score, status
 
-    # Rule 2: Phrase matching
+    # Phrase matching
     field, score, status = phrase_match(header)
 
     if status != "unmatched":
         return field, score, status
 
-    # Rule 3: Token overlap
+    # Token overlap
     field, score, status = token_overlap_match(header)
 
     if status != "unmatched":
         return field, score, status
 
-    # Rule 4: Field-specific keyword matching
+    # Keyword matching
     field, score, status = keyword_match(header)
 
     if status != "unmatched":
@@ -255,17 +258,14 @@ if __name__ == "__main__":
         "Unit Price",
         "Order Quantity",
         "Vendor Name",
-        "Material Details",
-        "Purchase Qty",
-        "Individual Cost",
         "Produced By",
-        "No. of Items",
+        "Individual Cost",
         "Purchase Timestamp",
         "Final Line Value",
         "Paying Party",
-        "Amount",
-        "Mfr Code",
-        "Item Reference",
+        "Stock Keeping Reference",
+        "Code",
+        "Company",
         "Unknown Column"
     ]
 
@@ -273,7 +273,7 @@ if __name__ == "__main__":
         field, score, status = rule_based_match(header)
 
         print(
-            f"{header:25} -> "
+            f"{header:28} -> "
             f"{str(field):15} "
             f"Score: {score:3} "
             f"Status: {status}"

@@ -1,13 +1,146 @@
+
+import numpy as np
 import pandas as pd
 
 from rule_based_matcher import rule_based_match
 from match_headers import get_confidence_level
 
 
+# Minimum score required for automatic mapping
+MIN_AUTO_MATCH_SCORE = 70
+
+
+def get_unique_mapped_column(candidates, standard_field):
+    """
+    Return a supporting column only when exactly one
+    confidently recognized candidate exists for that field.
+    """
+
+    matches = [
+        candidate
+        for candidate in candidates
+        if candidate["standard_field"] == standard_field
+        and candidate["status"] == "matched"
+        and candidate["score"] >= MIN_AUTO_MATCH_SCORE
+    ]
+
+    if len(matches) != 1:
+        return None
+
+    return matches[0]["original_header"]
+
+
+def relationship_is_valid(df, quantity_col, value_col, total_col):
+    """
+    Check whether quantity * value approximately equals total.
+
+    Require at least 90% valid rows and at least 95%
+    of those rows to satisfy the arithmetic relationship.
+    """
+
+    quantity = pd.to_numeric(df[quantity_col], errors="coerce")
+    value = pd.to_numeric(df[value_col], errors="coerce")
+    total = pd.to_numeric(df[total_col], errors="coerce")
+
+    valid = (
+        quantity.notna()
+        & value.notna()
+        & total.notna()
+        & (quantity != 0)
+    )
+
+    minimum_valid_rows = max(10, int(np.ceil(len(df) * 0.90)))
+
+    if valid.sum() < minimum_valid_rows:
+        return False
+
+    expected_total = quantity[valid] * value[valid]
+
+    matches = np.isclose(
+        expected_total,
+        total[valid],
+        rtol=0.001,
+        atol=0.01
+    )
+
+    return matches.mean() >= 0.95
+
+
+def apply_contextual_matching(df, candidates):
+    """
+    Resolve selected ambiguous headers using relationships
+    between already recognized procurement columns.
+    """
+
+    for candidate in candidates:
+
+        if candidate["status"] != "needs_review":
+            continue
+
+        header = candidate["original_header"].strip().lower()
+
+        # Resolve Amount -> total_spend
+        if header == "amount":
+
+            quantity_col = get_unique_mapped_column(
+                candidates, "quantity"
+            )
+
+            unit_price_col = get_unique_mapped_column(
+                candidates, "unit_price"
+            )
+
+            if quantity_col and unit_price_col:
+
+                valid = relationship_is_valid(
+                    df,
+                    quantity_col,
+                    unit_price_col,
+                    candidate["original_header"]
+                )
+
+                if valid:
+                    candidate["standard_field"] = "total_spend"
+                    candidate["score"] = 95
+                    candidate["status"] = "matched"
+
+        # Resolve Price -> unit_price
+        elif header == "price":
+
+            quantity_col = get_unique_mapped_column(
+                candidates, "quantity"
+            )
+
+            total_spend_col = get_unique_mapped_column(
+                candidates, "total_spend"
+            )
+
+            if quantity_col and total_spend_col:
+
+                valid = relationship_is_valid(
+                    df,
+                    quantity_col,
+                    candidate["original_header"],
+                    total_spend_col
+                )
+
+                if valid:
+                    candidate["standard_field"] = "unit_price"
+                    candidate["score"] = 95
+                    candidate["status"] = "matched"
+
+    return candidates
+
+
 def map_columns_rule_based(file_path):
     """
-    Map CSV columns to standard procurement fields
-    using rule-based matching and one-to-one assignment.
+    Map CSV columns using rule-based and contextual matching.
+
+    Only mappings with scores of 70 or above are
+    automatically accepted.
+
+    Lower-confidence mappings are sent for human review.
+    One-to-one field assignment is enforced.
     """
 
     df = pd.read_csv(file_path)
@@ -15,10 +148,15 @@ def map_columns_rule_based(file_path):
 
     candidates = []
 
-    # Generate a matching result for each header
+    # Step 1: Generate header-based matching results
     for header in original_headers:
 
         standard_field, score, status = rule_based_match(header)
+
+        # Step 2: Apply the automatic matching threshold
+        if status == "matched" and score < MIN_AUTO_MATCH_SCORE:
+            standard_field = None
+            status = "needs_review"
 
         candidates.append({
             "original_header": header,
@@ -27,7 +165,10 @@ def map_columns_rule_based(file_path):
             "status": status
         })
 
-    # Process higher-scoring matches first
+    # Step 3: Resolve eligible ambiguous headers using data context
+    candidates = apply_contextual_matching(df, candidates)
+
+    # Step 4: Process higher-scoring matches first
     candidates.sort(
         key=lambda item: item["score"],
         reverse=True
@@ -36,7 +177,7 @@ def map_columns_rule_based(file_path):
     assigned_fields = set()
     mapping_results = []
 
-    # Enforce one-to-one field assignment
+    # Step 5: Enforce one-to-one field assignment
     for candidate in candidates:
 
         standard_field = candidate["standard_field"]
@@ -71,7 +212,7 @@ def map_columns_rule_based(file_path):
 
     results = pd.DataFrame(mapping_results)
 
-    # Restore the original CSV column order
+    # Step 6: Restore original CSV column order
     results["original_order"] = results["original_header"].map(
         {
             header: index

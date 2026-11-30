@@ -9,12 +9,13 @@ HEADER_ALIASES = {
     ],
 
     "quantity": [
-        "Qty",
-        "Qty Ordered",
-        "Quantity",
-        "Units",
-        "Order Quantity",
-        "Quantity (EA)",
+    "Qty",
+    "Qty Ordered",
+    "Quantity",
+    "Units",
+    "Order Quantity",
+    "Quantity (EA)",
+    "No. of Items",
     ],
 
     "unit_price": [

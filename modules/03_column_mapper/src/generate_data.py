@@ -38,7 +38,7 @@ HEADER_VARIATIONS = {
         "No. of Items",
     ],
     "unit_price": [
-        "Price per Item",
+        "Cost for Each Unit",
         "Individual Cost",
         "Per Unit Rate",
     ],
@@ -58,7 +58,7 @@ HEADER_VARIATIONS = {
         "Brand Owner",
     ],
     "part_number": [
-        "Catalog Number",
+        "Stock Keeping Reference",
         "Item Reference",
         "Mfr Code",
     ],
