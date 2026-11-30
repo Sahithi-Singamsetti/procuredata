@@ -1,31 +1,23 @@
 
 # ProcureData
 
-ProcureData is a procurement analytics platform designed to support procurement data processing, spend analysis, data quality assessment, supplier insights, and data-driven decision-making using analytics, machine learning, and automation.
+ProcureData is a procurement analytics platform designed to transform raw procurement data into reliable, structured, and actionable insights.
 
-The project is organized into seven modules, each addressing a different stage of the procurement analytics workflow. The first two modules have been implemented, with the remaining modules planned for progressive development and integration.
+The platform combines data processing, spend analytics, data quality validation, and automated column mapping to support better procurement analysis and data-driven decision-making.
 
-## Project Architecture
+The project currently includes three implemented modules, with additional procurement analytics capabilities planned for future development.
 
-- `app.py`: Main Streamlit application entry point
-- `pages/`: Streamlit pages for individual modules
-- `modules/`: Module-specific implementations
-- `shared/`: Reusable utilities and database connections
-- `data/`: Raw, intermediate, processed, and reference data organization
-- `docs/`: Architecture, data dictionaries, and validation reports
-- `tests/`: Unit and integration test organization
-
-## Module Status
+## Project Modules
 
 | Module | Description | Status |
 |---|---|---|
 | 1 | Spend Analytics | Implemented |
 | 2 | Data Quality Checker | Implemented |
-| 3 | Smart Column Mapper | Scaffolded |
-| 4 | Supplier Name Matching | Scaffolded |
-| 5 | Product Classification | Scaffolded |
-| 6 | Price Benchmarking | Scaffolded |
-| 7 | Part Number Extraction | Scaffolded |
+| 3 | Smart Column Mapper | Implemented |
+| 4 | Supplier Name Matching | Planned |
+| 5 | Product Classification | Planned |
+| 6 | Price Benchmarking | Planned |
+| 7 | Part Number Extraction | Planned |
 
 ## Implemented Modules
 
@@ -33,8 +25,7 @@ The project is organized into seven modules, each addressing a different stage o
 
 Analyzes procurement transaction data to identify spending patterns and generate actionable insights.
 
-Key features:
-
+**Key features:**
 - Procurement spend analysis
 - Monthly spend trends
 - Top supplier analysis
@@ -43,16 +34,17 @@ Key features:
 - Transaction-level details
 - Filtered CSV export
 
-The module uses PostgreSQL queries to retrieve and analyze procurement transaction data. Its Streamlit interface displays results based on the selected filters.
+The module uses PostgreSQL to store and retrieve procurement transaction data, with a Streamlit dashboard for interactive analysis.
 
-Documentation: `modules/01_spend_analytics/README.md`
+**Dataset:** NASA FY2025 contract transaction data obtained from USAspending.gov.
+
+**Documentation:** `modules/01_spend_analytics/README.md`
 
 ### Module 2: Data Quality Checker
 
-A Python-based validation tool that identifies common data-quality issues in procurement purchase records.
+A Python-based validation tool that identifies common data quality issues in procurement purchase records.
 
-Key features:
-
+**Key features:**
 - Synthetic purchase-data generation using Faker
 - Controlled error injection across five test datasets
 - Blank-value detection
@@ -61,56 +53,129 @@ Key features:
 - Incorrect total validation with a one-cent tolerance
 - Duplicate record detection
 - Invalid and future date detection
-- Data-quality scoring on a scale of 0–100
+- Data quality scoring on a scale of 0–100
 - Automated Excel report generation
 
-The module uses an independent answer key to verify that all deliberately introduced issues are detected correctly.
-
-Testing results:
-
-- 1,000 clean purchase records
+**Validation results:**
+- 1,000 clean synthetic purchase records
 - Five corrupted datasets
-- 19 deliberately planted issues
-- All 19 issues detected correctly
+- 19 deliberately introduced data quality issues
+- All 19 planted issues detected correctly
 - Zero false alarms on the clean dataset
-- 11 automated tests passing
 
-Documentation: `modules/02_data_quality/README.md`
+**Documentation:** `modules/02_data_quality/README.md`
+
+### Module 3: Smart Column Mapper
+
+An automated column-mapping tool that identifies and maps inconsistent procurement CSV headers to a standardized procurement schema.
+
+**Standardized fields:**
+- Description
+- Quantity
+- Unit price
+- Total spend
+- Supplier
+- Manufacturer
+- Part number
+- Date
+
+**Key features:**
+- Header normalization and alias matching
+- Rule-based matching using phrases and contextual keywords
+- Confidence scoring
+- Contextual validation to reduce incorrect mappings
+- One-to-one field assignment
+- Human review for ambiguous headers
+- Manual mapping through a Streamlit interface
+- CSV export of finalized mappings
+
+**Evaluation results:**
+
+The original matching approach was compared with the improved rule-based approach using the same generated evaluation dataset.
+
+| Metric | Original Method | Rule-Based Method |
+|---|---:|---:|
+| Total headers evaluated | 160 | 160 |
+| Automatically mapped | 107 | 142 |
+| Correct automatic mappings | 106 | 142 |
+| Incorrect automatic mappings | 1 | 0 |
+| Sent for human review | 53 | 18 |
+| Automatic mapping accuracy | 99.07% | 100.00% |
+| Mapping coverage | 66.88% | 88.75% |
+
+The improved approach achieved 100% accuracy among automatically accepted mappings, while increasing mapping coverage to 88.75%. Ambiguous headers are retained for human review rather than being assigned potentially incorrect fields.
+
+The mapper was also validated using a sample of NASA procurement transaction data.
+
+**Documentation:** `modules/03_column_mapper/README.md`
 
 ## Technology Stack
 
-- Python 3.11
-- Pandas and NumPy
-- PostgreSQL
-- SQL
-- Streamlit
-- Plotly
-- Scikit-learn
-- Psycopg
-- Faker
-- OpenPyXL
-- Pytest
+| Category | Technologies |
+|---|---|
+| Programming | Python 3.11, SQL |
+| Data Processing | Pandas, NumPy |
+| Database | PostgreSQL, Psycopg |
+| Visualization | Streamlit, Plotly |
+| Machine Learning | Scikit-learn |
+| Data Generation | Faker |
+| Reporting | OpenPyXL |
+| Testing | Pytest |
+| Version Control | Git, GitHub |
+
+## Project Architecture
+
+```text
+ProcureData/
+│
+├── app.py
+├── pages/
+│   ├── 01_Spend_Analytics.py
+│   ├── 02_Data_Quality_Checker.py
+│   └── 03_Smart_Column_Mapper.py
+│
+├── modules/
+│   ├── 01_spend_analytics/
+│   ├── 02_data_quality/
+│   └── 03_column_mapper/
+│
+├── shared/
+├── data/
+├── docs/
+├── tests/
+│
+├── requirements.txt
+├── .env.example
+└── README.md
+```
+
+Each module maintains its own source code, tests, data, results, and documentation wherever applicable.
 
 ## Prerequisites
 
 - Python 3.11
 - PostgreSQL (required for Module 1)
 - Git
-- Access to public award data from USAspending.gov (required for Module 1)
+- Access to USAspending.gov data (required for preparing the Module 1 dataset)
 
-## Windows Setup (PowerShell)
+## Installation and Setup
 
 ### 1. Clone the repository
 
 ```powershell
-git clone <REPOSITORY_URL>
+git clone https://github.com/Sahithi-Singamsetti/procuredata.git
 cd procuredata
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create a virtual environment
 
 ```powershell
 python -m venv .venv
+```
+
+Activate it in PowerShell:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
@@ -131,9 +196,23 @@ Copy-Item .env.example .env
 
 Update the database credentials in `.env` with your local PostgreSQL settings.
 
-Never commit `.env` or database credentials.
+Never commit `.env` files or database credentials.
 
-### 5. Create the PostgreSQL database
+## Running the Application
+
+From the project root, launch the Streamlit application:
+
+```powershell
+streamlit run app.py
+```
+
+The application provides access to the implemented Streamlit modules through its navigation interface.
+
+**Module 1** requires PostgreSQL and the prepared procurement dataset.
+
+**Modules 2 and 3** support their respective data generation, validation, mapping, and reporting workflows.
+
+## Module 1: Database and Dataset Preparation
 
 Create a PostgreSQL database named `procureiq`:
 
@@ -141,31 +220,25 @@ Create a PostgreSQL database named `procureiq`:
 psql -U <YOUR_POSTGRES_USER> -d postgres -c "CREATE DATABASE procureiq;"
 ```
 
-Run the Module 1 schema:
+Run the database schema:
 
 ```powershell
 psql -U <YOUR_POSTGRES_USER> -d procureiq -f modules/01_spend_analytics/schema.sql
 ```
 
-### 6. Prepare the Module 1 dataset
-
 Download the NASA FY2025 contract transaction dataset from USAspending.gov.
 
 Dataset parameters:
-
 - Agency: NASA
 - Award type: Contracts
 - Fiscal year: 2025
 - Action date range: October 1, 2024 to September 30, 2025
-- Dataset download date: November 2, 2026
 
 Place the downloaded CSV in:
 
 `data/raw/spend_analytics/`
 
-The preparation script saves `spend_selected.csv` to `data/interim/spend_analytics/`. The cleaning script saves `spend_cleaned.csv` to `data/processed/spend_analytics/`. The database loader imports the cleaned dataset into PostgreSQL.
-
-Run the following commands from the project root:
+Run the preparation, cleaning, and loading scripts from the project root:
 
 ```powershell
 python modules/01_spend_analytics/prepare_data.py
@@ -173,17 +246,7 @@ python modules/01_spend_analytics/clean_data.py
 python modules/01_spend_analytics/load_data.py
 ```
 
-## Running the Modules
-
-### Module 1: Spend Analytics
-
-Requires PostgreSQL and the prepared NASA procurement dataset.
-
-```powershell
-streamlit run app.py
-```
-
-### Module 2: Data Quality Checker
+## Module 2: Data Quality Checker
 
 Generate the clean synthetic purchase dataset:
 
@@ -191,74 +254,85 @@ Generate the clean synthetic purchase dataset:
 python -m modules.02_data_quality.src.generate_data
 ```
 
-Introduce controlled data-quality issues and generate the independent answer key:
+Introduce controlled data quality issues and generate the answer key:
 
 ```powershell
 python -m modules.02_data_quality.src.introduce_errors
 ```
 
-Generate the Excel data-quality report:
+Generate the Excel data quality report:
 
 ```powershell
 python -m modules.02_data_quality.src.generate_report
 ```
 
-The generated datasets, answer key, and Excel report are stored within:
+Generated datasets, answer keys, and reports are stored within the Module 2 directory.
 
-`modules/02_data_quality/data/`
+## Module 3: Smart Column Mapper
 
-`modules/02_data_quality/reports/`
+The module includes scripts for generating test data, normalizing headers, matching columns, and evaluating mapping performance.
+
+Run the rule-based evaluation:
+
+```powershell
+python modules/03_column_mapper/src/evaluate_rule_based_mapper.py
+```
+
+The evaluation results are saved in:
+
+`modules/03_column_mapper/results/rule_based_evaluation_results.csv`
+
+For details about the original matching approach, improved rule-based method, evaluation methodology, and results, refer to the Module 3 documentation.
 
 ## Running Tests
 
-Run the Module 1 tests:
-
-```powershell
-python -m pytest modules/01_spend_analytics/tests/ -v
-```
-
-Run the Module 2 tests:
-
-```powershell
-python -m pytest modules/02_data_quality/tests/ -v
-```
-
-Run the complete project test suite:
+Run the complete project test suite from the project root:
 
 ```powershell
 python -m pytest -v
 ```
 
-Current test results:
+Run individual module tests:
 
-- Module 1: 14 tests passing
-- Module 2: 11 tests passing
-- Total: 25 tests passing
+```powershell
+python -m pytest modules/01_spend_analytics/tests/ -v
+python -m pytest modules/02_data_quality/tests/ -v
+python -m pytest modules/03_column_mapper/tests/ -v
+```
 
-## Data and Documentation
+**Latest verified test results: 32 tests passing across the project.**
 
-- Module 1 documentation: `modules/01_spend_analytics/README.md`
-- Module 2 documentation: `modules/02_data_quality/README.md`
-- Module 1 dataset validation: `docs/data_dictionary/module1_validation.md`
-- Architecture documentation: `docs/architecture/README.md`
+## Documentation
 
-Raw and generated datasets, local database credentials, and virtual environments are excluded from version control where appropriate.
+Detailed documentation is maintained within each module:
+
+- Module 1: `modules/01_spend_analytics/README.md`
+- Module 2: `modules/02_data_quality/README.md`
+- Module 3: `modules/03_column_mapper/README.md`
+
+Additional project documentation:
+
+- Architecture: `docs/architecture/README.md`
+- Module 1 validation: `docs/data_dictionary/module1_validation.md`
 
 ## Development Roadmap
 
-The remaining modules will progressively extend the platform:
+The next development phase will focus on expanding the platform with additional procurement analytics capabilities:
 
-- Module 3: Smart Column Mapper
-- Module 4: Supplier Name Matching
-- Module 5: Product Classification
-- Module 6: Price Benchmarking
-- Module 7: Part Number Extraction
+- **Module 4:** Supplier Name Matching
+- **Module 5:** Product Classification
+- **Module 6:** Price Benchmarking
+- **Module 7:** Part Number Extraction
 
-Once the individual modules are implemented, the project will move into an integration and presentation phase, with a unified dashboard, consistent navigation, and improved user experience.
+Future development will also focus on integrating the modules into a unified platform, improving the user interface, and expanding end-to-end testing.
 
 ## Current Limitations
 
-- Modules 3–7 are still under development.
-- The unified dashboard integrating all seven modules is planned for the final development phase.
-- The Module 1 dashboard transaction export is currently limited to the latest 500 matching records.
+- Modules 4–7 are planned and have not yet been implemented.
+- The unified dashboard and cross-module integration are planned for a future development phase.
+- Module 1 transaction export is currently limited to the latest 500 matching records.
 - Additional shared utilities and integration tests are planned.
+
+---
+
+**ProcureData** — Building a structured, reliable foundation for procurement analytics and data-driven decision-making.
