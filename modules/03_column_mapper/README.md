@@ -7,18 +7,19 @@ The Smart Column Mapper is a procurement data standardization module developed a
 
 Procurement datasets from different organizations often use inconsistent column names for the same business concept. This module identifies and maps those variations to a predefined standard schema, making datasets easier to consolidate and analyze.
 
-It combines rule-based matching, contextual validation, confidence scoring, and human review to produce reliable mappings. A Streamlit interface allows users to upload datasets, inspect suggested mappings, manually resolve ambiguous columns, and export the reviewed results.
+It combines header normalization, alias matching, phrase-based rules, contextual validation, confidence scoring, and human review to produce reliable mappings. A Streamlit interface allows users to upload datasets, inspect suggested mappings, manually resolve ambiguous columns, and export reviewed results.
 
 ## Objectives
 
 - Identify variations in procurement column names.
 - Map source columns to a consistent standard schema.
-- Use rule-based matching and contextual validation.
+- Apply matching rules and contextual validation.
 - Prevent multiple source columns from being assigned to the same standard field.
 - Flag uncertain mappings for manual review.
 - Allow users to correct suggested mappings through an interactive interface.
 - Export reviewed mapping results.
-- Evaluate mapping accuracy and coverage using generated test datasets and validate behavior on real-world data.
+- Evaluate mapping accuracy and coverage using generated test datasets.
+- Compare two matching approaches and validate behavior on real-world data.
 
 ## Standard Schema
 
@@ -35,23 +36,35 @@ The mapper currently supports eight standard procurement fields:
 | part_number | Manufacturer or product identification number |
 | date | Procurement or transaction date |
 
-## Matching Approach
+## Matching Approaches
 
-The module uses a rule-based matching pipeline.
+Two matching approaches were implemented and evaluated.
 
-### 1. Header Normalization
+### 1. Original Matching Method
+
+The original method uses header normalization and similarity-based matching to identify potential standard fields.
+
+It assigns confidence scores to candidate matches and sends headers below the acceptance threshold for human review.
+
+Although this method achieved high accuracy among accepted mappings, it left a relatively large number of headers unresolved.
+
+### 2. Improved Rule-Based Method
+
+The improved method uses a structured matching pipeline.
+
+#### Header Normalization
 
 Source column names are normalized to reduce differences in formatting, punctuation, and capitalization.
 
-### 2. Exact Alias Matching
+#### Exact Alias Matching
 
 A predefined alias dictionary identifies known variations of standard procurement fields.
 
-### 3. Phrase and Keyword Matching
+#### Phrase and Keyword Matching
 
 Phrase-based and keyword-based rules identify additional header variations that are not covered by exact aliases.
 
-### 4. Contextual Validation
+#### Contextual Validation
 
 Certain ambiguous headers can be mapped using relationships between columns.
 
@@ -60,17 +73,17 @@ For example:
 - An `Amount` column may represent `total_spend` when its values are consistent with `quantity × unit_price`.
 - A `Price` column may represent `unit_price` when its values are consistent with `total_spend ÷ quantity`.
 
-### 5. Confidence and Human Review
+#### Confidence and Human Review
 
 Mappings are assigned confidence scores and categorized into confidence levels.
 
 Headers that do not meet the automatic matching threshold, or that are inherently ambiguous, are flagged for human review rather than being assigned potentially incorrect fields.
 
-### 6. One-to-One Assignment
+#### One-to-One Assignment
 
 Each standard field can be assigned to at most one source column within a dataset. Fields already assigned automatically are excluded from the available options during manual review.
 
-### 7. Manual Review and Export
+#### Manual Review and Export
 
 The Streamlit interface allows users to:
 
@@ -80,29 +93,84 @@ The Streamlit interface allows users to:
 - Manually assign available standard fields.
 - Download the reviewed mapping results as a CSV file.
 
-## Evaluation
+## Comparative Evaluation
 
-The rule-based mapper was evaluated using 20 generated procurement datasets containing 160 source headers in total.
+Both matching approaches were evaluated using the same 20 generated procurement datasets, containing 160 source-header mappings in total.
 
-| Metric | Result |
-|---|---:|
-| Total headers evaluated | 160 |
-| Automatically mapped | 142 |
-| Correct automatic mappings | 142 |
-| Incorrect automatic mappings | 0 |
-| Sent for human review | 18 |
-| Automatic mapping accuracy | 100.00% |
-| Mapping coverage | 88.75% |
+### Performance Comparison
 
-**Automatic mapping accuracy:** Percentage of automatically mapped headers that were mapped correctly.
+| Evaluation Metric | Original Method | Rule-Based Method |
+|---|---:|---:|
+| Total headers evaluated | 160 | 160 |
+| Automatically mapped | 107 | 142 |
+| Correct automatic mappings | 106 | 142 |
+| Incorrect automatic mappings | 1 | 0 |
+| Sent for human review | 53 | 18 |
+| Automatic mapping accuracy | 99.07% | 100.00% |
+| Mapping coverage | 66.88% | 88.75% |
 
-**Mapping coverage:** Percentage of all evaluated headers that were automatically mapped.
+### Evaluation Metrics
 
-The evaluation results are saved in:
+**Automatic mapping accuracy**
 
-`results/rule_based_evaluation_results.csv`
+The percentage of automatically mapped headers that were mapped correctly.
 
-These results apply to the current generated test datasets and do not guarantee the same performance on unseen procurement datasets.
+**Mapping coverage**
+
+The percentage of all evaluated headers that were automatically mapped.
+
+### Key Findings
+
+The improved rule-based method demonstrated the following improvements:
+
+- Automatic mapping coverage increased from 66.88% to 88.75%, an improvement of 21.87 percentage points.
+- The number of automatically mapped headers increased from 107 to 142.
+- Incorrect automatic mappings decreased from 1 to 0.
+- Headers requiring human review decreased from 53 to 18.
+- Automatic mapping accuracy increased from 99.07% to 100%.
+
+### Examples of Mapping Errors and Human Review
+
+**Original method**
+
+One incorrect automatic mapping was identified:
+
+| Source Header | Actual Field | Predicted Field | Confidence Score |
+|---|---|---|---:|
+| Purchase Qty | quantity | date | 80 |
+
+This demonstrates that a relatively high confidence score does not always guarantee a correct mapping.
+
+Other headers, including `Amount`, `Individual Cost`, and `Produced By`, were sent for human review.
+
+**Rule-based method**
+
+No incorrect automatic mappings were observed in the 160-header evaluation.
+
+The method successfully handled several headers that the original approach had sent for review, including:
+
+| Source Header | Standard Field | Confidence Score |
+|---|---|---:|
+| Amount | total_spend | 95 |
+| Stock Keeping Reference | part_number | 95 |
+| Individual Cost | unit_price | 95 |
+| Produced By | manufacturer | 95 |
+| No. of Items | quantity | 95 |
+
+Some inherently ambiguous headers remain flagged for human review, including `Code`, `Company`, `Name`, and `Count`.
+
+This behavior is intentional: uncertain headers should not be assigned automatically without sufficient evidence.
+
+### Evaluation Results
+
+The detailed evaluation outputs are saved in:
+
+- `results/evaluation_results.csv` — Original matching method.
+- `results/rule_based_evaluation_results.csv` — Improved rule-based method.
+
+**Important:** The rule-based method achieved 100% accuracy among automatically accepted mappings, not across all 160 headers. Its automatic mapping coverage was 88.75%, with 18 headers requiring human review.
+
+These results apply to the generated test datasets and do not guarantee the same performance on unseen procurement datasets.
 
 ## Real-World Validation
 
@@ -151,6 +219,14 @@ Run the full project test suite from the project root:
 
 From the project root:
 
+Run the original matching method evaluation:
+
+```powershell
+.\.venv\Scripts\python.exe modules/03_column_mapper/src/evaluate_mapper.py
+```
+
+Run the improved rule-based method evaluation:
+
 ```powershell
 .\.venv\Scripts\python.exe modules/03_column_mapper/src/evaluate_rule_based_mapper.py
 ```
@@ -159,42 +235,43 @@ From the project root:
 
 ```text
 03_column_mapper/
-│
-├── data/
-│   ├── generated/
-│   ├── input/
-│   └── answer_key.csv
-│
-├── notebooks/
-│
-├── reports/
-│
-├── results/
-│   ├── evaluation_results.csv
-│   └── rule_based_evaluation_results.csv
-│
-├── src/
-│   ├── __init__.py
-│   ├── header_aliases.py
-│   ├── generate_data.py
-│   ├── normalize_headers.py
-│   ├── match_headers.py
-│   ├── map_columns.py
-│   ├── evaluate_mapper.py
-│   ├── rule_based_matcher.py
-│   ├── map_columns_rule_based.py
-│   └── evaluate_rule_based_mapper.py
-│
-├── tests/
-│   └── test_rule_based_mapper.py
-│
-└── README.md
+|
+|-- data/
+|   |-- generated/
+|   |-- input/
+|   |-- answer_key.csv
+|
+|-- notebooks/
+|
+|-- reports/
+|
+|-- results/
+|   |-- evaluation_results.csv
+|   |-- rule_based_evaluation_results.csv
+|
+|-- src/
+|   |-- __init__.py
+|   |-- header_aliases.py
+|   |-- generate_data.py
+|   |-- normalize_headers.py
+|   |-- match_headers.py
+|   |-- map_columns.py
+|   |-- evaluate_mapper.py
+|   |-- rule_based_matcher.py
+|   |-- map_columns_rule_based.py
+|   |-- evaluate_rule_based_mapper.py
+|
+|-- tests/
+|   |-- test_rule_based_mapper.py
+|
+|-- README.md
 ```
 
 ## Current Limitations
 
 - The current matching approach is rule-based and depends on predefined aliases and matching rules.
 - Unseen or context-dependent headers may require manual review.
+- Automatic mapping coverage on the generated evaluation dataset is currently 88.75%, below the project's 90% target.
 - Generated-dataset evaluation does not guarantee performance on every real-world procurement dataset.
 - Real-world validation has so far covered a focused four-column NASA sample rather than the complete dataset.
 - The current schema is designed around the procurement fields defined for this project.
@@ -203,7 +280,8 @@ From the project root:
 
 - Expand alias coverage using additional real-world procurement datasets.
 - Improve contextual matching for ambiguous headers.
+- Investigate ways to improve automatic mapping coverage while preserving accuracy.
 - Add more diverse test cases and edge-case validation.
-- Explore fuzzy matching and machine-learning-assisted suggestions.
+- Explore machine-learning-assisted suggestions.
 - Improve the manual review workflow and user experience.
 - Evaluate the mapper on larger and more diverse real-world datasets.
