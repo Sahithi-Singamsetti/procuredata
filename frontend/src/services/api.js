@@ -1,0 +1,128 @@
+
+const API_BASE_URL = 'http://127.0.0.1:8000'
+
+async function apiRequest(endpoint, options = {}) {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, options)
+
+  if (!response.ok) {
+    let message = `API request failed (${response.status})`
+
+    try {
+      const errorData = await response.json()
+      message = errorData.detail || message
+    } catch {
+      // Keep the default error message.
+    }
+
+    throw new Error(message)
+  }
+
+  return response
+}
+
+// ==========================================
+// SPEND ANALYTICS
+// ==========================================
+
+export async function getSpendFilters() {
+  const response = await apiRequest('/api/spend-analytics/filters')
+  return response.json()
+}
+
+export async function getSpendDashboard(params) {
+  const query = new URLSearchParams(params)
+  const response = await apiRequest(
+    `/api/spend-analytics/dashboard?${query.toString()}`
+  )
+  return response.json()
+}
+
+export async function getSpendTransactions(params) {
+  const query = new URLSearchParams(params)
+  const response = await apiRequest(
+    `/api/spend-analytics/transactions?${query.toString()}`
+  )
+  return response.json()
+}
+
+export async function exportSpendTransactions(params) {
+  const query = new URLSearchParams(params)
+  const response = await apiRequest(
+    `/api/spend-analytics/export?${query.toString()}`
+  )
+  return response.blob()
+}
+
+// ==========================================
+// DATA QUALITY CHECKER
+// ==========================================
+
+export async function getDataQualityDatasets() {
+  const response = await apiRequest('/api/data-quality/datasets')
+  return response.json()
+}
+
+export async function validateDataQuality({ datasetId, file }) {
+  const formData = new FormData()
+
+  if (file) {
+    formData.append('file', file)
+  } else if (datasetId) {
+    formData.append('dataset_id', datasetId)
+  }
+
+  const response = await apiRequest('/api/data-quality/validate', {
+    method: 'POST',
+    body: formData,
+  })
+
+  return response.json()
+}
+
+export async function downloadDataQualityReport() {
+  const response = await apiRequest('/api/data-quality/report', {
+    method: 'POST',
+  })
+
+  return response.blob()
+}
+
+// ==========================================
+// SMART COLUMN MAPPER
+// ==========================================
+
+export async function mapColumnFile(file) {
+  const formData = new FormData()
+  formData.append('file', file)
+
+  const response = await apiRequest('/api/column-mapper/map', {
+    method: 'POST',
+    body: formData,
+  })
+
+  return response.json()
+}
+
+export async function reviewColumnMappings(payload) {
+  const response = await apiRequest('/api/column-mapper/review', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  })
+
+  return response.json()
+}
+
+export async function exportColumnMappings(payload) {
+  const response = await apiRequest('/api/column-mapper/export', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  })
+
+  return response.blob()
+}

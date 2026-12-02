@@ -5,7 +5,7 @@ ProcureData is a procurement analytics platform designed to transform raw procur
 
 The platform combines data processing, spend analytics, data quality validation, and automated column mapping to support better procurement analysis and data-driven decision-making.
 
-The project currently includes three implemented modules, with additional procurement analytics capabilities planned for future development.
+ProcureData currently includes three implemented modules, accessible through both the original Streamlit application and a newer unified React + FastAPI web application.
 
 ## Project Modules
 
@@ -34,7 +34,7 @@ Analyzes procurement transaction data to identify spending patterns and generate
 - Transaction-level details
 - Filtered CSV export
 
-The module uses PostgreSQL to store and retrieve procurement transaction data, with a Streamlit dashboard for interactive analysis.
+The module uses PostgreSQL to store and retrieve procurement transaction data.
 
 **Dataset:** NASA FY2025 contract transaction data obtained from USAspending.gov.
 
@@ -86,7 +86,7 @@ An automated column-mapping tool that identifies and maps inconsistent procureme
 - Contextual validation to reduce incorrect mappings
 - One-to-one field assignment
 - Human review for ambiguous headers
-- Manual mapping through a Streamlit interface
+- Manual mapping through the application interface
 - CSV export of finalized mappings
 
 **Evaluation results:**
@@ -109,11 +109,41 @@ The mapper was also validated using a sample of NASA procurement transaction dat
 
 **Documentation:** `modules/03_column_mapper/README.md`
 
+## Application Interfaces
+
+ProcureData currently provides two application interfaces.
+
+### 1. React + FastAPI Application
+
+The newer unified web application provides a centralized dashboard for accessing all three implemented modules.
+
+**Frontend:**
+- React
+- Vite
+- JavaScript
+- React Router
+- Lucide React icons
+
+**Backend:**
+- FastAPI
+- Python
+- PostgreSQL integration
+
+The React frontend communicates with the FastAPI backend through REST API endpoints.
+
+### 2. Original Streamlit Application
+
+The original Streamlit application is preserved in the repository.
+
+It provides the earlier interfaces for the three implemented modules and their associated workflows.
+
 ## Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Programming | Python 3.11, SQL |
+| Programming | Python 3.11, JavaScript, SQL |
+| Frontend | React, Vite, React Router |
+| Backend | FastAPI, Uvicorn |
 | Data Processing | Pandas, NumPy |
 | Database | PostgreSQL, Psycopg |
 | Visualization | Streamlit, Plotly |
@@ -128,23 +158,37 @@ The mapper was also validated using a sample of NASA procurement transaction dat
 ```text
 ProcureData/
 │
-├── app.py
-├── pages/
-│   ├── 01_Spend_Analytics.py
-│   ├── 02_Data_Quality_Checker.py
-│   └── 03_Smart_Column_Mapper.py
+├── backend/
+│   └── app/
+│       ├── main.py
+│       └── routers/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── pages/
+│   │   ├── components/
+│   │   └── services/
+│   ├── package.json
+│   └── vite.config.js
 │
 ├── modules/
 │   ├── 01_spend_analytics/
 │   ├── 02_data_quality/
 │   └── 03_column_mapper/
 │
+├── pages/
+│   ├── 01_Spend_Analytics.py
+│   ├── 02_Data_Quality_Checker.py
+│   └── 03_Smart_Column_Mapper.py
+│
 ├── shared/
 ├── data/
 ├── docs/
 ├── tests/
 │
+├── app.py
 ├── requirements.txt
+├── package.json
 ├── .env.example
 └── README.md
 ```
@@ -154,6 +198,7 @@ Each module maintains its own source code, tests, data, results, and documentati
 ## Prerequisites
 
 - Python 3.11
+- Node.js and npm
 - PostgreSQL (required for Module 1)
 - Git
 - Access to USAspending.gov data (required for preparing the Module 1 dataset)
@@ -167,7 +212,7 @@ git clone https://github.com/Sahithi-Singamsetti/procuredata.git
 cd procuredata
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Python virtual environment
 
 ```powershell
 python -m venv .venv
@@ -179,14 +224,22 @@ Activate it in PowerShell:
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+### 3. Install Python dependencies
 
 ```powershell
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 4. Install frontend dependencies
+
+```powershell
+cd frontend
+npm install
+cd ..
+```
+
+### 5. Configure environment variables
 
 Create a local `.env` file using the provided template:
 
@@ -198,19 +251,52 @@ Update the database credentials in `.env` with your local PostgreSQL settings.
 
 Never commit `.env` files or database credentials.
 
-## Running the Application
+## Running the React + FastAPI Application
 
-From the project root, launch the Streamlit application:
+The frontend and backend must run in separate terminals.
+
+### 1. Start the FastAPI backend
+
+From the project root, activate the Python virtual environment and run:
+
+```powershell
+python -m uvicorn backend.app.main:app --reload
+```
+
+Backend API:
+
+`http://127.0.0.1:8000`
+
+Interactive API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 2. Start the React frontend
+
+Open a second terminal:
+
+```powershell
+cd frontend
+npm run dev
+```
+
+Open the application at:
+
+`http://localhost:5173`
+
+The React frontend communicates with the FastAPI backend to access the implemented modules.
+
+**Note:** Module 1 requires a configured PostgreSQL database and prepared procurement dataset.
+
+## Running the Original Streamlit Application
+
+From the project root:
 
 ```powershell
 streamlit run app.py
 ```
 
-The application provides access to the implemented Streamlit modules through its navigation interface.
-
-**Module 1** requires PostgreSQL and the prepared procurement dataset.
-
-**Modules 2 and 3** support their respective data generation, validation, mapping, and reporting workflows.
+The original Streamlit application remains available independently of the React + FastAPI application.
 
 ## Module 1: Database and Dataset Preparation
 
@@ -300,7 +386,7 @@ python -m pytest modules/02_data_quality/tests/ -v
 python -m pytest modules/03_column_mapper/tests/ -v
 ```
 
-**Latest verified test results: 32 tests passing across the project.**
+The previously recorded project test results include 32 passing tests. Run the commands above to verify the current test status.
 
 ## Documentation
 
@@ -317,21 +403,21 @@ Additional project documentation:
 
 ## Development Roadmap
 
-The next development phase will focus on expanding the platform with additional procurement analytics capabilities:
+Future development will focus on expanding the platform with additional procurement analytics capabilities:
 
 - **Module 4:** Supplier Name Matching
 - **Module 5:** Product Classification
 - **Module 6:** Price Benchmarking
 - **Module 7:** Part Number Extraction
 
-Future development will also focus on integrating the modules into a unified platform, improving the user interface, and expanding end-to-end testing.
+Further improvements will include expanded end-to-end testing, additional shared utilities, and enhanced cross-module functionality.
 
 ## Current Limitations
 
 - Modules 4–7 are planned and have not yet been implemented.
-- The unified dashboard and cross-module integration are planned for a future development phase.
 - Module 1 transaction export is currently limited to the latest 500 matching records.
 - Additional shared utilities and integration tests are planned.
+- The application requires local backend, frontend, and database setup; deployment configuration is not currently included.
 
 ---
 

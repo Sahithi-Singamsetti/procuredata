@@ -57,3 +57,8 @@ modules/*/data/*/*
 !modules/02_data_quality/data/answer_key.csv
 !modules/02_data_quality/data/generated/*.csv
 !modules/02_data_quality/data/input/*.csv
+
+# Node.js and frontend build files
+node_modules/
+frontend/node_modules/
+frontend/dist/
