@@ -126,3 +126,33 @@ export async function exportColumnMappings(payload) {
 
   return response.blob()
 }
+
+// ==========================================
+// SUPPLIER MATCHING
+// ==========================================
+
+export async function getSupplierMatchingSummary() {
+  const response = await apiRequest('/api/supplier-matching/summary')
+  return response.json()
+}
+
+export async function getSupplierCollisions(params = {}) {
+  const query = new URLSearchParams(params)
+  const response = await apiRequest(
+    `/api/supplier-matching/collisions?${query.toString()}`
+  )
+  return response.json()
+}
+
+export async function getSupplierCandidates(params = {}) {
+  const query = new URLSearchParams(params)
+  const response = await apiRequest(
+    `/api/supplier-matching/candidates?${query.toString()}`
+  )
+  return response.json()
+}
+
+export async function getSupplierMatchingCategories() {
+  const response = await apiRequest('/api/supplier-matching/categories')
+  return response.json()
+}

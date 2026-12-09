@@ -2,8 +2,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.app.routers import column_mapper, data_quality
-from backend.app.routers import column_mapper, data_quality, spend_analytics
+from backend.app.routers import (
+    column_mapper,
+    data_quality,
+    spend_analytics,
+    supplier_matching,
+)
+
 
 app = FastAPI(
     title="ProcureData API",
@@ -22,10 +27,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 # Register API routers
 app.include_router(column_mapper.router)
 app.include_router(data_quality.router)
 app.include_router(spend_analytics.router)
+app.include_router(supplier_matching.router)
 
 
 @app.get("/")

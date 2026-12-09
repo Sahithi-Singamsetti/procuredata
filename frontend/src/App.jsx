@@ -6,6 +6,7 @@ import {
   ChartNoAxesCombined,
   ShieldCheck,
   Columns3,
+  GitCompareArrows,
   Settings,
   Bell,
   Search,
@@ -22,6 +23,7 @@ import {
 import SpendAnalytics from './pages/SpendAnalytics'
 import DataQuality from './pages/DataQuality'
 import ColumnMapper from './pages/ColumnMapper'
+import SupplierMatching from './pages/SupplierMatching'
 import { getSpendDashboard } from './services/api'
 import './App.css'
 
@@ -33,6 +35,7 @@ const navigation = [
       { name: 'Spend Analytics', icon: ChartNoAxesCombined, path: '/spend-analytics' },
       { name: 'Data Quality', icon: ShieldCheck, path: '/data-quality' },
       { name: 'Smart Column Mapper', icon: Columns3, path: '/column-mapper' },
+      { name: 'Supplier Matching', icon: GitCompareArrows, path: '/supplier-matching' },
     ],
   },
 ]
@@ -59,7 +62,7 @@ const stats = [
   },
   {
     label: 'Active Modules',
-    value: '03 / 03',
+    value: '04 / 04',
     change: 'Core modules developed',
     icon: Columns3,
     color: 'orange',
@@ -87,6 +90,13 @@ const moduleCards = [
     path: '/column-mapper',
     icon: Columns3,
     color: 'purple',
+  },
+  {
+    name: 'Supplier Matching',
+    description: 'Duplicate detection and supplier intelligence',
+    path: '/supplier-matching',
+    icon: GitCompareArrows,
+    color: 'orange',
   },
 ]
 
@@ -131,6 +141,7 @@ function App() {
   const isSpendAnalytics = location.pathname === '/spend-analytics'
   const isDataQuality = location.pathname === '/data-quality'
   const isColumnMapper = location.pathname === '/column-mapper'
+  const isSupplierMatching = location.pathname === '/supplier-matching'
 
   useEffect(() => {
     let cancelled = false
@@ -391,7 +402,7 @@ function App() {
                     <CheckCircle2 size={17} />
                     <div>
                       <strong>All core modules ready</strong>
-                      <p>Spend Analytics, Data Quality and Smart Column Mapper are available.</p>
+                      <p>Spend Analytics, Data Quality, Smart Column Mapper and Supplier Matching are available.</p>
                     </div>
                   </div>
 
@@ -578,6 +589,8 @@ function App() {
             <DataQuality />
           ) : isColumnMapper ? (
             <ColumnMapper />
+          ) : isSupplierMatching ? (
+            <SupplierMatching />
           ) : (
             <section className="welcome-section">
               <div>
