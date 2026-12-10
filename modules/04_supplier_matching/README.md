@@ -1,6 +1,6 @@
 # Module 4: Supplier Name Matching
 
-**Status:** In progress. The matching pipeline, review reports, API and web page work. Human labelling of the evaluation sample has not been done yet.
+**Status:** In progress. The matching pipeline, review reports, API and web page work, and reviewers can save decisions in the app. Human labelling of the evaluation sample has not been done yet.
 
 ## Goal
 
@@ -70,7 +70,7 @@ The pipeline has four steps:
 | · Moderate Fuzzy Match | 15 |
 | **Total items for human review** | **261** |
 
-Each supplier has exactly one name per UEI in this dataset, so every possible duplicate shows up across *different* UEIs. All 261 items are currently marked *Pending / Needs Human Review*.
+Each supplier has exactly one name per UEI in this dataset, so every possible duplicate shows up across *different* UEIs. All 261 items start as *Pending / Needs Human Review*. Decisions made in the app are stored separately (see [In the app](#in-the-app)), so the reports above always show the pipeline's raw output.
 
 > A high score means two names look alike. It does **not** prove they are the same legal entity. Companies can share a name and still be different entities (e.g. subsidiaries or regional offices), so each pair should be checked against UEI and company details.
 
@@ -96,21 +96,23 @@ The `human_label` and `reviewer_notes` columns in `reports/supplier_evaluation_2
 ├── create_evaluation_sample.py   Build the 200-pair labelled evaluation sample
 ├── src/
 │   ├── normalization.py          Name cleaning and legal-suffix extraction
-│   └── matching.py               Similarity scoring, safeguards and match categories
+│   ├── matching.py               Similarity scoring, safeguards and match categories
+│   └── review_store.py           Saves and applies human review decisions
 ├── notebooks/
 │   ├── supplier_analysis.py      Step 3–4: collisions, fuzzy candidates, category summary
 │   ├── uei_analysis.py           Checks whether any UEI has more than one name
 │   └── test_matching.py          Manual scoring experiments
 ├── data/
 │   ├── input/                    supplier_records.csv (generated, not committed)
-│   └── processed/                supplier_records_normalized.csv (generated, not committed)
+│   ├── processed/                supplier_records_normalized.csv (generated, not committed)
+│   └── reviews/                  review_decisions.csv (created when you review a pair, not committed)
 ├── reports/
 │   ├── collision_review_pairs.csv
 │   ├── supplier_match_candidates.csv
 │   ├── supplier_match_category_summary.csv
 │   └── supplier_evaluation_200_pairs.csv
 └── tests/
-    ├── unit/                     test_normalization.py, test_matching.py
+    ├── unit/                     test_normalization.py, test_matching.py, test_review_store.py
     └── integration/              test_supplier_pipeline.py
 ```
 
@@ -127,7 +129,7 @@ python modules/04_supplier_matching/notebooks/supplier_analysis.py
 python modules/04_supplier_matching/create_evaluation_sample.py
 ```
 
-Run the tests (35 tests, all passing):
+Run the tests (45 tests, all passing; 3 more API tests are in `tests/integration/test_supplier_review_api.py` at the repo root):
 
 ```powershell
 python -m pytest modules/04_supplier_matching/tests -v
@@ -135,12 +137,15 @@ python -m pytest modules/04_supplier_matching/tests -v
 
 ## In the app
 
-- **API** (`backend/app/routers/supplier_matching.py`) reads the CSVs in `reports/`:
-  - `GET /api/supplier-matching/summary`: counts and pending reviews
-  - `GET /api/supplier-matching/candidates`: fuzzy candidates, filterable by `search`, `match_category` and `min_score`, paginated
-  - `GET /api/supplier-matching/collisions`: exact name collisions, searchable and paginated
+- **API** (`backend/app/routers/supplier_matching.py`) reads the CSVs in `reports/` and applies the saved decisions:
+  - `GET /api/supplier-matching/summary`: counts, pending reviews, confirmed and rejected matches
+  - `GET /api/supplier-matching/candidates`: fuzzy candidates, filterable by `search`, `match_category`, `min_score` and `status`, paginated
+  - `GET /api/supplier-matching/collisions`: exact name collisions, filterable by `search` and `status`, paginated
   - `GET /api/supplier-matching/categories`: candidate counts per category
-- **Web page:** the **Supplier Matching** page in the React app. It has summary tiles, match-strength filters, a searchable review table and pagination.
+  - `POST /api/supplier-matching/review`: save a decision. Body: `pair_type` (`candidate` or `collision`), `uei_1`, `uei_2`, `decision` (`same`, `different`, or `pending` to undo) and an optional `note`.
+  - `status` is one of `all`, `pending`, `reviewed`, `same` or `different`.
+- **Decisions** are saved in `data/reviews/review_decisions.csv`, one row per pair, keyed by pair type and the two UEIs (in either order). They are kept apart from `reports/`, so re-running the pipeline never erases them. The file is git-ignored because it is user data.
+- **Web page:** the **Supplier Matching** page in the React app. Each pair has **Same** and **Different** buttons; decided pairs show the decision with an undo button. It also has review-progress tiles, a status filter (waiting, reviewed, confirmed, rejected, all), match-strength filters, search and pagination.
 
 ## Key decisions
 
@@ -152,6 +157,7 @@ python -m pytest modules/04_supplier_matching/tests -v
 ## Next steps
 
 - [ ] Label the 200-pair evaluation sample and report precision per category.
-- [ ] Let reviewers confirm or reject pairs in the app and save the decisions (status is read-only today).
+- [x] Let reviewers confirm or reject pairs in the app and save the decisions.
+- [ ] Copy app decisions into the evaluation sample's `human_label` column to speed up labelling.
 - [ ] Tune thresholds (80 / 90) and the generic-word lists based on labelled results.
 - [ ] Use confirmed matches to roll up supplier spend in Module 1.

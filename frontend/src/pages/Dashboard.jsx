@@ -15,8 +15,8 @@ import {
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
 import { Alert, Badge, Button, Card, CardHeader, ChartTooltip, Skeleton, StatTile } from '../components/ui.jsx'
-import { useToast } from '../components/toast.jsx'
-import { useChartTheme } from '../lib/theme.jsx'
+import { useToast } from '../lib/toast.js'
+import { useChartTheme } from '../lib/theme.js'
 import { downloadBlob } from '../lib/download.js'
 import {
   formatCompactCurrency,
@@ -57,39 +57,49 @@ const QUICK_ACTIONS = [
   },
 ]
 
+// Loads everything the dashboard shows. One failing source doesn't hide the others.
+async function fetchDashboard() {
+  const [spendResult, supplierResult, datasetResult] = await Promise.allSettled([
+    getSpendFilters().then(async (filters) => {
+      const range = filters.date_range || {}
+      const spend = await getSpendDashboard({ start_date: range.start_date, end_date: range.end_date })
+      return { spend, range }
+    }),
+    getSupplierMatchingSummary(),
+    getDataQualityDatasets(),
+  ])
+
+  const failed = [spendResult, supplierResult, datasetResult].find((r) => r.status === 'rejected')
+
+  return {
+    loading: false,
+    error: failed ? failed.reason?.message || 'Some data could not be loaded.' : '',
+    spend: spendResult.status === 'fulfilled' ? spendResult.value.spend : null,
+    range: spendResult.status === 'fulfilled' ? spendResult.value.range : null,
+    suppliers: supplierResult.status === 'fulfilled' ? supplierResult.value : null,
+    datasets: datasetResult.status === 'fulfilled' ? datasetResult.value.datasets || [] : null,
+  }
+}
+
 function useDashboardData() {
   const [state, setState] = useState({ loading: true, error: '', spend: null, range: null, suppliers: null, datasets: null })
 
-  const load = useCallback(async () => {
-    setState((s) => ({ ...s, loading: true, error: '' }))
-
-    const [spendResult, supplierResult, datasetResult] = await Promise.allSettled([
-      getSpendFilters().then(async (filters) => {
-        const range = filters.date_range || {}
-        const spend = await getSpendDashboard({ start_date: range.start_date, end_date: range.end_date })
-        return { spend, range }
-      }),
-      getSupplierMatchingSummary(),
-      getDataQualityDatasets(),
-    ])
-
-    const failed = [spendResult, supplierResult, datasetResult].find((r) => r.status === 'rejected')
-
-    setState({
-      loading: false,
-      error: failed ? failed.reason?.message || 'Some data could not be loaded.' : '',
-      spend: spendResult.status === 'fulfilled' ? spendResult.value.spend : null,
-      range: spendResult.status === 'fulfilled' ? spendResult.value.range : null,
-      suppliers: supplierResult.status === 'fulfilled' ? supplierResult.value : null,
-      datasets: datasetResult.status === 'fulfilled' ? datasetResult.value.datasets || [] : null,
+  useEffect(() => {
+    let active = true
+    fetchDashboard().then((next) => {
+      if (active) setState(next)
     })
+    return () => {
+      active = false
+    }
   }, [])
 
-  useEffect(() => {
-    load()
-  }, [load])
+  const reload = useCallback(() => {
+    setState((s) => ({ ...s, loading: true, error: '' }))
+    fetchDashboard().then(setState)
+  }, [])
 
-  return { ...state, reload: load }
+  return { ...state, reload }
 }
 
 function MonthlySpendChart({ data, loading }) {

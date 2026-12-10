@@ -1,7 +1,7 @@
-import { createContext, useCallback, useContext, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { CircleCheck, CircleAlert, Info, X } from 'lucide-react'
 
-const ToastContext = createContext(() => {})
+import { ToastContext } from '../lib/toast.js'
 
 const ICONS = { success: CircleCheck, error: CircleAlert, info: Info }
 
@@ -41,8 +41,4 @@ export function ToastProvider({ children }) {
       </div>
     </ToastContext.Provider>
   )
-}
-
-export function useToast() {
-  return useContext(ToastContext)
 }

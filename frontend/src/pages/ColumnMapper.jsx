@@ -1,9 +1,11 @@
 import { Fragment, useMemo, useState } from 'react'
 import { ArrowRight, CircleAlert, CircleCheck, Columns3, Download, RotateCcw, Rows3, Table2, WandSparkles, Check } from 'lucide-react'
 
-import { Alert, Badge, Button, Card, CardHeader, EmptyState, FileDrop, PageHeader, ProgressBar, StatTile, cx } from '../components/ui.jsx'
-import { useToast } from '../components/toast.jsx'
+import { Alert, Badge, Button, Card, CardHeader, EmptyState, FileDrop, PageHeader, ProgressBar, StatTile } from '../components/ui.jsx'
+import { cx } from '../lib/cx.js'
+import { useToast } from '../lib/toast.js'
 import { downloadBlob } from '../lib/download.js'
+import { usePageState } from '../lib/pageState.js'
 import { formatNumber, humanize } from '../lib/format.js'
 import { exportColumnMappings, mapColumnFile, reviewColumnMappings } from '../services/api.js'
 
@@ -35,14 +37,15 @@ function Steps({ current }) {
 
 export default function ColumnMapper() {
   const notify = useToast()
-  const [file, setFile] = useState(null)
-  const [data, setData] = useState(null)
-  const [original, setOriginal] = useState([])
-  const [finalMappings, setFinalMappings] = useState([])
-  const [assignments, setAssignments] = useState({})
-  const [summary, setSummary] = useState(null)
-  const [applied, setApplied] = useState(false)
-  const [exported, setExported] = useState(false)
+  // Kept while you visit other pages, so an upload in progress isn't lost.
+  const [file, setFile] = usePageState('columnMapper.file', null)
+  const [data, setData] = usePageState('columnMapper.data', null)
+  const [original, setOriginal] = usePageState('columnMapper.original', [])
+  const [finalMappings, setFinalMappings] = usePageState('columnMapper.finalMappings', [])
+  const [assignments, setAssignments] = usePageState('columnMapper.assignments', {})
+  const [summary, setSummary] = usePageState('columnMapper.summary', null)
+  const [applied, setApplied] = usePageState('columnMapper.applied', false)
+  const [exported, setExported] = usePageState('columnMapper.exported', false)
 
   const [mapping, setMapping] = useState(false)
   const [reviewing, setReviewing] = useState(false)
@@ -214,7 +217,7 @@ export default function ColumnMapper() {
                   : 'Every column was matched automatically.'
               }
             />
-            <div className="table-wrap">
+            <div className="table-wrap table-wrap-tall">
               <table className="table">
                 <thead>
                   <tr>
@@ -298,7 +301,7 @@ export default function ColumnMapper() {
           {previewColumns.length > 0 && (
             <Card className="card-flush">
               <CardHeader title="Data preview" subtitle={`First ${data.preview.length} rows of ${data.filename}`} />
-              <div className="table-wrap">
+              <div className="table-wrap table-wrap-tall">
                 <table className="table">
                   <thead>
                     <tr>

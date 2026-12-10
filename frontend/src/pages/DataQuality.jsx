@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CircleCheck, Database, FileSpreadsheet, Play, ShieldCheck, TriangleAlert, Upload, Rows3, Percent } from 'lucide-react'
 
 import {
@@ -15,10 +15,11 @@ import {
   Skeleton,
   StatTile,
   FileDrop,
-  cx,
 } from '../components/ui.jsx'
-import { useToast } from '../components/toast.jsx'
+import { cx } from '../lib/cx.js'
+import { useToast } from '../lib/toast.js'
 import { downloadBlob } from '../lib/download.js'
+import { usePageState } from '../lib/pageState.js'
 import { formatNumber, humanize } from '../lib/format.js'
 import { downloadDataQualityReport, getDataQualityDatasets, validateDataQuality } from '../services/api.js'
 
@@ -70,36 +71,42 @@ function renderCell(value) {
 export default function DataQuality() {
   const notify = useToast()
   const [datasets, setDatasets] = useState([])
-  const [selected, setSelected] = useState('')
-  const [file, setFile] = useState(null)
+  // Kept while you visit other pages, so your last check is still here when you come back.
+  const [selected, setSelected] = usePageState('dataQuality.selected', '')
+  const [file, setFile] = usePageState('dataQuality.file', null)
 
-  const [results, setResults] = useState(null)
+  const [results, setResults] = usePageState('dataQuality.results', null)
   const [loadingDatasets, setLoadingDatasets] = useState(true)
   const [validating, setValidating] = useState(false)
   const [reporting, setReporting] = useState(false)
   const [error, setError] = useState('')
 
-  const [issueFilter, setIssueFilter] = useState('')
-  const [page, setPage] = useState(0)
+  const [issueFilter, setIssueFilter] = usePageState('dataQuality.issueFilter', '')
+  const [page, setPage] = usePageState('dataQuality.page', 0)
 
-  async function loadDatasets() {
-    setLoadingDatasets(true)
-    setError('')
-    try {
-      const data = await getDataQualityDatasets()
-      const list = data.datasets || []
-      setDatasets(list)
-      setSelected((current) => current || list[0]?.id || UPLOAD)
-    } catch (err) {
-      setError(err.message || 'Unable to load datasets.')
-    } finally {
-      setLoadingDatasets(false)
-    }
-  }
+  // Sets state only when the request settles, so it can run from the mount effect.
+  const fetchDatasets = useCallback(
+    () =>
+      getDataQualityDatasets()
+        .then((data) => {
+          const list = data.datasets || []
+          setDatasets(list)
+          setSelected((current) => current || list[0]?.id || UPLOAD)
+        })
+        .catch((err) => setError(err.message || 'Unable to load datasets.'))
+        .finally(() => setLoadingDatasets(false)),
+    [setSelected],
+  )
 
   useEffect(() => {
-    loadDatasets()
-  }, [])
+    fetchDatasets()
+  }, [fetchDatasets])
+
+  function loadDatasets() {
+    setLoadingDatasets(true)
+    setError('')
+    fetchDatasets()
+  }
 
   function choose(id) {
     setSelected(id)
