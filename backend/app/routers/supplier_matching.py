@@ -1,9 +1,12 @@
 
+import sys
 from pathlib import Path
 
 import pandas as pd
 
 from fastapi import APIRouter, HTTPException, Query
+
+from backend.app.schemas.supplier_matching import ReviewDecisionRequest
 
 
 router = APIRouter(
@@ -29,6 +32,30 @@ COLLISION_FILE = REPORT_DIR / "collision_review_pairs.csv"
 CANDIDATE_FILE = REPORT_DIR / "supplier_match_candidates.csv"
 SUMMARY_FILE = REPORT_DIR / "supplier_match_category_summary.csv"
 
+# Human decisions live apart from the generated reports, so re-running the
+# pipeline never erases them. The data folder is git-ignored.
+DECISIONS_FILE = (
+    PROJECT_ROOT
+    / "modules"
+    / "04_supplier_matching"
+    / "data"
+    / "reviews"
+    / "review_decisions.csv"
+)
+
+MODULE_SRC = PROJECT_ROOT / "modules" / "04_supplier_matching" / "src"
+
+if str(MODULE_SRC) not in sys.path:
+    sys.path.insert(0, str(MODULE_SRC))
+
+import review_store  # noqa: E402  (module folder names start with digits)
+
+StatusFilter = Query(
+    "all",
+    pattern="^(all|pending|reviewed|same|different)$",
+    description="all, pending, reviewed, same (confirmed) or different (rejected)",
+)
+
 
 # --------------------------------------------------
 # Helper: Load report safely
@@ -50,6 +77,36 @@ def load_report(file_path: Path) -> pd.DataFrame:
             status_code=500,
             detail=f"Unable to read {file_path.name}: {str(error)}",
         )
+
+
+# --------------------------------------------------
+# Helper: Load a report with the saved review decisions applied
+# --------------------------------------------------
+
+def load_reviewed(file_path: Path, pair_type: str) -> pd.DataFrame:
+
+    pairs = load_report(file_path)
+
+    try:
+        decisions = review_store.load_decisions(DECISIONS_FILE)
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Unable to read saved review decisions: {str(error)}",
+        )
+
+    return review_store.apply_decisions(pairs, decisions, pair_type)
+
+
+def count_decisions(df: pd.DataFrame) -> dict:
+
+    counts = df["decision"].value_counts()
+
+    return {
+        "pending": int(counts.get("pending", 0)),
+        "same": int(counts.get("same", 0)),
+        "different": int(counts.get("different", 0)),
+    }
 
 
 # --------------------------------------------------
@@ -120,8 +177,8 @@ def apply_search(
 @router.get("/summary")
 def get_supplier_matching_summary():
 
-    collisions = load_report(COLLISION_FILE)
-    candidates = load_report(CANDIDATE_FILE)
+    collisions = load_reviewed(COLLISION_FILE, "collision")
+    candidates = load_reviewed(CANDIDATE_FILE, "candidate")
     categories = load_report(SUMMARY_FILE)
 
     total_collision_pairs = len(collisions)
@@ -132,6 +189,9 @@ def get_supplier_matching_summary():
         for row in categories.to_dict(orient="records")
     }
 
+    collision_counts = count_decisions(collisions)
+    candidate_counts = count_decisions(candidates)
+
     return {
         "metrics": {
             "total_collision_pairs": total_collision_pairs,
@@ -139,23 +199,13 @@ def get_supplier_matching_summary():
             "total_review_items": (
                 total_collision_pairs + total_fuzzy_candidates
             ),
-            "pending_collision_reviews": (
-                int(
-                    collisions["review_status"]
-                    .eq("Pending Human Review")
-                    .sum()
-                )
-                if "review_status" in collisions.columns
-                else 0
+            "pending_collision_reviews": collision_counts["pending"],
+            "pending_fuzzy_reviews": candidate_counts["pending"],
+            "confirmed_matches": (
+                collision_counts["same"] + candidate_counts["same"]
             ),
-            "pending_fuzzy_reviews": (
-                int(
-                    candidates["review_status"]
-                    .eq("Needs Human Review")
-                    .sum()
-                )
-                if "review_status" in candidates.columns
-                else 0
+            "rejected_matches": (
+                collision_counts["different"] + candidate_counts["different"]
             ),
         },
         "match_categories": category_counts,
@@ -169,11 +219,15 @@ def get_supplier_matching_summary():
 @router.get("/collisions")
 def get_collision_pairs(
     search: str = Query(""),
+    status: str = StatusFilter,
     limit: int = Query(100, ge=1, le=1000),
     offset: int = Query(0, ge=0),
 ):
 
-    df = load_report(COLLISION_FILE)
+    df = review_store.filter_by_status(
+        load_reviewed(COLLISION_FILE, "collision"),
+        status,
+    )
 
     filtered_df = apply_search(
         df,
@@ -195,6 +249,7 @@ def get_collision_pairs(
         "total": total,
         "limit": limit,
         "offset": offset,
+        "status": status,
         "collisions": dataframe_to_records(page),
     }
 
@@ -208,11 +263,15 @@ def get_fuzzy_candidates(
     search: str = Query(""),
     match_category: str = Query("All Categories"),
     min_score: float = Query(0, ge=0, le=100),
+    status: str = StatusFilter,
     limit: int = Query(100, ge=1, le=1000),
     offset: int = Query(0, ge=0),
 ):
 
-    df = load_report(CANDIDATE_FILE)
+    df = review_store.filter_by_status(
+        load_reviewed(CANDIDATE_FILE, "candidate"),
+        status,
+    )
 
     filtered_df = apply_search(
         df,
@@ -257,6 +316,7 @@ def get_fuzzy_candidates(
             "search": search,
             "match_category": match_category,
             "min_score": min_score,
+            "status": status,
         },
         "candidates": dataframe_to_records(page),
     }
@@ -274,4 +334,55 @@ def get_match_categories():
     return {
         "total_categories": len(df),
         "categories": dataframe_to_records(df),
+    }
+
+
+# --------------------------------------------------
+# 5. Save a review decision
+# --------------------------------------------------
+
+@router.post("/review")
+def save_review_decision(request: ReviewDecisionRequest):
+
+    report = COLLISION_FILE if request.pair_type == "collision" else CANDIDATE_FILE
+    pairs = load_report(report)
+
+    wanted = review_store.pair_key(request.uei_1, request.uei_2)
+    known = {
+        review_store.pair_key(a, b)
+        for a, b in zip(pairs["uei_1"], pairs["uei_2"])
+    }
+
+    if wanted not in known:
+        raise HTTPException(
+            status_code=404,
+            detail="That supplier pair is not in the current report.",
+        )
+
+    try:
+        record = review_store.save_decision(
+            DECISIONS_FILE,
+            request.pair_type,
+            request.uei_1,
+            request.uei_2,
+            request.decision,
+            request.note,
+        )
+
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+    except OSError as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Unable to save the decision: {str(error)}",
+        )
+
+    return {
+        "message": "Decision cleared." if request.decision == "pending" else "Decision saved.",
+        "decision": record,
+        "review_status": review_store.DECISION_LABELS.get(
+            request.decision,
+            "Pending",
+        ),
     }
