@@ -1,26 +1,19 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Activity, Building2, Download, FileText, RotateCcw, Search, SlidersHorizontal, Wallet, Receipt } from 'lucide-react'
+import { Activity, Building2, Download, FileText, Layers, PieChart as PieChartIcon, Receipt, RotateCcw, Search, SlidersHorizontal, Trophy, Wallet } from 'lucide-react'
 import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
+  CategoryColumns,
+  CategoryDonut,
+  ConcentrationGauge,
+  SpendTrendChart,
+  SupplierLeaderboard,
+  TrendViewToggle,
+} from '../components/charts/SpendCharts.jsx'
 
 import {
   Alert,
   Button,
   Card,
   CardHeader,
-  ChartTooltip,
   EmptyState,
   Field,
   PageHeader,
@@ -30,7 +23,6 @@ import {
   StatTile,
 } from '../components/ui.jsx'
 import { useToast } from '../lib/toast.js'
-import { useChartTheme } from '../lib/theme.js'
 import { downloadBlob } from '../lib/download.js'
 import { usePageState } from '../lib/pageState.js'
 import { formatCompactCurrency, formatCurrency, formatDate, formatMonth, formatNumber } from '../lib/format.js'
@@ -65,12 +57,7 @@ function monthRange(month, range = {}) {
   return { start_date: start, end_date: end }
 }
 
-function truncate(value, length) {
-  return value && value.length > length ? `${value.slice(0, length)}…` : value
-}
-
 export default function SpendAnalytics() {
-  const chart = useChartTheme()
   const notify = useToast()
 
   const [options, setOptions] = useState({ date_range: {}, suppliers: [], categories: [] })
@@ -85,6 +72,7 @@ export default function SpendAnalytics() {
   const [exporting, setExporting] = useState(false)
   const [error, setError] = useState('')
 
+  const [trendView, setTrendView] = usePageState('spendAnalytics.trendView', 'monthly')
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(0)
 
@@ -208,7 +196,6 @@ export default function SpendAnalytics() {
     description: c.category_description || 'No description',
     value: Number(c.total_spending || 0),
   }))
-  const categoryTotal = categories.reduce((sum, c) => sum + c.value, 0)
 
   const filteredTx = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -219,7 +206,20 @@ export default function SpendAnalytics() {
   }, [transactions, query])
   const pageTx = filteredTx.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
 
-  const tooltipMoney = <ChartTooltip formatter={(v) => formatCurrency(v)} />
+  // Downloads exactly the rows the table shows (search included) as a CSV file.
+  function downloadTable() {
+    const header = ['Action Date', 'Award ID', 'Supplier', 'PSC Code', 'PSC Description', 'Net Obligation (USD)']
+    const cell = (value) => {
+      const text = value == null ? '' : String(value)
+      return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
+    }
+    const lines = filteredTx.map((t) =>
+      [t.action_date, t.award_id, t.supplier, t.category_code, t.category_description, t.obligation].map(cell).join(','),
+    )
+    const csv = [header.join(','), ...lines].join('\r\n')
+    downloadBlob(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }), query ? 'spend_transactions_search.csv' : 'spend_transactions.csv')
+    notify(`Downloaded ${formatNumber(filteredTx.length)} transactions.`)
+  }
 
   return (
     <>
@@ -314,158 +314,99 @@ export default function SpendAnalytics() {
       </div>
 
       <div className="stack">
-        <Card>
-          <CardHeader title="Monthly spending trend" subtitle="Net procurement obligations per month. Click a month to zoom into it." />
-          {loading ? (
-            <Skeleton style={{ height: 300 }} />
-          ) : monthly.length ? (
-            <div className="chart-box" style={{ height: 300 }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart
-                  data={monthly}
-                  margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
-                  className="chart-clickable"
-                  onClick={(state) => {
-                    const point = monthly[Number(state?.activeIndex)]
-                    if (point) drill(monthRange(point.month, options.date_range), `Showing ${point.label} only.`)
-                  }}
-                >
-                  <defs>
-                    <linearGradient id="spendFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={chart.primary} stopOpacity={0.55} />
-                      <stop offset="100%" stopColor={chart.primary} stopOpacity={0.02} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid vertical={false} stroke={chart.grid} />
-                  <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: chart.axis, fontSize: 11.5 }} />
-                  <YAxis tickLine={false} axisLine={false} width={60} tick={{ fill: chart.axis, fontSize: 11.5 }} tickFormatter={(v) => formatCompactCurrency(v)} />
-                  <Tooltip content={tooltipMoney} />
-                  <Area
-                    type="monotone"
-                    dataKey="value"
-                    name="Net spend"
-                    stroke={chart.primary}
-                    strokeWidth={2.5}
-                    fill="url(#spendFill)"
-                    activeDot={{ r: 5, strokeWidth: 0 }}
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          ) : (
-            <EmptyState compact icon={Receipt} title="No spending in this range">
-              Try widening the date range or clearing the supplier and category filters.
-            </EmptyState>
-          )}
-        </Card>
+        <div className="grid grid-trend">
+          <Card>
+            <CardHeader
+              title="Spending over time"
+              subtitle={
+                trendView === 'cumulative'
+                  ? 'Total spend building up across the year. Click a month to zoom into it.'
+                  : trendView === 'quarterly'
+                    ? 'Net spend per fiscal quarter (FY starts in October). Click a quarter to zoom in.'
+                    : 'Net spend per month, with the average and the peak month. Click a month to zoom in.'
+              }
+              actions={<TrendViewToggle value={trendView} onChange={setTrendView} />}
+            />
+            {loading ? (
+              <Skeleton style={{ height: 300 }} />
+            ) : monthly.length ? (
+              <SpendTrendChart
+                monthly={monthly}
+                view={trendView}
+                onPickMonths={(first, last, label) => {
+                  const from = monthRange(first, options.date_range)
+                  const to = monthRange(last, options.date_range)
+                  drill({ start_date: from.start_date, end_date: to.end_date }, `Showing ${label} only.`)
+                }}
+              />
+            ) : (
+              <EmptyState compact icon={Receipt} title="No spending in this range">
+                Try widening the date range or clearing the supplier and category filters.
+              </EmptyState>
+            )}
+          </Card>
+
+          <Card>
+            <CardHeader icon={PieChartIcon} title="Supplier concentration" subtitle="How much of the spend goes to the biggest suppliers." />
+            {loading ? (
+              <Skeleton style={{ height: 300 }} />
+            ) : suppliers.length ? (
+              <ConcentrationGauge suppliers={suppliers} total={Number(metrics.total_spending || 0)} supplierCount={metrics.unique_suppliers} />
+            ) : (
+              <EmptyState compact icon={Building2} title="No supplier data" />
+            )}
+          </Card>
+        </div>
 
         <div className="grid grid-2">
           <Card>
-            <CardHeader title="Top 10 suppliers" subtitle="Ranked by net spend. Click a bar to filter by supplier." />
+            <CardHeader icon={Trophy} title="Top 10 suppliers" subtitle="Ranked by net spend. Click a supplier to filter by it." />
             {loading ? (
-              <Skeleton style={{ height: 340 }} />
+              <Skeleton style={{ height: 490 }} />
             ) : suppliers.length ? (
-              <div className="chart-box" style={{ height: 340 }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={suppliers} layout="vertical" margin={{ top: 0, right: 12, left: 0, bottom: 0 }}>
-                    <CartesianGrid horizontal={false} stroke={chart.grid} />
-                    <XAxis type="number" tickLine={false} axisLine={false} tick={{ fill: chart.axis, fontSize: 11 }} tickFormatter={(v) => formatCompactCurrency(v)} />
-                    <YAxis
-                      type="category"
-                      dataKey="name"
-                      width={150}
-                      tickLine={false}
-                      axisLine={false}
-                      tick={({ x, y, payload }) => (
-                        <text x={x} y={y} dy={4} textAnchor="end" fill={chart.axis} fontSize={11}>
-                          <title>{payload.value}</title>
-                          {truncate(payload.value, 22)}
-                        </text>
-                      )}
-                    />
-                    <Tooltip cursor={{ fill: chart.grid }} content={tooltipMoney} />
-                    <Bar
-                      dataKey="value"
-                      name="Net spend"
-                      fill={chart.primary}
-                      radius={[0, 6, 6, 0]}
-                      barSize={16}
-                      className="chart-clickable"
-                      onClick={(entry) => {
-                        const name = entry?.payload?.name ?? entry?.name
-                        if (name) drill({ supplier: name }, `Showing ${name} only.`)
-                      }}
-                    />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
+              <SupplierLeaderboard
+                suppliers={suppliers}
+                total={Number(metrics.total_spending || 0)}
+                active={applied?.supplier}
+                onPick={(name) => drill({ supplier: name }, `Showing ${name} only.`)}
+              />
             ) : (
               <EmptyState compact icon={Building2} title="No supplier data" />
             )}
           </Card>
 
           <Card>
-            <CardHeader title="Spend by category" subtitle="Share of the top 10 product & service codes. Click one to filter." />
+            <CardHeader icon={Layers} title="Top 10 PSC categories" subtitle="Product & service codes ranked by net spend. Click a column to filter." />
             {loading ? (
-              <Skeleton style={{ height: 340 }} />
+              <Skeleton style={{ height: 490 }} />
             ) : categories.length ? (
-              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 8 }}>
-                <div style={{ height: 180 }}>
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={categories}
-                        dataKey="value"
-                        nameKey="name"
-                        innerRadius={56}
-                        outerRadius={84}
-                        paddingAngle={2}
-                        stroke="none"
-                        className="chart-clickable"
-                        onClick={(entry) => {
-                          const name = entry?.payload?.name ?? entry?.name
-                          if (name) drill({ category: name }, `Showing category ${name} only.`)
-                        }}
-                      >
-                        {categories.map((c, i) => (
-                          <Cell key={c.name} fill={chart.series[i % chart.series.length]} />
-                        ))}
-                      </Pie>
-                      <Tooltip
-                        content={
-                          <ChartTooltip
-                            formatter={(v) => formatCurrency(v)}
-                            labelFormatter={(_, payload) => payload?.[0]?.payload?.description}
-                          />
-                        }
-                      />
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-                <div className="legend-list">
-                  {categories.map((c, i) => (
-                    <button
-                      type="button"
-                      className={`legend-row legend-row-button${applied?.category === c.name ? ' active' : ''}`}
-                      key={c.name}
-                      title={`${c.name} — ${c.description}`}
-                      aria-pressed={applied?.category === c.name}
-                      onClick={() => drill({ category: c.name }, `Showing category ${c.name} only.`)}
-                    >
-                      <span className="legend-swatch" style={{ background: chart.series[i % chart.series.length] }} />
-                      <span className="legend-name">
-                        <b>{c.name}</b> {c.description}
-                      </span>
-                      <span className="legend-value">{categoryTotal ? `${((c.value / categoryTotal) * 100).toFixed(1)}%` : '—'}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
+              <CategoryColumns
+                categories={categories}
+                active={applied?.category}
+                height={490}
+                onPick={(name) => drill({ category: name }, `Showing category ${name} only.`)}
+              />
             ) : (
               <EmptyState compact icon={FileText} title="No category data" />
             )}
           </Card>
         </div>
+
+        <Card>
+          <CardHeader title="Category share" subtitle="How the top 10 categories split their spend. Hover to see a share, click to filter." />
+          {loading ? (
+            <Skeleton style={{ height: 260 }} />
+          ) : categories.length ? (
+            <CategoryDonut
+              categories={categories}
+              total={Number(metrics.total_spending || 0)}
+              active={applied?.category}
+              onPick={(name) => drill({ category: name }, `Showing category ${name} only.`)}
+            />
+          ) : (
+            <EmptyState compact icon={FileText} title="No category data" />
+          )}
+        </Card>
 
         <Card className="card-flush">
           <CardHeader
@@ -486,6 +427,9 @@ export default function SpendAnalytics() {
                 aria-label="Search transactions"
               />
             </div>
+            <Button variant="secondary" icon={Download} onClick={downloadTable} disabled={loading || !filteredTx.length}>
+              {query ? `Download ${formatNumber(filteredTx.length)} rows` : 'Download table'}
+            </Button>
           </div>
           <div className="table-wrap">
             <table className="table">
