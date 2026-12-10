@@ -14,7 +14,7 @@ ProcureData currently includes three implemented modules, accessible through bot
 | 1 | Spend Analytics | Implemented |
 | 2 | Data Quality Checker | Implemented |
 | 3 | Smart Column Mapper | Implemented |
-| 4 | Supplier Name Matching | Planned |
+| 4 | Supplier Name Matching | In progress |
 | 5 | Product Classification | Planned |
 | 6 | Price Benchmarking | Planned |
 | 7 | Part Number Extraction | Planned |
@@ -109,27 +109,66 @@ The mapper was also validated using a sample of NASA procurement transaction dat
 
 **Documentation:** `modules/03_column_mapper/README.md`
 
+## In-Progress Modules
+
+### Module 4: Supplier Name Matching
+
+Finds supplier records that may belong to the same company under different names or UEIs. It never merges anything automatically: every possible match goes to a person for review.
+
+**Key features:**
+- Supplier extraction from the Module 1 NASA FY2025 dataset (2,910 supplier name + UEI records)
+- Name normalization and legal-suffix extraction (INC, LLC, CORP, …)
+- Detection of exact name collisions (same name, different UEI)
+- Fuzzy matching with RapidFuzz, distinctive-word and IDF-weighted filters, and score caps to limit false matches
+- Match categories: Near-Exact, Strong Fuzzy (≥ 90) and Moderate Fuzzy (80–89)
+- A review workspace in the React app with search, filters and pagination
+
+**Current results:**
+
+| Output | Count |
+|---|---:|
+| Exact name collision pairs | 228 |
+| Fuzzy match candidates | 33 |
+| Total items for human review | 261 |
+
+**Remaining work:** label the 200-pair evaluation sample to measure precision, and let reviewers save confirm/reject decisions in the app.
+
+**Documentation:** `modules/04_supplier_matching/README.md`
+
 ## Application Interfaces
 
 ProcureData currently provides two application interfaces.
 
 ### 1. React + FastAPI Application
 
-The newer unified web application provides a centralized dashboard for accessing all three implemented modules.
+The newer unified web application provides a centralized dashboard for accessing the three implemented modules and the Module 4 supplier review workspace.
+
+**Pages:**
+
+| Page | URL | What it does |
+|---|---|---|
+| Dashboard | `/` | Spend KPIs, monthly spend chart, top suppliers, category mix, supplier review queue and quick actions |
+| Spend Analytics | `/spend-analytics` | Date, supplier and category filters; trend, supplier and category charts; searchable transactions table; CSV export |
+| Data Quality | `/data-quality` | Pick a sample dataset or drop in a CSV; quality score, issue breakdowns, paged issue table; Excel report |
+| Column Mapper | `/column-mapper` | Upload a CSV, automatic mapping, assign unclear columns in the table, export the mapping |
+| Supplier Matching | `/supplier-matching` | Review workspace for fuzzy candidates and name collisions, with search, filters and pagination |
+
+**Interface features:** light and dark themes, a mobile-friendly layout, Ctrl+K search to jump between pages, live API status, notifications for pending reviews, and loading, empty and error states with retry.
 
 **Frontend:**
-- React
-- Vite
+- React 19 and Vite
 - JavaScript
-- React Router
+- React Router (lazy-loaded pages)
+- Recharts for charts
 - Lucide React icons
+- One CSS design system (`frontend/src/styles/app.css`) with light and dark tokens
 
 **Backend:**
 - FastAPI
 - Python
 - PostgreSQL integration
 
-The React frontend communicates with the FastAPI backend through REST API endpoints.
+The React frontend communicates with the FastAPI backend through REST API endpoints. The API address defaults to `http://127.0.0.1:8000` and can be changed with the `VITE_API_URL` environment variable. More detail is in `frontend/README.md`.
 
 ### 2. Original Streamlit Application
 
@@ -142,7 +181,7 @@ It provides the earlier interfaces for the three implemented modules and their a
 | Category | Technologies |
 |---|---|
 | Programming | Python 3.11, JavaScript, SQL |
-| Frontend | React, Vite, React Router |
+| Frontend | React, Vite, React Router, Recharts, Lucide |
 | Backend | FastAPI, Uvicorn |
 | Data Processing | Pandas, NumPy |
 | Database | PostgreSQL, Psycopg |
@@ -160,36 +199,46 @@ ProcureData/
 │
 ├── backend/
 │   └── app/
-│       ├── main.py
-│       └── routers/
+│       ├── main.py                 FastAPI app and CORS setup
+│       ├── routers/                One router per module (/api/<module>)
+│       └── schemas/
 │
 ├── frontend/
 │   ├── src/
-│   │   ├── pages/
+│   │   ├── pages/                  Dashboard and one page per module
 │   │   ├── components/
-│   │   └── services/
+│   │   │   ├── layout/             Sidebar, top bar, Ctrl+K search
+│   │   │   └── ui.jsx              Shared UI components
+│   │   ├── lib/                    Formatting, theme, navigation helpers
+│   │   ├── services/api.js         All backend API calls
+│   │   └── styles/app.css          Design system (light and dark)
 │   ├── package.json
 │   └── vite.config.js
 │
 ├── modules/
 │   ├── 01_spend_analytics/
 │   ├── 02_data_quality/
-│   └── 03_column_mapper/
+│   ├── 03_column_mapper/
+│   ├── 04_supplier_matching/
+│   └── 05–07_*/                    Planned modules (placeholders)
 │
-├── pages/
+├── pages/                          Streamlit pages (legacy interface)
 │   ├── 01_Spend_Analytics.py
 │   ├── 02_Data_Quality_Checker.py
-│   └── 03_Smart_Column_Mapper.py
+│   ├── 03_Smart_Column_Mapper.py
+│   ├── 04_Supplier_Name_Matching.py
+│   └── 05–07_*.py                  Placeholders
 │
-├── shared/
+├── shared/                         Shared database, validation, visualization code
 ├── data/
 ├── docs/
-├── tests/
+├── tests/                          Repo-level tests
 │
-├── app.py
+├── app.py                          Streamlit entry point
+├── pytest.ini                      Test discovery settings
 ├── requirements.txt
-├── package.json
 ├── .env.example
+├── CLAUDE.md                       Project context for Claude Code
 └── README.md
 ```
 
@@ -370,6 +419,18 @@ The evaluation results are saved in:
 
 For details about the original matching approach, improved rule-based method, evaluation methodology, and results, refer to the Module 3 documentation.
 
+## Module 4: Supplier Name Matching
+
+Requires the Module 1 cleaned dataset (`data/processed/spend_analytics/spend_cleaned.csv`). Run the pipeline from the project root:
+
+```powershell
+python modules/04_supplier_matching/extract_suppliers.py
+python modules/04_supplier_matching/normalize_suppliers.py
+python modules/04_supplier_matching/notebooks/supplier_analysis.py
+```
+
+The review reports are saved in `modules/04_supplier_matching/reports/`. The API and the Supplier Matching page read them from there.
+
 ## Running Tests
 
 Run the complete project test suite from the project root:
@@ -384,9 +445,27 @@ Run individual module tests:
 python -m pytest modules/01_spend_analytics/tests/ -v
 python -m pytest modules/02_data_quality/tests/ -v
 python -m pytest modules/03_column_mapper/tests/ -v
+python -m pytest modules/04_supplier_matching/tests/ -v
 ```
 
-The previously recorded project test results include 32 passing tests. Run the commands above to verify the current test status.
+Current status: **67 tests, all passing**.
+
+| Module | Tests |
+|---|---:|
+| 1 · Spend Analytics | 14 |
+| 2 · Data Quality Checker | 11 |
+| 3 · Smart Column Mapper | 7 |
+| 4 · Supplier Name Matching | 35 |
+
+Test discovery is configured in `pytest.ini`. It skips the `notebooks/` folders, which hold exploratory scripts rather than automated tests.
+
+Check the frontend with lint and a production build:
+
+```powershell
+cd frontend
+npm run lint
+npm run build
+```
 
 ## Documentation
 
@@ -395,6 +474,7 @@ Detailed documentation is maintained within each module:
 - Module 1: `modules/01_spend_analytics/README.md`
 - Module 2: `modules/02_data_quality/README.md`
 - Module 3: `modules/03_column_mapper/README.md`
+- Module 4: `modules/04_supplier_matching/README.md`
 
 Additional project documentation:
 
@@ -405,7 +485,7 @@ Additional project documentation:
 
 Future development will focus on expanding the platform with additional procurement analytics capabilities:
 
-- **Module 4:** Supplier Name Matching
+- **Module 4:** Supplier Name Matching: finish the human-labelled evaluation and save review decisions in the app
 - **Module 5:** Product Classification
 - **Module 6:** Price Benchmarking
 - **Module 7:** Part Number Extraction
@@ -414,7 +494,8 @@ Further improvements will include expanded end-to-end testing, additional shared
 
 ## Current Limitations
 
-- Modules 4–7 are planned and have not yet been implemented.
+- Module 4 is in progress: match quality has not yet been measured against human labels, and review decisions cannot yet be saved in the app.
+- Modules 5–7 are planned and have not yet been implemented.
 - Module 1 transaction export is currently limited to the latest 500 matching records.
 - Additional shared utilities and integration tests are planned.
 - The application requires local backend, frontend, and database setup; deployment configuration is not currently included.

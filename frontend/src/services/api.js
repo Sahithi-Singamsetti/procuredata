@@ -1,8 +1,16 @@
 
-const API_BASE_URL = 'http://127.0.0.1:8000'
+export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 
 async function apiRequest(endpoint, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, options)
+  let response
+
+  try {
+    response = await fetch(`${API_BASE_URL}${endpoint}`, options)
+  } catch {
+    throw new Error(
+      'Cannot reach the ProcureData API. Make sure the backend is running.'
+    )
+  }
 
   if (!response.ok) {
     let message = `API request failed (${response.status})`
@@ -18,6 +26,15 @@ async function apiRequest(endpoint, options = {}) {
   }
 
   return response
+}
+
+export async function getApiStatus() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/`)
+    return response.ok
+  } catch {
+    return false
+  }
 }
 
 // ==========================================
@@ -125,4 +142,34 @@ export async function exportColumnMappings(payload) {
   })
 
   return response.blob()
+}
+
+// ==========================================
+// SUPPLIER MATCHING
+// ==========================================
+
+export async function getSupplierMatchingSummary() {
+  const response = await apiRequest('/api/supplier-matching/summary')
+  return response.json()
+}
+
+export async function getSupplierCollisions(params = {}) {
+  const query = new URLSearchParams(params)
+  const response = await apiRequest(
+    `/api/supplier-matching/collisions?${query.toString()}`
+  )
+  return response.json()
+}
+
+export async function getSupplierCandidates(params = {}) {
+  const query = new URLSearchParams(params)
+  const response = await apiRequest(
+    `/api/supplier-matching/candidates?${query.toString()}`
+  )
+  return response.json()
+}
+
+export async function getSupplierMatchingCategories() {
+  const response = await apiRequest('/api/supplier-matching/categories')
+  return response.json()
 }
