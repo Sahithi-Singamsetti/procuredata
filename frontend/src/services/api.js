@@ -173,6 +173,14 @@ export async function getSupplierMatchingCategories() {
   const response = await apiRequest('/api/supplier-matching/categories')
   return response.json()
 }
+
+// Saved review decisions, newest first. params: decision ('all' | 'same' | 'different'), search, limit, offset.
+export async function getSupplierDecisions(params = {}) {
+  const query = new URLSearchParams(params)
+  const response = await apiRequest(`/api/supplier-matching/decisions?${query.toString()}`)
+  return response.json()
+}
+
 // decision: 'same', 'different', or 'pending' to undo an earlier decision.
 export async function saveSupplierReview({ pairType, uei1, uei2, decision, note = '' }) {
   const response = await apiRequest('/api/supplier-matching/review', {
@@ -192,5 +200,5 @@ export async function saveSupplierReview({ pairType, uei1, uei2, decision, note 
   return response.json()
 }
 
-// Lets other parts of the app (the notification bell) refresh after a review.
+// Lets other parts of the app (the Alerts bell) refresh after a review.
 export const REVIEWS_CHANGED_EVENT = 'procuredata:reviews-changed'

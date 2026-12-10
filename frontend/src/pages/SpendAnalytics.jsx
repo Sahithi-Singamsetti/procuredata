@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Activity, Building2, Download, FileText, Layers, PieChart as PieChartIcon, Receipt, RotateCcw, Search, SlidersHorizontal, Trophy, Wallet } from 'lucide-react'
+import { Activity, Building2, CalendarDays, ChevronDown, Download, FileText, Layers, PieChart as PieChartIcon, Receipt, RotateCcw, Search, SlidersHorizontal, Trophy, Wallet, X } from 'lucide-react'
 import {
   CategoryColumns,
   CategoryDonut,
@@ -25,6 +25,8 @@ import {
 import { useToast } from '../lib/toast.js'
 import { downloadBlob } from '../lib/download.js'
 import { usePageState } from '../lib/pageState.js'
+import { usePopover } from '../lib/popover.js'
+import { cx } from '../lib/cx.js'
 import { formatCompactCurrency, formatCurrency, formatDate, formatMonth, formatNumber } from '../lib/format.js'
 import { exportSpendTransactions, getSpendDashboard, getSpendFilters, getSpendTransactions } from '../services/api.js'
 
@@ -147,6 +149,27 @@ export default function SpendAnalytics() {
   const dirty = applied && JSON.stringify(filters) !== JSON.stringify(applied)
   const isFiltered = applied && JSON.stringify(applied) !== JSON.stringify(defaults)
 
+  const filterPanel = usePopover()
+
+  // Small removable chips that summarise the filters in use.
+  const activeChips = []
+  if (applied) {
+    if (applied.start_date !== defaults.start_date || applied.end_date !== defaults.end_date) {
+      activeChips.push({
+        key: 'dates',
+        icon: CalendarDays,
+        label: `${formatDate(applied.start_date)} – ${formatDate(applied.end_date)}`,
+        remove: () => load({ ...applied, start_date: defaults.start_date, end_date: defaults.end_date }),
+      })
+    }
+    if (applied.supplier) {
+      activeChips.push({ key: 'supplier', icon: Building2, label: applied.supplier, remove: () => load({ ...applied, supplier: '' }) })
+    }
+    if (applied.category) {
+      activeChips.push({ key: 'category', icon: Layers, label: `Category ${applied.category}`, remove: () => load({ ...applied, category: '' }) })
+    }
+  }
+
   function update(event) {
     const { name, value } = event.target
     setFilters((current) => ({ ...current, [name]: value }))
@@ -242,69 +265,125 @@ export default function SpendAnalytics() {
         </Alert>
       )}
 
-      <Card style={{ marginBottom: 16 }}>
-        <CardHeader
-          icon={SlidersHorizontal}
-          title="Filters"
-          subtitle={isFiltered ? 'Showing a filtered view of the data' : 'Showing all FY2025 transactions'}
-        />
-        <div className="filter-bar">
-          <Field label="From">
-            <input
-              className="input"
-              type="date"
-              name="start_date"
-              value={filters.start_date}
-              min={options.date_range?.start_date}
-              max={options.date_range?.end_date}
-              onChange={update}
-            />
-          </Field>
-          <Field label="To">
-            <input
-              className="input"
-              type="date"
-              name="end_date"
-              value={filters.end_date}
-              min={options.date_range?.start_date}
-              max={options.date_range?.end_date}
-              onChange={update}
-            />
-          </Field>
-          <Field label="Supplier">
-            <select className="select" name="supplier" value={filters.supplier} onChange={update}>
-              <option value="">All suppliers</option>
-              {(options.suppliers || [])
-                .filter((s) => s !== 'All Suppliers')
-                .map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-            </select>
-          </Field>
-          <Field label="Category">
-            <select className="select" name="category" value={filters.category} onChange={update}>
-              <option value="">All categories</option>
-              {(options.categories || [])
-                .filter((c) => c !== 'All Categories')
-                .map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-            </select>
-          </Field>
-          <div className="filter-actions">
-            <Button variant="ghost" icon={RotateCcw} onClick={reset} disabled={refreshing || !isFiltered}>
-              Reset
-            </Button>
-            <Button variant="accent" onClick={() => load(filters)} loading={refreshing} disabled={!dirty}>
-              Apply
-            </Button>
-          </div>
+      <div className="filter-strip">
+        <div className="popover-anchor" ref={filterPanel.ref}>
+          <Button
+            icon={SlidersHorizontal}
+            onClick={() => {
+              // Opening the panel starts from the filters currently on screen.
+              if (!filterPanel.open && applied) setFilters(applied)
+              filterPanel.toggle()
+            }}
+            aria-expanded={filterPanel.open}
+            aria-haspopup="dialog"
+            className={cx('filter-trigger', filterPanel.open && 'is-open')}
+          >
+            Filters
+            {activeChips.length > 0 && <span className="filter-count">{activeChips.length}</span>}
+            <ChevronDown size={15} className="filter-chevron" />
+          </Button>
+
+          {filterPanel.open && (
+            <div className="popover filter-panel" role="dialog" aria-label="Spend filters">
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  load(filters)
+                  filterPanel.setOpen(false)
+                }}
+              >
+                <div className="filter-panel-grid">
+                  <Field label="From">
+                    <input
+                      className="input"
+                      type="date"
+                      name="start_date"
+                      value={filters.start_date}
+                      min={options.date_range?.start_date}
+                      max={options.date_range?.end_date}
+                      onChange={update}
+                    />
+                  </Field>
+                  <Field label="To">
+                    <input
+                      className="input"
+                      type="date"
+                      name="end_date"
+                      value={filters.end_date}
+                      min={options.date_range?.start_date}
+                      max={options.date_range?.end_date}
+                      onChange={update}
+                    />
+                  </Field>
+                  <Field label="Supplier">
+                    <select className="select" name="supplier" value={filters.supplier} onChange={update}>
+                      <option value="">All suppliers</option>
+                      {(options.suppliers || [])
+                        .filter((s) => s !== 'All Suppliers')
+                        .map((s) => (
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
+                        ))}
+                    </select>
+                  </Field>
+                  <Field label="Category">
+                    <select className="select" name="category" value={filters.category} onChange={update}>
+                      <option value="">All categories</option>
+                      {(options.categories || [])
+                        .filter((c) => c !== 'All Categories')
+                        .map((c) => (
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
+                        ))}
+                    </select>
+                  </Field>
+                </div>
+                <div className="filter-panel-actions">
+                  <Button
+                    variant="ghost"
+                    icon={RotateCcw}
+                    onClick={() => {
+                      reset()
+                      filterPanel.setOpen(false)
+                    }}
+                    disabled={refreshing || !isFiltered}
+                  >
+                    Reset all
+                  </Button>
+                  <Button type="submit" variant="accent" loading={refreshing} disabled={!dirty}>
+                    Apply filters
+                  </Button>
+                </div>
+              </form>
+            </div>
+          )}
         </div>
-      </Card>
+
+        <div className="filter-chips" aria-label="Active filters">
+          {activeChips.length === 0 ? (
+            <span className="filter-chips-empty">Showing all FY2025 transactions</span>
+          ) : (
+            activeChips.map((chip) => (
+              <span className="filter-chip" key={chip.key}>
+                <chip.icon size={13} />
+                <span className="clip" title={chip.label}>
+                  {chip.label}
+                </span>
+                <button type="button" onClick={chip.remove} aria-label={`Remove filter: ${chip.label}`} disabled={refreshing}>
+                  <X size={13} />
+                </button>
+              </span>
+            ))
+          )}
+          {activeChips.length > 1 && (
+            <button type="button" className="filter-clear" onClick={reset} disabled={refreshing}>
+              Clear all
+            </button>
+          )}
+        </div>
+      </div>
 
       <div className="stat-grid">
         <StatTile tone="lavender" icon={Wallet} label="Total spend" value={formatCompactCurrency(metrics.total_spending, 2)} hint={formatCurrency(metrics.total_spending)} loading={loading} />

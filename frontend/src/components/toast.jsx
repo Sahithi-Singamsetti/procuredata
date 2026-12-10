@@ -14,10 +14,12 @@ export function ToastProvider({ children }) {
   }, [])
 
   const notify = useCallback(
-    (message, type = 'success') => {
+    (message, type = 'success', options = {}) => {
       const id = ++idRef.current
-      setToasts((current) => [...current.slice(-3), { id, message, type }])
-      window.setTimeout(() => dismiss(id), type === 'error' ? 6000 : 3500)
+      const action = options.action || null
+      setToasts((current) => [...current.slice(-3), { id, message, type, action }])
+      // Toasts with a button stay a little longer, so there is time to use it.
+      window.setTimeout(() => dismiss(id), type === 'error' || action ? 6500 : 3500)
     },
     [dismiss],
   )
@@ -32,7 +34,19 @@ export function ToastProvider({ children }) {
             <div key={toast.id} className={`toast toast-${toast.type}`}>
               <Icon size={18} />
               <span>{toast.message}</span>
-              <button onClick={() => dismiss(toast.id)} aria-label="Dismiss notification">
+              {toast.action && (
+                <button
+                  type="button"
+                  className="toast-action"
+                  onClick={() => {
+                    dismiss(toast.id)
+                    toast.action.onClick()
+                  }}
+                >
+                  {toast.action.label}
+                </button>
+              )}
+              <button type="button" onClick={() => dismiss(toast.id)} aria-label="Dismiss notification">
                 <X size={15} />
               </button>
             </div>
