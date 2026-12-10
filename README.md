@@ -148,7 +148,7 @@ The newer unified web application provides a centralized dashboard for accessing
 | Page | URL | What it does |
 |---|---|---|
 | Dashboard | `/` | Spend KPIs, monthly spend chart, top suppliers, category mix, supplier review queue and quick actions |
-| Spend Analytics | `/spend-analytics` | Date, supplier and category filters; trend, supplier and category charts; searchable transactions table; CSV export |
+| Spend Analytics | `/spend-analytics` | Date, supplier and category filters; spending trend (monthly, running total or quarters); supplier concentration gauge; Top 10 suppliers and Top 10 PSC categories; category share donut; searchable transactions table with CSV download |
 | Data Quality | `/data-quality` | Pick a sample dataset or drop in a CSV; quality score, issue breakdowns, paged issue table; Excel report |
 | Column Mapper | `/column-mapper` | Upload a CSV, automatic mapping, assign unclear columns in the table, export the mapping |
 | Supplier Matching | `/supplier-matching` | Review workspace: confirm or reject each fuzzy candidate and name collision, undo decisions, track review progress |
