@@ -1,10 +1,19 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
+  ArrowUp,
   Bell,
+  BellOff,
   BookOpen,
+  Check,
+  ChevronDown,
+  ChevronRight,
   CircleAlert,
+  Command,
+  ExternalLink,
   GitCompareArrows,
+  ShieldCheck,
+  UserPen,
   Menu,
   Moon,
   PanelLeftClose,
@@ -20,18 +29,27 @@ import { formatNumber, formatToday } from '../../lib/format.js'
 import { getApiStatus, getSupplierMatchingSummary, REVIEWS_CHANGED_EVENT } from '../../services/api.js'
 import { IconButton } from '../ui.jsx'
 import { cx } from '../../lib/cx.js'
+import { usePopover } from '../../lib/popover.js'
+import { firstName, initials, useProfile } from '../../lib/profile.js'
 import CommandPalette from './CommandPalette.jsx'
 
+// Three friendly rising bars with a little sparkle: data that keeps getting better.
 function Logo() {
   return (
     <div className="logo">
       <span className="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18">
-          <path d="M4 18 L10 6 L13 12" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M11 18 L17 6 L20 12" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+        <svg viewBox="0 0 32 32" width="24" height="24">
+          <rect className="logo-bar logo-bar-1" x="6" y="17" width="5.5" height="9" rx="2.75" />
+          <rect className="logo-bar logo-bar-2" x="13.25" y="12" width="5.5" height="14" rx="2.75" />
+          <rect className="logo-bar logo-bar-3" x="20.5" y="7" width="5.5" height="19" rx="2.75" />
+          <circle className="logo-eye" cx="15" cy="16.2" r="0.95" />
+          <circle className="logo-eye" cx="17" cy="16.2" r="0.95" />
+          <path className="logo-spark" d="M9 5.2 L9.9 7.6 L12.3 8.5 L9.9 9.4 L9 11.8 L8.1 9.4 L5.7 8.5 L8.1 7.6 Z" />
         </svg>
       </span>
-      <span className="logo-text">ProcureData</span>
+      <span className="logo-text">
+        Procure<span>Data</span>
+      </span>
     </div>
   )
 }
@@ -87,9 +105,9 @@ const CURRENT_YEAR = new Date().getFullYear()
 
 const SHORTCUT_MOD = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl+'
 
-function Sidebar({ open, onClose, apiStatus, collapsed, onToggleCollapse }) {
-  const apiLabel = apiStatus === 'online' ? 'API connected' : apiStatus === 'offline' ? 'API unreachable' : 'Checking API…'
+const API_LABELS = { online: 'API connected', offline: 'API unreachable', checking: 'Checking API…' }
 
+function Sidebar({ open, onClose, collapsed, onToggleCollapse }) {
   return (
     <>
       <div className={cx('sidebar-scrim', open && 'visible')} onClick={onClose} aria-hidden="true" />
@@ -129,16 +147,6 @@ function Sidebar({ open, onClose, apiStatus, collapsed, onToggleCollapse }) {
             <span>Source: USAspending.gov</span>
           </div>
 
-          <div
-            className={cx('api-status', `api-${apiStatus}`)}
-            data-tooltip={apiLabel}
-            role="status"
-            aria-label={apiLabel}
-          >
-            <span className="api-dot" />
-            <span className="nav-label">{apiLabel}</span>
-          </div>
-
           <a
             className="nav-link nav-link-muted"
             href="http://127.0.0.1:8000/docs"
@@ -169,22 +177,8 @@ function Sidebar({ open, onClose, apiStatus, collapsed, onToggleCollapse }) {
   )
 }
 
-function Notifications({ pending, apiStatus, onNavigate }) {
-  const [open, setOpen] = useState(false)
-  const ref = useRef(null)
-
-  useEffect(() => {
-    if (!open) return
-    function handle(event) {
-      if (event.key === 'Escape' || (event.type === 'mousedown' && !ref.current?.contains(event.target))) setOpen(false)
-    }
-    document.addEventListener('mousedown', handle)
-    document.addEventListener('keydown', handle)
-    return () => {
-      document.removeEventListener('mousedown', handle)
-      document.removeEventListener('keydown', handle)
-    }
-  }, [open])
+function Alerts({ pending, apiStatus, onNavigate }) {
+  const { open, setOpen, toggle, ref } = usePopover()
 
   const items = []
   if (apiStatus === 'offline') {
@@ -207,12 +201,18 @@ function Notifications({ pending, apiStatus, onNavigate }) {
 
   return (
     <div className="popover-anchor" ref={ref}>
-      <IconButton icon={Bell} label="Notifications" badge={items.length || null} onClick={() => setOpen((v) => !v)} aria-expanded={open} />
+      <IconButton icon={Bell} label="Alerts" badge={items.length || null} onClick={toggle} aria-expanded={open} aria-haspopup="dialog" />
       {open && (
-        <div className="popover notifications" role="dialog" aria-label="Notifications">
-          <div className="popover-head">Notifications</div>
+        <div className="popover notifications" role="dialog" aria-label="Alerts">
+          <div className="popover-head">
+            Alerts
+            {items.length > 0 && <span className="popover-count">{items.length}</span>}
+          </div>
           {items.length === 0 ? (
-            <p className="popover-empty">You're all caught up.</p>
+            <div className="popover-empty">
+              <BellOff size={18} />
+              <span>You're all caught up. Nothing needs your attention.</span>
+            </div>
           ) : (
             items.map((item) => {
               const Icon = item.icon
@@ -232,10 +232,157 @@ function Notifications({ pending, apiStatus, onNavigate }) {
                     <strong>{item.title}</strong>
                     <small>{item.text}</small>
                   </span>
+                  {item.path && <ChevronRight size={16} className="notification-go" />}
                 </button>
               )
             })
           )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+// Appears once you have scrolled down a long page.
+function BackToTop() {
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    function onScroll() {
+      setVisible(window.scrollY > 600)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  if (!visible) return null
+  return (
+    <button
+      type="button"
+      className="back-to-top"
+      onClick={() => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+        document.getElementById('main')?.focus({ preventScroll: true })
+      }}
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      <ArrowUp size={18} />
+    </button>
+  )
+}
+
+function Avatar({ name, status, size = 'md' }) {
+  return (
+    <span className={cx('avatar', `avatar-${size}`)} aria-hidden="true">
+      {initials(name)}
+      {status && <span className={cx('avatar-status', `api-${status}`)} />}
+    </span>
+  )
+}
+
+function ProfileMenu({ apiStatus, onOpenPalette }) {
+  const { open, setOpen, toggle, ref } = usePopover()
+  const [profile, updateProfile] = useProfile()
+  const { theme, toggleTheme } = useTheme()
+  const [editing, setEditing] = useState(false)
+  const [draft, setDraft] = useState('')
+  const statusLabel = API_LABELS[apiStatus] || API_LABELS.checking
+
+  function startEdit() {
+    setDraft(profile.name)
+    setEditing(true)
+  }
+
+  function save(event) {
+    event.preventDefault()
+    const name = draft.trim().replace(/\s+/g, ' ').slice(0, 40)
+    if (name) updateProfile({ name })
+    setEditing(false)
+  }
+
+  return (
+    <div className="popover-anchor" ref={ref}>
+      <button
+        type="button"
+        className="profile-trigger"
+        onClick={() => {
+          toggle()
+          setEditing(false)
+        }}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        aria-label={`${profile.name}, ${profile.role}. ${statusLabel}. Open profile menu`}
+        title={statusLabel}
+      >
+        <Avatar name={profile.name} status={apiStatus} />
+        <span className="profile-trigger-text">
+          <strong>{firstName(profile.name)}</strong>
+          <small>{profile.role}</small>
+        </span>
+        <ChevronDown size={15} className="profile-chevron" />
+      </button>
+
+      {open && (
+        <div className="popover profile-menu" role="dialog" aria-label="Profile">
+          <div className="profile-card">
+            <Avatar name={profile.name} size="lg" />
+            <div className="profile-card-text">
+              {editing ? (
+                <form onSubmit={save} className="profile-edit">
+                  <input
+                    className="input"
+                    value={draft}
+                    onChange={(e) => setDraft(e.target.value)}
+                    aria-label="Your name"
+                    maxLength={40}
+                    autoFocus
+                  />
+                  <button type="submit" className="profile-edit-save" aria-label="Save name">
+                    <Check size={16} />
+                  </button>
+                </form>
+              ) : (
+                <strong>{profile.name}</strong>
+              )}
+              <span className="profile-role">
+                <ShieldCheck size={13} /> {profile.role} · {profile.team}
+              </span>
+            </div>
+          </div>
+
+          <div className={cx('profile-status', `api-${apiStatus}`)} role="status">
+            <span className="api-dot" />
+            <span>{statusLabel}</span>
+          </div>
+
+          <div className="menu-list">
+            {!editing && (
+              <button type="button" className="menu-item" onClick={startEdit}>
+                <UserPen size={16} /> Edit display name
+              </button>
+            )}
+            <button type="button" className="menu-item" onClick={toggleTheme}>
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+              {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            </button>
+            <button
+              type="button"
+              className="menu-item"
+              onClick={() => {
+                setOpen(false)
+                onOpenPalette()
+              }}
+            >
+              <Command size={16} /> Search and shortcuts
+              <kbd>{SHORTCUT_MOD}K</kbd>
+            </button>
+            <a className="menu-item" href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+              <BookOpen size={16} /> API docs
+              <ExternalLink size={13} className="menu-item-end" />
+            </a>
+          </div>
         </div>
       )}
     </div>
@@ -307,7 +454,6 @@ export default function AppLayout() {
       <Sidebar
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
-        apiStatus={apiStatus}
         collapsed={collapsed}
         onToggleCollapse={toggleCollapsed}
       />
@@ -338,7 +484,8 @@ export default function AppLayout() {
               label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               onClick={toggleTheme}
             />
-            <Notifications pending={pending} apiStatus={apiStatus} onNavigate={go} />
+            <Alerts pending={pending} apiStatus={apiStatus} onNavigate={go} />
+            <ProfileMenu apiStatus={apiStatus} onOpenPalette={() => setPaletteOpen(true)} />
           </div>
         </header>
 
@@ -353,6 +500,8 @@ export default function AppLayout() {
           <span>Procurement data, made reliable.</span>
         </footer>
       </div>
+
+      <BackToTop />
 
       {paletteOpen && (
         <CommandPalette

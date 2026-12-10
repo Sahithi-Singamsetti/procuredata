@@ -23,8 +23,9 @@ import {
   formatCurrency,
   formatMonth,
   formatNumber,
-  greeting,
 } from '../lib/format.js'
+import { getGreeting } from '../lib/greeting.js'
+import { firstName, useProfile } from '../lib/profile.js'
 import {
   exportSpendTransactions,
   getDataQualityDatasets,
@@ -181,6 +182,7 @@ export default function Dashboard() {
   const [exporting, setExporting] = useState(false)
   const navigate = useNavigate()
   const notify = useToast()
+  const [profile] = useProfile()
 
   const metrics = spend?.metrics || {}
   const monthly = (spend?.monthly_spending || []).map((m) => ({
@@ -197,6 +199,8 @@ export default function Dashboard() {
 
   const sm = suppliers?.metrics || {}
   const pending = Number(sm.pending_collision_reviews || 0) + Number(sm.pending_fuzzy_reviews || 0)
+  const hello = getGreeting(firstName(profile.name), suppliers ? pending : null)
+  const HelloIcon = hello.icon
 
   async function handleExport() {
     if (!range) return
@@ -215,8 +219,21 @@ export default function Dashboard() {
   return (
     <>
       <div className="hello">
-        <h1>{greeting()}.</h1>
-        <p>Here's what is happening across your procurement data.</p>
+        <span className={`hello-icon tone-${hello.tone}`} aria-hidden="true">
+          <HelloIcon size={22} />
+        </span>
+        <div>
+          <h1>{hello.title}</h1>
+          <p>
+            {hello.note}
+            {hello.task && (
+              <>
+                {' '}
+                {pending > 0 ? <Link to="/supplier-matching">{hello.task}</Link> : hello.task}
+              </>
+            )}
+          </p>
+        </div>
       </div>
 
       {error && (

@@ -13,6 +13,7 @@ sys.path.insert(0, str(SRC_PATH))
 from review_store import (
     apply_decisions,
     filter_by_status,
+    list_decisions,
     load_decisions,
     pair_key,
     save_decision,
@@ -107,3 +108,71 @@ def test_filter_by_status(tmp_path, pairs):
 def test_invalid_input_is_rejected(tmp_path, pair_type, decision, uei_2):
     with pytest.raises(ValueError):
         save_decision(tmp_path / "d.csv", pair_type, "AAA", uei_2, decision)
+
+
+def _report():
+    return pd.DataFrame(
+        {
+            "supplier_name_1": ["ABB INC.", "BOEING"],
+            "supplier_name_2": ["ABB INC", "BOEING CO"],
+            "uei_1": ["AAA", "CCC"],
+            "uei_2": ["BBB", "DDD"],
+            "final_score": [98.0, 91.5],
+            "match_category": ["Near-Exact Match", "Strong Fuzzy Match"],
+        }
+    )
+
+
+def test_apply_decisions_adds_decided_at(tmp_path, pairs):
+    path = tmp_path / "decisions.csv"
+    saved = save_decision(path, "candidate", "AAA", "BBB", "same")
+
+    result = apply_decisions(pairs, load_decisions(path), "candidate")
+
+    assert result.loc[0, "decided_at"] == saved["decided_at"]
+    assert result.loc[1, "decided_at"] == ""
+
+
+def test_list_decisions_joins_supplier_details_newest_first(tmp_path):
+    path = tmp_path / "decisions.csv"
+    save_decision(path, "candidate", "AAA", "BBB", "same")
+    save_decision(path, "candidate", "DDD", "CCC", "different")
+    decisions = load_decisions(path)
+    decisions.loc[decisions["pair_key"] == "AAA|BBB", "decided_at"] = "2026-01-01T09:00:00+00:00"
+    decisions.loc[decisions["pair_key"] == "CCC|DDD", "decided_at"] = "2026-01-02T09:00:00+00:00"
+
+    listed = list_decisions(decisions, {"candidate": _report()})
+
+    assert list(listed["supplier_name_1"]) == ["BOEING", "ABB INC."]
+    # The UEIs follow the report's order even though the decision was saved reversed.
+    assert listed.loc[0, "uei_1"] == "CCC"
+    assert listed.loc[0, "match_category"] == "Strong Fuzzy Match"
+    assert listed["in_report"].all()
+
+
+def test_list_decisions_filters_by_decision_and_search(tmp_path):
+    path = tmp_path / "decisions.csv"
+    save_decision(path, "candidate", "AAA", "BBB", "same")
+    save_decision(path, "candidate", "CCC", "DDD", "different")
+    decisions = load_decisions(path)
+    reports = {"candidate": _report()}
+
+    assert list(list_decisions(decisions, reports, "same")["uei_1"]) == ["AAA"]
+    assert list(list_decisions(decisions, reports, search="boeing")["uei_1"]) == ["CCC"]
+    assert list_decisions(decisions, reports, search="nothing-like-this").empty
+
+
+def test_list_decisions_keeps_pairs_missing_from_the_report(tmp_path):
+    path = tmp_path / "decisions.csv"
+    save_decision(path, "collision", "XXX", "YYY", "same")
+
+    listed = list_decisions(load_decisions(path), {"candidate": _report(), "collision": pd.DataFrame()})
+
+    assert len(listed) == 1
+    assert not listed.loc[0, "in_report"]
+    assert listed.loc[0, "supplier_name_1"] is None
+
+
+def test_list_decisions_rejects_unknown_filter():
+    with pytest.raises(ValueError):
+        list_decisions(load_decisions(Path("missing.csv")), {}, "pending")

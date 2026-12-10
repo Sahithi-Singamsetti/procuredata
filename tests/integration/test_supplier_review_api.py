@@ -88,3 +88,54 @@ def test_unknown_pair_is_rejected():
             )
         )
     assert error.value.status_code == 404
+
+
+def decide(row, decision, pair_type="candidate"):
+    return api.save_review_decision(
+        ReviewDecisionRequest(pair_type=pair_type, uei_1=row["uei_1"], uei_2=row["uei_2"], decision=decision)
+    )
+
+
+def decisions(decision="all", search=""):
+    return api.get_review_decisions(decision=decision, search=search, limit=25, offset=0)
+
+
+def test_decisions_list_shows_change_and_undo(first_candidate):
+    assert decisions()["total"] == 0
+
+    decide(first_candidate, "same")
+    listed = decisions()
+    assert listed["total"] == 1
+    assert listed["counts"] == {"all": 1, "same": 1, "different": 0}
+    item = listed["decisions"][0]
+    assert item["supplier_name_1"] == first_candidate["supplier_name_1"]
+    assert item["decision"] == "same"
+    assert item["decided_at"]
+    assert item["in_report"] is True
+
+    # Changing the decision replaces it rather than adding a second one.
+    decide(first_candidate, "different")
+    listed = decisions()
+    assert listed["total"] == 1
+    assert listed["counts"]["different"] == 1
+    assert decisions("same")["total"] == 0
+
+    decide(first_candidate, "pending")
+    assert decisions()["total"] == 0
+
+
+def test_decisions_search_matches_supplier_names(first_candidate):
+    decide(first_candidate, "same")
+    name = first_candidate["supplier_name_1"]
+
+    assert decisions(search=name[:4].lower())["total"] == 1
+    assert decisions(search="zz-no-such-supplier-zz")["total"] == 0
+
+
+def test_undo_works_for_a_pair_no_longer_in_the_report():
+    api.review_store.save_decision(api.DECISIONS_FILE, "collision", "OLD-UEI-1", "OLD-UEI-2", "same")
+    assert decisions()["decisions"][0]["in_report"] is False
+
+    decide({"uei_1": "OLD-UEI-1", "uei_2": "OLD-UEI-2"}, "pending", pair_type="collision")
+
+    assert decisions()["total"] == 0
