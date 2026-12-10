@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Activity, Building2, Download, FileText, RotateCcw, Search, SlidersHorizontal, Wallet, Receipt } from 'lucide-react'
 import {
   Area,
@@ -29,9 +29,10 @@ import {
   Skeleton,
   StatTile,
 } from '../components/ui.jsx'
-import { useToast } from '../components/toast.jsx'
-import { useChartTheme } from '../lib/theme.jsx'
+import { useToast } from '../lib/toast.js'
+import { useChartTheme } from '../lib/theme.js'
 import { downloadBlob } from '../lib/download.js'
+import { usePageState } from '../lib/pageState.js'
 import { formatCompactCurrency, formatCurrency, formatDate, formatMonth, formatNumber } from '../lib/format.js'
 import { exportSpendTransactions, getSpendDashboard, getSpendFilters, getSpendTransactions } from '../services/api.js'
 
@@ -45,6 +46,25 @@ function buildParams(filters) {
   return params
 }
 
+async function fetchSpend(filters) {
+  const params = buildParams(filters)
+  const [dashboard, tx] = await Promise.all([getSpendDashboard(params), getSpendTransactions(params)])
+  return { dashboard, transactions: tx.transactions || [] }
+}
+
+const pad = (n) => String(n).padStart(2, '0')
+
+// First and last day of the month that `month` (YYYY-MM-DD) falls in, kept inside the data's date range.
+function monthRange(month, range = {}) {
+  const [year, mon] = String(month).slice(0, 7).split('-').map(Number)
+  const lastDay = new Date(year, mon, 0).getDate()
+  let start = `${year}-${pad(mon)}-01`
+  let end = `${year}-${pad(mon)}-${pad(lastDay)}`
+  if (range.start_date && start < range.start_date) start = range.start_date
+  if (range.end_date && end > range.end_date) end = range.end_date
+  return { start_date: start, end_date: end }
+}
+
 function truncate(value, length) {
   return value && value.length > length ? `${value.slice(0, length)}…` : value
 }
@@ -55,7 +75,8 @@ export default function SpendAnalytics() {
 
   const [options, setOptions] = useState({ date_range: {}, suppliers: [], categories: [] })
   const [filters, setFilters] = useState({ start_date: '', end_date: '', supplier: '', category: '' })
-  const [applied, setApplied] = useState(null)
+  // The last applied filters are kept while you visit other pages.
+  const [applied, setApplied] = usePageState('spendAnalytics.applied', null)
 
   const [dashboard, setDashboard] = useState(null)
   const [transactions, setTransactions] = useState([])
@@ -67,51 +88,67 @@ export default function SpendAnalytics() {
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(0)
 
-  const load = useCallback(async (current) => {
+  function receive(current, result) {
+    setDashboard(result.dashboard)
+    setTransactions(result.transactions)
+    setApplied(current)
+    setPage(0)
+  }
+
+  async function load(current) {
     if (current.start_date && current.end_date && current.start_date > current.end_date) {
       setError('Start date cannot be later than end date.')
       return
     }
+    setFilters(current)
     setRefreshing(true)
     setError('')
     try {
-      const params = buildParams(current)
-      const [dash, tx] = await Promise.all([getSpendDashboard(params), getSpendTransactions(params)])
-      setDashboard(dash)
-      setTransactions(tx.transactions || [])
-      setApplied(current)
-      setPage(0)
+      receive(current, await fetchSpend(current))
     } catch (err) {
       setError(err.message || 'Unable to load spend analytics.')
     } finally {
       setRefreshing(false)
       setLoading(false)
     }
-  }, [])
+  }
 
-  const init = useCallback(async () => {
+  // First load: fetch the filter options, then the data for the last applied filters (or the full range).
+  const [initAttempt, setInitAttempt] = useState(0)
+  useEffect(() => {
+    let active = true
+    getSpendFilters()
+      .then(async (data) => {
+        if (!active) return
+        setOptions(data)
+        const current = applied || {
+          start_date: data.date_range?.start_date || '',
+          end_date: data.date_range?.end_date || '',
+          supplier: '',
+          category: '',
+        }
+        setFilters(current)
+        const result = await fetchSpend(current)
+        if (active) receive(current, result)
+      })
+      .catch((err) => {
+        if (active) setError(err.message || 'Unable to load spend analytics.')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+    // `applied` is read once here on purpose; later changes go through load().
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initAttempt])
+
+  function init() {
     setLoading(true)
     setError('')
-    try {
-      const data = await getSpendFilters()
-      setOptions(data)
-      const initial = {
-        start_date: data.date_range?.start_date || '',
-        end_date: data.date_range?.end_date || '',
-        supplier: '',
-        category: '',
-      }
-      setFilters(initial)
-      await load(initial)
-    } catch (err) {
-      setError(err.message || 'Unable to load spend analytics.')
-      setLoading(false)
-    }
-  }, [load])
-
-  useEffect(() => {
-    init()
-  }, [init])
+    setInitAttempt((n) => n + 1)
+  }
 
   const defaults = {
     start_date: options.date_range?.start_date || '',
@@ -128,8 +165,19 @@ export default function SpendAnalytics() {
   }
 
   function reset() {
-    setFilters(defaults)
     load(defaults)
+  }
+
+  // Clicking a chart narrows the whole page to that supplier, category or month.
+  // Clicking the same supplier or category again removes that filter.
+  function drill(change, message) {
+    if (refreshing) return
+    const base = applied || filters
+    const key = Object.keys(change).find((k) => k === 'supplier' || k === 'category')
+    const toggledOff = key && base[key] === change[key]
+    const next = { ...base, ...(toggledOff ? { [key]: '' } : change) }
+    load(next)
+    notify(toggledOff ? 'Filter removed.' : message, 'info')
   }
 
   async function handleExport() {
@@ -147,6 +195,7 @@ export default function SpendAnalytics() {
 
   const metrics = dashboard?.metrics || {}
   const monthly = (dashboard?.monthly_spending || []).map((m) => ({
+    month: m.month,
     label: formatMonth(m.month),
     value: Number(m.total_spending || 0),
   }))
@@ -266,13 +315,21 @@ export default function SpendAnalytics() {
 
       <div className="stack">
         <Card>
-          <CardHeader title="Monthly spending trend" subtitle="Net procurement obligations per month" />
+          <CardHeader title="Monthly spending trend" subtitle="Net procurement obligations per month. Click a month to zoom into it." />
           {loading ? (
             <Skeleton style={{ height: 300 }} />
           ) : monthly.length ? (
             <div className="chart-box" style={{ height: 300 }}>
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={monthly} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                <AreaChart
+                  data={monthly}
+                  margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
+                  className="chart-clickable"
+                  onClick={(state) => {
+                    const point = monthly[Number(state?.activeIndex)]
+                    if (point) drill(monthRange(point.month, options.date_range), `Showing ${point.label} only.`)
+                  }}
+                >
                   <defs>
                     <linearGradient id="spendFill" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor={chart.primary} stopOpacity={0.55} />
@@ -304,7 +361,7 @@ export default function SpendAnalytics() {
 
         <div className="grid grid-2">
           <Card>
-            <CardHeader title="Top 10 suppliers" subtitle="Ranked by net spend" />
+            <CardHeader title="Top 10 suppliers" subtitle="Ranked by net spend. Click a bar to filter by supplier." />
             {loading ? (
               <Skeleton style={{ height: 340 }} />
             ) : suppliers.length ? (
@@ -327,7 +384,18 @@ export default function SpendAnalytics() {
                       )}
                     />
                     <Tooltip cursor={{ fill: chart.grid }} content={tooltipMoney} />
-                    <Bar dataKey="value" name="Net spend" fill={chart.primary} radius={[0, 6, 6, 0]} barSize={16} />
+                    <Bar
+                      dataKey="value"
+                      name="Net spend"
+                      fill={chart.primary}
+                      radius={[0, 6, 6, 0]}
+                      barSize={16}
+                      className="chart-clickable"
+                      onClick={(entry) => {
+                        const name = entry?.payload?.name ?? entry?.name
+                        if (name) drill({ supplier: name }, `Showing ${name} only.`)
+                      }}
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -337,7 +405,7 @@ export default function SpendAnalytics() {
           </Card>
 
           <Card>
-            <CardHeader title="Spend by category" subtitle="Share of the top 10 product & service codes" />
+            <CardHeader title="Spend by category" subtitle="Share of the top 10 product & service codes. Click one to filter." />
             {loading ? (
               <Skeleton style={{ height: 340 }} />
             ) : categories.length ? (
@@ -345,7 +413,20 @@ export default function SpendAnalytics() {
                 <div style={{ height: 180 }}>
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
-                      <Pie data={categories} dataKey="value" nameKey="name" innerRadius={56} outerRadius={84} paddingAngle={2} stroke="none">
+                      <Pie
+                        data={categories}
+                        dataKey="value"
+                        nameKey="name"
+                        innerRadius={56}
+                        outerRadius={84}
+                        paddingAngle={2}
+                        stroke="none"
+                        className="chart-clickable"
+                        onClick={(entry) => {
+                          const name = entry?.payload?.name ?? entry?.name
+                          if (name) drill({ category: name }, `Showing category ${name} only.`)
+                        }}
+                      >
                         {categories.map((c, i) => (
                           <Cell key={c.name} fill={chart.series[i % chart.series.length]} />
                         ))}
@@ -363,13 +444,20 @@ export default function SpendAnalytics() {
                 </div>
                 <div className="legend-list">
                   {categories.map((c, i) => (
-                    <div className="legend-row" key={c.name} title={`${c.name} — ${c.description}`}>
+                    <button
+                      type="button"
+                      className={`legend-row legend-row-button${applied?.category === c.name ? ' active' : ''}`}
+                      key={c.name}
+                      title={`${c.name} — ${c.description}`}
+                      aria-pressed={applied?.category === c.name}
+                      onClick={() => drill({ category: c.name }, `Showing category ${c.name} only.`)}
+                    >
                       <span className="legend-swatch" style={{ background: chart.series[i % chart.series.length] }} />
                       <span className="legend-name">
                         <b>{c.name}</b> {c.description}
                       </span>
                       <span className="legend-value">{categoryTotal ? `${((c.value / categoryTotal) * 100).toFixed(1)}%` : '—'}</span>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>

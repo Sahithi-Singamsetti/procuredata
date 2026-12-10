@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CornerDownLeft, Moon, Search, Sun } from 'lucide-react'
+import { CornerDownLeft, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun } from 'lucide-react'
 
 import { NAV_ITEMS } from '../../lib/navigation.js'
-import { useTheme } from '../../lib/theme.jsx'
-import { cx } from '../ui.jsx'
+import { useTheme } from '../../lib/theme.js'
+import { cx } from '../../lib/cx.js'
 
-export default function CommandPalette({ onClose, onNavigate }) {
+export default function CommandPalette({ onClose, onNavigate, sidebarCollapsed, onToggleSidebar }) {
   const [query, setQuery] = useState('')
   const [index, setIndex] = useState(0)
   const inputRef = useRef(null)
@@ -31,8 +31,21 @@ export default function CommandPalette({ onClose, onNavigate }) {
         keywords: 'dark light theme appearance',
         run: toggleTheme,
       },
+      ...(onToggleSidebar
+        ? [
+            {
+              id: 'sidebar',
+              group: 'Preferences',
+              label: sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar',
+              description: 'Show or hide the menu labels (Ctrl+B or ⌘B)',
+              icon: sidebarCollapsed ? PanelLeftOpen : PanelLeftClose,
+              keywords: 'sidebar menu navigation collapse expand compact',
+              run: onToggleSidebar,
+            },
+          ]
+        : []),
     ],
-    [onNavigate, theme, toggleTheme],
+    [onNavigate, theme, toggleTheme, sidebarCollapsed, onToggleSidebar],
   )
 
   const results = useMemo(() => {
@@ -49,8 +62,6 @@ export default function CommandPalette({ onClose, onNavigate }) {
       document.body.style.overflow = previous
     }
   }, [])
-
-  useEffect(() => setIndex(0), [query])
 
   function run(command) {
     command.run()
@@ -78,7 +89,10 @@ export default function CommandPalette({ onClose, onNavigate }) {
           <input
             ref={inputRef}
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value)
+              setIndex(0)
+            }}
             onKeyDown={onKeyDown}
             placeholder="Search pages and actions…"
             aria-label="Search pages and actions"
