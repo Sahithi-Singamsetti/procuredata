@@ -10,9 +10,8 @@ import {
   X,
 } from 'lucide-react'
 
-export function cx(...classes) {
-  return classes.filter(Boolean).join(' ')
-}
+import { cx } from '../lib/cx.js'
+
 
 /* ---------- Page header ---------- */
 

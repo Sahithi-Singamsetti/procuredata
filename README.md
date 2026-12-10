@@ -121,7 +121,7 @@ Finds supplier records that may belong to the same company under different names
 - Detection of exact name collisions (same name, different UEI)
 - Fuzzy matching with RapidFuzz, distinctive-word and IDF-weighted filters, and score caps to limit false matches
 - Match categories: Near-Exact, Strong Fuzzy (≥ 90) and Moderate Fuzzy (80–89)
-- A review workspace in the React app with search, filters and pagination
+- A review workspace in the React app: mark each pair **Same company** or **Different**, undo decisions, and filter by review status. Decisions are saved on the server and survive pipeline re-runs
 
 **Current results:**
 
@@ -131,7 +131,7 @@ Finds supplier records that may belong to the same company under different names
 | Fuzzy match candidates | 33 |
 | Total items for human review | 261 |
 
-**Remaining work:** label the 200-pair evaluation sample to measure precision, and let reviewers save confirm/reject decisions in the app.
+**Remaining work:** label the 200-pair evaluation sample to measure precision, and use confirmed matches to roll up supplier spend.
 
 **Documentation:** `modules/04_supplier_matching/README.md`
 
@@ -151,9 +151,9 @@ The newer unified web application provides a centralized dashboard for accessing
 | Spend Analytics | `/spend-analytics` | Date, supplier and category filters; trend, supplier and category charts; searchable transactions table; CSV export |
 | Data Quality | `/data-quality` | Pick a sample dataset or drop in a CSV; quality score, issue breakdowns, paged issue table; Excel report |
 | Column Mapper | `/column-mapper` | Upload a CSV, automatic mapping, assign unclear columns in the table, export the mapping |
-| Supplier Matching | `/supplier-matching` | Review workspace for fuzzy candidates and name collisions, with search, filters and pagination |
+| Supplier Matching | `/supplier-matching` | Review workspace: confirm or reject each fuzzy candidate and name collision, undo decisions, track review progress |
 
-**Interface features:** light and dark themes, a mobile-friendly layout, Ctrl+K search to jump between pages, live API status, notifications for pending reviews, and loading, empty and error states with retry.
+**Interface features:** light and dark themes, a mobile-friendly layout, a collapsible sidebar (Ctrl+B), Ctrl+K search to jump between pages, clickable Spend Analytics charts that filter the page, results and filters that are kept when you switch pages, live API status, notifications for pending reviews, and loading, empty and error states with retry.
 
 **Frontend:**
 - React 19 and Vite
@@ -448,18 +448,19 @@ python -m pytest modules/03_column_mapper/tests/ -v
 python -m pytest modules/04_supplier_matching/tests/ -v
 ```
 
-Current status: **67 tests, all passing**.
+Current status: **80 tests, all passing**.
 
 | Module | Tests |
 |---|---:|
 | 1 · Spend Analytics | 14 |
 | 2 · Data Quality Checker | 11 |
 | 3 · Smart Column Mapper | 7 |
-| 4 · Supplier Name Matching | 35 |
+| 4 · Supplier Name Matching | 45 |
+| Repo-level (`tests/`: supplier review API) | 3 |
 
 Test discovery is configured in `pytest.ini`. It skips the `notebooks/` folders, which hold exploratory scripts rather than automated tests.
 
-Check the frontend with lint and a production build:
+Check the frontend with lint (currently 0 warnings) and a production build:
 
 ```powershell
 cd frontend
@@ -485,7 +486,7 @@ Additional project documentation:
 
 Future development will focus on expanding the platform with additional procurement analytics capabilities:
 
-- **Module 4:** Supplier Name Matching: finish the human-labelled evaluation and save review decisions in the app
+- **Module 4:** Supplier Name Matching: finish the human-labelled evaluation and use confirmed matches in spend reporting
 - **Module 5:** Product Classification
 - **Module 6:** Price Benchmarking
 - **Module 7:** Part Number Extraction
@@ -494,7 +495,7 @@ Further improvements will include expanded end-to-end testing, additional shared
 
 ## Current Limitations
 
-- Module 4 is in progress: match quality has not yet been measured against human labels, and review decisions cannot yet be saved in the app.
+- Module 4 is in progress: match quality has not yet been measured against human labels.
 - Modules 5–7 are planned and have not yet been implemented.
 - Module 1 transaction export is currently limited to the latest 500 matching records.
 - Additional shared utilities and integration tests are planned.

@@ -11,7 +11,7 @@ Context for Claude Code working in this repo. Keep it short and current.
 | 1 | Spend Analytics (NASA FY2025, USAspending, PostgreSQL) | `modules/01_spend_analytics` | Done |
 | 2 | Data Quality Checker (Faker data, planted errors, 0–100 score, Excel report) | `modules/02_data_quality` | Done |
 | 3 | Smart Column Mapper (rule-based header → standard schema, human review) | `modules/03_column_mapper` | Done |
-| 4 | Supplier Name Matching (normalize, UEI analysis, collision review) | `modules/04_supplier_matching` | In progress |
+| 4 | Supplier Name Matching (normalize, UEI analysis, human review with saved decisions) | `modules/04_supplier_matching` | In progress |
 | 5–7 | Product Classification, Price Benchmarking, Part Number Extraction | `modules/05–07_*` | Planned (stubs) |
 
 ## Layout
@@ -39,7 +39,7 @@ cd frontend; npm run dev                           # UI on :5173
 ```
 
 - Legacy UI: `streamlit run app.py`
-- Python tests: `python -m pytest` from the root runs all 67 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
+- Python tests: `python -m pytest` from the root runs all 80 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
 - Frontend: `npm run build` / `npm run lint` (oxlint) in `frontend/`
 - Module 1 needs PostgreSQL configured through `.env` (copy `.env.example`: DB_HOST/PORT/NAME/USER/PASSWORD, DB `procureiq`). **Never commit `.env`.**
 
@@ -48,6 +48,7 @@ cd frontend; npm run dev                           # UI on :5173
 - One router per module in `backend/app/routers/`, prefixed with `/api/<module-name>` (for example `/api/spend-analytics`, `/api/column-mapper`, `/api/data-quality`, `/api/supplier-matching`). Register each new router in `main.py`.
 - Module folders start with digits, so routers load module code through `sys.path.insert(...)` or `importlib.import_module(...)` relative to `PROJECT_ROOT = Path(__file__).resolve().parents[3]`. Follow the same pattern for new modules.
 - Put DB access through `shared/database/connection.get_connection`.
+- Supplier review decisions are saved to `modules/04_supplier_matching/data/reviews/review_decisions.csv` (git-ignored user data, separate from the generated reports).
 - Pydantic schemas go in `backend/app/schemas/`.
 - CORS only allows `localhost:5173` / `127.0.0.1:5173`.
 
@@ -55,13 +56,13 @@ cd frontend; npm run dev                           # UI on :5173
 
 - **Design:** light grey canvas, white rounded cards, lime accent (`--accent`), pastel KPI tiles (lavender / sky / mint / peach), a teal highlight card, and Plus Jakarta Sans. Light and dark themes are both supported.
 - **One stylesheet:** `src/styles/app.css` holds every token (CSS variables on `:root` and `[data-theme='dark']`) and every component class. Use the tokens (`var(--text)`, `var(--surface)`, …) and never hard-code colours. Pages have no per-page CSS files.
-- **Shared components** (`src/components/ui.jsx`): `PageHeader`, `Card`/`CardHeader`, `StatTile`, `Button`/`IconButton`/`RefreshButton`, `Badge`, `Alert`, `EmptyState`, `Skeleton`, `ProgressBar`, `Field`, `Segmented`, `FileDrop`, `Pagination`, `ChartTooltip`, `cx()`. Use these before building anything new.
+- **Shared components** (`src/components/ui.jsx`): `PageHeader`, `Card`/`CardHeader`, `StatTile`, `Button`/`IconButton`/`RefreshButton`, `Badge`, `Alert`, `EmptyState`, `Skeleton`, `ProgressBar`, `Field`, `Segmented`, `FileDrop`, `Pagination`, `ChartTooltip`. Use these before building anything new. Combine class names with `cx()` from `src/lib/cx.js`.
 - **Shell:** `src/components/layout/AppLayout.jsx` (sidebar, top bar, notifications, API status) and `CommandPalette.jsx` (Ctrl+K). Nav items are in `src/lib/navigation.js`.
 - **Pages:** `src/pages/*.jsx`. They are lazy-loaded routes in `App.jsx`: `/`, `/spend-analytics`, `/data-quality`, `/column-mapper`, `/supplier-matching`, plus a 404.
-- **Helpers:** `src/lib/format.js` (currency, number and date formatting), `download.js` (`downloadBlob`), `theme.jsx` (`useTheme`, `useChartTheme` for recharts colours). Toasts: `useToast()` from `src/components/toast.jsx`.
+- **Helpers:** `src/lib/format.js` (currency, number and date formatting), `download.js` (`downloadBlob`), `theme.js` (`useTheme`, `useChartTheme` for recharts colours), `toast.js` (`useToast()`), `pageState.js` (`usePageState(key, initial)`: state that survives switching pages, used for uploads, results and filters). Providers live in `src/components/ThemeProvider.jsx` and `toast.jsx`.
+- **Lint is clean (0 warnings).** Component files export only components, so hooks and contexts go in `src/lib/`. Don't call `setState` synchronously inside `useEffect`: fetch in the effect and set state in `.then()`, or set state in the event handler.
 - **API:** every call goes through `src/services/api.js`. The base URL comes from `VITE_API_URL` (default `http://127.0.0.1:8000`). Add new endpoints there.
 - Icons: `lucide-react`. Charts: `recharts`. Every page must handle loading (skeletons), error (`Alert` with retry), empty (`EmptyState`), and mobile widths.
-- `frontend/AGENTS.md` and `src/components/base|foundations` are from an earlier BoardUI/Tailwind attempt. They are **not used** by the current UI, so ignore those rules.
 
 ## Working rules
 

@@ -173,3 +173,24 @@ export async function getSupplierMatchingCategories() {
   const response = await apiRequest('/api/supplier-matching/categories')
   return response.json()
 }
+// decision: 'same', 'different', or 'pending' to undo an earlier decision.
+export async function saveSupplierReview({ pairType, uei1, uei2, decision, note = '' }) {
+  const response = await apiRequest('/api/supplier-matching/review', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      pair_type: pairType,
+      uei_1: uei1,
+      uei_2: uei2,
+      decision,
+      note,
+    }),
+  })
+
+  return response.json()
+}
+
+// Lets other parts of the app (the notification bell) refresh after a review.
+export const REVIEWS_CHANGED_EVENT = 'procuredata:reviews-changed'
