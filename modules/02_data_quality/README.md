@@ -104,9 +104,36 @@ Install the required packages if they are not already available:
 pip install pandas Faker openpyxl pytest
 ```
 
-### Streamlit Application
+### Web application (React + FastAPI)
 
-To launch the ProcureIQ application, run the following command from the project root:
+Start the API from the project root, then the frontend in a second terminal:
+
+```powershell
+python -m uvicorn backend.app.main:app --reload
+```
+
+```powershell
+cd frontend
+npm run dev
+```
+
+Open http://localhost:5173 and go to **Data Quality**. There you can:
+
+- Choose one of the six sample datasets, or drag and drop your own CSV.
+- Run the checks and see the 0–100 quality score, record and issue counts, and the issue rate.
+- See issues broken down by type (click a type to filter) and by column.
+- Browse every flagged row in a paged table.
+- Download the Excel report for the sample datasets.
+
+The page is backed by these API endpoints (`backend/app/routers/data_quality.py`):
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/data-quality/datasets` | List the sample datasets |
+| `POST /api/data-quality/validate` | Validate a sample (`dataset_id`) or an uploaded CSV (`file`) |
+| `POST /api/data-quality/report` | Generate the Excel report for the sample datasets |
+
+### Streamlit application (legacy)
 
 ```powershell
 streamlit run app.py
