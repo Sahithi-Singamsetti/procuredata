@@ -54,7 +54,9 @@ Any other URL shows a 404 page. Pages are lazy-loaded, so each one downloads onl
 - Collapsible sidebar: the button at the bottom of the sidebar or **Ctrl+B** switches to an icons-only rail with tooltips (the choice is remembered)
 - **Ctrl+K** search to jump to any page, switch the theme or collapse the sidebar
 - Live API status in the sidebar, and notifications for pending supplier reviews or an unreachable backend
-- Spend Analytics charts are clickable: a supplier bar, a category slice or legend row, or a month narrows the whole page (click again to remove the filter)
+- Spend Analytics charts: a spending trend you can switch between monthly (with average and peak), running total and fiscal quarters; a supplier concentration gauge; a ranked Top 10 suppliers leaderboard; Top 10 PSC category columns; and a category share donut
+- Every Spend Analytics chart is clickable: a supplier, a category column, slice or legend row, a month or a quarter narrows the whole page (click again to remove the filter)
+- The transactions table has its own Download button, which saves the rows it shows (search included) as CSV
 - Supplier Matching: mark pairs as the same company or different, undo, and filter by review status
 - Uploads, results and filters are kept when you switch pages; each page fades in, and long tables keep their header row visible
 - Loading skeletons, empty states, error messages with *Try again*, and toast confirmations
@@ -70,6 +72,8 @@ src/
 │   ├── layout/
 │   │   ├── AppLayout.jsx     Sidebar, top bar, notifications, API status
 │   │   └── CommandPalette.jsx  Ctrl+K search
+│   ├── charts/
+│   │   └── SpendCharts.jsx   Spend Analytics charts: trend, concentration gauge, supplier leaderboard, PSC columns, category donut
 │   ├── ui.jsx                Shared building blocks (see below)
 │   ├── ThemeProvider.jsx     Light/dark theme provider
 │   └── toast.jsx             Toast notification provider
