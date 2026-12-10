@@ -197,7 +197,7 @@ cd frontend
 npm run dev
 ```
 
-Open http://localhost:5173. Spend data appears on the **Dashboard** (KPIs, monthly spend, top suppliers, category mix) and on the **Spend Analytics** page (filters, charts, a searchable transactions table and CSV export).
+Open http://localhost:5173. Spend data appears on the **Dashboard** (KPIs, monthly spend, top suppliers, category mix) and on the **Spend Analytics** page: filters; a spending trend (monthly, running total or fiscal quarters); a supplier concentration gauge; Top 10 suppliers and Top 10 PSC categories; a category share donut; and a searchable transactions table you can download as CSV. Clicking any chart filters the page.
 
 The page is backed by these API endpoints (`backend/app/routers/spend_analytics.py`):
 
