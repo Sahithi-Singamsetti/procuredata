@@ -338,7 +338,53 @@ def get_match_categories():
 
 
 # --------------------------------------------------
-# 5. Save a review decision
+# 5. Decisions made so far (newest first)
+# --------------------------------------------------
+
+@router.get("/decisions")
+def get_review_decisions(
+    decision: str = Query(
+        "all",
+        pattern="^(all|same|different)$",
+        description="all, same (confirmed) or different (rejected)",
+    ),
+    search: str = Query(""),
+    limit: int = Query(25, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+):
+
+    try:
+        decisions = review_store.load_decisions(DECISIONS_FILE)
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Unable to read saved review decisions: {str(error)}",
+        )
+
+    reports = {
+        "candidate": load_report(CANDIDATE_FILE),
+        "collision": load_report(COLLISION_FILE),
+    }
+
+    everything = review_store.list_decisions(decisions, reports)
+    listed = review_store.list_decisions(decisions, reports, decision, search)
+    page = listed.iloc[offset:offset + limit]
+
+    return {
+        "total": len(listed),
+        "limit": limit,
+        "offset": offset,
+        "counts": {
+            "all": len(everything),
+            "same": int((everything["decision"] == "same").sum()),
+            "different": int((everything["decision"] == "different").sum()),
+        },
+        "decisions": dataframe_to_records(page),
+    }
+
+
+# --------------------------------------------------
+# 6. Save, change or undo a review decision
 # --------------------------------------------------
 
 @router.post("/review")
@@ -353,7 +399,9 @@ def save_review_decision(request: ReviewDecisionRequest):
         for a, b in zip(pairs["uei_1"], pairs["uei_2"])
     }
 
-    if wanted not in known:
+    # Undoing is always allowed, so a decision on a pair that has since left
+    # the report (for example after a pipeline re-run) can still be cleared.
+    if wanted not in known and request.decision != "pending":
         raise HTTPException(
             status_code=404,
             detail="That supplier pair is not in the current report.",

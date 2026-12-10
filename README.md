@@ -151,9 +151,9 @@ The newer unified web application provides a centralized dashboard for accessing
 | Spend Analytics | `/spend-analytics` | Date, supplier and category filters; spending trend (monthly, running total or quarters); supplier concentration gauge; Top 10 suppliers and Top 10 PSC categories; category share donut; searchable transactions table with CSV download |
 | Data Quality | `/data-quality` | Pick a sample dataset or drop in a CSV; quality score, issue breakdowns, paged issue table; Excel report |
 | Column Mapper | `/column-mapper` | Upload a CSV, automatic mapping, assign unclear columns in the table, export the mapping |
-| Supplier Matching | `/supplier-matching` | Review workspace: confirm or reject each fuzzy candidate and name collision, undo decisions, track review progress |
+| Supplier Matching | `/supplier-matching` | Review workspace: confirm or reject each fuzzy candidate and name collision; a *My decisions* view lists every decision, newest first, to change or undo it; review progress |
 
-**Interface features:** light and dark themes, a mobile-friendly layout, a collapsible sidebar (Ctrl+B), Ctrl+K search to jump between pages, clickable Spend Analytics charts that filter the page, results and filters that are kept when you switch pages, live API status, notifications for pending reviews, and loading, empty and error states with retry.
+**Interface features:** light and dark themes, a mobile-friendly layout, a collapsible sidebar (Ctrl+B), Ctrl+K search to jump between pages, a personal greeting and admin profile menu (with a live API status dot on the avatar), clickable Spend Analytics charts that filter the page, compact filter chips, results and filters that are kept when you switch pages, alerts for pending reviews, Undo on review decisions, a back-to-top button, and loading, empty and error states with retry.
 
 **Frontend:**
 - React 19 and Vite
@@ -448,15 +448,15 @@ python -m pytest modules/03_column_mapper/tests/ -v
 python -m pytest modules/04_supplier_matching/tests/ -v
 ```
 
-Current status: **80 tests, all passing**.
+Current status: **88 tests, all passing**.
 
 | Module | Tests |
 |---|---:|
 | 1 · Spend Analytics | 14 |
 | 2 · Data Quality Checker | 11 |
 | 3 · Smart Column Mapper | 7 |
-| 4 · Supplier Name Matching | 45 |
-| Repo-level (`tests/`: supplier review API) | 3 |
+| 4 · Supplier Name Matching | 50 |
+| Repo-level (`tests/`: supplier review API) | 6 |
 
 Test discovery is configured in `pytest.ini`. It skips the `notebooks/` folders, which hold exploratory scripts rather than automated tests.
 

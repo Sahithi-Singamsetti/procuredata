@@ -39,7 +39,7 @@ cd frontend; npm run dev                           # UI on :5173
 ```
 
 - Legacy UI: `streamlit run app.py`
-- Python tests: `python -m pytest` from the root runs all 80 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
+- Python tests: `python -m pytest` from the root runs all 88 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
 - Frontend: `npm run build` / `npm run lint` (oxlint) in `frontend/`
 - Module 1 needs PostgreSQL configured through `.env` (copy `.env.example`: DB_HOST/PORT/NAME/USER/PASSWORD, DB `procureiq`). **Never commit `.env`.**
 
@@ -57,9 +57,9 @@ cd frontend; npm run dev                           # UI on :5173
 - **Design:** light grey canvas, white rounded cards, lime accent (`--accent`), pastel KPI tiles (lavender / sky / mint / peach), a teal highlight card, and Plus Jakarta Sans. Light and dark themes are both supported.
 - **One stylesheet:** `src/styles/app.css` holds every token (CSS variables on `:root` and `[data-theme='dark']`) and every component class. Use the tokens (`var(--text)`, `var(--surface)`, …) and never hard-code colours. Pages have no per-page CSS files.
 - **Shared components** (`src/components/ui.jsx`): `PageHeader`, `Card`/`CardHeader`, `StatTile`, `Button`/`IconButton`/`RefreshButton`, `Badge`, `Alert`, `EmptyState`, `Skeleton`, `ProgressBar`, `Field`, `Segmented`, `FileDrop`, `Pagination`, `ChartTooltip`. Use these before building anything new. Combine class names with `cx()` from `src/lib/cx.js`.
-- **Shell:** `src/components/layout/AppLayout.jsx` (sidebar, top bar, notifications, API status) and `CommandPalette.jsx` (Ctrl+K). Nav items are in `src/lib/navigation.js`.
+- **Shell:** `src/components/layout/AppLayout.jsx` (sidebar, top bar, Alerts popup, profile menu with the API status dot, back-to-top) and `CommandPalette.jsx` (Ctrl+K). Nav items are in `src/lib/navigation.js`.
 - **Pages:** `src/pages/*.jsx`. They are lazy-loaded routes in `App.jsx`: `/`, `/spend-analytics`, `/data-quality`, `/column-mapper`, `/supplier-matching`, plus a 404.
-- **Helpers:** `src/lib/format.js` (currency, number and date formatting), `download.js` (`downloadBlob`), `theme.js` (`useTheme`, `useChartTheme` for recharts colours), `toast.js` (`useToast()`), `pageState.js` (`usePageState(key, initial)`: state that survives switching pages, used for uploads, results and filters). Providers live in `src/components/ThemeProvider.jsx` and `toast.jsx`.
+- **Helpers:** `src/lib/format.js` (currency, number and date formatting), `download.js` (`downloadBlob`), `theme.js` (`useTheme`, `useChartTheme` for recharts colours), `toast.js` (`useToast()`; `notify(msg, type, { action: { label, onClick } })` adds a button such as Undo), `popover.js` (`usePopover()`: closes on outside click, Esc or focus leaving), `profile.js` (`useProfile()`: name and role saved in localStorage, no login yet), `greeting.js` (dashboard greeting), `pageState.js` (`usePageState(key, initial)`: state that survives switching pages, used for uploads, results and filters). Providers live in `src/components/ThemeProvider.jsx` and `toast.jsx`.
 - **Lint is clean (0 warnings).** Component files export only components, so hooks and contexts go in `src/lib/`. Don't call `setState` synchronously inside `useEffect`: fetch in the effect and set state in `.then()`, or set state in the event handler.
 - **API:** every call goes through `src/services/api.js`. The base URL comes from `VITE_API_URL` (default `http://127.0.0.1:8000`). Add new endpoints there.
 - Icons: `lucide-react`. Charts: `recharts`. Every page must handle loading (skeletons), error (`Alert` with retry), empty (`EmptyState`), and mobile widths.

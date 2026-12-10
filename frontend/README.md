@@ -43,7 +43,7 @@ The backend only allows requests from `localhost:5173` (CORS), so run the dev se
 | Spend Analytics | `/spend-analytics` | `/api/spend-analytics/*` (needs PostgreSQL) |
 | Data Quality | `/data-quality` | `/api/data-quality/*` |
 | Column Mapper | `/column-mapper` | `/api/column-mapper/*` |
-| Supplier Matching | `/supplier-matching` | `/api/supplier-matching/*`, including `POST /review` |
+| Supplier Matching | `/supplier-matching` | `/api/supplier-matching/*`, including `GET /decisions` and `POST /review` |
 
 Any other URL shows a 404 page. Pages are lazy-loaded, so each one downloads only when it's first opened.
 
@@ -53,11 +53,14 @@ Any other URL shows a 404 page. Pages are lazy-loaded, so each one downloads onl
 - Mobile-friendly layout, where the sidebar becomes a slide-out menu
 - Collapsible sidebar: the button at the bottom of the sidebar or **Ctrl+B** switches to an icons-only rail with tooltips (the choice is remembered)
 - **Ctrl+K** search to jump to any page, switch the theme or collapse the sidebar
-- Live API status in the sidebar, and notifications for pending supplier reviews or an unreachable backend
+- A personal dashboard greeting that changes with the time of day, and an admin profile menu (edit your name, switch theme, shortcuts, API docs)
+- A live API status dot on the profile avatar, and **Alerts** for pending supplier reviews or an unreachable backend. Popups close when you click outside or press Esc
+- A back-to-top button on long pages
 - Spend Analytics charts: a spending trend you can switch between monthly (with average and peak), running total and fiscal quarters; a supplier concentration gauge; a ranked Top 10 suppliers leaderboard; Top 10 PSC category columns; and a category share donut
 - Every Spend Analytics chart is clickable: a supplier, a category column, slice or legend row, a month or a quarter narrows the whole page (click again to remove the filter)
 - The transactions table has its own Download button, which saves the rows it shows (search included) as CSV
-- Supplier Matching: mark pairs as the same company or different, undo, and filter by review status
+- Supplier Matching: mark pairs as the same company or different (each with an **Undo** button in the confirmation), then find every decision under **My decisions**, newest first, to change or undo it
+- Spend Analytics filters sit behind one **Filters** button, with the active filters shown as removable chips
 - Uploads, results and filters are kept when you switch pages; each page fades in, and long tables keep their header row visible
 - Loading skeletons, empty states, error messages with *Try again*, and toast confirmations
 
@@ -70,7 +73,7 @@ src/
 ├── pages/                    One file per page
 ├── components/
 │   ├── layout/
-│   │   ├── AppLayout.jsx     Sidebar, top bar, notifications, API status
+│   │   ├── AppLayout.jsx     Sidebar, top bar, Alerts, profile menu, back-to-top
 │   │   └── CommandPalette.jsx  Ctrl+K search
 │   ├── charts/
 │   │   └── SpendCharts.jsx   Spend Analytics charts: trend, concentration gauge, supplier leaderboard, PSC columns, category donut
@@ -79,12 +82,15 @@ src/
 │   └── toast.jsx             Toast notification provider
 ├── lib/
 │   ├── cx.js                 cx() for combining class names
-│   ├── format.js             Currency, number and date formatting
+│   ├── format.js             Currency, number, date and relative-time formatting
+│   ├── greeting.js           Time-aware dashboard greeting
 │   ├── download.js           downloadBlob() for CSV/Excel downloads
 │   ├── navigation.js         Sidebar and search items
 │   ├── pageState.js          usePageState(): state kept while you switch pages
+│   ├── popover.js            usePopover(): popups that close on outside click or Esc
+│   ├── profile.js            useProfile(): the admin's name and role (saved in the browser)
 │   ├── theme.js              useTheme(), useChartTheme() (chart colours)
-│   └── toast.js              useToast() notifications
+│   └── toast.js              useToast() notifications, optionally with an action button
 ├── services/api.js           Every backend call goes through here
 └── styles/app.css            The whole design system
 ```
