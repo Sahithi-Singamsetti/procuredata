@@ -68,9 +68,31 @@ export function formatToday() {
   })
 }
 
-export function greeting() {
-  const hour = new Date().getHours()
-  if (hour < 12) return 'Good morning'
-  if (hour < 17) return 'Good afternoon'
-  return 'Good evening'
+const RELATIVE_UNITS = [
+  ['year', 365 * 24 * 3600],
+  ['month', 30 * 24 * 3600],
+  ['week', 7 * 24 * 3600],
+  ['day', 24 * 3600],
+  ['hour', 3600],
+  ['minute', 60],
+]
+
+// "5 minutes ago", "yesterday", "just now". Empty string for a missing or invalid date.
+export function formatRelativeTime(value, now = Date.now()) {
+  const time = new Date(value).getTime()
+  if (!value || Number.isNaN(time)) return ''
+  const seconds = Math.round((time - now) / 1000)
+  if (Math.abs(seconds) < 45) return 'just now'
+  const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
+  for (const [unit, size] of RELATIVE_UNITS) {
+    if (Math.abs(seconds) >= size || unit === 'minute') return rtf.format(Math.round(seconds / size), unit)
+  }
+  return ''
+}
+
+// Full local date and time, e.g. "Dec 10, 2026, 4:07 PM".
+export function formatDateTime(value) {
+  const date = new Date(value)
+  if (!value || Number.isNaN(date.getTime())) return ''
+  return date.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })
 }

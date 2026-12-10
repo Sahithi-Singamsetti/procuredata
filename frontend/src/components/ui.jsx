@@ -42,9 +42,10 @@ export function Button({
 }) {
   return (
     <button
+      type="button"
+      {...props}
       className={cx('btn', `btn-${variant}`, size && `btn-${size}`, className)}
       disabled={loading || props.disabled}
-      {...props}
     >
       {loading ? <LoaderCircle size={16} className="spin" /> : Icon && <Icon size={16} />}
       {children && <span>{children}</span>}

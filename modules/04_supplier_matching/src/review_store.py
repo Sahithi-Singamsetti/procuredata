@@ -109,8 +109,8 @@ def apply_decisions(
     """
     Add the saved decision to each pair.
 
-    Adds a "decision" column ("same", "different" or "pending") and a
-    "decision_note" column. For decided pairs, "review_status" becomes
+    Adds a "decision" column ("same", "different" or "pending"), plus
+    "decision_note" and "decided_at" (UTC, ISO 8601) columns. For decided pairs, "review_status" becomes
     "Confirmed Match" or "Not a Match". Pending pairs keep the status
     written by the pipeline.
     """
@@ -118,14 +118,17 @@ def apply_decisions(
     if result.empty:
         result["decision"] = pd.Series(dtype=str)
         result["decision_note"] = pd.Series(dtype=str)
+        result["decided_at"] = pd.Series(dtype=str)
         return result
 
     keys = [pair_key(a, b) for a, b in zip(result["uei_1"], result["uei_2"])]
     of_type = decisions[decisions["pair_type"] == pair_type]
-    by_key = dict(zip(of_type["pair_key"], zip(of_type["decision"], of_type["note"])))
+    by_key = dict(zip(of_type["pair_key"], zip(of_type["decision"], of_type["note"], of_type["decided_at"])))
+    undecided = ("pending", "", "")
 
-    result["decision"] = [by_key.get(k, ("pending", ""))[0] for k in keys]
-    result["decision_note"] = [by_key.get(k, ("pending", ""))[1] for k in keys]
+    result["decision"] = [by_key.get(k, undecided)[0] for k in keys]
+    result["decision_note"] = [by_key.get(k, undecided)[1] for k in keys]
+    result["decided_at"] = [by_key.get(k, undecided)[2] for k in keys]
 
     if "review_status" not in result.columns:
         result["review_status"] = "Needs Human Review"
@@ -143,3 +146,89 @@ def filter_by_status(pairs: pd.DataFrame, status: str) -> pd.DataFrame:
     if status in DECISION_LABELS:
         return pairs[pairs["decision"] == status]
     return pairs
+
+
+# Report columns copied next to each decision, so a decision can be shown
+# with the supplier names and match details it was made on.
+DETAIL_COLUMNS = [
+    "supplier_name_1",
+    "supplier_name_2",
+    "normalized_name",
+    "final_score",
+    "match_category",
+]
+
+DECISION_LIST_COLUMNS = [
+    "pair_type",
+    "uei_1",
+    "uei_2",
+    *DETAIL_COLUMNS,
+    "decision",
+    "note",
+    "decided_at",
+    "in_report",
+]
+
+
+def list_decisions(
+    decisions: pd.DataFrame,
+    reports: dict,
+    decision: str = "all",
+    search: str = "",
+) -> pd.DataFrame:
+    """
+    Every saved decision with its supplier details, newest first.
+
+    reports maps a pair type ("candidate", "collision") to that report's pairs.
+    decision keeps "all", "same" or "different". search matches supplier names
+    and UEIs, case-insensitively. A decision whose pair is no longer in the
+    report (for example after the pipeline is re-run) is still listed, with
+    in_report set to False, so it can be found and undone.
+    """
+    if decision not in ("all", *DECISION_LABELS):
+        raise ValueError(f"decision must be one of {('all', *DECISION_LABELS)}")
+
+    rows = decisions[decisions["decision"].isin(list(DECISION_LABELS))].copy()
+    if decision != "all":
+        rows = rows[rows["decision"] == decision]
+
+    details = {}
+    for pair_type, report in reports.items():
+        if report is None or report.empty:
+            continue
+        for record in report.to_dict(orient="records"):
+            key = (pair_type, pair_key(record.get("uei_1"), record.get("uei_2")))
+            details[key] = record
+
+    listed = []
+    for row in rows.to_dict(orient="records"):
+        found = details.get((row["pair_type"], row["pair_key"]))
+        item = {
+            "pair_type": row["pair_type"],
+            "uei_1": row["uei_1"],
+            "uei_2": row["uei_2"],
+            "decision": row["decision"],
+            "note": row["note"],
+            "decided_at": row["decided_at"],
+            "in_report": found is not None,
+        }
+        for column in DETAIL_COLUMNS:
+            value = (found or {}).get(column)
+            item[column] = None if value is None or (isinstance(value, float) and pd.isna(value)) else value
+        if found is not None:
+            # Show the names in the same order as the report, even if the
+            # decision was saved with the UEIs the other way round.
+            item["uei_1"], item["uei_2"] = found.get("uei_1"), found.get("uei_2")
+        listed.append(item)
+
+    result = pd.DataFrame(listed, columns=DECISION_LIST_COLUMNS)
+
+    needle = str(search or "").strip().lower()
+    if needle and not result.empty:
+        haystack = result[["supplier_name_1", "supplier_name_2", "normalized_name", "uei_1", "uei_2"]]
+        hit = haystack.apply(
+            lambda column: column.fillna("").astype(str).str.lower().str.contains(needle, regex=False)
+        ).any(axis=1)
+        result = result[hit]
+
+    return result.sort_values("decided_at", ascending=False, kind="stable").reset_index(drop=True)

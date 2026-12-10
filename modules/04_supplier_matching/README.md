@@ -97,7 +97,7 @@ The `human_label` and `reviewer_notes` columns in `reports/supplier_evaluation_2
 ├── src/
 │   ├── normalization.py          Name cleaning and legal-suffix extraction
 │   ├── matching.py               Similarity scoring, safeguards and match categories
-│   └── review_store.py           Saves and applies human review decisions
+│   └── review_store.py           Saves, applies and lists human review decisions
 ├── notebooks/
 │   ├── supplier_analysis.py      Step 3–4: collisions, fuzzy candidates, category summary
 │   ├── uei_analysis.py           Checks whether any UEI has more than one name
@@ -129,7 +129,7 @@ python modules/04_supplier_matching/notebooks/supplier_analysis.py
 python modules/04_supplier_matching/create_evaluation_sample.py
 ```
 
-Run the tests (45 tests, all passing; 3 more API tests are in `tests/integration/test_supplier_review_api.py` at the repo root):
+Run the tests (50 tests, all passing; 6 more API tests are in `tests/integration/test_supplier_review_api.py` at the repo root):
 
 ```powershell
 python -m pytest modules/04_supplier_matching/tests -v
@@ -142,10 +142,14 @@ python -m pytest modules/04_supplier_matching/tests -v
   - `GET /api/supplier-matching/candidates`: fuzzy candidates, filterable by `search`, `match_category`, `min_score` and `status`, paginated
   - `GET /api/supplier-matching/collisions`: exact name collisions, filterable by `search` and `status`, paginated
   - `GET /api/supplier-matching/categories`: candidate counts per category
-  - `POST /api/supplier-matching/review`: save a decision. Body: `pair_type` (`candidate` or `collision`), `uei_1`, `uei_2`, `decision` (`same`, `different`, or `pending` to undo) and an optional `note`.
+  - `GET /api/supplier-matching/decisions`: every saved decision, newest first, with the supplier names, match details and when it was made. Filter with `decision` (`all`, `same` or `different`) and `search`; paginated with `limit` and `offset`. Also returns counts per decision. A decision whose pair is no longer in the latest report is still listed (`in_report: false`) so it can be undone.
+  - `POST /api/supplier-matching/review`: save, change or undo a decision. Body: `pair_type` (`candidate` or `collision`), `uei_1`, `uei_2`, `decision` (`same`, `different`, or `pending` to undo) and an optional `note`. Undo also works for pairs that have left the report.
   - `status` is one of `all`, `pending`, `reviewed`, `same` or `different`.
 - **Decisions** are saved in `data/reviews/review_decisions.csv`, one row per pair, keyed by pair type and the two UEIs (in either order). They are kept apart from `reports/`, so re-running the pipeline never erases them. The file is git-ignored because it is user data.
-- **Web page:** the **Supplier Matching** page in the React app. Each pair has **Same** and **Different** buttons; decided pairs show the decision with an undo button. It also has review-progress tiles, a status filter (waiting, reviewed, confirmed, rejected, all), match-strength filters, search and pagination.
+- **Web page:** the **Supplier Matching** page in the React app. The review workspace has two views:
+  - **To review:** pairs still waiting for a decision, with **Same** and **Different** buttons, match-strength filters, search and pagination. After each decision a message offers **Undo**.
+  - **My decisions:** every pair you decided, newest first, with when you decided it. Filter by Same or Different, search by supplier or UEI, **change** a decision to the other answer, or **undo** it to send the pair back to *To review*.
+  The page also has review-progress tiles and a *See my decisions* shortcut.
 
 ## Key decisions
 
@@ -158,6 +162,7 @@ python -m pytest modules/04_supplier_matching/tests -v
 
 - [ ] Label the 200-pair evaluation sample and report precision per category.
 - [x] Let reviewers confirm or reject pairs in the app and save the decisions.
+- [x] Show every decision in one place, newest first, and let reviewers change or undo them.
 - [ ] Copy app decisions into the evaluation sample's `human_label` column to speed up labelling.
 - [ ] Tune thresholds (80 / 90) and the generic-word lists based on labelled results.
 - [ ] Use confirmed matches to roll up supplier spend in Module 1.
