@@ -1,467 +1,361 @@
-
-import { useEffect, useState } from 'react'
-import {
-  Building2,
-  Users,
-  GitCompareArrows,
-  Search,
-  RefreshCw,
-  AlertTriangle,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  ShieldAlert,
-  Info,
-} from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Building2, GitCompareArrows, Info, Search, ShieldAlert, Users, SearchX } from 'lucide-react'
 
 import {
-  getSupplierMatchingSummary,
-  getSupplierCollisions,
+  Alert,
+  Badge,
+  Card,
+  CardHeader,
+  EmptyState,
+  PageHeader,
+  Pagination,
+  ProgressBar,
+  RefreshButton,
+  Segmented,
+  Skeleton,
+  StatTile,
+} from '../components/ui.jsx'
+import { formatNumber } from '../lib/format.js'
+import {
   getSupplierCandidates,
+  getSupplierCollisions,
   getSupplierMatchingCategories,
-} from '../services/api'
-
-import './SupplierMatching.css'
+  getSupplierMatchingSummary,
+} from '../services/api.js'
 
 const PAGE_SIZE = 10
 
-function formatNumber(value) {
-  return Number(value || 0).toLocaleString('en-US')
+const CATEGORY_TONE = {
+  'Near-Exact Match': 'green',
+  'Strong Fuzzy Match': 'blue',
+  'Moderate Fuzzy Match': 'amber',
+  'Weak Match': 'neutral',
 }
 
-function formatScore(value) {
-  const score = Number(value)
-  return Number.isFinite(score) ? score.toFixed(1) : '—'
-}
-
-function SupplierMatching() {
-  const [summary, setSummary] = useState(null)
-  const [categories, setCategories] = useState([])
-  const [collisions, setCollisions] = useState([])
-  const [candidates, setCandidates] = useState([])
-
-  const [activeTab, setActiveTab] = useState('candidates')
-  const [search, setSearch] = useState('')
-  const [category, setCategory] = useState('')
-  const [minimumScore, setMinimumScore] = useState('80')
-  const [page, setPage] = useState(0)
-
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-
-  const [collisionTotal, setCollisionTotal] = useState(0)
-  const [candidateTotal, setCandidateTotal] = useState(0)
-
-  async function loadSummary() {
-    const [summaryData, categoryData] = await Promise.all([
-      getSupplierMatchingSummary(),
-      getSupplierMatchingCategories(),
-    ])
-
-    setSummary(summaryData)
-    setCategories(categoryData.categories || [])
-  }
-
-  async function loadTable() {
-    const params = {
-      search: search.trim(),
-      limit: PAGE_SIZE,
-      offset: page * PAGE_SIZE,
-    }
-
-    if (activeTab === 'collisions') {
-      const data = await getSupplierCollisions(params)
-
-      setCollisions(data.collisions || data.records || [])
-      setCollisionTotal(Number(data.total || 0))
-    } else {
-      const data = await getSupplierCandidates({
-        ...params,
-        category,
-        min_score: minimumScore,
-      })
-
-      setCandidates(data.candidates || data.records || [])
-      setCandidateTotal(Number(data.total || 0))
-    }
-  }
-
-  async function loadPage() {
-    setLoading(true)
-    setError('')
-
-    try {
-      await Promise.all([
-        loadSummary(),
-        loadTable(),
-      ])
-    } catch (err) {
-      setError(err.message || 'Unable to load supplier matching data.')
-    } finally {
-      setLoading(false)
-    }
-  }
-
+function useDebounced(value, delay = 300) {
+  const [debounced, setDebounced] = useState(value)
   useEffect(() => {
-    loadPage()
-  }, [activeTab, search, category, minimumScore, page])
+    const id = window.setTimeout(() => setDebounced(value), delay)
+    return () => window.clearTimeout(id)
+  }, [value, delay])
+  return debounced
+}
 
-  function changeTab(tab) {
-    setActiveTab(tab)
-    setPage(0)
-    setSearch('')
-  }
-
-  const metrics = summary?.metrics || {}
-
-  const collisionCount = Number(metrics.total_collision_pairs || 0)
-  const candidateCount = Number(metrics.total_fuzzy_candidates || 0)
-  const reviewCount = Number(metrics.total_review_items || 0)
-
-  const pendingCount =
-    Number(metrics.pending_collision_reviews || 0) +
-    Number(metrics.pending_fuzzy_reviews || 0)
-
-  const activeRecords =
-    activeTab === 'collisions' ? collisions : candidates
-
-  const totalRecords =
-    activeTab === 'collisions' ? collisionTotal : candidateTotal
-
-  const totalPages = Math.max(
-    1,
-    Math.ceil(totalRecords / PAGE_SIZE),
-  )
-
+function SupplierCell({ name, suffix }) {
   return (
-    <div className="sm-page">
-
-      <section className="sm-heading">
-        <div>
-          <p className="sm-eyebrow">SUPPLIER INTELLIGENCE</p>
-          <h1>Supplier Matching</h1>
-          <p className="sm-subtitle">
-            Identify potential duplicate suppliers through name normalization,
-            similarity scoring, and human review.
-          </p>
-        </div>
-
-        <button
-          className="sm-refresh"
-          onClick={loadPage}
-          disabled={loading}
-        >
-          <RefreshCw
-            size={15}
-            className={loading ? 'sm-spin' : ''}
-          />
-          Refresh
-        </button>
-      </section>
-
-      {error && (
-        <div className="sm-alert">
-          <AlertTriangle size={17} />
-          <span>{error}</span>
-        </div>
-      )}
-
-      <section className="sm-stats-grid">
-
-        <div className="sm-stat-card">
-          <div className="sm-stat-top">
-            <span>Supplier Collisions</span>
-            <div className="sm-stat-icon blue">
-              <Building2 size={19} />
-            </div>
-          </div>
-          <h2>{loading && !summary ? '—' : formatNumber(collisionCount)}</h2>
-          <p>Exact normalized-name collisions</p>
-        </div>
-
-        <div className="sm-stat-card">
-          <div className="sm-stat-top">
-            <span>Fuzzy Candidates</span>
-            <div className="sm-stat-icon purple">
-              <GitCompareArrows size={19} />
-            </div>
-          </div>
-          <h2>{loading && !summary ? '—' : formatNumber(candidateCount)}</h2>
-          <p>Potential name similarities</p>
-        </div>
-
-        <div className="sm-stat-card">
-          <div className="sm-stat-top">
-            <span>Total Review Items</span>
-            <div className="sm-stat-icon orange">
-              <Users size={19} />
-            </div>
-          </div>
-          <h2>{loading && !summary ? '—' : formatNumber(reviewCount)}</h2>
-          <p>Items requiring human review</p>
-        </div>
-
-        <div className="sm-stat-card">
-          <div className="sm-stat-top">
-            <span>Pending Review</span>
-            <div className="sm-stat-icon green">
-              <ShieldAlert size={19} />
-            </div>
-          </div>
-          <h2>{loading && !summary ? '—' : formatNumber(pendingCount)}</h2>
-          <p>Awaiting verification</p>
-        </div>
-
-      </section>
-
-      <section className="sm-panel">
-
-        <div className="sm-panel-heading">
-          <div>
-            <h3>Supplier Review Workspace</h3>
-            <p>Examine exact-name collisions and fuzzy matching candidates.</p>
-          </div>
-
-          <span className="sm-review-tag">
-            <Info size={14} />
-            Human review required
-          </span>
-        </div>
-
-        <div className="sm-tabs">
-          <button
-            className={activeTab === 'candidates' ? 'active' : ''}
-            onClick={() => changeTab('candidates')}
-          >
-            Fuzzy Candidates
-            <span>{formatNumber(candidateCount)}</span>
-          </button>
-
-          <button
-            className={activeTab === 'collisions' ? 'active' : ''}
-            onClick={() => changeTab('collisions')}
-          >
-            Name Collisions
-            <span>{formatNumber(collisionCount)}</span>
-          </button>
-        </div>
-
-        <div className="sm-toolbar">
-
-          <div className="sm-search">
-            <Search size={17} />
-            <input
-              value={search}
-              onChange={(event) => {
-                setSearch(event.target.value)
-                setPage(0)
-              }}
-              placeholder="Search supplier names or UEIs..."
-            />
-          </div>
-
-          {activeTab === 'candidates' && (
-            <div className="sm-filters">
-
-              <select
-                value={category}
-                onChange={(event) => {
-                  setCategory(event.target.value)
-                  setPage(0)
-                }}
-              >
-                <option value="">All match categories</option>
-
-                {categories.map((item) => (
-                  <option
-                    key={item.match_category}
-                    value={item.match_category}
-                  >
-                    {item.match_category}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={minimumScore}
-                onChange={(event) => {
-                  setMinimumScore(event.target.value)
-                  setPage(0)
-                }}
-              >
-                <option value="80">Minimum score: 80</option>
-                <option value="85">Minimum score: 85</option>
-                <option value="90">Minimum score: 90</option>
-                <option value="95">Minimum score: 95</option>
-              </select>
-
-            </div>
-          )}
-
-        </div>
-
-        {loading ? (
-          <div className="sm-message">
-            <RefreshCw size={20} className="sm-spin" />
-            Loading supplier records...
-          </div>
-        ) : activeRecords.length === 0 ? (
-          <div className="sm-empty">
-            <CheckCircle2 size={25} />
-            <h4>No matching records found</h4>
-            <p>Try changing your search or filters.</p>
-          </div>
-        ) : (
-          <div className="sm-table-wrapper">
-
-            <table className="sm-table">
-
-              {activeTab === 'candidates' ? (
-                <>
-                  <thead>
-                    <tr>
-                      <th>Supplier A</th>
-                      <th>Supplier B</th>
-                      <th>UEI A</th>
-                      <th>UEI B</th>
-                      <th>Similarity</th>
-                      <th>Match Type</th>
-                      <th>Review Status</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {candidates.map((item, index) => (
-                      <tr key={`${item.uei_1}-${item.uei_2}-${index}`}>
-                        <td>
-                          <strong>{item.supplier_name_1}</strong>
-                          <small>{item.legal_suffix_1 || 'No suffix'}</small>
-                        </td>
-
-                        <td>
-                          <strong>{item.supplier_name_2}</strong>
-                          <small>{item.legal_suffix_2 || 'No suffix'}</small>
-                        </td>
-
-                        <td>{item.uei_1}</td>
-                        <td>{item.uei_2}</td>
-
-                        <td>
-                          <span className="sm-score">
-                            {formatScore(item.final_score)}%
-                          </span>
-                        </td>
-
-                        <td>
-                          <span
-                            className={`sm-category ${item.match_category?.toLowerCase().replaceAll(' ', '-')}`}
-                          >
-                            {item.match_category}
-                          </span>
-                        </td>
-
-                        <td>
-                          <span className="sm-pending">
-                            {item.review_status || 'Needs Human Review'}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </>
-              ) : (
-                <>
-                  <thead>
-                    <tr>
-                      <th>Normalized Name</th>
-                      <th>Supplier A</th>
-                      <th>Supplier B</th>
-                      <th>UEI A</th>
-                      <th>UEI B</th>
-                      <th>Review Status</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {collisions.map((item, index) => (
-                      <tr key={`${item.uei_1}-${item.uei_2}-${index}`}>
-                        <td>
-                          <strong>{item.normalized_name}</strong>
-                        </td>
-                        <td>{item.supplier_name_1}</td>
-                        <td>{item.supplier_name_2}</td>
-                        <td>{item.uei_1}</td>
-                        <td>{item.uei_2}</td>
-                        <td>
-                          <span className="sm-pending">
-                            {item.review_status || 'Pending Human Review'}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </>
-              )}
-
-            </table>
-          </div>
-        )}
-
-        <div className="sm-pagination">
-          <span>
-            {totalRecords === 0
-              ? 'No records'
-              : `Showing ${page * PAGE_SIZE + 1}–${Math.min(
-                  (page + 1) * PAGE_SIZE,
-                  totalRecords,
-                )} of ${formatNumber(totalRecords)}`}
-          </span>
-
-          <div>
-            <button
-              onClick={() => setPage((current) => Math.max(0, current - 1))}
-              disabled={page === 0 || loading}
-              aria-label="Previous page"
-            >
-              <ChevronLeft size={17} />
-            </button>
-
-            <span>
-              Page {page + 1} of {totalPages}
-            </span>
-
-            <button
-              onClick={() =>
-                setPage((current) =>
-                  Math.min(totalPages - 1, current + 1),
-                )
-              }
-              disabled={page >= totalPages - 1 || loading}
-              aria-label="Next page"
-            >
-              <ChevronRight size={17} />
-            </button>
-          </div>
-        </div>
-
-      </section>
-
-      <div className="sm-note">
-        <Info size={16} />
-        <p>
-          Similarity scores identify potential matches, not confirmed duplicate
-          legal entities. Supplier records are never automatically merged.
-          Every candidate requires human verification.
-        </p>
-      </div>
-
-      <p className="sm-footer">
-        PROCUREDATA · SUPPLIER INTELLIGENCE
-      </p>
-
+    <div className="cell-stack">
+      <strong>{name}</strong>
+      <small>{suffix ? `Suffix: ${suffix}` : 'No legal suffix'}</small>
     </div>
   )
 }
 
-export default SupplierMatching
-  
+export default function SupplierMatching() {
+  const [summary, setSummary] = useState(null)
+  const [categories, setCategories] = useState([])
+  const [records, setRecords] = useState([])
+  const [total, setTotal] = useState(0)
+
+  const [tab, setTab] = useState('candidates')
+  const [search, setSearch] = useState('')
+  const [category, setCategory] = useState('')
+  const [minScore, setMinScore] = useState('0')
+  const [page, setPage] = useState(0)
+
+  const [loadingSummary, setLoadingSummary] = useState(true)
+  const [loadingTable, setLoadingTable] = useState(true)
+  const [error, setError] = useState('')
+  const requestId = useRef(0)
+
+  const debouncedSearch = useDebounced(search.trim())
+
+  const loadSummary = useCallback(async () => {
+    setLoadingSummary(true)
+    try {
+      const [s, c] = await Promise.all([getSupplierMatchingSummary(), getSupplierMatchingCategories()])
+      setSummary(s)
+      setCategories(c.categories || [])
+    } catch (err) {
+      setError(err.message || 'Unable to load supplier matching data.')
+    } finally {
+      setLoadingSummary(false)
+    }
+  }, [])
+
+  const loadTable = useCallback(async () => {
+    const id = ++requestId.current
+    setLoadingTable(true)
+    setError('')
+    try {
+      const params = { search: debouncedSearch, limit: PAGE_SIZE, offset: page * PAGE_SIZE }
+      const data =
+        tab === 'collisions'
+          ? await getSupplierCollisions(params)
+          : await getSupplierCandidates({ ...params, match_category: category || 'All Categories', min_score: minScore })
+      if (id !== requestId.current) return // a newer request has started
+      setRecords(data.collisions || data.candidates || data.records || [])
+      setTotal(Number(data.total || 0))
+    } catch (err) {
+      if (id === requestId.current) setError(err.message || 'Unable to load supplier records.')
+    } finally {
+      if (id === requestId.current) setLoadingTable(false)
+    }
+  }, [tab, debouncedSearch, category, minScore, page])
+
+  useEffect(() => {
+    loadSummary()
+  }, [loadSummary])
+
+  useEffect(() => {
+    loadTable()
+  }, [loadTable])
+
+  useEffect(() => {
+    setPage(0)
+  }, [debouncedSearch])
+
+  function changeTab(next) {
+    setTab(next)
+    setPage(0)
+    setSearch('')
+  }
+
+  function pickCategory(name) {
+    setTab('candidates')
+    setCategory((current) => (current === name ? '' : name))
+    setPage(0)
+  }
+
+  const m = summary?.metrics || {}
+  const pending = Number(m.pending_collision_reviews || 0) + Number(m.pending_fuzzy_reviews || 0)
+
+  return (
+    <>
+      <PageHeader
+        title="Supplier Matching"
+        subtitle="Spot suppliers that may be the same company under different names or IDs. Nothing is merged automatically. Every pair needs a human decision."
+        actions={
+          <RefreshButton
+            loading={loadingSummary || loadingTable}
+            onClick={() => {
+              loadSummary()
+              loadTable()
+            }}
+          />
+        }
+      />
+
+      {error && (
+        <Alert
+          onRetry={() => {
+            loadSummary()
+            loadTable()
+          }}
+          onClose={() => setError('')}
+        >
+          {error}
+        </Alert>
+      )}
+
+      <div className="stat-grid">
+        <StatTile tone="lavender" icon={GitCompareArrows} label="Fuzzy candidates" value={formatNumber(m.total_fuzzy_candidates)} hint="Similar-looking names" loading={loadingSummary} />
+        <StatTile tone="sky" icon={Building2} label="Name collisions" value={formatNumber(m.total_collision_pairs)} hint="Same name, different UEI" loading={loadingSummary} />
+        <StatTile tone="mint" icon={Users} label="Review items" value={formatNumber(m.total_review_items)} hint="Total pairs to check" loading={loadingSummary} />
+        <StatTile tone="peach" icon={ShieldAlert} label="Pending" value={formatNumber(pending)} hint="Awaiting a decision" loading={loadingSummary} />
+      </div>
+
+      <Card style={{ marginBottom: 16 }}>
+        <CardHeader title="Match strength" subtitle="Fuzzy candidates grouped by how similar the names are. Click to filter." />
+        <div className="dataset-option-grid">
+          {loadingSummary
+            ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} style={{ height: 58, borderRadius: 14 }} />)
+            : categories.map((c) => (
+                <button
+                  key={c.match_category}
+                  className={`dataset-option${category === c.match_category && tab === 'candidates' ? ' active' : ''}`}
+                  onClick={() => pickCategory(c.match_category)}
+                  disabled={!c.candidate_count}
+                  aria-pressed={category === c.match_category}
+                >
+                  <strong style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                    {c.match_category}
+                    <Badge tone={CATEGORY_TONE[c.match_category] || 'neutral'}>{c.candidate_count}</Badge>
+                  </strong>
+                  <span>{c.candidate_count ? 'View candidates' : 'None found'}</span>
+                </button>
+              ))}
+        </div>
+      </Card>
+
+      <Card className="card-flush">
+        <CardHeader
+          title="Review workspace"
+          subtitle={tab === 'candidates' ? 'Pairs of supplier names scored for similarity' : 'Suppliers that share a normalised name but have different UEIs'}
+          actions={
+            <Segmented
+              label="Record type"
+              value={tab}
+              onChange={changeTab}
+              options={[
+                { value: 'candidates', label: 'Fuzzy candidates', count: summary ? formatNumber(m.total_fuzzy_candidates) : undefined },
+                { value: 'collisions', label: 'Name collisions', count: summary ? formatNumber(m.total_collision_pairs) : undefined },
+              ]}
+            />
+          }
+        />
+
+        <div className="toolbar">
+          <div className="input-icon">
+            <Search size={16} />
+            <input
+              className="input"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search supplier name or UEI…"
+              aria-label="Search suppliers"
+            />
+          </div>
+          {tab === 'candidates' && (
+            <>
+              <select
+                className="select"
+                value={category}
+                onChange={(e) => {
+                  setCategory(e.target.value)
+                  setPage(0)
+                }}
+                aria-label="Match category"
+              >
+                <option value="">All match types</option>
+                {categories.map((c) => (
+                  <option key={c.match_category} value={c.match_category}>
+                    {c.match_category}
+                  </option>
+                ))}
+              </select>
+              <select
+                className="select"
+                value={minScore}
+                onChange={(e) => {
+                  setMinScore(e.target.value)
+                  setPage(0)
+                }}
+                aria-label="Minimum similarity score"
+              >
+                <option value="0">Any score</option>
+                <option value="80">Score ≥ 80</option>
+                <option value="90">Score ≥ 90</option>
+                <option value="95">Score ≥ 95</option>
+              </select>
+            </>
+          )}
+        </div>
+
+        <div className="table-wrap">
+          <table className="table">
+            {tab === 'candidates' ? (
+              <>
+                <thead>
+                  <tr>
+                    <th>Supplier A</th>
+                    <th>Supplier B</th>
+                    <th>UEIs</th>
+                    <th style={{ width: 150 }}>Similarity</th>
+                    <th>Match type</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {!loadingTable &&
+                    records.map((r, i) => {
+                      const score = Number(r.final_score)
+                      return (
+                        <tr key={`${r.uei_1}-${r.uei_2}-${i}`}>
+                          <td>
+                            <SupplierCell name={r.supplier_name_1} suffix={r.legal_suffix_1} />
+                          </td>
+                          <td>
+                            <SupplierCell name={r.supplier_name_2} suffix={r.legal_suffix_2} />
+                          </td>
+                          <td className="mono">
+                            {r.uei_1}
+                            <br />
+                            {r.uei_2}
+                          </td>
+                          <td>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                              <div style={{ flex: 1 }}>
+                                <ProgressBar value={score} tone={score >= 95 ? 'green' : score >= 85 ? 'amber' : 'red'} />
+                              </div>
+                              <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{Number.isFinite(score) ? score.toFixed(0) : '—'}</strong>
+                            </div>
+                          </td>
+                          <td>
+                            <Badge tone={CATEGORY_TONE[r.match_category] || 'neutral'}>{r.match_category}</Badge>
+                          </td>
+                          <td>
+                            <Badge tone="neutral">{r.review_status || 'Needs review'}</Badge>
+                          </td>
+                        </tr>
+                      )
+                    })}
+                </tbody>
+              </>
+            ) : (
+              <>
+                <thead>
+                  <tr>
+                    <th>Normalised name</th>
+                    <th>Supplier A</th>
+                    <th>Supplier B</th>
+                    <th>UEI A</th>
+                    <th>UEI B</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {!loadingTable &&
+                    records.map((r, i) => (
+                      <tr key={`${r.uei_1}-${r.uei_2}-${i}`}>
+                        <td className="strong">{r.normalized_name}</td>
+                        <td>{r.supplier_name_1}</td>
+                        <td>{r.supplier_name_2}</td>
+                        <td className="mono">{r.uei_1}</td>
+                        <td className="mono">{r.uei_2}</td>
+                        <td>
+                          <Badge tone="neutral">{r.review_status || 'Pending review'}</Badge>
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </>
+            )}
+            {loadingTable && (
+              <tbody>
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <tr key={i}>
+                    <td colSpan={6}>
+                      <Skeleton style={{ height: 22 }} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            )}
+          </table>
+          {!loadingTable && records.length === 0 && (
+            <EmptyState compact icon={SearchX} title="No matching records">
+              Try a different search term or loosen the filters.
+            </EmptyState>
+          )}
+        </div>
+
+        <Pagination page={page} pageSize={PAGE_SIZE} total={total} onPageChange={setPage} disabled={loadingTable} />
+      </Card>
+
+      <div className="inline-note" style={{ marginTop: 16 }}>
+        <Info size={16} />
+        A high similarity score means two names look alike. It does not prove they're the same legal entity. Check the UEIs and the company details before treating a pair as a duplicate.
+      </div>
+    </>
+  )
+}

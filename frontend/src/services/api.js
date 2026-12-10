@@ -1,8 +1,16 @@
 
-const API_BASE_URL = 'http://127.0.0.1:8000'
+export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 
 async function apiRequest(endpoint, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, options)
+  let response
+
+  try {
+    response = await fetch(`${API_BASE_URL}${endpoint}`, options)
+  } catch {
+    throw new Error(
+      'Cannot reach the ProcureData API. Make sure the backend is running.'
+    )
+  }
 
   if (!response.ok) {
     let message = `API request failed (${response.status})`
@@ -18,6 +26,15 @@ async function apiRequest(endpoint, options = {}) {
   }
 
   return response
+}
+
+export async function getApiStatus() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/`)
+    return response.ok
+  } catch {
+    return false
+  }
 }
 
 // ==========================================

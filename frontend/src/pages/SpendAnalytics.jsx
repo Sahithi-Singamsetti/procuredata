@@ -1,24 +1,12 @@
-
-import { useCallback, useEffect, useState } from 'react'
-
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Activity, Building2, Download, FileText, RotateCcw, Search, SlidersHorizontal, Wallet, Receipt } from 'lucide-react'
 import {
-  Activity,
-  Building2,
-  CalendarDays,
-  Download,
-  FileText,
-  RefreshCw,
-  Wallet,
-} from 'lucide-react'
-
-import {
+  Area,
+  AreaChart,
   Bar,
   BarChart,
   CartesianGrid,
   Cell,
-  Legend,
-  Line,
-  LineChart,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -28,851 +16,440 @@ import {
 } from 'recharts'
 
 import {
-  getSpendFilters,
-  getSpendDashboard,
-  getSpendTransactions,
-  exportSpendTransactions,
-} from '../services/api'
+  Alert,
+  Button,
+  Card,
+  CardHeader,
+  ChartTooltip,
+  EmptyState,
+  Field,
+  PageHeader,
+  Pagination,
+  RefreshButton,
+  Skeleton,
+  StatTile,
+} from '../components/ui.jsx'
+import { useToast } from '../components/toast.jsx'
+import { useChartTheme } from '../lib/theme.jsx'
+import { downloadBlob } from '../lib/download.js'
+import { formatCompactCurrency, formatCurrency, formatDate, formatMonth, formatNumber } from '../lib/format.js'
+import { exportSpendTransactions, getSpendDashboard, getSpendFilters, getSpendTransactions } from '../services/api.js'
 
-import './SpendAnalytics.css'
+const PAGE_SIZE = 10
 
-const CHART_COLORS = [
-  '#648CFF',
-  '#34B8A5',
-  '#F5A65B',
-  '#A78BFA',
-  '#E879A5',
-  '#52A5D9',
-  '#D4B65D',
-  '#7BC47F',
-  '#E4775D',
-  '#8C9EFF',
-]
-
-function formatCurrency(value) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(Number(value || 0))
-}
-
-function formatCompactCurrency(value) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    notation: 'compact',
-    maximumFractionDigits: 2,
-  }).format(Number(value || 0))
-}
-
-function formatNumber(value) {
-  return new Intl.NumberFormat('en-US').format(Number(value || 0))
-}
-
-function formatDate(value) {
-  if (!value) return '—'
-
-  const date = new Date(value)
-
-  if (Number.isNaN(date.getTime())) return value
-
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  })
-}
-
-function formatMonth(value) {
-  if (!value) return ''
-
-  const date = new Date(value)
-
-  if (Number.isNaN(date.getTime())) return value
-
-  return date.toLocaleDateString('en-US', {
-    month: 'short',
-    year: '2-digit',
-  })
-}
-
-// IMPORTANT: Empty supplier/category filters must be omitted.
-// The backend defaults to All Suppliers and All Categories
-// when these parameters are not supplied.
-function buildSpendParams(currentFilters) {
-  const params = {
-    start_date: currentFilters.start_date,
-    end_date: currentFilters.end_date,
-  }
-
-  if (currentFilters.supplier) {
-    params.supplier = currentFilters.supplier
-  }
-
-  if (currentFilters.category) {
-    params.category = currentFilters.category
-  }
-
+// Empty supplier/category filters are omitted: the backend then defaults to "All".
+function buildParams(filters) {
+  const params = { start_date: filters.start_date, end_date: filters.end_date }
+  if (filters.supplier) params.supplier = filters.supplier
+  if (filters.category) params.category = filters.category
   return params
 }
 
-function SpendAnalytics() {
-  const [filters, setFilters] = useState({
-    start_date: '',
-    end_date: '',
-    supplier: '',
-    category: '',
-  })
+function truncate(value, length) {
+  return value && value.length > length ? `${value.slice(0, length)}…` : value
+}
 
-  const [filterOptions, setFilterOptions] = useState({
-    date_range: {
-      start_date: '',
-      end_date: '',
-    },
-    suppliers: [],
-    categories: [],
-  })
+export default function SpendAnalytics() {
+  const chart = useChartTheme()
+  const notify = useToast()
+
+  const [options, setOptions] = useState({ date_range: {}, suppliers: [], categories: [] })
+  const [filters, setFilters] = useState({ start_date: '', end_date: '', supplier: '', category: '' })
+  const [applied, setApplied] = useState(null)
 
   const [dashboard, setDashboard] = useState(null)
   const [transactions, setTransactions] = useState([])
-  const [visibleTransactions, setVisibleTransactions] = useState(10)
-
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
+  const [exporting, setExporting] = useState(false)
   const [error, setError] = useState('')
 
-  // Load dashboard and transaction data.
-  const loadAnalytics = useCallback(async (currentFilters) => {
+  const [query, setQuery] = useState('')
+  const [page, setPage] = useState(0)
+
+  const load = useCallback(async (current) => {
+    if (current.start_date && current.end_date && current.start_date > current.end_date) {
+      setError('Start date cannot be later than end date.')
+      return
+    }
+    setRefreshing(true)
+    setError('')
     try {
-      setError('')
-      setRefreshing(true)
-
-      const params = buildSpendParams(currentFilters)
-
-      const [dashboardData, transactionData] = await Promise.all([
-        getSpendDashboard(params),
-        getSpendTransactions(params),
-      ])
-
-      setDashboard(dashboardData)
-      setTransactions(transactionData.transactions || [])
-      setVisibleTransactions(10)
+      const params = buildParams(current)
+      const [dash, tx] = await Promise.all([getSpendDashboard(params), getSpendTransactions(params)])
+      setDashboard(dash)
+      setTransactions(tx.transactions || [])
+      setApplied(current)
+      setPage(0)
     } catch (err) {
       setError(err.message || 'Unable to load spend analytics.')
     } finally {
-      setLoading(false)
       setRefreshing(false)
+      setLoading(false)
     }
   }, [])
 
-  // Initial page load.
-  useEffect(() => {
-    let isMounted = true
-
-    async function initialize() {
-      try {
-        setLoading(true)
-        setError('')
-
-        const data = await getSpendFilters()
-
-        if (!isMounted) return
-
-        setFilterOptions(data)
-
-        const initialFilters = {
-          start_date: data.date_range?.start_date || '',
-          end_date: data.date_range?.end_date || '',
-          supplier: '',
-          category: '',
-        }
-
-        setFilters(initialFilters)
-
-        // Empty supplier/category parameters are deliberately omitted.
-        const params = buildSpendParams(initialFilters)
-
-        const [dashboardData, transactionData] = await Promise.all([
-          getSpendDashboard(params),
-          getSpendTransactions(params),
-        ])
-
-        if (!isMounted) return
-
-        setDashboard(dashboardData)
-        setTransactions(transactionData.transactions || [])
-        setVisibleTransactions(10)
-      } catch (err) {
-        if (isMounted) {
-          setError(err.message || 'Unable to load spend analytics.')
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false)
-        }
-      }
-    }
-
-    initialize()
-
-    return () => {
-      isMounted = false
-    }
-  }, [])
-
-  // Handle filter changes.
-  const handleFilterChange = (event) => {
-    const { name, value } = event.target
-
-    setFilters((current) => ({
-      ...current,
-      [name]: value,
-    }))
-  }
-
-  // Apply filters.
-  const handleApplyFilters = () => {
-    loadAnalytics(filters)
-  }
-
-  // Reset filters.
-  const handleResetFilters = () => {
-    const resetFilters = {
-      start_date: filterOptions.date_range?.start_date || '',
-      end_date: filterOptions.date_range?.end_date || '',
-      supplier: '',
-      category: '',
-    }
-
-    setFilters(resetFilters)
-    loadAnalytics(resetFilters)
-  }
-
-  // Refresh dashboard.
-  const handleRefresh = () => {
-    loadAnalytics(filters)
-  }
-
-  // Export filtered transactions.
-  const handleExport = async () => {
+  const init = useCallback(async () => {
+    setLoading(true)
+    setError('')
     try {
-      setError('')
-
-      const params = buildSpendParams(filters)
-
-      const blob = await exportSpendTransactions(params)
-
-      const url = window.URL.createObjectURL(blob)
-      const link = document.createElement('a')
-
-      link.href = url
-      link.download = 'spend_transactions.csv'
-
-      document.body.appendChild(link)
-      link.click()
-      document.body.removeChild(link)
-
-      window.URL.revokeObjectURL(url)
+      const data = await getSpendFilters()
+      setOptions(data)
+      const initial = {
+        start_date: data.date_range?.start_date || '',
+        end_date: data.date_range?.end_date || '',
+        supplier: '',
+        category: '',
+      }
+      setFilters(initial)
+      await load(initial)
     } catch (err) {
-      setError(err.message || 'Unable to export transactions.')
+      setError(err.message || 'Unable to load spend analytics.')
+      setLoading(false)
+    }
+  }, [load])
+
+  useEffect(() => {
+    init()
+  }, [init])
+
+  const defaults = {
+    start_date: options.date_range?.start_date || '',
+    end_date: options.date_range?.end_date || '',
+    supplier: '',
+    category: '',
+  }
+  const dirty = applied && JSON.stringify(filters) !== JSON.stringify(applied)
+  const isFiltered = applied && JSON.stringify(applied) !== JSON.stringify(defaults)
+
+  function update(event) {
+    const { name, value } = event.target
+    setFilters((current) => ({ ...current, [name]: value }))
+  }
+
+  function reset() {
+    setFilters(defaults)
+    load(defaults)
+  }
+
+  async function handleExport() {
+    setExporting(true)
+    try {
+      const blob = await exportSpendTransactions(buildParams(applied || filters))
+      downloadBlob(blob, 'spend_transactions.csv')
+      notify('Filtered transactions exported as CSV.')
+    } catch (err) {
+      notify(err.message || 'Unable to export transactions.', 'error')
+    } finally {
+      setExporting(false)
     }
   }
-
-  // Show the next 10 transactions.
-  const handleShowMore = () => {
-    setVisibleTransactions((current) =>
-      Math.min(current + 10, transactions.length)
-    )
-  }
-
-  // Prepare chart data.
-  const monthlyData = (dashboard?.monthly_spending || []).map((item) => ({
-    ...item,
-    month_label: formatMonth(item.month),
-  }))
-
-  const supplierData = dashboard?.top_suppliers || []
-
-  const categoryData = (dashboard?.top_categories || []).map((item) => ({
-    name: item.category_code || 'Unknown',
-    description:
-      item.category_description || 'No description available',
-    value: Number(item.total_spending || 0),
-  }))
 
   const metrics = dashboard?.metrics || {}
+  const monthly = (dashboard?.monthly_spending || []).map((m) => ({
+    label: formatMonth(m.month),
+    value: Number(m.total_spending || 0),
+  }))
+  const suppliers = (dashboard?.top_suppliers || []).map((s) => ({
+    name: s.supplier,
+    value: Number(s.total_spending || 0),
+  }))
+  const categories = (dashboard?.top_categories || []).map((c) => ({
+    name: c.category_code || 'Unknown',
+    description: c.category_description || 'No description',
+    value: Number(c.total_spending || 0),
+  }))
+  const categoryTotal = categories.reduce((sum, c) => sum + c.value, 0)
 
-  const displayedTransactions = transactions.slice(
-    0,
-    visibleTransactions
-  )
-
-  if (loading) {
-    return (
-      <div className="spend-page">
-        <div className="spend-loading">
-          <RefreshCw className="spin" size={26} />
-          <p>Loading spend analytics...</p>
-        </div>
-      </div>
+  const filteredTx = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (!q) return transactions
+    return transactions.filter((t) =>
+      [t.supplier, t.award_id, t.category_code, t.category_description].some((v) => String(v || '').toLowerCase().includes(q)),
     )
-  }
+  }, [transactions, query])
+  const pageTx = filteredTx.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
+
+  const tooltipMoney = <ChartTooltip formatter={(v) => formatCurrency(v)} />
 
   return (
-    <div className="spend-page">
+    <>
+      <PageHeader
+        title="Spend Analytics"
+        subtitle="Where procurement money goes: trends over time, the biggest suppliers and the categories that drive spend."
+        actions={
+          <>
+            <RefreshButton loading={refreshing} onClick={() => load(applied || filters)} />
+            <Button variant="primary" icon={Download} onClick={handleExport} loading={exporting} disabled={loading || !transactions.length}>
+              Export CSV
+            </Button>
+          </>
+        }
+      />
 
-      {/* PAGE HEADER */}
-      <div className="spend-heading">
-        <div>
-          <p className="spend-eyebrow">PROCUREMENT INTELLIGENCE</p>
-          <h1>Spend Analytics</h1>
-          <p className="spend-subtitle">
-            Analyze procurement spending, supplier performance, and
-            transaction activity.
-          </p>
-        </div>
-
-        <button
-          className="spend-refresh"
-          onClick={handleRefresh}
-          disabled={refreshing}
-        >
-          <RefreshCw
-            size={15}
-            className={refreshing ? 'spin' : ''}
-          />
-          {refreshing ? 'Refreshing...' : 'Refresh'}
-        </button>
-      </div>
-
-      {/* ERROR MESSAGE */}
       {error && (
-        <div className="spend-error">
+        <Alert onRetry={dashboard ? () => load(filters) : init} onClose={() => setError('')}>
           {error}
-        </div>
+        </Alert>
       )}
 
-      {/* FILTERS */}
-      <section className="spend-filters">
-
-        <div className="filter-heading">
-          <CalendarDays size={15} />
-          FILTERS
-        </div>
-
-        <div className="filter-controls">
-
-          <label>
-            Start Date
+      <Card style={{ marginBottom: 16 }}>
+        <CardHeader
+          icon={SlidersHorizontal}
+          title="Filters"
+          subtitle={isFiltered ? 'Showing a filtered view of the data' : 'Showing all FY2025 transactions'}
+        />
+        <div className="filter-bar">
+          <Field label="From">
             <input
+              className="input"
               type="date"
               name="start_date"
               value={filters.start_date}
-              onChange={handleFilterChange}
+              min={options.date_range?.start_date}
+              max={options.date_range?.end_date}
+              onChange={update}
             />
-          </label>
-
-          <label>
-            End Date
+          </Field>
+          <Field label="To">
             <input
+              className="input"
               type="date"
               name="end_date"
               value={filters.end_date}
-              onChange={handleFilterChange}
+              min={options.date_range?.start_date}
+              max={options.date_range?.end_date}
+              onChange={update}
             />
-          </label>
-
-          <label>
-            Supplier
-            <select
-              name="supplier"
-              value={filters.supplier}
-              onChange={handleFilterChange}
-            >
-              <option value="">All Suppliers</option>
-
-              {(filterOptions.suppliers || [])
-                .filter((item) => item !== 'All Suppliers')
-                .map((supplier) => (
-                  <option key={supplier} value={supplier}>
-                    {supplier}
+          </Field>
+          <Field label="Supplier">
+            <select className="select" name="supplier" value={filters.supplier} onChange={update}>
+              <option value="">All suppliers</option>
+              {(options.suppliers || [])
+                .filter((s) => s !== 'All Suppliers')
+                .map((s) => (
+                  <option key={s} value={s}>
+                    {s}
                   </option>
                 ))}
             </select>
-          </label>
-
-          <label>
-            Category
-            <select
-              name="category"
-              value={filters.category}
-              onChange={handleFilterChange}
-            >
-              <option value="">All Categories</option>
-
-              {(filterOptions.categories || [])
-                .filter((item) => item !== 'All Categories')
-                .map((category) => (
-                  <option key={category} value={category}>
-                    {category}
+          </Field>
+          <Field label="Category">
+            <select className="select" name="category" value={filters.category} onChange={update}>
+              <option value="">All categories</option>
+              {(options.categories || [])
+                .filter((c) => c !== 'All Categories')
+                .map((c) => (
+                  <option key={c} value={c}>
+                    {c}
                   </option>
                 ))}
             </select>
-          </label>
-
-          <button
-            className="filter-reset"
-            onClick={handleResetFilters}
-            disabled={refreshing}
-          >
-            Reset Filters
-          </button>
-
-        </div>
-
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 13 }}>
-          <button
-            className="spend-refresh"
-            onClick={handleApplyFilters}
-            disabled={refreshing}
-          >
-            Apply Filters
-          </button>
-        </div>
-
-      </section>
-
-      {/* KPI CARDS */}
-      <section className="spend-kpis">
-
-        <div className="spend-kpi-card">
-          <div className="kpi-icon blue">
-            <Wallet size={20} />
-          </div>
-          <p>Total Spending</p>
-          <h2>{formatCurrency(metrics.total_spending)}</h2>
-          <span>Net procurement spending</span>
-        </div>
-
-        <div className="spend-kpi-card">
-          <div className="kpi-icon green">
-            <Building2 size={20} />
-          </div>
-          <p>Unique Suppliers</p>
-          <h2>{formatNumber(metrics.unique_suppliers)}</h2>
-          <span>Distinct supplier entities</span>
-        </div>
-
-        <div className="spend-kpi-card">
-          <div className="kpi-icon purple">
-            <FileText size={20} />
-          </div>
-          <p>Total Awards</p>
-          <h2>{formatNumber(metrics.total_awards)}</h2>
-          <span>Distinct procurement awards</span>
-        </div>
-
-        <div className="spend-kpi-card">
-          <div className="kpi-icon orange">
-            <Activity size={20} />
-          </div>
-          <p>Total Transactions</p>
-          <h2>{formatNumber(metrics.total_transactions)}</h2>
-          <span>Recorded transactions</span>
-        </div>
-
-      </section>
-
-      {/* MONTHLY SPENDING LINE CHART */}
-      <section className="spend-panel">
-
-        <div className="spend-panel-heading">
-          <div>
-            <h3>Monthly Spending Trend</h3>
-            <p>Monthly net procurement spending over time</p>
+          </Field>
+          <div className="filter-actions">
+            <Button variant="ghost" icon={RotateCcw} onClick={reset} disabled={refreshing || !isFiltered}>
+              Reset
+            </Button>
+            <Button variant="accent" onClick={() => load(filters)} loading={refreshing} disabled={!dirty}>
+              Apply
+            </Button>
           </div>
         </div>
+      </Card>
 
-        <div className="spend-chart">
-          {monthlyData.length > 0 ? (
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart
-                data={monthlyData}
-                margin={{ top: 15, right: 20, left: 15, bottom: 5 }}
-              >
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="#293449"
-                />
+      <div className="stat-grid">
+        <StatTile tone="lavender" icon={Wallet} label="Total spend" value={formatCompactCurrency(metrics.total_spending, 2)} hint={formatCurrency(metrics.total_spending)} loading={loading} />
+        <StatTile tone="sky" icon={Building2} label="Suppliers" value={formatNumber(metrics.unique_suppliers)} hint="Distinct supplier entities" loading={loading} />
+        <StatTile tone="mint" icon={FileText} label="Awards" value={formatNumber(metrics.total_awards)} hint="Distinct procurement awards" loading={loading} />
+        <StatTile tone="peach" icon={Activity} label="Transactions" value={formatNumber(metrics.total_transactions)} hint="Recorded transaction lines" loading={loading} />
+      </div>
 
-                <XAxis
-                  dataKey="month_label"
-                  stroke="#8290A4"
-                  tick={{ fill: '#A9B7CB', fontSize: 11 }}
-                />
-
-                <YAxis
-                  stroke="#8290A4"
-                  tick={{ fill: '#A9B7CB', fontSize: 11 }}
-                  tickFormatter={formatCompactCurrency}
-                />
-
-                <Tooltip
-                  formatter={(value) => [
-                    formatCurrency(value),
-                    'Net Spending',
-                  ]}
-                  contentStyle={{
-                    background: '#1B2433',
-                    border: '1px solid #354158',
-                    borderRadius: 8,
-                    color: '#F1F5F9',
-                  }}
-                />
-
-                <Line
-                  type="linear"
-                  dataKey="total_spending"
-                  name="Net Spending"
-                  stroke="#648CFF"
-                  strokeWidth={3}
-                  dot={{
-                    r: 4,
-                    fill: '#648CFF',
-                    stroke: '#101827',
-                    strokeWidth: 2,
-                  }}
-                  activeDot={{ r: 7 }}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          ) : (
-            <div className="spend-loading">
-              No monthly spending data available.
-            </div>
-          )}
-        </div>
-
-      </section>
-
-      {/* SUPPLIER AND CATEGORY BAR CHARTS */}
-      <section className="spend-chart-grid">
-
-        {/* TOP SUPPLIERS */}
-        <div className="spend-panel">
-
-          <div className="spend-panel-heading">
-            <div>
-              <h3>Top 10 Suppliers</h3>
-              <p>Suppliers ranked by net spending</p>
-            </div>
-          </div>
-
-          <div className="supplier-chart">
-            {supplierData.length > 0 ? (
+      <div className="stack">
+        <Card>
+          <CardHeader title="Monthly spending trend" subtitle="Net procurement obligations per month" />
+          {loading ? (
+            <Skeleton style={{ height: 300 }} />
+          ) : monthly.length ? (
+            <div className="chart-box" style={{ height: 300 }}>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={supplierData}
-                  layout="vertical"
-                  margin={{ top: 5, right: 20, left: 15, bottom: 5 }}
-                >
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    stroke="#293449"
-                    horizontal={false}
-                  />
-
-                  <XAxis
-                    type="number"
-                    stroke="#8290A4"
-                    tick={{ fill: '#A9B7CB', fontSize: 10 }}
-                    tickFormatter={formatCompactCurrency}
-                  />
-
-                  <YAxis
-                    type="category"
-                    dataKey="supplier"
-                    width={150}
-                    stroke="#8290A4"
-                    tick={{ fill: '#A9B7CB', fontSize: 10 }}
-                    tickFormatter={(value) =>
-                        value.length > 22
-                            ? `${value.substring(0, 22)}...`
-                            : value
-                    }
-                />
-
-                  <Tooltip
-                    formatter={(value) => [
-                      formatCurrency(value),
-                      'Net Spending',
-                    ]}
-                    contentStyle={{
-                      background: '#1B2433',
-                      border: '1px solid #354158',
-                      borderRadius: 8,
-                      color: '#F1F5F9',
-                    }}
-                  />
-
-                  <Bar
-                    dataKey="total_spending"
-                    name="Net Spending"
-                    fill="#648CFF"
-                    radius={[0, 5, 5, 0]}
-                    barSize={20}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            ) : (
-              <div className="spend-loading">
-                No supplier data available.
-              </div>
-            )}
-          </div>
-
-        </div>
-
-        {/* TOP PROCUREMENT CATEGORIES */}
-        <div className="spend-panel">
-
-          <div className="spend-panel-heading">
-            <div>
-              <h3>Top 10 Procurement Categories</h3>
-              <p>Categories ranked by net spending</p>
-            </div>
-          </div>
-
-          <div className="category-chart">
-            {categoryData.length > 0 ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={categoryData}
-                  layout="vertical"
-                  margin={{ top: 5, right: 20, left: 15, bottom: 5 }}
-                >
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    stroke="#293449"
-                    horizontal={false}
-                  />
-
-                  <XAxis
-                    type="number"
-                    stroke="#8290A4"
-                    tick={{ fill: '#A9B7CB', fontSize: 10 }}
-                    tickFormatter={formatCompactCurrency}
-                  />
-
-                  <YAxis
-                    type="category"
-                    dataKey="name"
-                    width={65}
-                    stroke="#8290A4"
-                    tick={{ fill: '#A9B7CB', fontSize: 10 }}
-                  />
-
-                  <Tooltip
-                    formatter={(value) => [
-                      formatCurrency(value),
-                      'Net Spending',
-                    ]}
-                    labelFormatter={(label) => {
-                      const category = categoryData.find(
-                        (item) => item.name === label
-                      )
-
-                      return category
-                        ? `${label} — ${category.description}`
-                        : label
-                    }}
-                    contentStyle={{
-                      background: '#1B2433',
-                      border: '1px solid #354158',
-                      borderRadius: 8,
-                      color: '#F1F5F9',
-                    }}
-                  />
-
-                  <Bar
+                <AreaChart data={monthly} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="spendFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor={chart.primary} stopOpacity={0.55} />
+                      <stop offset="100%" stopColor={chart.primary} stopOpacity={0.02} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid vertical={false} stroke={chart.grid} />
+                  <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: chart.axis, fontSize: 11.5 }} />
+                  <YAxis tickLine={false} axisLine={false} width={60} tick={{ fill: chart.axis, fontSize: 11.5 }} tickFormatter={(v) => formatCompactCurrency(v)} />
+                  <Tooltip content={tooltipMoney} />
+                  <Area
+                    type="monotone"
                     dataKey="value"
-                    name="Net Spending"
-                    fill="#34B8A5"
-                    radius={[0, 5, 5, 0]}
-                    barSize={20}
+                    name="Net spend"
+                    stroke={chart.primary}
+                    strokeWidth={2.5}
+                    fill="url(#spendFill)"
+                    activeDot={{ r: 5, strokeWidth: 0 }}
                   />
-                </BarChart>
+                </AreaChart>
               </ResponsiveContainer>
-            ) : (
-              <div className="spend-loading">
-                No category data available.
+            </div>
+          ) : (
+            <EmptyState compact icon={Receipt} title="No spending in this range">
+              Try widening the date range or clearing the supplier and category filters.
+            </EmptyState>
+          )}
+        </Card>
+
+        <div className="grid grid-2">
+          <Card>
+            <CardHeader title="Top 10 suppliers" subtitle="Ranked by net spend" />
+            {loading ? (
+              <Skeleton style={{ height: 340 }} />
+            ) : suppliers.length ? (
+              <div className="chart-box" style={{ height: 340 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={suppliers} layout="vertical" margin={{ top: 0, right: 12, left: 0, bottom: 0 }}>
+                    <CartesianGrid horizontal={false} stroke={chart.grid} />
+                    <XAxis type="number" tickLine={false} axisLine={false} tick={{ fill: chart.axis, fontSize: 11 }} tickFormatter={(v) => formatCompactCurrency(v)} />
+                    <YAxis
+                      type="category"
+                      dataKey="name"
+                      width={150}
+                      tickLine={false}
+                      axisLine={false}
+                      tick={({ x, y, payload }) => (
+                        <text x={x} y={y} dy={4} textAnchor="end" fill={chart.axis} fontSize={11}>
+                          <title>{payload.value}</title>
+                          {truncate(payload.value, 22)}
+                        </text>
+                      )}
+                    />
+                    <Tooltip cursor={{ fill: chart.grid }} content={tooltipMoney} />
+                    <Bar dataKey="value" name="Net spend" fill={chart.primary} radius={[0, 6, 6, 0]} barSize={16} />
+                  </BarChart>
+                </ResponsiveContainer>
               </div>
+            ) : (
+              <EmptyState compact icon={Building2} title="No supplier data" />
+            )}
+          </Card>
+
+          <Card>
+            <CardHeader title="Spend by category" subtitle="Share of the top 10 product & service codes" />
+            {loading ? (
+              <Skeleton style={{ height: 340 }} />
+            ) : categories.length ? (
+              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 8 }}>
+                <div style={{ height: 180 }}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie data={categories} dataKey="value" nameKey="name" innerRadius={56} outerRadius={84} paddingAngle={2} stroke="none">
+                        {categories.map((c, i) => (
+                          <Cell key={c.name} fill={chart.series[i % chart.series.length]} />
+                        ))}
+                      </Pie>
+                      <Tooltip
+                        content={
+                          <ChartTooltip
+                            formatter={(v) => formatCurrency(v)}
+                            labelFormatter={(_, payload) => payload?.[0]?.payload?.description}
+                          />
+                        }
+                      />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="legend-list">
+                  {categories.map((c, i) => (
+                    <div className="legend-row" key={c.name} title={`${c.name} — ${c.description}`}>
+                      <span className="legend-swatch" style={{ background: chart.series[i % chart.series.length] }} />
+                      <span className="legend-name">
+                        <b>{c.name}</b> {c.description}
+                      </span>
+                      <span className="legend-value">{categoryTotal ? `${((c.value / categoryTotal) * 100).toFixed(1)}%` : '—'}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <EmptyState compact icon={FileText} title="No category data" />
+            )}
+          </Card>
+        </div>
+
+        <Card className="card-flush">
+          <CardHeader
+            title="Transactions"
+            subtitle={`Most recent ${formatNumber(transactions.length)} transactions for the current filters`}
+          />
+          <div className="toolbar">
+            <div className="input-icon">
+              <Search size={16} />
+              <input
+                className="input"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  setPage(0)
+                }}
+                placeholder="Search supplier, award ID or category…"
+                aria-label="Search transactions"
+              />
+            </div>
+          </div>
+          <div className="table-wrap">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Award ID</th>
+                  <th>Supplier</th>
+                  <th>Category</th>
+                  <th className="num">Net obligation</th>
+                </tr>
+              </thead>
+              <tbody>
+                {loading
+                  ? Array.from({ length: 6 }).map((_, i) => (
+                      <tr key={i}>
+                        <td colSpan={5}>
+                          <Skeleton style={{ height: 18 }} />
+                        </td>
+                      </tr>
+                    ))
+                  : pageTx.map((t, i) => (
+                      <tr key={`${t.award_id}-${t.action_date}-${i}`}>
+                        <td className="nowrap">{formatDate(t.action_date)}</td>
+                        <td className="mono">{t.award_id || '—'}</td>
+                        <td className="strong clip" title={t.supplier}>
+                          {t.supplier || '—'}
+                        </td>
+                        <td>
+                          <div className="cell-stack">
+                            <strong>{t.category_code || '—'}</strong>
+                            <small className="clip" style={{ maxWidth: 280 }} title={t.category_description}>
+                              {t.category_description}
+                            </small>
+                          </div>
+                        </td>
+                        <td className={`num strong`} style={{ color: Number(t.obligation) < 0 ? 'var(--red)' : undefined }}>
+                          {formatCurrency(t.obligation)}
+                        </td>
+                      </tr>
+                    ))}
+              </tbody>
+            </table>
+            {!loading && pageTx.length === 0 && (
+              <EmptyState compact icon={Search} title="No matching transactions">
+                {query ? 'Try a different search term.' : 'No transactions match the selected filters.'}
+              </EmptyState>
             )}
           </div>
-
-        </div>
-
-      </section>
-
-      {/* CATEGORY DOUGHNUT CHART */}
-      <section className="spend-panel">
-
-        <div className="spend-panel-heading">
-          <div>
-            <h3>Top 10 Categories — Share of Net Spend</h3>
-            <p>Distribution of spending across procurement categories</p>
-          </div>
-        </div>
-
-        <div className="spend-chart">
-          {categoryData.length > 0 ? (
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={categoryData}
-                  dataKey="value"
-                  nameKey="name"
-                  cx="50%"
-                  cy="45%"
-                  innerRadius={65}
-                  outerRadius={105}
-                  paddingAngle={2}
-                  label={({ percent }) =>
-                    `${(percent * 100).toFixed(1)}%`
-                  }
-                  labelLine={false}
-                >
-                  {categoryData.map((item, index) => (
-                    <Cell
-                      key={`${item.name}-${index}`}
-                      fill={CHART_COLORS[index % CHART_COLORS.length]}
-                    />
-                  ))}
-                </Pie>
-
-                <Tooltip
-                  formatter={(value) => [
-                    formatCurrency(value),
-                    'Net Spending',
-                  ]}
-                  contentStyle={{
-                    background: '#1B2433',
-                    border: '1px solid #354158',
-                    borderRadius: 8,
-                    color: '#F1F5F9',
-                  }}
-                />
-
-                <Legend
-                  verticalAlign="bottom"
-                  formatter={(value) => (
-                    <span style={{ color: '#A9B7CB', fontSize: 11 }}>
-                      {value}
-                    </span>
-                  )}
-                />
-              </PieChart>
-            </ResponsiveContainer>
-          ) : (
-            <div className="spend-loading">
-              No category distribution data available.
-            </div>
-          )}
-        </div>
-
-      </section>
-
-      {/* TRANSACTION DETAILS */}
-      <section className="spend-panel transactions-panel">
-
-        <div className="spend-panel-heading transaction-heading">
-          <div>
-            <h3>Transaction Details</h3>
-            <p>
-              Showing {displayedTransactions.length} of up to{' '}
-              {transactions.length} most recent filtered transactions.
-            </p>
-          </div>
-
-          <button
-            className="spend-export"
-            onClick={handleExport}
-            disabled={transactions.length === 0}
-          >
-            <Download size={15} />
-            Export CSV
-          </button>
-        </div>
-
-        <div className="transaction-table-wrapper">
-          <table className="transaction-table">
-
-            <thead>
-              <tr>
-                <th>Action Date</th>
-                <th>Award ID</th>
-                <th>Supplier</th>
-                <th>PSC Code</th>
-                <th>PSC Description</th>
-                <th>Net Obligation (USD)</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {displayedTransactions.length > 0 ? (
-                displayedTransactions.map((item, index) => (
-                  <tr
-                    key={`${item.award_id}-${item.action_date}-${index}`}
-                  >
-                    <td>{formatDate(item.action_date)}</td>
-                    <td>{item.award_id || '—'}</td>
-                    <td>{item.supplier || '—'}</td>
-                    <td>{item.category_code || '—'}</td>
-                    <td>{item.category_description || '—'}</td>
-                    <td className="amount-cell">
-                      {formatCurrency(item.obligation)}
-                    </td>
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan="6" className="empty-table">
-                    No transactions found for the selected filters.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-
-          </table>
-        </div>
-
-        {transactions.length > visibleTransactions && (
-          <div className="show-more-container">
-            <button
-              className="show-more-button"
-              onClick={handleShowMore}
-            >
-              Show 10 more transactions
-            </button>
-          </div>
-        )}
-
-        {transactions.length > 0 &&
-          visibleTransactions >= transactions.length && (
-            <p className="spend-footer">
-              All {transactions.length} available transactions are displayed.
-            </p>
-          )}
-
-      </section>
-
-      <p className="spend-footer">
-        ProcureData · Procurement Spend Intelligence
-      </p>
-
-    </div>
+          <Pagination page={page} pageSize={PAGE_SIZE} total={filteredTx.length} onPageChange={setPage} disabled={loading} />
+        </Card>
+      </div>
+    </>
   )
 }
-
-export default SpendAnalytics

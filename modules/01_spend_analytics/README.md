@@ -33,8 +33,9 @@ The ten selected fields cover transaction identifiers, award identifiers, action
 - PostgreSQL 18.6
 - Psycopg
 - SQL
-- Streamlit
-- Plotly
+- FastAPI (API for the React web app)
+- React + Recharts (web dashboard)
+- Streamlit and Plotly (legacy dashboard)
 - Pytest
 - Python-dotenv
 
@@ -183,6 +184,34 @@ python modules/01_spend_analytics/load_data.py
 
 ### 6. Launch the dashboard
 
+**React web app (recommended).** Start the API from the project root:
+
+```powershell
+python -m uvicorn backend.app.main:app --reload
+```
+
+Then start the frontend in a second terminal:
+
+```powershell
+cd frontend
+npm run dev
+```
+
+Open http://localhost:5173. Spend data appears on the **Dashboard** (KPIs, monthly spend, top suppliers, category mix) and on the **Spend Analytics** page (filters, charts, a searchable transactions table and CSV export).
+
+The page is backed by these API endpoints (`backend/app/routers/spend_analytics.py`):
+
+| Endpoint | Returns |
+|---|---|
+| `GET /api/spend-analytics/filters` | Date range, supplier list and category list |
+| `GET /api/spend-analytics/dashboard` | KPIs, monthly spending, top 10 suppliers and categories |
+| `GET /api/spend-analytics/transactions` | The latest 500 matching transactions |
+| `GET /api/spend-analytics/export` | The same transactions as a CSV file |
+
+All four endpoints take `start_date` and `end_date`, plus optional `supplier` and `category`.
+
+**Streamlit (legacy interface):**
+
 ```powershell
 streamlit run app.py
 ```
@@ -223,7 +252,7 @@ Detailed financial reconciliation, business definitions, and validation findings
 
 ## Current Limitations
 
-- Supplier names are not always unique identifiers; 40 supplier names are associated with multiple UEIs.
+- Supplier names are not always unique identifiers; 40 supplier names are associated with multiple UEIs. Module 4 (Supplier Name Matching) flags these for human review.
 - Supplier identity definitions require consistent treatment across supplier rankings and concentration analysis.
 - The dashboard transaction export is limited to the latest 500 matching records.
 - The Pareto analysis is available in the SQL analysis, but its dashboard presentation is still pending.

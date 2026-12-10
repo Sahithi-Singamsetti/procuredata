@@ -7,7 +7,7 @@ The Smart Column Mapper is a procurement data standardization module developed a
 
 Procurement datasets from different organizations often use inconsistent column names for the same business concept. This module identifies and maps those variations to a predefined standard schema, making datasets easier to consolidate and analyze.
 
-It combines header normalization, alias matching, phrase-based rules, contextual validation, confidence scoring, and human review to produce reliable mappings. A Streamlit interface allows users to upload datasets, inspect suggested mappings, manually resolve ambiguous columns, and export reviewed results.
+It combines header normalization, alias matching, phrase-based rules, contextual validation, confidence scoring, and human review to produce reliable mappings. Users can upload datasets, inspect suggested mappings, manually resolve ambiguous columns, and export reviewed results. This works in the **Column Mapper** page of the React web app, and in the legacy Streamlit interface.
 
 ## Objectives
 
@@ -85,13 +85,25 @@ Each standard field can be assigned to at most one source column within a datase
 
 #### Manual Review and Export
 
-The Streamlit interface allows users to:
+Both interfaces allow users to:
 
 - Upload procurement CSV files.
 - Inspect automatically suggested mappings.
 - Review ambiguous or unmatched headers.
 - Manually assign available standard fields.
 - Download the reviewed mapping results as a CSV file.
+
+**React web app.** Start the API (`python -m uvicorn backend.app.main:app --reload`) and the frontend (`cd frontend; npm run dev`), then open http://localhost:5173 and go to **Column Mapper**. The page shows progress as four steps (Upload → Auto-map → Review → Export). All mappings are in one table with a match-score bar, confidence and status. Each unclear column gets a dropdown that only offers the fields that are still free. Export is disabled until the manual assignments have been applied.
+
+The page is backed by these API endpoints (`backend/app/routers/column_mapper.py`):
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/column-mapper/map` | Upload a CSV; returns a preview, automatic mappings and a summary |
+| `POST /api/column-mapper/review` | Apply manual assignments to the mappings |
+| `POST /api/column-mapper/export` | Download the final mapping as CSV |
+
+**Streamlit (legacy):** `streamlit run app.py`
 
 ## Comparative Evaluation
 
@@ -209,7 +221,13 @@ The Streamlit interface was also manually tested for:
 - Manual correction of ambiguous mappings.
 - CSV export of reviewed results.
 
-Run the full project test suite from the project root:
+Run the Module 3 tests (7 tests) from the project root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest modules/03_column_mapper/tests -v
+```
+
+Or run the full project test suite (67 tests across all modules):
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
