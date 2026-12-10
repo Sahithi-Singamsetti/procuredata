@@ -1,0 +1,73 @@
+# CLAUDE.md
+
+Context for Claude Code working in this repo. Keep it short and current.
+
+## What this is
+
+**ProcureData** (repo folder `ProcureIQ`) is a procurement analytics platform. It turns raw procurement data into clean, structured insights. Owner: Sahithi Singamsetti. Platform: Windows, PowerShell.
+
+| # | Module | Folder | Status |
+|---|---|---|---|
+| 1 | Spend Analytics (NASA FY2025, USAspending, PostgreSQL) | `modules/01_spend_analytics` | Done |
+| 2 | Data Quality Checker (Faker data, planted errors, 0–100 score, Excel report) | `modules/02_data_quality` | Done |
+| 3 | Smart Column Mapper (rule-based header → standard schema, human review) | `modules/03_column_mapper` | Done |
+| 4 | Supplier Name Matching (normalize, UEI analysis, collision review) | `modules/04_supplier_matching` | In progress |
+| 5–7 | Product Classification, Price Benchmarking, Part Number Extraction | `modules/05–07_*` | Planned (stubs) |
+
+## Layout
+
+```
+backend/app/            FastAPI app (main.py, routers/, schemas/, services/)
+frontend/               React 19 + Vite 8 app (the active UI)
+modules/0X_*/           Core logic per module: src/, tests/, data/, reports/, README.md
+shared/                 Shared code: database/connection.py, validation, visualization
+app.py + pages/         Legacy Streamlit UI (kept working, not actively developed)
+tests/                  Repo-level unit/integration tests
+data/                   raw / interim / processed / reference / sample (gitkept)
+docs/                   architecture, data dictionary, weekly reports
+```
+
+## Run
+
+Two terminals, both from the repo root with `.venv` activated:
+
+```powershell
+python -m uvicorn backend.app.main:app --reload   # API on :8000, docs at /docs
+```
+```powershell
+cd frontend; npm run dev                           # UI on :5173
+```
+
+- Legacy UI: `streamlit run app.py`
+- Python tests: `python -m pytest` from the root runs all 67 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
+- Frontend: `npm run build` / `npm run lint` (oxlint) in `frontend/`
+- Module 1 needs PostgreSQL configured through `.env` (copy `.env.example`: DB_HOST/PORT/NAME/USER/PASSWORD, DB `procureiq`). **Never commit `.env`.**
+
+## Backend conventions
+
+- One router per module in `backend/app/routers/`, prefixed with `/api/<module-name>` (for example `/api/spend-analytics`, `/api/column-mapper`, `/api/data-quality`, `/api/supplier-matching`). Register each new router in `main.py`.
+- Module folders start with digits, so routers load module code through `sys.path.insert(...)` or `importlib.import_module(...)` relative to `PROJECT_ROOT = Path(__file__).resolve().parents[3]`. Follow the same pattern for new modules.
+- Put DB access through `shared/database/connection.get_connection`.
+- Pydantic schemas go in `backend/app/schemas/`.
+- CORS only allows `localhost:5173` / `127.0.0.1:5173`.
+
+## Frontend conventions
+
+- **Design:** light grey canvas, white rounded cards, lime accent (`--accent`), pastel KPI tiles (lavender / sky / mint / peach), a teal highlight card, and Plus Jakarta Sans. Light and dark themes are both supported.
+- **One stylesheet:** `src/styles/app.css` holds every token (CSS variables on `:root` and `[data-theme='dark']`) and every component class. Use the tokens (`var(--text)`, `var(--surface)`, …) and never hard-code colours. Pages have no per-page CSS files.
+- **Shared components** (`src/components/ui.jsx`): `PageHeader`, `Card`/`CardHeader`, `StatTile`, `Button`/`IconButton`/`RefreshButton`, `Badge`, `Alert`, `EmptyState`, `Skeleton`, `ProgressBar`, `Field`, `Segmented`, `FileDrop`, `Pagination`, `ChartTooltip`, `cx()`. Use these before building anything new.
+- **Shell:** `src/components/layout/AppLayout.jsx` (sidebar, top bar, notifications, API status) and `CommandPalette.jsx` (Ctrl+K). Nav items are in `src/lib/navigation.js`.
+- **Pages:** `src/pages/*.jsx`. They are lazy-loaded routes in `App.jsx`: `/`, `/spend-analytics`, `/data-quality`, `/column-mapper`, `/supplier-matching`, plus a 404.
+- **Helpers:** `src/lib/format.js` (currency, number and date formatting), `download.js` (`downloadBlob`), `theme.jsx` (`useTheme`, `useChartTheme` for recharts colours). Toasts: `useToast()` from `src/components/toast.jsx`.
+- **API:** every call goes through `src/services/api.js`. The base URL comes from `VITE_API_URL` (default `http://127.0.0.1:8000`). Add new endpoints there.
+- Icons: `lucide-react`. Charts: `recharts`. Every page must handle loading (skeletons), error (`Alert` with retry), empty (`EmptyState`), and mobile widths.
+- `frontend/AGENTS.md` and `src/components/base|foundations` are from an earlier BoardUI/Tailwind attempt. They are **not used** by the current UI, so ignore those rules.
+
+## Working rules
+
+- The default branch is `master`. Do feature work on a branch.
+- Keep each module self-contained: logic in `modules/0X_*/src`, a thin API wrapper in the router, and display in the React page.
+- When a module's status changes, update the module table in `README.md` and in this file.
+- Don't commit generated data, `.env`, `node_modules` or `__pycache__`.
+- Backup files (`frontend/*.before-boardui.*`) are temporary. Don't build on them.
+- READMEs: when you change a module or the UI, update that module's README, the main `README.md` and `frontend/README.md` if they're affected (test counts, pages, endpoints, status).

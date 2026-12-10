@@ -1,526 +1,385 @@
-import { useEffect, useState } from 'react'
-import {
-  ShieldCheck,
-  Database,
-  AlertTriangle,
-  Upload,
-  FileSpreadsheet,
-  Download,
-  Play,
-  RefreshCw,
-  CheckCircle2,
-  FileText,
-  Info,
-} from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { CircleCheck, Database, FileSpreadsheet, Play, ShieldCheck, TriangleAlert, Upload, Rows3, Percent } from 'lucide-react'
 
 import {
-  getDataQualityDatasets,
-  validateDataQuality,
-  downloadDataQualityReport,
-} from '../services/api'
+  Alert,
+  Badge,
+  Button,
+  Card,
+  CardHeader,
+  EmptyState,
+  PageHeader,
+  Pagination,
+  ProgressBar,
+  RefreshButton,
+  Skeleton,
+  StatTile,
+  FileDrop,
+  cx,
+} from '../components/ui.jsx'
+import { useToast } from '../components/toast.jsx'
+import { downloadBlob } from '../lib/download.js'
+import { formatNumber, humanize } from '../lib/format.js'
+import { downloadDataQualityReport, getDataQualityDatasets, validateDataQuality } from '../services/api.js'
 
-import './DataQuality.css'
+const UPLOAD = '__upload__'
+const PAGE_SIZE = 10
 
-const UPLOAD_OPTION = '__upload__'
-
-function formatScore(score) {
-  const value = Number(score)
-  return Number.isFinite(value) ? value.toFixed(1).replace(/\.0$/, '') : '—'
+function scoreTone(score) {
+  if (score >= 90) return { tone: 'green', label: 'Excellent', color: 'var(--green)' }
+  if (score >= 70) return { tone: 'amber', label: 'Needs attention', color: 'var(--amber)' }
+  return { tone: 'red', label: 'Poor', color: 'var(--red)' }
 }
 
-function DataQuality() {
+function ScoreRing({ score }) {
+  const { color } = scoreTone(score)
+  const radius = 56
+  const circumference = 2 * Math.PI * radius
+  const offset = circumference * (1 - Math.max(0, Math.min(100, score)) / 100)
+  return (
+    <div className="score-ring">
+      <svg width="132" height="132" viewBox="0 0 132 132">
+        <circle cx="66" cy="66" r={radius} fill="none" stroke="var(--surface-3)" strokeWidth="12" />
+        <circle
+          cx="66"
+          cy="66"
+          r={radius}
+          fill="none"
+          stroke={color}
+          strokeWidth="12"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+          style={{ transition: 'stroke-dashoffset 0.8s ease' }}
+        />
+      </svg>
+      <div className="score-ring-label">
+        <strong>{Number(score).toFixed(1).replace(/\.0$/, '')}</strong>
+        <span>out of 100</span>
+      </div>
+    </div>
+  )
+}
+
+function renderCell(value) {
+  if (value === null || value === undefined || value === '') return <span className="muted">(blank)</span>
+  if (typeof value === 'object') return JSON.stringify(value)
+  return String(value)
+}
+
+export default function DataQuality() {
+  const notify = useToast()
   const [datasets, setDatasets] = useState([])
-  const [selectedDataset, setSelectedDataset] = useState('')
-  const [uploadedFile, setUploadedFile] = useState(null)
+  const [selected, setSelected] = useState('')
+  const [file, setFile] = useState(null)
 
   const [results, setResults] = useState(null)
-  const [validatedSelection, setValidatedSelection] = useState(null)
-
   const [loadingDatasets, setLoadingDatasets] = useState(true)
   const [validating, setValidating] = useState(false)
-  const [generatingReport, setGeneratingReport] = useState(false)
-
+  const [reporting, setReporting] = useState(false)
   const [error, setError] = useState('')
-  const [success, setSuccess] = useState('')
-  const [reportReady, setReportReady] = useState(false)
 
-  useEffect(() => {
-    loadDatasets()
-  }, [])
+  const [issueFilter, setIssueFilter] = useState('')
+  const [page, setPage] = useState(0)
 
   async function loadDatasets() {
     setLoadingDatasets(true)
     setError('')
-
     try {
       const data = await getDataQualityDatasets()
-      const availableDatasets = data.datasets || []
-
-      setDatasets(availableDatasets)
-
-      if (availableDatasets.length > 0) {
-        setSelectedDataset((current) => current || availableDatasets[0].id)
-      }
+      const list = data.datasets || []
+      setDatasets(list)
+      setSelected((current) => current || list[0]?.id || UPLOAD)
     } catch (err) {
-      setError(err.message || 'Unable to load available datasets.')
+      setError(err.message || 'Unable to load datasets.')
     } finally {
       setLoadingDatasets(false)
     }
   }
 
-  function handleDatasetChange(value) {
-    setSelectedDataset(value)
-    setUploadedFile(null)
+  useEffect(() => {
+    loadDatasets()
+  }, [])
+
+  function choose(id) {
+    setSelected(id)
     setResults(null)
-    setValidatedSelection(null)
     setError('')
-    setSuccess('')
-    setReportReady(false)
+    if (id !== UPLOAD) setFile(null)
   }
 
-  function handleFileChange(event) {
-    const file = event.target.files?.[0] || null
-
-    setUploadedFile(file)
+  function chooseFile(next) {
+    if (!next.name.toLowerCase().endsWith('.csv')) {
+      notify('Please choose a .csv file.', 'error')
+      return
+    }
+    setFile(next)
     setResults(null)
-    setValidatedSelection(null)
-    setError('')
-    setSuccess('')
   }
 
-  async function handleValidation() {
-    if (!selectedDataset) {
-      setError('Please select a dataset first.')
-      return
-    }
-
-    if (selectedDataset === UPLOAD_OPTION && !uploadedFile) {
-      setError('Please choose a CSV file to upload.')
-      return
-    }
-
+  async function runCheck() {
     setValidating(true)
     setError('')
-    setSuccess('')
     setResults(null)
-
     try {
       const data = await validateDataQuality({
-        datasetId:
-          selectedDataset === UPLOAD_OPTION ? null : selectedDataset,
-        file: selectedDataset === UPLOAD_OPTION ? uploadedFile : null,
+        datasetId: selected === UPLOAD ? null : selected,
+        file: selected === UPLOAD ? file : null,
       })
-
       setResults(data.results)
-      setValidatedSelection(
-        selectedDataset === UPLOAD_OPTION
-          ? UPLOAD_OPTION
-          : selectedDataset,
-      )
-
-      setSuccess(data.message || 'Quality check completed successfully.')
+      setIssueFilter('')
+      setPage(0)
+      notify(data.message || 'Quality check complete.')
     } catch (err) {
-      setError(err.message || 'An error occurred during validation.')
+      setError(err.message || 'The quality check failed.')
     } finally {
       setValidating(false)
     }
   }
 
-  async function handleReportDownload() {
-    setGeneratingReport(true)
-    setError('')
-    setSuccess('')
-
+  async function downloadReport() {
+    setReporting(true)
     try {
       const blob = await downloadDataQualityReport()
-      const url = window.URL.createObjectURL(blob)
-      const link = document.createElement('a')
-
-      link.href = url
-      link.download = 'data_quality_report.xlsx'
-
-      document.body.appendChild(link)
-      link.click()
-      link.remove()
-
-      window.URL.revokeObjectURL(url)
-
-      setReportReady(true)
-      setSuccess('Excel report generated and downloaded successfully.')
+      downloadBlob(blob, 'data_quality_report.xlsx')
+      notify('Excel report downloaded.')
     } catch (err) {
-      setError(err.message || 'Unable to generate the Excel report.')
+      notify(err.message || 'Unable to generate the report.', 'error')
     } finally {
-      setGeneratingReport(false)
+      setReporting(false)
     }
   }
 
-  const isUploadMode = selectedDataset === UPLOAD_OPTION
-  const hasValidSelection =
-    selectedDataset &&
-    (!isUploadMode || uploadedFile)
+  const issues = useMemo(() => (Array.isArray(results?.issues) ? results.issues : []), [results])
+  const columns = useMemo(() => [...new Set(issues.flatMap((issue) => Object.keys(issue)))].filter((c) => c !== 'file_name'), [issues])
 
-  const showResults =
-    results &&
-    validatedSelection === selectedDataset
+  const byType = useMemo(() => {
+    const counts = {}
+    issues.forEach((issue) => {
+      const key = issue.issue_type || 'other'
+      counts[key] = (counts[key] || 0) + 1
+    })
+    return Object.entries(counts).sort((a, b) => b[1] - a[1])
+  }, [issues])
 
-  const issues = showResults && Array.isArray(results.issues)
-    ? results.issues
-    : []
+  const byColumn = useMemo(() => {
+    const counts = {}
+    issues.forEach((issue) => {
+      if (!issue.column) return
+      counts[issue.column] = (counts[issue.column] || 0) + 1
+    })
+    return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6)
+  }, [issues])
 
-  const issueColumns = issues.length > 0
-    ? [...new Set(issues.flatMap((issue) => Object.keys(issue)))]
-    : []
+  const visibleIssues = issueFilter ? issues.filter((i) => (i.issue_type || 'other') === issueFilter) : issues
+  const pageIssues = visibleIssues.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
 
-  const qualityScore = showResults
-    ? Number(results.quality_score)
-    : 0
-
-  const scoreColor =
-    qualityScore >= 90
-      ? 'excellent'
-      : qualityScore >= 70
-        ? 'good'
-        : 'needs-attention'
+  const canRun = selected && (selected !== UPLOAD || file) && !validating && !loadingDatasets
+  const score = Number(results?.quality_score || 0)
+  const verdict = scoreTone(score)
+  const issueRate = results?.total_records ? (Number(results.total_issues || 0) / Number(results.total_records)) * 100 : 0
 
   return (
-    <div className="dq-page">
-      {/* Page heading */}
-      <section className="dq-heading">
-        <div>
-          <p className="dq-eyebrow">DATA GOVERNANCE</p>
-          <h1>Data Quality Checker</h1>
-          <p className="dq-subtitle">
-            Validate purchase datasets, identify data issues, and generate
-            quality reports.
-          </p>
-        </div>
+    <>
+      <PageHeader
+        title="Data Quality"
+        subtitle="Check a purchase file for blanks, bad prices, wrong totals, duplicates and invalid dates, then get a 0–100 quality score."
+        actions={
+          <>
+            <RefreshButton loading={loadingDatasets} onClick={loadDatasets} />
+            <Button variant="secondary" icon={FileSpreadsheet} onClick={downloadReport} loading={reporting}>
+              Excel report
+            </Button>
+          </>
+        }
+      />
 
-        <button
-          className="dq-refresh"
-          onClick={loadDatasets}
-          disabled={loadingDatasets || validating}
-        >
-          <RefreshCw
-            size={15}
-            className={loadingDatasets ? 'dq-spin' : ''}
-          />
-          Refresh
-        </button>
-      </section>
-
-      {/* Notifications */}
       {error && (
-        <div className="dq-alert dq-alert-error">
-          <AlertTriangle size={17} />
-          <span>{error}</span>
-        </div>
+        <Alert onRetry={datasets.length ? runCheck : loadDatasets} onClose={() => setError('')}>
+          {error}
+        </Alert>
       )}
 
-      {success && (
-        <div className="dq-alert dq-alert-success">
-          <CheckCircle2 size={17} />
-          <span>{success}</span>
-        </div>
-      )}
+      <Card style={{ marginBottom: 16 }}>
+        <CardHeader icon={Database} title="Choose a dataset" subtitle="Pick a sample file or upload your own CSV" />
 
-      {/* Dataset selection */}
-      <section className="dq-panel">
-        <div className="dq-section-heading">
-          <div className="dq-section-icon blue">
-            <Database size={19} />
+        {loadingDatasets ? (
+          <div className="dataset-option-grid">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <Skeleton key={i} style={{ height: 58, borderRadius: 14 }} />
+            ))}
           </div>
-
-          <div>
-            <h3>Dataset Selection</h3>
-            <p>Choose an existing dataset or upload your own CSV file.</p>
-          </div>
-        </div>
-
-        <div className="dq-selection-grid">
-          <label className="dq-field">
-            <span>Purchase Dataset</span>
-
-            <select
-              value={selectedDataset}
-              onChange={(event) => handleDatasetChange(event.target.value)}
-              disabled={loadingDatasets || validating}
+        ) : (
+          <div className="dataset-option-grid">
+            {datasets.map((d) => (
+              <button
+                key={d.id}
+                className={cx('dataset-option', selected === d.id && 'active')}
+                onClick={() => choose(d.id)}
+                disabled={validating}
+                aria-pressed={selected === d.id}
+              >
+                <strong>{d.name}</strong>
+                <span>{d.filename}</span>
+              </button>
+            ))}
+            <button
+              className={cx('dataset-option', selected === UPLOAD && 'active')}
+              onClick={() => choose(UPLOAD)}
+              disabled={validating}
+              aria-pressed={selected === UPLOAD}
             >
-              <option value="">
-                {loadingDatasets
-                  ? 'Loading datasets...'
-                  : 'Select a dataset'}
-              </option>
+              <strong style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <Upload size={14} /> Upload CSV
+              </strong>
+              <span>Use your own file</span>
+            </button>
+          </div>
+        )}
 
-              {datasets.map((dataset) => (
-                <option key={dataset.id} value={dataset.id}>
-                  {dataset.name}
-                </option>
-              ))}
+        {selected === UPLOAD && (
+          <div style={{ marginTop: 14 }}>
+            <FileDrop file={file} onFile={chooseFile} disabled={validating} hint="CSV with purchase records" />
+          </div>
+        )}
 
-              <option value={UPLOAD_OPTION}>Upload a CSV file</option>
-            </select>
-          </label>
+        <div className="card-footer">
+          <div className="card-footer-text">
+            <strong>Checks included</strong>
+            <span>Blank values · zero/negative prices · non-numeric values · wrong totals · duplicates · invalid & future dates</span>
+          </div>
+          <Button variant="primary" icon={Play} onClick={runCheck} loading={validating} disabled={!canRun}>
+            {validating ? 'Running checks…' : 'Run quality check'}
+          </Button>
+        </div>
+      </Card>
 
-          <div className="dq-selection-info">
-            {isUploadMode ? (
-              <div className="dq-upload-area">
-                <label className="dq-upload-button">
-                  <Upload size={17} />
-                  <span>Choose CSV File</span>
+      {!results && !validating && (
+        <Card>
+          <EmptyState icon={ShieldCheck} title="No results yet">
+            Choose a dataset above and run a quality check. You'll see a score, a breakdown of issue types and every row that needs fixing.
+          </EmptyState>
+        </Card>
+      )}
 
-                  <input
-                    type="file"
-                    accept=".csv,text/csv"
-                    onChange={handleFileChange}
-                    disabled={validating}
-                  />
-                </label>
+      {validating && (
+        <div className="stack">
+          <Skeleton style={{ height: 170, borderRadius: 20 }} />
+          <Skeleton style={{ height: 300, borderRadius: 20 }} />
+        </div>
+      )}
 
-                {uploadedFile ? (
-                  <div className="dq-file-selected">
-                    <FileText size={16} />
-                    <span title={uploadedFile.name}>
-                      {uploadedFile.name}
-                    </span>
-                    <CheckCircle2 size={15} />
-                  </div>
-                ) : (
-                  <p className="dq-field-hint">
-                    CSV files only. Select a file to continue.
+      {results && (
+        <div className="stack">
+          <div className="grid grid-2">
+            <Card>
+              <div className="score-summary">
+                <ScoreRing score={score} />
+                <div className="score-summary-text">
+                  <Badge tone={verdict.tone}>{verdict.label}</Badge>
+                  <h3 style={{ marginTop: 8 }}>{results.filename}</h3>
+                  <p>
+                    {Number(results.total_issues) === 0
+                      ? 'Every record passed all checks.'
+                      : `${formatNumber(results.total_issues)} issues across ${formatNumber(results.total_records)} records.`}
                   </p>
-                )}
-              </div>
-            ) : selectedDataset ? (
-              <div className="dq-selected-info">
-                <CheckCircle2 size={17} />
-                <div>
-                  <strong>Dataset selected</strong>
-                  <span>
-                    {datasets.find((item) => item.id === selectedDataset)
-                      ?.filename || 'Ready for validation'}
-                  </span>
                 </div>
               </div>
-            ) : (
-              <div className="dq-placeholder-info">
-                <Info size={17} />
-                <span>Select a dataset to begin.</span>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="dq-selection-footer">
-          <div className="dq-supported-format">
-            <FileSpreadsheet size={15} />
-            Supported format: CSV
+            </Card>
+            <div className="stat-grid stat-grid-3" style={{ marginBottom: 0 }}>
+              <StatTile tone="sky" icon={Rows3} label="Records" value={formatNumber(results.total_records)} hint="Rows checked" />
+              <StatTile tone={Number(results.total_issues) ? 'peach' : 'mint'} icon={TriangleAlert} label="Issues" value={formatNumber(results.total_issues)} hint="Problems found" />
+              <StatTile tone="lavender" icon={Percent} label="Issue rate" value={`${issueRate.toFixed(1)}%`} hint="Issues per record" />
+            </div>
           </div>
 
-          <button
-            className="dq-primary-button"
-            onClick={handleValidation}
-            disabled={!hasValidSelection || validating || loadingDatasets}
-          >
-            {validating ? (
-              <>
-                <RefreshCw size={16} className="dq-spin" />
-                Running Checks...
-              </>
-            ) : (
-              <>
-                <Play size={16} />
-                Run Quality Check
-              </>
-            )}
-          </button>
-        </div>
-      </section>
-
-      {/* Validation results */}
-      {showResults && (
-        <>
-          <section className="dq-results-section">
-            <div className="dq-results-heading">
-              <div>
-                <p className="dq-eyebrow">VALIDATION RESULTS</p>
-                <h2>Quality Overview</h2>
-                <p>
-                  Analysis results for {results.filename}
-                </p>
-              </div>
-
-              <span className="dq-completed-tag">
-                <CheckCircle2 size={14} />
-                Analysis complete
-              </span>
-            </div>
-
-            <div className="dq-kpis">
-              <div className="dq-kpi-card">
-                <div className="dq-kpi-top">
-                  <span>Quality Score</span>
-                  <div className="dq-kpi-icon blue">
-                    <ShieldCheck size={19} />
+          {issues.length > 0 ? (
+            <>
+              <div className="grid grid-2">
+                <Card>
+                  <CardHeader title="Issues by type" subtitle="Click a type to filter the table" />
+                  <div className="breakdown">
+                    {byType.map(([type, count]) => (
+                      <button
+                        key={type}
+                        className="breakdown-row"
+                        onClick={() => {
+                          setIssueFilter(issueFilter === type ? '' : type)
+                          setPage(0)
+                        }}
+                        style={{ border: 0, background: 'transparent', padding: 0, textAlign: 'left', opacity: issueFilter && issueFilter !== type ? 0.45 : 1 }}
+                      >
+                        <span>{humanize(type)}</span>
+                        <strong>{count}</strong>
+                        <ProgressBar value={(count / issues.length) * 100} tone="amber" />
+                      </button>
+                    ))}
                   </div>
-                </div>
-
-                <h2 className={scoreColor}>
-                  {formatScore(results.quality_score)}
-                  <small>/100</small>
-                </h2>
-
-                <div className="dq-progress-track">
-                  <div
-                    className={`dq-progress-fill ${scoreColor}`}
-                    style={{
-                      width: `${Math.max(0, Math.min(100, qualityScore))}%`,
-                    }}
-                  />
-                </div>
-
-                <span className="dq-kpi-footnote">
-                  Overall data quality
-                </span>
-              </div>
-
-              <div className="dq-kpi-card">
-                <div className="dq-kpi-top">
-                  <span>Total Records</span>
-                  <div className="dq-kpi-icon purple">
-                    <Database size={19} />
+                </Card>
+                <Card>
+                  <CardHeader title="Most affected columns" subtitle="Where the problems are concentrated" />
+                  <div className="breakdown">
+                    {byColumn.length ? (
+                      byColumn.map(([column, count]) => (
+                        <div key={column} className="breakdown-row">
+                          <span className="mono">{column}</span>
+                          <strong>{count}</strong>
+                          <ProgressBar value={(count / issues.length) * 100} tone="red" />
+                        </div>
+                      ))
+                    ) : (
+                      <p className="muted">No column information.</p>
+                    )}
                   </div>
-                </div>
-
-                <h2>{Number(results.total_records || 0).toLocaleString()}</h2>
-                <span className="dq-kpi-footnote">
-                  Records processed
-                </span>
+                </Card>
               </div>
 
-              <div className="dq-kpi-card">
-                <div className="dq-kpi-top">
-                  <span>Issues Detected</span>
-                  <div className="dq-kpi-icon orange">
-                    <AlertTriangle size={19} />
-                  </div>
-                </div>
-
-                <h2>{Number(results.total_issues || 0).toLocaleString()}</h2>
-                <span className="dq-kpi-footnote">
-                  Validation issues identified
-                </span>
-              </div>
-            </div>
-          </section>
-
-          {/* Issue analysis */}
-          <section className="dq-panel dq-issues-panel">
-            <div className="dq-section-heading dq-issues-heading">
-              <div>
-                <h3>Issue Analysis</h3>
-                <p>
-                  Detailed breakdown of the issues detected during validation.
-                </p>
-              </div>
-
-              <span className="dq-issue-count">
-                {issues.length} {issues.length === 1 ? 'issue' : 'issues'}
-              </span>
-            </div>
-
-            {issues.length > 0 ? (
-              <div className="dq-table-wrapper">
-                <table className="dq-table">
-                  <thead>
-                    <tr>
-                      {issueColumns.map((column) => (
-                        <th key={column}>
-                          {column.replaceAll('_', ' ')}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {issues.map((issue, index) => (
-                      <tr key={index}>
-                        {issueColumns.map((column) => (
-                          <td key={column}>
-                            {issue[column] === null ||
-                            issue[column] === undefined
-                              ? '—'
-                              : typeof issue[column] === 'object'
-                                ? JSON.stringify(issue[column])
-                                : String(issue[column])}
-                          </td>
+              <Card className="card-flush">
+                <CardHeader
+                  title="Issue details"
+                  subtitle={issueFilter ? `Showing ${humanize(issueFilter).toLowerCase()} issues` : 'Every row flagged by the checks'}
+                  actions={
+                    issueFilter && (
+                      <Button size="sm" variant="ghost" onClick={() => setIssueFilter('')}>
+                        Clear filter
+                      </Button>
+                    )
+                  }
+                />
+                <div className="table-wrap">
+                  <table className="table">
+                    <thead>
+                      <tr>
+                        {columns.map((c) => (
+                          <th key={c}>{humanize(c)}</th>
                         ))}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <div className="dq-no-issues">
-                <div className="dq-no-issues-icon">
-                  <CheckCircle2 size={25} />
+                    </thead>
+                    <tbody>
+                      {pageIssues.map((issue, i) => (
+                        <tr key={`${issue.row_number}-${issue.column}-${i}`}>
+                          {columns.map((c) => (
+                            <td key={c} className={c === 'column' ? 'mono' : c === 'row_number' ? 'muted' : undefined}>
+                              {c === 'issue_type' ? <Badge tone="amber">{humanize(issue[c])}</Badge> : renderCell(issue[c])}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-                <h4>No data quality issues found!</h4>
-                <p>
-                  The selected dataset passed all available validation checks.
-                </p>
-              </div>
-            )}
-          </section>
-        </>
-      )}
-
-      {/* Report export */}
-      <section className="dq-panel dq-report-panel">
-        <div className="dq-report-content">
-          <div className="dq-report-icon">
-            <FileSpreadsheet size={23} />
-          </div>
-
-          <div>
-            <h3>Export Quality Report</h3>
-            <p>
-              Generate an Excel report containing the predefined dataset
-              validation results.
-            </p>
-
-            {reportReady && (
-              <span className="dq-report-ready">
-                <CheckCircle2 size={14} />
-                Report downloaded successfully
-              </span>
-            )}
-          </div>
-        </div>
-
-        <button
-          className="dq-report-button"
-          onClick={handleReportDownload}
-          disabled={generatingReport}
-        >
-          {generatingReport ? (
-            <>
-              <RefreshCw size={16} className="dq-spin" />
-              Generating...
+                <Pagination page={page} pageSize={PAGE_SIZE} total={visibleIssues.length} onPageChange={setPage} />
+              </Card>
             </>
           ) : (
-            <>
-              <Download size={16} />
-              Generate Excel Report
-            </>
+            <Card>
+              <EmptyState icon={CircleCheck} title="No issues found">
+                This dataset passed every validation check.
+              </EmptyState>
+            </Card>
           )}
-        </button>
-      </section>
-
-      <p className="dq-footer">
-        PROCUREDATA · DATA QUALITY VALIDATION
-      </p>
-    </div>
+        </div>
+      )}
+    </>
   )
 }
-
-export default DataQuality
