@@ -84,6 +84,7 @@ src/
 │   ├── cx.js                 cx() for combining class names
 │   ├── format.js             Currency, number, date and relative-time formatting
 │   ├── greeting.js           Time-aware dashboard greeting
+│   ├── categoryNames.js      Short names for product & service codes
 │   ├── download.js           downloadBlob() for CSV/Excel downloads
 │   ├── navigation.js         Sidebar and search items
 │   ├── pageState.js          usePageState(): state kept while you switch pages
