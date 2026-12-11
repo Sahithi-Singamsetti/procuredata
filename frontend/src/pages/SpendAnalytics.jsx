@@ -248,7 +248,6 @@ export default function SpendAnalytics() {
     <>
       <PageHeader
         title="Spend Analytics"
-        subtitle="Where procurement money goes: trends over time, the biggest suppliers and the categories that drive spend."
         actions={
           <>
             <RefreshButton loading={refreshing} onClick={() => load(applied || filters)} />
@@ -386,10 +385,10 @@ export default function SpendAnalytics() {
       </div>
 
       <div className="stat-grid">
-        <StatTile tone="lavender" icon={Wallet} label="Total spend" value={formatCompactCurrency(metrics.total_spending, 2)} hint={formatCurrency(metrics.total_spending)} loading={loading} />
-        <StatTile tone="sky" icon={Building2} label="Suppliers" value={formatNumber(metrics.unique_suppliers)} hint="Distinct supplier entities" loading={loading} />
-        <StatTile tone="mint" icon={FileText} label="Awards" value={formatNumber(metrics.total_awards)} hint="Distinct procurement awards" loading={loading} />
-        <StatTile tone="peach" icon={Activity} label="Transactions" value={formatNumber(metrics.total_transactions)} hint="Recorded transaction lines" loading={loading} />
+        <StatTile tone="lavender" icon={Wallet} label="Total spend" value={formatCompactCurrency(metrics.total_spending, 2)} tip={formatCurrency(metrics.total_spending)} loading={loading} />
+        <StatTile tone="sky" icon={Building2} label="Suppliers" value={formatNumber(metrics.unique_suppliers)} tip="Distinct supplier entities" loading={loading} />
+        <StatTile tone="mint" icon={FileText} label="Awards" value={formatNumber(metrics.total_awards)} tip="Distinct procurement awards" loading={loading} />
+        <StatTile tone="peach" icon={Activity} label="Transactions" value={formatNumber(metrics.total_transactions)} tip="Recorded transaction lines" loading={loading} />
       </div>
 
       <div className="stack">
@@ -397,7 +396,7 @@ export default function SpendAnalytics() {
           <Card>
             <CardHeader
               title="Spending over time"
-              subtitle={
+              tip={
                 trendView === 'cumulative'
                   ? 'Total spend building up across the year. Click a month to zoom into it.'
                   : trendView === 'quarterly'
@@ -426,7 +425,7 @@ export default function SpendAnalytics() {
           </Card>
 
           <Card>
-            <CardHeader icon={PieChartIcon} title="Supplier concentration" subtitle="How much of the spend goes to the biggest suppliers." />
+            <CardHeader icon={PieChartIcon} title="Supplier concentration" tip="How much of the spend goes to the biggest suppliers." />
             {loading ? (
               <Skeleton style={{ height: 300 }} />
             ) : suppliers.length ? (
@@ -439,7 +438,7 @@ export default function SpendAnalytics() {
 
         <div className="grid grid-2">
           <Card>
-            <CardHeader icon={Trophy} title="Top 10 suppliers" subtitle="Ranked by net spend. Click a supplier to filter by it." />
+            <CardHeader icon={Trophy} title="Top 10 suppliers" tip="Ranked by net spend. Click a supplier to filter by it." />
             {loading ? (
               <Skeleton style={{ height: 490 }} />
             ) : suppliers.length ? (
@@ -455,7 +454,7 @@ export default function SpendAnalytics() {
           </Card>
 
           <Card>
-            <CardHeader icon={Layers} title="Top 10 PSC categories" subtitle="Product & service codes ranked by net spend. Click a column to filter." />
+            <CardHeader icon={Layers} title="Top 10 PSC categories" tip="Product & service codes ranked by net spend. Click a column to filter." />
             {loading ? (
               <Skeleton style={{ height: 490 }} />
             ) : categories.length ? (
@@ -472,7 +471,7 @@ export default function SpendAnalytics() {
         </div>
 
         <Card>
-          <CardHeader title="Category share" subtitle="How the top 10 categories split their spend. Hover to see a share, click to filter." />
+          <CardHeader title="Category share" tip="How the top 10 categories split their spend. Hover to see a share, click to filter." />
           {loading ? (
             <Skeleton style={{ height: 260 }} />
           ) : categories.length ? (
@@ -490,7 +489,7 @@ export default function SpendAnalytics() {
         <Card className="card-flush">
           <CardHeader
             title="Transactions"
-            subtitle={`Most recent ${formatNumber(transactions.length)} transactions for the current filters`}
+            tip={`Most recent ${formatNumber(transactions.length)} transactions for the current filters`}
           />
           <div className="toolbar">
             <div className="input-icon">

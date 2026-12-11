@@ -15,13 +15,12 @@ import { cx } from '../lib/cx.js'
 
 /* ---------- Page header ---------- */
 
-export function PageHeader({ title, subtitle, actions, eyebrow }) {
+export function PageHeader({ title, actions, eyebrow }) {
   return (
     <header className="page-header">
       <div>
         {eyebrow && <p className="page-eyebrow">{eyebrow}</p>}
         <h1>{title}</h1>
-        {subtitle && <p className="page-subtitle">{subtitle}</p>}
       </div>
       {actions && <div className="page-actions">{actions}</div>}
     </header>
@@ -81,7 +80,9 @@ export function Card({ className, children, ...props }) {
   )
 }
 
-export function CardHeader({ title, subtitle, actions, icon: Icon }) {
+// Keep pages uncluttered: use `subtitle` only for live information (counts, an active
+// filter). Explanations go in `tip`, which shows when you hover over the title.
+export function CardHeader({ title, subtitle, tip, actions, icon: Icon }) {
   return (
     <div className="card-header">
       <div className="card-title-wrap">
@@ -91,7 +92,7 @@ export function CardHeader({ title, subtitle, actions, icon: Icon }) {
           </span>
         )}
         <div>
-          <h2 className="card-title">{title}</h2>
+          <h2 className="card-title" title={tip}>{title}</h2>
           {subtitle && <p className="card-subtitle">{subtitle}</p>}
         </div>
       </div>
@@ -100,10 +101,10 @@ export function CardHeader({ title, subtitle, actions, icon: Icon }) {
   )
 }
 
-/* Pastel KPI tile, as in the dashboard reference */
-export function StatTile({ label, value, hint, icon: Icon, tone = 'lavender', loading }) {
+/* Pastel KPI tile. `tip` explains the number on hover. */
+export function StatTile({ label, value, hint, tip, icon: Icon, tone = 'lavender', loading }) {
   return (
-    <div className={cx('stat-tile', `tone-${tone}`)}>
+    <div className={cx('stat-tile', `tone-${tone}`)} title={tip}>
       <div className="stat-label">
         {Icon && (
           <span className="stat-icon">
