@@ -190,7 +190,6 @@ export default function DataQuality() {
     <>
       <PageHeader
         title="Data Quality"
-        subtitle="Check a purchase file for blanks, bad prices, wrong totals, duplicates and invalid dates, then get a 0–100 quality score."
         actions={
           <>
             <RefreshButton loading={loadingDatasets} onClick={loadDatasets} />
@@ -208,7 +207,7 @@ export default function DataQuality() {
       )}
 
       <Card style={{ marginBottom: 16 }}>
-        <CardHeader icon={Database} title="Choose a dataset" subtitle="Pick a sample file or upload your own CSV" />
+        <CardHeader icon={Database} title="Choose a dataset" />
 
         {loadingDatasets ? (
           <div className="dataset-option-grid">
@@ -251,11 +250,7 @@ export default function DataQuality() {
         )}
 
         <div className="card-footer">
-          <div className="card-footer-text">
-            <strong>Checks included</strong>
-            <span>Blank values · zero/negative prices · non-numeric values · wrong totals · duplicates · invalid & future dates</span>
-          </div>
-          <Button variant="primary" icon={Play} onClick={runCheck} loading={validating} disabled={!canRun}>
+          <Button variant="primary" icon={Play} onClick={runCheck} loading={validating} disabled={!canRun} title="Checks blanks, prices, non-numeric values, totals, duplicates and dates">
             {validating ? 'Running checks…' : 'Run quality check'}
           </Button>
         </div>
@@ -264,7 +259,7 @@ export default function DataQuality() {
       {!results && !validating && (
         <Card>
           <EmptyState icon={ShieldCheck} title="No results yet">
-            Choose a dataset above and run a quality check. You'll see a score, a breakdown of issue types and every row that needs fixing.
+            Choose a dataset above and run a quality check.
           </EmptyState>
         </Card>
       )}
@@ -294,9 +289,9 @@ export default function DataQuality() {
               </div>
             </Card>
             <div className="stat-grid stat-grid-3" style={{ marginBottom: 0 }}>
-              <StatTile tone="sky" icon={Rows3} label="Records" value={formatNumber(results.total_records)} hint="Rows checked" />
-              <StatTile tone={Number(results.total_issues) ? 'peach' : 'mint'} icon={TriangleAlert} label="Issues" value={formatNumber(results.total_issues)} hint="Problems found" />
-              <StatTile tone="lavender" icon={Percent} label="Issue rate" value={`${issueRate.toFixed(1)}%`} hint="Issues per record" />
+              <StatTile tone="sky" icon={Rows3} label="Records" value={formatNumber(results.total_records)} />
+              <StatTile tone={Number(results.total_issues) ? 'peach' : 'mint'} icon={TriangleAlert} label="Issues" value={formatNumber(results.total_issues)} />
+              <StatTile tone="lavender" icon={Percent} label="Issue rate" value={`${issueRate.toFixed(1)}%`} tip="Issues per record" />
             </div>
           </div>
 
@@ -304,7 +299,7 @@ export default function DataQuality() {
             <>
               <div className="grid grid-2">
                 <Card>
-                  <CardHeader title="Issues by type" subtitle="Click a type to filter the table" />
+                  <CardHeader title="Issues by type" tip="Click a type to filter the table" />
                   <div className="breakdown">
                     {byType.map(([type, count]) => (
                       <button
@@ -324,7 +319,7 @@ export default function DataQuality() {
                   </div>
                 </Card>
                 <Card>
-                  <CardHeader title="Most affected columns" subtitle="Where the problems are concentrated" />
+                  <CardHeader title="Most affected columns" />
                   <div className="breakdown">
                     {byColumn.length ? (
                       byColumn.map(([column, count]) => (
@@ -344,7 +339,7 @@ export default function DataQuality() {
               <Card className="card-flush">
                 <CardHeader
                   title="Issue details"
-                  subtitle={issueFilter ? `Showing ${humanize(issueFilter).toLowerCase()} issues` : 'Every row flagged by the checks'}
+                  subtitle={issueFilter ? `Showing ${humanize(issueFilter).toLowerCase()} issues` : undefined}
                   actions={
                     issueFilter && (
                       <Button size="sm" variant="ghost" onClick={() => setIssueFilter('')}>

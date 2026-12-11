@@ -14,7 +14,7 @@ import {
 } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
-import { Alert, Badge, Button, Card, CardHeader, ChartTooltip, Skeleton, StatTile } from '../components/ui.jsx'
+import { Alert, Button, Card, CardHeader, ChartTooltip, Skeleton, StatTile } from '../components/ui.jsx'
 import { useToast } from '../lib/toast.js'
 import { useChartTheme } from '../lib/theme.js'
 import { downloadBlob } from '../lib/download.js'
@@ -24,6 +24,7 @@ import {
   formatMonth,
   formatNumber,
 } from '../lib/format.js'
+import { shortCategoryName } from '../lib/categoryNames.js'
 import { getGreeting } from '../lib/greeting.js'
 import { firstName, useProfile } from '../lib/profile.js'
 import {
@@ -40,21 +41,18 @@ const QUICK_ACTIONS = [
     icon: ShieldCheck,
     tone: 'tone-mint',
     title: 'Run a quality check',
-    text: 'Score a purchase file and list every issue',
   },
   {
     to: '/column-mapper',
     icon: Columns3,
     tone: 'tone-sky',
     title: 'Map a new CSV',
-    text: 'Standardise messy column headers',
   },
   {
     to: '/supplier-matching',
     icon: GitCompareArrows,
     tone: 'tone-lavender',
     title: 'Review supplier matches',
-    text: 'Confirm possible duplicate suppliers',
   },
 ]
 
@@ -140,20 +138,25 @@ function MonthlySpendChart({ data, loading }) {
 function CategoryDonut({ categories, loading }) {
   const chart = useChartTheme()
 
-  if (loading) return <Skeleton style={{ height: 220 }} />
+  if (loading) return <Skeleton style={{ flex: 1, minHeight: 220 }} />
   if (!categories.length) return <p className="muted">No category data.</p>
 
   const top = categories.slice(0, 5)
   const total = categories.reduce((sum, c) => sum + c.value, 0)
   const rest = categories.slice(5).reduce((sum, c) => sum + c.value, 0)
-  const data = rest > 0 ? [...top, { name: 'Other', description: 'Remaining top-10 categories', value: rest }] : top
+  const data = rest > 0 ? [...top, { name: 'Other', description: 'Other top 10 categories', value: rest }] : top
+  const max = Math.max(...data.map((d) => d.value))
 
   return (
     <>
-      <div style={{ height: 170 }}>
+      <div className="rail-donut">
+        <div className="donut-center">
+          <strong>{formatCompactCurrency(total, 1)}</strong>
+          <span>Top 10 total</span>
+        </div>
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Pie data={data} dataKey="value" nameKey="name" innerRadius={52} outerRadius={78} paddingAngle={2} stroke="none">
+            <Pie data={data} dataKey="value" nameKey="name" innerRadius="66%" outerRadius="96%" paddingAngle={2} stroke="none">
               {data.map((entry, i) => (
                 <Cell key={entry.name} fill={chart.series[i % chart.series.length]} />
               ))}
@@ -162,14 +165,17 @@ function CategoryDonut({ categories, loading }) {
           </PieChart>
         </ResponsiveContainer>
       </div>
-      <div className="legend-list" style={{ marginTop: 10 }}>
+      <div className="rail-legend">
         {data.map((entry, i) => (
-          <div className="legend-row" key={entry.name} title={entry.description}>
-            <span className="legend-swatch" style={{ background: chart.series[i % chart.series.length] }} />
-            <span className="legend-name">
-              <b>{entry.name}</b> {entry.description}
-            </span>
-            <span className="legend-value">{total ? `${((entry.value / total) * 100).toFixed(0)}%` : '—'}</span>
+          <div className="rail-row" key={entry.name} title={`${entry.name}: ${entry.description}`}>
+            <span>{shortCategoryName(entry.name, entry.description)}</span>
+            <strong>{total ? `${((entry.value / total) * 100).toFixed(0)}%` : '—'}</strong>
+            <div className="progress">
+              <div
+                className="progress-fill"
+                style={{ width: `${max ? (entry.value / max) * 100 : 0}%`, background: chart.series[i % chart.series.length] }}
+              />
+            </div>
           </div>
         ))}
       </div>
@@ -189,7 +195,7 @@ export default function Dashboard() {
     label: formatMonth(m.month, false),
     value: Number(m.total_spending || 0),
   }))
-  const topSuppliers = (spend?.top_suppliers || []).slice(0, 6)
+  const topSuppliers = (spend?.top_suppliers || []).slice(0, 8)
   const supplierMax = Math.max(...topSuppliers.map((s) => Number(s.total_spending || 0)), 1)
   const categories = (spend?.top_categories || []).map((c) => ({
     name: c.category_code || 'Unknown',
@@ -199,7 +205,7 @@ export default function Dashboard() {
 
   const sm = suppliers?.metrics || {}
   const pending = Number(sm.pending_collision_reviews || 0) + Number(sm.pending_fuzzy_reviews || 0)
-  const hello = getGreeting(firstName(profile.name), suppliers ? pending : null)
+  const hello = getGreeting(firstName(profile.name))
   const HelloIcon = hello.icon
 
   async function handleExport() {
@@ -222,18 +228,7 @@ export default function Dashboard() {
         <span className={`hello-icon tone-${hello.tone}`} aria-hidden="true">
           <HelloIcon size={22} />
         </span>
-        <div>
-          <h1>{hello.title}</h1>
-          <p>
-            {hello.note}
-            {hello.task && (
-              <>
-                {' '}
-                {pending > 0 ? <Link to="/supplier-matching">{hello.task}</Link> : hello.task}
-              </>
-            )}
-          </p>
-        </div>
+        <h1>{hello.title}</h1>
       </div>
 
       {error && (
@@ -250,7 +245,7 @@ export default function Dashboard() {
               icon={Wallet}
               label="Total spend"
               value={formatCompactCurrency(metrics.total_spending, 2)}
-              hint="Net obligations, FY2025"
+              tip="Net obligations, FY2025"
               loading={loading}
             />
             <StatTile
@@ -258,7 +253,7 @@ export default function Dashboard() {
               icon={Building2}
               label="Active suppliers"
               value={formatNumber(metrics.unique_suppliers)}
-              hint="Distinct supplier entities"
+              tip="Distinct supplier entities"
               loading={loading}
             />
             <StatTile
@@ -266,7 +261,7 @@ export default function Dashboard() {
               icon={FileText}
               label="Awards"
               value={formatNumber(metrics.total_awards)}
-              hint={loading ? ' ' : `${formatNumber(metrics.total_transactions)} transactions`}
+              tip={loading ? undefined : `${formatNumber(metrics.total_transactions)} transactions`}
               loading={loading}
             />
           </div>
@@ -275,7 +270,7 @@ export default function Dashboard() {
             <Card>
               <CardHeader
                 title="Monthly spend"
-                subtitle="Net procurement obligations by month"
+                tip="Net procurement obligations by month"
                 actions={
                   <Button size="sm" variant="accent" icon={Download} onClick={handleExport} loading={exporting} disabled={!range}>
                     Export
@@ -286,7 +281,7 @@ export default function Dashboard() {
             </Card>
 
             <Card>
-              <CardHeader title="Quick actions" subtitle="Jump straight into a task" />
+              <CardHeader title="Quick actions" />
               <div className="quick-list">
                 {QUICK_ACTIONS.map((action) => {
                   const Icon = action.icon
@@ -297,7 +292,6 @@ export default function Dashboard() {
                       </span>
                       <span className="quick-item-text">
                         <strong>{action.title}</strong>
-                        <small>{action.text}</small>
                       </span>
                       <ChevronRight size={17} />
                     </Link>
@@ -320,7 +314,7 @@ export default function Dashboard() {
           <Card className="card-flush">
             <CardHeader
               title="Top suppliers"
-              subtitle="Ranked by net spend across the full year"
+              tip="Ranked by net spend across the full year"
               actions={
                 <Button size="sm" variant="secondary" iconRight={ArrowUpRight} onClick={() => navigate('/spend-analytics')}>
                   Full analysis
@@ -339,7 +333,7 @@ export default function Dashboard() {
                 </thead>
                 <tbody>
                   {loading
-                    ? Array.from({ length: 5 }).map((_, i) => (
+                    ? Array.from({ length: 8 }).map((_, i) => (
                         <tr key={i}>
                           <td colSpan={4}>
                             <Skeleton style={{ height: 18 }} />
@@ -379,57 +373,15 @@ export default function Dashboard() {
         <aside className="dash-rail">
           <div className="highlight-card">
             <h3>Supplier review queue</h3>
-            <p>Possible duplicate suppliers waiting for a human decision.</p>
             <div className="highlight-value">{suppliers ? formatNumber(pending) : '—'}</div>
-            <p>
-              {suppliers
-                ? `${formatNumber(sm.total_collision_pairs)} name collisions · ${formatNumber(sm.total_fuzzy_candidates)} fuzzy matches`
-                : 'Loading review items…'}
-            </p>
             <Button variant="accent" size="sm" iconRight={ArrowRight} onClick={() => navigate('/supplier-matching')} style={{ marginTop: 14 }}>
               Start reviewing
             </Button>
           </div>
 
-          <Card>
-            <CardHeader title="Spend by category" subtitle="Top product & service codes" />
+          <Card className="rail-fill">
+            <CardHeader title="Spend by category" tip="Top product & service codes" />
             <CategoryDonut categories={categories} loading={loading} />
-          </Card>
-
-          <Card>
-            <CardHeader title="Data health" subtitle="Tools that keep your data reliable" />
-            <div className="quick-list">
-              <Link to="/data-quality" className="quick-item">
-                <span className="quick-item-icon tone-mint">
-                  <ShieldCheck size={17} />
-                </span>
-                <span className="quick-item-text">
-                  <strong>Quality checker</strong>
-                  <small>19 of 19 planted issues caught</small>
-                </span>
-                <Badge tone="green">Live</Badge>
-              </Link>
-              <Link to="/column-mapper" className="quick-item">
-                <span className="quick-item-icon tone-sky">
-                  <Columns3 size={17} />
-                </span>
-                <span className="quick-item-text">
-                  <strong>Column mapper</strong>
-                  <small>100% accuracy · 88.8% coverage</small>
-                </span>
-                <Badge tone="green">Live</Badge>
-              </Link>
-              <Link to="/supplier-matching" className="quick-item">
-                <span className="quick-item-icon tone-lavender">
-                  <GitCompareArrows size={17} />
-                </span>
-                <span className="quick-item-text">
-                  <strong>Supplier matching</strong>
-                  <small>Human review required</small>
-                </span>
-                <Badge tone="amber">Beta</Badge>
-              </Link>
-            </div>
           </Card>
         </aside>
       </div>
