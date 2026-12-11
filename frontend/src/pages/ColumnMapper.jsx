@@ -155,7 +155,6 @@ export default function ColumnMapper() {
     <>
       <PageHeader
         title="Column Mapper"
-        subtitle="Upload a procurement CSV and we'll match its headers to the standard schema. You confirm anything we're unsure about."
         actions={
           data && (
             <Button variant="secondary" icon={RotateCcw} onClick={reset}>
@@ -177,14 +176,10 @@ export default function ColumnMapper() {
         <CardHeader
           icon={Table2}
           title="Upload a CSV"
-          subtitle={`Target fields: ${STANDARD_FIELDS.map(humanize).join(', ')}`}
+          tip={`Target fields: ${STANDARD_FIELDS.map(humanize).join(', ')}`}
         />
         <FileDrop file={file} onFile={chooseFile} disabled={mapping} hint="CSV files with a header row" />
         <div className="card-footer">
-          <div className="card-footer-text">
-            <strong>Rule-based matching</strong>
-            <span>100% accuracy on auto-accepted mappings in testing. Unclear headers are never guessed.</span>
-          </div>
           <Button variant="primary" icon={WandSparkles} onClick={runMapping} loading={mapping} disabled={!file || mapping || !!data}>
             {mapping ? 'Mapping…' : data ? 'Mapped' : 'Map columns'}
           </Button>
@@ -202,10 +197,10 @@ export default function ColumnMapper() {
       {data && (
         <div className="stack">
           <div className="stat-grid" style={{ marginBottom: 0 }}>
-            <StatTile tone="sky" icon={Rows3} label="Rows" value={formatNumber(data.total_rows)} hint={data.filename} />
-            <StatTile tone="lavender" icon={Columns3} label="Columns" value={formatNumber(summary?.total_columns)} hint="Headers found" />
-            <StatTile tone="mint" icon={CircleCheck} label="Mapped" value={formatNumber((summary?.automatically_mapped || 0) + (summary?.manually_mapped || 0))} hint={`${summary?.manually_mapped || 0} assigned by you`} />
-            <StatTile tone={summary?.needs_review ? 'peach' : 'mint'} icon={CircleAlert} label="Needs review" value={formatNumber(summary?.needs_review)} hint="Waiting for you" />
+            <StatTile tone="sky" icon={Rows3} label="Rows" value={formatNumber(data.total_rows)} tip={data.filename} />
+            <StatTile tone="lavender" icon={Columns3} label="Columns" value={formatNumber(summary?.total_columns)} />
+            <StatTile tone="mint" icon={CircleCheck} label="Mapped" value={formatNumber((summary?.automatically_mapped || 0) + (summary?.manually_mapped || 0))} tip={`${summary?.manually_mapped || 0} assigned by you`} />
+            <StatTile tone={summary?.needs_review ? 'peach' : 'mint'} icon={CircleAlert} label="Needs review" value={formatNumber(summary?.needs_review)} />
           </div>
 
           <Card className="card-flush">
@@ -213,8 +208,8 @@ export default function ColumnMapper() {
               title="Column mapping"
               subtitle={
                 reviewRows.length
-                  ? `${reviewRows.length} column${reviewRows.length === 1 ? '' : 's'} need a decision. Each standard field can be used once.`
-                  : 'Every column was matched automatically.'
+                  ? `${reviewRows.length} column${reviewRows.length === 1 ? '' : 's'} need a decision`
+                  : undefined
               }
             />
             <div className="table-wrap table-wrap-tall">

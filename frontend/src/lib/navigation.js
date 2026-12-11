@@ -11,7 +11,7 @@ export const NAV_ITEMS = [
     name: 'Dashboard',
     path: '/',
     icon: LayoutGrid,
-    description: 'Overview of spend, data health and review work',
+    description: 'Overview of spend and review work',
   },
   {
     name: 'Spend Analytics',

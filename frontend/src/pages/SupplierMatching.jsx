@@ -484,7 +484,6 @@ export default function SupplierMatching() {
     <>
       <PageHeader
         title="Supplier Matching"
-        subtitle="Spot suppliers that may be the same company under different names or IDs. Nothing is merged automatically. You decide on every pair."
         actions={<RefreshButton loading={loadingSummary || loadingTable} onClick={refresh} />}
       />
 
@@ -501,17 +500,17 @@ export default function SupplierMatching() {
       )}
 
       <div className="stat-grid">
-        <StatTile tone="lavender" icon={GitCompareArrows} label="Fuzzy candidates" value={formatNumber(m.total_fuzzy_candidates)} hint="Similar-looking names" loading={loadingSummary && !summary} />
-        <StatTile tone="sky" icon={Building2} label="Name collisions" value={formatNumber(m.total_collision_pairs)} hint="Same name, different UEI" loading={loadingSummary && !summary} />
+        <StatTile tone="lavender" icon={GitCompareArrows} label="Fuzzy candidates" value={formatNumber(m.total_fuzzy_candidates)} tip="Similar-looking names" loading={loadingSummary && !summary} />
+        <StatTile tone="sky" icon={Building2} label="Name collisions" value={formatNumber(m.total_collision_pairs)} tip="Same name, different UEI" loading={loadingSummary && !summary} />
         <StatTile
           tone="mint"
           icon={CircleCheck}
           label="Reviewed"
           value={formatNumber(reviewed)}
-          hint={`${formatNumber(m.confirmed_matches || 0)} same · ${formatNumber(m.rejected_matches || 0)} different`}
+          tip={`${formatNumber(m.confirmed_matches || 0)} same · ${formatNumber(m.rejected_matches || 0)} different`}
           loading={loadingSummary && !summary}
         />
-        <StatTile tone="peach" icon={ShieldAlert} label="Waiting" value={formatNumber(pending)} hint="Pairs without a decision" loading={loadingSummary && !summary} />
+        <StatTile tone="peach" icon={ShieldAlert} label="Waiting" value={formatNumber(pending)} tip="Pairs without a decision" loading={loadingSummary && !summary} />
       </div>
 
       <Card style={{ marginBottom: 16 }}>
@@ -530,7 +529,7 @@ export default function SupplierMatching() {
       </Card>
 
       <Card style={{ marginBottom: 16 }}>
-        <CardHeader title="Match strength" subtitle="Fuzzy candidates grouped by how similar the names are. Click to filter." />
+        <CardHeader title="Match strength" tip="Fuzzy candidates grouped by how similar the names are. Click to filter." />
         <div className="dataset-option-grid">
           {loadingSummary && !summary
             ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} style={{ height: 58, borderRadius: 14 }} />)
@@ -546,7 +545,6 @@ export default function SupplierMatching() {
                     {c.match_category}
                     <Badge tone={CATEGORY_TONE[c.match_category] || 'neutral'}>{c.candidate_count}</Badge>
                   </strong>
-                  <span>{c.candidate_count ? 'View candidates' : 'None found'}</span>
                 </button>
               ))}
         </div>
@@ -555,7 +553,7 @@ export default function SupplierMatching() {
       <Card className="card-flush" id="review-workspace">
         <CardHeader
           title="Review workspace"
-          subtitle={
+          tip={
             mode === 'decisions'
               ? 'Every pair you decided, newest first. Change a decision or undo it to send the pair back for review.'
               : tab === 'candidates'
