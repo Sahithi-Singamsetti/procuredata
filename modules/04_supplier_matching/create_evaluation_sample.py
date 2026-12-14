@@ -104,7 +104,28 @@ def make_pair_record(
 # LOAD DATA
 # --------------------------------------------------
 
-def create_sample():
+def has_labels(path):
+    """True when the sample file already holds hand-made labels."""
+
+    if not path.exists():
+        return False
+
+    existing = pd.read_csv(path, keep_default_na=False)
+
+    return (
+        "human_label" in existing.columns
+        and existing["human_label"].astype(str).str.strip().ne("").any()
+    )
+
+
+def create_sample(force=False):
+
+    # The labelled sample is the answer key. Never overwrite it by accident.
+    if has_labels(OUTPUT_FILE) and not force:
+        raise FileExistsError(
+            f"{OUTPUT_FILE.name} already has labels (the answer key). "
+            "Re-run with --force only if you want a new, unlabelled sample."
+        )
 
     for file_path in [DATA_FILE, FUZZY_FILE, COLLISION_FILE]:
         if not file_path.exists():
@@ -425,4 +446,4 @@ def create_sample():
 
 
 if __name__ == "__main__":
-    create_sample()
+    create_sample(force="--force" in sys.argv[1:])

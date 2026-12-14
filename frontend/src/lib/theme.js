@@ -16,6 +16,8 @@ const CHART_THEMES = {
     highlight: '#16A34A',
     accent: '#C8F169',
     series: ['#B7A6F4', '#8FC9F5', '#9EDFC0', '#F6C48E', '#F2A7C3', '#C8F169', '#A3B1F7', '#F7DF8B', '#9AD8E0', '#D4B8F0'],
+    // Two-line comparisons (e.g. precision vs recall); checked for colour-blind separation.
+    compare: ['#7C5CE0', '#D97706'],
     tooltipBg: '#FFFFFF',
     tooltipBorder: '#E6E8EC',
     tooltipText: '#14161A',
@@ -28,6 +30,7 @@ const CHART_THEMES = {
     highlight: '#4ADE80',
     accent: '#C8F169',
     series: ['#9D88F2', '#62AEEA', '#5FC99A', '#E9A866', '#E688AC', '#B5DD55', '#8494F0', '#E2C35F', '#5CC0CC', '#BE98E8'],
+    compare: ['#9D88F2', '#CC8333'],
     tooltipBg: '#1B1E25',
     tooltipBorder: '#2E333D',
     tooltipText: '#F2F3F5',
