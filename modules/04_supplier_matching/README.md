@@ -256,7 +256,7 @@ The **Supplier Matching** page has two views, switched at the top right:
 - **Review:** the review workspace.
   - **To review:** pairs still waiting for a decision, with **Same** and **Different** buttons, match-strength filters, search and pagination. After each decision a message offers **Undo**.
   - **My decisions:** every pair you decided, newest first. Change or undo any decision.
-- **Results:** precision and recall against the targets, a chart of how the cut-off trades precision against recall (before 80, chosen 90), every mistake with the reason, and the searchable master-name table.
+- **Results:** precision and recall against the targets, then three tabs: **Cut-off** (a chart of how the cut-off trades precision against recall, before 80 and chosen 90), **Mistakes** (every mistake with the reason) and **Master names** (the searchable master-name table).
 
 **API** (`backend/app/routers/supplier_matching.py`) reads the CSVs in `reports/` and applies the saved decisions:
 

@@ -1,7 +1,7 @@
 import { Fragment, useMemo, useState } from 'react'
 import { ArrowRight, CircleAlert, CircleCheck, Columns3, Download, RotateCcw, Rows3, Table2, WandSparkles, Check } from 'lucide-react'
 
-import { Alert, Badge, Button, Card, CardHeader, EmptyState, FileDrop, PageHeader, ProgressBar, StatTile } from '../components/ui.jsx'
+import { Alert, Badge, Button, Card, CardHeader, EmptyState, FileDrop, PageHeader, ProgressBar, Segmented, StatTile } from '../components/ui.jsx'
 import { cx } from '../lib/cx.js'
 import { useToast } from '../lib/toast.js'
 import { downloadBlob } from '../lib/download.js'
@@ -46,6 +46,7 @@ export default function ColumnMapper() {
   const [summary, setSummary] = usePageState('columnMapper.summary', null)
   const [applied, setApplied] = usePageState('columnMapper.applied', false)
   const [exported, setExported] = usePageState('columnMapper.exported', false)
+  const [view, setView] = usePageState('columnMapper.view', 'mapping')
 
   const [mapping, setMapping] = useState(false)
   const [reviewing, setReviewing] = useState(false)
@@ -92,6 +93,7 @@ export default function ColumnMapper() {
       setAssignments(Object.fromEntries(mappings.filter((m) => m.status === 'needs_review').map((m) => [m.original_header, null])))
       setApplied(false)
       setExported(false)
+      setView('mapping')
       notify(`Mapped ${result.summary?.automatically_mapped ?? 0} of ${result.summary?.total_columns ?? 0} columns automatically.`)
     } catch (err) {
       setError(err.message || 'Unable to map this file.')
@@ -156,15 +158,16 @@ export default function ColumnMapper() {
       <PageHeader
         title="Column Mapper"
         actions={
-          data && (
-            <Button variant="secondary" icon={RotateCcw} onClick={reset}>
-              Start over
-            </Button>
-          )
+          <>
+            <Steps current={step} />
+            {data && (
+              <Button variant="secondary" icon={RotateCcw} onClick={reset}>
+                Start over
+              </Button>
+            )}
+          </>
         }
       />
-
-      <Steps current={step} />
 
       {error && (
         <Alert onClose={() => setError('')}>
@@ -172,19 +175,21 @@ export default function ColumnMapper() {
         </Alert>
       )}
 
-      <Card style={{ marginBottom: 16 }}>
-        <CardHeader
-          icon={Table2}
-          title="Upload a CSV"
-          tip={`Target fields: ${STANDARD_FIELDS.map(humanize).join(', ')}`}
-        />
-        <FileDrop file={file} onFile={chooseFile} disabled={mapping} hint="CSV files with a header row" />
-        <div className="card-footer">
-          <Button variant="primary" icon={WandSparkles} onClick={runMapping} loading={mapping} disabled={!file || mapping || !!data}>
-            {mapping ? 'Mapping…' : data ? 'Mapped' : 'Map columns'}
-          </Button>
-        </div>
-      </Card>
+      {!data && (
+        <Card style={{ marginBottom: 16 }}>
+          <CardHeader
+            icon={Table2}
+            title="Upload a CSV"
+            tip={`Target fields: ${STANDARD_FIELDS.map(humanize).join(', ')}`}
+          />
+          <FileDrop file={file} onFile={chooseFile} disabled={mapping} hint="CSV files with a header row" />
+          <div className="card-footer">
+            <Button variant="primary" icon={WandSparkles} onClick={runMapping} loading={mapping} disabled={!file || mapping || !!data}>
+              {mapping ? 'Mapping…' : 'Map columns'}
+            </Button>
+          </div>
+        </Card>
+      )}
 
       {!data && !mapping && (
         <Card>
@@ -205,98 +210,112 @@ export default function ColumnMapper() {
 
           <Card className="card-flush">
             <CardHeader
-              title="Column mapping"
+              title={view === 'preview' ? 'Data preview' : 'Column mapping'}
               subtitle={
-                reviewRows.length
-                  ? `${reviewRows.length} column${reviewRows.length === 1 ? '' : 's'} need a decision`
-                  : undefined
+                view === 'preview'
+                  ? `First ${data.preview?.length || 0} rows of ${data.filename}`
+                  : reviewRows.length
+                    ? `${data.filename} · ${reviewRows.length} column${reviewRows.length === 1 ? '' : 's'} need a decision`
+                    : data.filename
+              }
+              actions={
+                previewColumns.length > 0 && (
+                  <Segmented
+                    label="Mapper view"
+                    value={view}
+                    onChange={setView}
+                    options={[
+                      { value: 'mapping', label: 'Mapping' },
+                      { value: 'preview', label: 'Data preview' },
+                    ]}
+                  />
+                )
               }
             />
-            <div className="table-wrap table-wrap-tall">
-              <table className="table">
-                <thead>
-                  <tr>
-                    <th>Your column</th>
-                    <th style={{ width: 24 }} />
-                    <th>Standard field</th>
-                    <th style={{ width: 160 }}>Match score</th>
-                    <th>Confidence</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((m, i) => {
-                    const needsDecision = original[i].status === 'needs_review'
-                    const score = Number(m.score)
-                    return (
-                      <tr key={`${m.original_header}-${i}`}>
-                        <td className="strong">{m.original_header}</td>
-                        <td className="muted">
-                          <ArrowRight size={15} />
-                        </td>
-                        <td style={{ minWidth: 190 }}>
-                          {needsDecision ? (
-                            <select
-                              className="select"
-                              style={{ height: 34 }}
-                              value={assignments[m.original_header] || ''}
-                              onChange={(e) => assign(m.original_header, e.target.value)}
-                              aria-label={`Standard field for ${m.original_header}`}
-                            >
-                              <option value="">Leave unmapped</option>
-                              {assignments[m.original_header] && !availableFor(m.original_header).includes(assignments[m.original_header]) && (
-                                <option value={assignments[m.original_header]}>{humanize(assignments[m.original_header])}</option>
-                              )}
-                              {availableFor(m.original_header).map((f) => (
-                                <option key={f} value={f}>
-                                  {humanize(f)}
-                                </option>
-                              ))}
-                            </select>
-                          ) : (
-                            <span className="strong">{m.standard_field ? humanize(m.standard_field) : <span className="muted">Unmapped</span>}</span>
-                          )}
-                        </td>
-                        <td>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                            <div style={{ flex: 1 }}>
-                              <ProgressBar value={Number.isFinite(score) ? score : 0} tone={score >= 90 ? 'green' : score >= 70 ? 'amber' : 'red'} />
+            {view === 'mapping' || previewColumns.length === 0 ? (
+              <>
+              <div className="table-wrap table-wrap-fit" style={{ '--fit-offset': '495px' }}>
+                <table className="table">
+                  <thead>
+                    <tr>
+                      <th>Your column</th>
+                      <th style={{ width: 24 }} />
+                      <th>Standard field</th>
+                      <th style={{ width: 160 }}>Match score</th>
+                      <th>Confidence</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((m, i) => {
+                      const needsDecision = original[i].status === 'needs_review'
+                      const score = Number(m.score)
+                      return (
+                        <tr key={`${m.original_header}-${i}`}>
+                          <td className="strong">{m.original_header}</td>
+                          <td className="muted">
+                            <ArrowRight size={15} />
+                          </td>
+                          <td style={{ minWidth: 190 }}>
+                            {needsDecision ? (
+                              <select
+                                className="select"
+                                style={{ height: 34 }}
+                                value={assignments[m.original_header] || ''}
+                                onChange={(e) => assign(m.original_header, e.target.value)}
+                                aria-label={`Standard field for ${m.original_header}`}
+                              >
+                                <option value="">Leave unmapped</option>
+                                {assignments[m.original_header] && !availableFor(m.original_header).includes(assignments[m.original_header]) && (
+                                  <option value={assignments[m.original_header]}>{humanize(assignments[m.original_header])}</option>
+                                )}
+                                {availableFor(m.original_header).map((f) => (
+                                  <option key={f} value={f}>
+                                    {humanize(f)}
+                                  </option>
+                                ))}
+                              </select>
+                            ) : (
+                              <span className="strong">{m.standard_field ? humanize(m.standard_field) : <span className="muted">Unmapped</span>}</span>
+                            )}
+                          </td>
+                          <td>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                              <div style={{ flex: 1 }}>
+                                <ProgressBar value={Number.isFinite(score) ? score : 0} tone={score >= 90 ? 'green' : score >= 70 ? 'amber' : 'red'} />
+                              </div>
+                              <span className="mono" style={{ minWidth: 24, textAlign: 'right' }}>{Number.isFinite(score) ? score.toFixed(0) : '—'}</span>
                             </div>
-                            <span className="mono" style={{ minWidth: 24, textAlign: 'right' }}>{Number.isFinite(score) ? score.toFixed(0) : '—'}</span>
-                          </div>
-                        </td>
-                        <td>{m.confidence ? humanize(m.confidence) : <span className="muted">—</span>}</td>
-                        <td>
-                          <StatusBadge status={m.status} />
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
-            <div className="table-footer">
-              <span>
-                {reviewRows.length > 0 ? `${assignedCount} of ${reviewRows.length} review columns assigned` : 'No review needed'}
-                {pending && ' · changes not applied yet'}
-              </span>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                {reviewRows.length > 0 && (
-                  <Button variant="accent" icon={Check} onClick={applyReview} loading={reviewing} disabled={!pending}>
-                    Apply assignments
-                  </Button>
-                )}
-                <Button variant="primary" icon={Download} onClick={exportResults} loading={exporting} disabled={pending || !finalMappings.length}>
-                  Export mapping
-                </Button>
+                          </td>
+                          <td>{m.confidence ? humanize(m.confidence) : <span className="muted">—</span>}</td>
+                          <td>
+                            <StatusBadge status={m.status} />
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
               </div>
-            </div>
-          </Card>
-
-          {previewColumns.length > 0 && (
-            <Card className="card-flush">
-              <CardHeader title="Data preview" subtitle={`First ${data.preview.length} rows of ${data.filename}`} />
-              <div className="table-wrap table-wrap-tall">
+              <div className="table-footer">
+                <span>
+                  {reviewRows.length > 0 ? `${assignedCount} of ${reviewRows.length} review columns assigned` : 'No review needed'}
+                  {pending && ' · changes not applied yet'}
+                </span>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  {reviewRows.length > 0 && (
+                    <Button variant="accent" icon={Check} onClick={applyReview} loading={reviewing} disabled={!pending}>
+                      Apply assignments
+                    </Button>
+                  )}
+                  <Button variant="primary" icon={Download} onClick={exportResults} loading={exporting} disabled={pending || !finalMappings.length}>
+                    Export mapping
+                  </Button>
+                </div>
+              </div>
+              </>
+            ) : (
+              <div className="table-wrap table-wrap-fit" style={{ '--fit-offset': '425px' }}>
                 <table className="table">
                   <thead>
                     <tr>
@@ -318,8 +337,8 @@ export default function ColumnMapper() {
                   </tbody>
                 </table>
               </div>
-            </Card>
-          )}
+            )}
+          </Card>
         </div>
       )}
     </>

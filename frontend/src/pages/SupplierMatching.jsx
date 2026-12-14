@@ -209,7 +209,7 @@ function DecisionsPanel({ reloadCount, saving, onDecide, onStartReviewing }) {
         </div>
       )}
 
-      <div className="table-wrap">
+      <div className="table-wrap table-wrap-fit" style={{ '--fit-offset': '330px' }}>
         <table className="table decisions-table">
           <thead>
             <tr>
@@ -533,42 +533,44 @@ export default function SupplierMatching() {
             <StatTile tone="peach" icon={ShieldAlert} label="Waiting" value={formatNumber(pending)} tip="Pairs without a decision" loading={loadingSummary && !summary} />
           </div>
 
-          <Card style={{ marginBottom: 16 }}>
-            <CardHeader
-              title="Review progress"
-              subtitle={summary ? `${formatNumber(reviewed)} of ${formatNumber(totalItems)} pairs reviewed` : 'Loading…'}
-              actions={
-                reviewed > 0 && (
-                  <Button size="sm" variant="ghost" icon={History} onClick={() => changeMode('decisions')}>
-                    See my decisions
-                  </Button>
-                )
-              }
-            />
-            <ProgressBar value={totalItems ? (reviewed / totalItems) * 100 : 0} tone="green" />
-          </Card>
+          <div className="grid grid-review-top">
+            <Card>
+              <CardHeader
+                title="Review progress"
+                subtitle={summary ? `${formatNumber(reviewed)} of ${formatNumber(totalItems)} pairs reviewed` : 'Loading…'}
+                actions={
+                  reviewed > 0 && (
+                    <Button size="sm" variant="ghost" icon={History} onClick={() => changeMode('decisions')}>
+                      See my decisions
+                    </Button>
+                  )
+                }
+              />
+              <ProgressBar value={totalItems ? (reviewed / totalItems) * 100 : 0} tone="green" />
+            </Card>
 
-          <Card style={{ marginBottom: 16 }}>
-            <CardHeader title="Match strength" tip="Fuzzy candidates grouped by how similar the names are. Near-Exact and Strong (90+) are likely the same company; Moderate (80–89) needs a careful look. Click to filter." />
-            <div className="dataset-option-grid">
-              {loadingSummary && !summary
-                ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} style={{ height: 58, borderRadius: 14 }} />)
-                : categories.map((c) => (
-                    <button
-                      key={c.match_category}
-                      className={cx('dataset-option', category === c.match_category && tab === 'candidates' && 'active')}
-                      onClick={() => pickCategory(c.match_category)}
-                      disabled={!c.candidate_count}
-                      aria-pressed={category === c.match_category}
-                    >
-                      <strong style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                        {c.match_category}
-                        <Badge tone={CATEGORY_TONE[c.match_category] || 'neutral'}>{c.candidate_count}</Badge>
-                      </strong>
-                    </button>
-                  ))}
-            </div>
-          </Card>
+            <Card>
+              <CardHeader title="Match strength" tip="Fuzzy candidates grouped by how similar the names are. Near-Exact and Strong (90+) are likely the same company; Moderate (80–89) needs a careful look. Click to filter." />
+              <div className="dataset-option-grid">
+                {loadingSummary && !summary
+                  ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} style={{ height: 58, borderRadius: 14 }} />)
+                  : categories.map((c) => (
+                      <button
+                        key={c.match_category}
+                        className={cx('dataset-option', category === c.match_category && tab === 'candidates' && 'active')}
+                        onClick={() => pickCategory(c.match_category)}
+                        disabled={!c.candidate_count}
+                        aria-pressed={category === c.match_category}
+                      >
+                        <strong style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                          {c.match_category}
+                          <Badge tone={CATEGORY_TONE[c.match_category] || 'neutral'}>{c.candidate_count}</Badge>
+                        </strong>
+                      </button>
+                    ))}
+              </div>
+            </Card>
+          </div>
 
           <Card className="card-flush" id="review-workspace">
             <CardHeader
@@ -607,9 +609,6 @@ export default function SupplierMatching() {
                       { value: 'collisions', label: 'Name collisions', count: summary ? formatNumber(m.pending_collision_reviews) : undefined },
                     ]}
                   />
-                </div>
-
-                <div className="toolbar">
                   <div className="input-icon">
                     <Search size={16} />
                     <input
@@ -659,7 +658,7 @@ export default function SupplierMatching() {
                   )}
                 </div>
 
-                <div className="table-wrap">
+                <div className="table-wrap table-wrap-fit" style={{ '--fit-offset': '330px' }}>
                   <table className="table">
                     {tab === 'candidates' ? (
                       <>

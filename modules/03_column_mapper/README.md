@@ -93,7 +93,7 @@ Both interfaces allow users to:
 - Manually assign available standard fields.
 - Download the reviewed mapping results as a CSV file.
 
-**React web app.** Start the API (`python -m uvicorn backend.app.main:app --reload`) and the frontend (`cd frontend; npm run dev`), then open http://localhost:5173 and go to **Column Mapper**. The page shows progress as four steps (Upload → Auto-map → Review → Export). All mappings are in one table with a match-score bar, confidence and status. Each unclear column gets a dropdown that only offers the fields that are still free. Export is disabled until the manual assignments have been applied.
+**React web app.** Start the API (`python -m uvicorn backend.app.main:app --reload`) and the frontend (`cd frontend; npm run dev`), then open http://localhost:5173 and go to **Column Mapper**. The page shows progress as four steps (Upload → Auto-map → Review → Export) in its header. Once a file is mapped, the upload card hides (**Start over** brings it back) and one card switches between **Mapping** and **Data preview**. All mappings are in one table with a match-score bar, confidence and status. Each unclear column gets a dropdown that only offers the fields that are still free. Export is disabled until the manual assignments have been applied.
 
 The page is backed by these API endpoints (`backend/app/routers/column_mapper.py`):
 
