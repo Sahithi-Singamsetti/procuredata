@@ -202,3 +202,16 @@ export async function saveSupplierReview({ pairType, uei1, uei2, decision, note 
 
 // Lets other parts of the app (the Alerts bell) refresh after a review.
 export const REVIEWS_CHANGED_EVENT = 'procuredata:reviews-changed'
+
+// Precision / recall against the 200 hand-labelled pairs, the cut-off trade-off and the mistakes.
+export async function getSupplierEvaluation() {
+  const response = await apiRequest('/api/supplier-matching/evaluation')
+  return response.json()
+}
+
+// One master name per company. params: search, merged_only ('true' | 'false'), limit, offset.
+export async function getSupplierMasterNames(params = {}) {
+  const query = new URLSearchParams(params)
+  const response = await apiRequest(`/api/supplier-matching/master-names?${query.toString()}`)
+  return response.json()
+}
