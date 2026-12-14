@@ -14,7 +14,7 @@ ProcureData currently includes three implemented modules, accessible through bot
 | 1 | Spend Analytics | Implemented |
 | 2 | Data Quality Checker | Implemented |
 | 3 | Smart Column Mapper | Implemented |
-| 4 | Supplier Name Matching | In progress |
+| 4 | Supplier Name Matching | Implemented |
 | 5 | Product Classification | Planned |
 | 6 | Price Benchmarking | Planned |
 | 7 | Part Number Extraction | Planned |
@@ -109,29 +109,30 @@ The mapper was also validated using a sample of NASA procurement transaction dat
 
 **Documentation:** `modules/03_column_mapper/README.md`
 
-## In-Progress Modules
-
 ### Module 4: Supplier Name Matching
 
-Finds supplier records that may belong to the same company under different names or UEIs. It never merges anything automatically: every possible match goes to a person for review.
+Groups different spellings of the same company into one supplier. It favours precision: a wrong merge is worse than a missed match, so nothing is merged without a traceable reason.
 
 **Key features:**
 - Supplier extraction from the Module 1 NASA FY2025 dataset (2,910 supplier name + UEI records)
-- Name normalization and legal-suffix extraction (INC, LLC, CORP, …)
+- Name cleaning and legal-suffix extraction (INC, LLC, CORP, …)
 - Detection of exact name collisions (same name, different UEI)
-- Fuzzy matching with RapidFuzz, distinctive-word and IDF-weighted filters, and score caps to limit false matches
+- Fuzzy matching with RapidFuzz, distinctive-word and IDF-weighted pre-filters, and score caps to limit false matches
 - Match categories: Near-Exact, Strong Fuzzy (≥ 90) and Moderate Fuzzy (80–89)
-- A review workspace in the React app: mark each pair **Same company** or **Different**, undo decisions, and filter by review status. Decisions are saved on the server and survive pipeline re-runs
+- A hand-labelled answer key of 200 pairs (90 same, 110 different), labelled using parent-company and address evidence
+- Precision and recall at every cut-off from 50 to 100, every mistake explained, and a master-name table (original name → one master name)
+- A review workspace in the React app (mark pairs **Same** or **Different**, undo, *My decisions*) and a **Results** view with the scores, a cut-off trade-off chart, the mistakes and the master names
 
-**Current results:**
+**Evaluation results (200 labelled pairs):**
 
-| Output | Count |
-|---|---:|
-| Exact name collision pairs | 228 |
-| Fuzzy match candidates | 33 |
-| Total items for human review | 261 |
+| Metric | Cut-off 80 (before) | Cut-off 90 (chosen) | Target |
+|---|---:|---:|---:|
+| Precision | 88.1% | **100%** | ≥ 95% |
+| Recall | 98.9% | **95.6%** | ≥ 85% |
+| Wrong merges | 12 | **0** | |
+| Missed matches | 1 | 4 | |
 
-**Remaining work:** label the 200-pair evaluation sample to measure precision, and use confirmed matches to roll up supplier spend.
+**Master names:** 2,910 supplier records → 2,802 companies (61 companies have more than one record).
 
 **Documentation:** `modules/04_supplier_matching/README.md`
 
@@ -141,7 +142,7 @@ ProcureData currently provides two application interfaces.
 
 ### 1. React + FastAPI Application
 
-The newer unified web application provides a centralized dashboard for accessing the three implemented modules and the Module 4 supplier review workspace.
+The newer unified web application provides a centralized dashboard for accessing the four implemented modules.
 
 **Pages:**
 
@@ -151,7 +152,7 @@ The newer unified web application provides a centralized dashboard for accessing
 | Spend Analytics | `/spend-analytics` | Date, supplier and category filters; spending trend (monthly, running total or quarters); supplier concentration gauge; Top 10 suppliers and Top 10 PSC categories; category share donut; searchable transactions table with CSV download |
 | Data Quality | `/data-quality` | Pick a sample dataset or drop in a CSV; quality score, issue breakdowns, paged issue table; Excel report |
 | Column Mapper | `/column-mapper` | Upload a CSV, automatic mapping, assign unclear columns in the table, export the mapping |
-| Supplier Matching | `/supplier-matching` | Review workspace: confirm or reject each fuzzy candidate and name collision; a *My decisions* view lists every decision, newest first, to change or undo it; review progress |
+| Supplier Matching | `/supplier-matching` | **Review:** confirm or reject each fuzzy candidate and name collision; *My decisions* lists every decision, newest first, to change or undo it. **Results:** precision and recall against the targets, a cut-off trade-off chart, every mistake with its reason, and the searchable master-name table |
 
 **Interface features:** light and dark themes, a mobile-friendly layout, a collapsible sidebar (Ctrl+B), Ctrl+K search to jump between pages, a personal greeting and admin profile menu (with a live API status dot on the avatar), clickable Spend Analytics charts that filter the page, compact filter chips, results and filters that are kept when you switch pages, alerts for pending reviews, Undo on review decisions, a back-to-top button, and loading, empty and error states with retry.
 
@@ -427,9 +428,10 @@ Requires the Module 1 cleaned dataset (`data/processed/spend_analytics/spend_cle
 python modules/04_supplier_matching/extract_suppliers.py
 python modules/04_supplier_matching/normalize_suppliers.py
 python modules/04_supplier_matching/notebooks/supplier_analysis.py
+python modules/04_supplier_matching/evaluate_matching.py
 ```
 
-The review reports are saved in `modules/04_supplier_matching/reports/`. The API and the Supplier Matching page read them from there.
+The reports are saved in `modules/04_supplier_matching/reports/`: the review pairs, the hand-labelled answer key, the precision / recall and cut-off reports, the explained mistakes and the master-name table. The API and the Supplier Matching page read them from there.
 
 ## Running Tests
 
@@ -448,15 +450,15 @@ python -m pytest modules/03_column_mapper/tests/ -v
 python -m pytest modules/04_supplier_matching/tests/ -v
 ```
 
-Current status: **88 tests, all passing**.
+Current status: **118 tests, all passing**.
 
 | Module | Tests |
 |---|---:|
 | 1 · Spend Analytics | 14 |
 | 2 · Data Quality Checker | 11 |
 | 3 · Smart Column Mapper | 7 |
-| 4 · Supplier Name Matching | 50 |
-| Repo-level (`tests/`: supplier review API) | 6 |
+| 4 · Supplier Name Matching | 76 |
+| Repo-level (`tests/`: supplier review and evaluation API) | 10 |
 
 Test discovery is configured in `pytest.ini`. It skips the `notebooks/` folders, which hold exploratory scripts rather than automated tests.
 
@@ -486,7 +488,7 @@ Additional project documentation:
 
 Future development will focus on expanding the platform with additional procurement analytics capabilities:
 
-- **Module 4:** Supplier Name Matching: finish the human-labelled evaluation and use confirmed matches in spend reporting
+- **Module 4:** use the master names to roll up supplier spend in Module 1
 - **Module 5:** Product Classification
 - **Module 6:** Price Benchmarking
 - **Module 7:** Part Number Extraction
@@ -495,7 +497,7 @@ Further improvements will include expanded end-to-end testing, additional shared
 
 ## Current Limitations
 
-- Module 4 is in progress: match quality has not yet been measured against human labels.
+- Module 4's precision and recall are measured on the same 200 pairs used to choose the cut-off, and subsidiaries with a different name (such as *Boeing Aerospace Operations*) are not found by name matching.
 - Modules 5–7 are planned and have not yet been implemented.
 - Module 1 transaction export is currently limited to the latest 500 matching records.
 - Additional shared utilities and integration tests are planned.

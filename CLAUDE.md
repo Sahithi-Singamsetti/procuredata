@@ -11,7 +11,7 @@ Context for Claude Code working in this repo. Keep it short and current.
 | 1 | Spend Analytics (NASA FY2025, USAspending, PostgreSQL) | `modules/01_spend_analytics` | Done |
 | 2 | Data Quality Checker (Faker data, planted errors, 0–100 score, Excel report) | `modules/02_data_quality` | Done |
 | 3 | Smart Column Mapper (rule-based header → standard schema, human review) | `modules/03_column_mapper` | Done |
-| 4 | Supplier Name Matching (normalize, UEI analysis, human review with saved decisions) | `modules/04_supplier_matching` | In progress |
+| 4 | Supplier Name Matching (normalize, fuzzy match, 200-pair answer key, precision/recall, master names, human review) | `modules/04_supplier_matching` | Done |
 | 5–7 | Product Classification, Price Benchmarking, Part Number Extraction | `modules/05–07_*` | Planned (stubs) |
 
 ## Layout
@@ -39,7 +39,7 @@ cd frontend; npm run dev                           # UI on :5173
 ```
 
 - Legacy UI: `streamlit run app.py`
-- Python tests: `python -m pytest` from the root runs all 88 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
+- Python tests: `python -m pytest` from the root runs all 118 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
 - Frontend: `npm run build` / `npm run lint` (oxlint) in `frontend/`
 - Module 1 needs PostgreSQL configured through `.env` (copy `.env.example`: DB_HOST/PORT/NAME/USER/PASSWORD, DB `procureiq`). **Never commit `.env`.**
 
@@ -49,6 +49,7 @@ cd frontend; npm run dev                           # UI on :5173
 - Module folders start with digits, so routers load module code through `sys.path.insert(...)` or `importlib.import_module(...)` relative to `PROJECT_ROOT = Path(__file__).resolve().parents[3]`. Follow the same pattern for new modules.
 - Put DB access through `shared/database/connection.get_connection`.
 - Supplier review decisions are saved to `modules/04_supplier_matching/data/reviews/review_decisions.csv` (git-ignored user data, separate from the generated reports).
+- Module 4's answer key `reports/supplier_evaluation_200_pairs.csv` holds hand-made labels: never regenerate it (the sample script refuses without `--force`). Match thresholds live only in `src/matching.py` (`REVIEW_THRESHOLD`, `MATCH_THRESHOLD`). After changing matching logic, re-run `notebooks/supplier_analysis.py` and `evaluate_matching.py` and check precision stays ≥ 95% and recall ≥ 85%.
 - Pydantic schemas go in `backend/app/schemas/`.
 - CORS only allows `localhost:5173` / `127.0.0.1:5173`.
 

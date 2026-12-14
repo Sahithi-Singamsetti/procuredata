@@ -43,7 +43,7 @@ The backend only allows requests from `localhost:5173` (CORS), so run the dev se
 | Spend Analytics | `/spend-analytics` | `/api/spend-analytics/*` (needs PostgreSQL) |
 | Data Quality | `/data-quality` | `/api/data-quality/*` |
 | Column Mapper | `/column-mapper` | `/api/column-mapper/*` |
-| Supplier Matching | `/supplier-matching` | `/api/supplier-matching/*`, including `GET /decisions` and `POST /review` |
+| Supplier Matching | `/supplier-matching` | `/api/supplier-matching/*`, including `GET /decisions`, `POST /review`, `GET /evaluation` and `GET /master-names` |
 
 Any other URL shows a 404 page. Pages are lazy-loaded, so each one downloads only when it's first opened.
 
@@ -60,6 +60,7 @@ Any other URL shows a 404 page. Pages are lazy-loaded, so each one downloads onl
 - Every Spend Analytics chart is clickable: a supplier, a category column, slice or legend row, a month or a quarter narrows the whole page (click again to remove the filter)
 - The transactions table has its own Download button, which saves the rows it shows (search included) as CSV
 - Supplier Matching: mark pairs as the same company or different (each with an **Undo** button in the confirmation), then find every decision under **My decisions**, newest first, to change or undo it
+- Supplier Matching **Results**: precision and recall against the targets, a precision vs recall chart for every cut-off, the mistakes with their reasons, and a searchable master-name table
 - Spend Analytics filters sit behind one **Filters** button, with the active filters shown as removable chips
 - Uploads, results and filters are kept when you switch pages; each page fades in, and long tables keep their header row visible
 - Loading skeletons, empty states, error messages with *Try again*, and toast confirmations
@@ -77,6 +78,8 @@ src/
 │   │   └── CommandPalette.jsx  Ctrl+K search
 │   ├── charts/
 │   │   └── SpendCharts.jsx   Spend Analytics charts: trend, concentration gauge, supplier leaderboard, PSC columns, category donut
+│   ├── supplier/
+│   │   └── MatchingResults.jsx  Supplier Matching Results view: scores, cut-off chart, mistakes, master names
 │   ├── ui.jsx                Shared building blocks (see below)
 │   ├── ThemeProvider.jsx     Light/dark theme provider
 │   └── toast.jsx             Toast notification provider
