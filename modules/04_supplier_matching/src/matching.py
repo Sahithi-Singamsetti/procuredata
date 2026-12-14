@@ -1,4 +1,7 @@
 
+from collections import Counter
+import math
+
 from rapidfuzz import fuzz
 
 
@@ -38,6 +41,14 @@ NON_DISTINCTIVE_TOKENS = {
     "INTL", "SPACE", "ELECTRONICS"
 }
 
+# Thresholds shared by the pipeline, the evaluation and the app.
+REVIEW_THRESHOLD = 80   # lowest score shown to reviewers as a possible match
+MATCH_THRESHOLD = 90    # cut-off where a pair is predicted to be the same company
+MIN_SHARED_TOKENS = 2
+MIN_WEIGHTED_OVERLAP = 0.25
+
+# Extra words ignored by the pre-filter (blocking) step only.
+ANALYSIS_GENERIC_TOKENS = {"SPACE", "ELECTRONICS"}
 
 # --------------------------------------------------
 # STEP 2: NAME NORMALIZATION
@@ -216,7 +227,129 @@ def calculate_similarity(name_a, name_b):
 
 
 # --------------------------------------------------
-# STEP 5: SUPPLIER CANDIDATE SEARCH
+# STEP 5: PRE-FILTER (BLOCKING) AND PIPELINE SCORE
+# --------------------------------------------------
+
+def get_meaningful_tokens(name):
+    """Distinctive tokens used by the pre-filter."""
+
+    if not isinstance(name, str) or not name.strip():
+        return set()
+
+    return {
+        token
+        for token in get_distinctive_tokens(name)
+        if token not in ANALYSIS_GENERIC_TOKENS
+    }
+
+
+def calculate_idf_weights(names):
+    """Weight each token by how rare it is across all supplier names."""
+
+    document_frequency = Counter()
+
+    for name in names:
+        document_frequency.update(get_meaningful_tokens(name))
+
+    total_documents = len(names)
+
+    return {
+        token: math.log((1 + total_documents) / (1 + frequency)) + 1
+        for token, frequency in document_frequency.items()
+    }
+
+
+def calculate_weighted_overlap(tokens_a, tokens_b, weights):
+    """Share of the combined token weight that both names have in common."""
+
+    if not tokens_a or not tokens_b:
+        return 0.0
+
+    shared = tokens_a.intersection(tokens_b)
+    combined = tokens_a.union(tokens_b)
+
+    shared_weight = sum(weights.get(token, 1.0) for token in shared)
+    total_weight = sum(weights.get(token, 1.0) for token in combined)
+
+    if total_weight == 0:
+        return 0.0
+
+    return shared_weight / total_weight
+
+
+def score_supplier_pair(name_a, name_b, token_weights):
+    """
+    Score two suffix-stripped supplier names exactly as the pipeline does.
+
+    Returns a dict with ``outcome``:
+      - "exact": identical names (an exact name collision, score 100)
+      - "blocked_tokens": fewer than MIN_SHARED_TOKENS distinctive words shared
+      - "blocked_overlap": weighted overlap below MIN_WEIGHTED_OVERLAP
+      - "scored": passed the pre-filter and was scored 0-100
+    ``final_score`` is None when the pair was blocked.
+    """
+
+    name_a = "" if name_a is None else str(name_a)
+    name_b = "" if name_b is None else str(name_b)
+
+    tokens_a = get_meaningful_tokens(name_a)
+    tokens_b = get_meaningful_tokens(name_b)
+    shared_tokens = tokens_a.intersection(tokens_b)
+    weighted_overlap = calculate_weighted_overlap(
+        tokens_a, tokens_b, token_weights
+    )
+
+    result = {
+        "outcome": "scored",
+        "final_score": None,
+        "match_category": "Weak Match",
+        "shared_meaningful_tokens": ", ".join(sorted(shared_tokens)),
+        "shared_token_count": len(shared_tokens),
+        "weighted_overlap": round(weighted_overlap, 4),
+    }
+
+    if name_a and name_a == name_b:
+        result.update(
+            outcome="exact",
+            final_score=100.0,
+            match_category="Exact Name Collision",
+        )
+        return result
+
+    meaningful_a = normalize_matching_name(name_a)
+    same_meaningful_name = (
+        bool(meaningful_a) and meaningful_a == normalize_matching_name(name_b)
+    )
+
+    if not same_meaningful_name:
+        if len(shared_tokens) < MIN_SHARED_TOKENS:
+            result["outcome"] = "blocked_tokens"
+            return result
+
+        if weighted_overlap < MIN_WEIGHTED_OVERLAP:
+            result["outcome"] = "blocked_overlap"
+            return result
+
+    scores = calculate_similarity(name_a, name_b)
+
+    if scores is None:
+        result["outcome"] = "blocked_tokens"
+        return result
+
+    result.update(scores)
+    result["outcome"] = "scored"
+    return result
+
+
+def is_predicted_match(pair_result, cutoff=MATCH_THRESHOLD):
+    """True when the pipeline would call this pair the same company."""
+
+    score = pair_result.get("final_score")
+    return score is not None and score >= cutoff
+
+
+# --------------------------------------------------
+# STEP 6: SUPPLIER CANDIDATE SEARCH
 # --------------------------------------------------
 
 def find_supplier_candidates(

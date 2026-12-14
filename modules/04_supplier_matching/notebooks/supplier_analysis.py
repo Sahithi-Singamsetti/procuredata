@@ -2,8 +2,6 @@
 import pandas as pd
 from pathlib import Path
 from itertools import combinations
-from collections import Counter
-import math
 import sys
 
 
@@ -15,10 +13,15 @@ if str(SRC_PATH) not in sys.path:
     sys.path.insert(0, str(SRC_PATH))
 
 from matching import (
+    REVIEW_THRESHOLD,
+    MIN_SHARED_TOKENS,
+    MIN_WEIGHTED_OVERLAP,
+    calculate_idf_weights,
     calculate_similarity,
+    calculate_weighted_overlap,
+    classify_match,
+    get_meaningful_tokens,
     normalize_matching_name,
-    get_distinctive_tokens,
-    classify_match
 )
 
 
@@ -33,74 +36,15 @@ DEFAULT_DATA_PATH = (
 
 DEFAULT_REPORT_DIR = MODULE_DIR / "reports"
 
-SCORE_THRESHOLD = 80
-MIN_SHARED_TOKENS = 2
-MIN_WEIGHTED_OVERLAP = 0.25
-
-ANALYSIS_GENERIC_TOKENS = {
-    "SPACE",
-    "ELECTRONICS"
-}
+# Lowest score kept as a candidate for human review (see src/matching.py).
+SCORE_THRESHOLD = REVIEW_THRESHOLD
 
 
 # --------------------------------------------------
-# TOKEN PROCESSING FUNCTIONS
+# HELPERS
+# Token weighting and overlap live in src/matching.py so the evaluation
+# script scores pairs exactly the same way.
 # --------------------------------------------------
-
-def get_meaningful_tokens(name):
-
-    if not isinstance(name, str) or not name.strip():
-        return set()
-
-    tokens = get_distinctive_tokens(name)
-
-    return {
-        token
-        for token in tokens
-        if token not in ANALYSIS_GENERIC_TOKENS
-    }
-
-
-def calculate_idf_weights(names):
-
-    document_frequency = Counter()
-
-    for name in names:
-        document_frequency.update(get_meaningful_tokens(name))
-
-    total_documents = len(names)
-
-    return {
-        token: math.log(
-            (1 + total_documents) / (1 + frequency)
-        ) + 1
-        for token, frequency in document_frequency.items()
-    }
-
-
-def calculate_weighted_overlap(tokens_a, tokens_b, weights):
-
-    if not tokens_a or not tokens_b:
-        return 0.0
-
-    shared = tokens_a.intersection(tokens_b)
-    combined = tokens_a.union(tokens_b)
-
-    shared_weight = sum(
-        weights.get(token, 1.0)
-        for token in shared
-    )
-
-    total_weight = sum(
-        weights.get(token, 1.0)
-        for token in combined
-    )
-
-    if total_weight == 0:
-        return 0.0
-
-    return shared_weight / total_weight
-
 
 def make_pair_key(uei_a, uei_b):
 

@@ -32,6 +32,7 @@ import {
   Skeleton,
   StatTile,
 } from '../components/ui.jsx'
+import MatchingResults from '../components/supplier/MatchingResults.jsx'
 import { cx } from '../lib/cx.js'
 import { formatDateTime, formatNumber, formatRelativeTime } from '../lib/format.js'
 import { usePageState } from '../lib/pageState.js'
@@ -350,6 +351,8 @@ export default function SupplierMatching() {
   const [minScore, setMinScore] = usePageState('supplierMatching.minScore', '0')
   // "review" shows pairs still waiting for a decision; "decisions" shows the ones you decided.
   const [mode, setMode] = usePageState('supplierMatching.mode', 'review')
+  // "work" is the review workspace; "results" shows accuracy and master names.
+  const [view, setView] = usePageState('supplierMatching.view', 'work')
   const [page, setPage] = usePageState('supplierMatching.page', 0)
 
   const [reloadCount, setReloadCount] = useState(0)
@@ -484,278 +487,297 @@ export default function SupplierMatching() {
     <>
       <PageHeader
         title="Supplier Matching"
-        actions={<RefreshButton loading={loadingSummary || loadingTable} onClick={refresh} />}
-      />
-
-      {shownError && (
-        <Alert
-          onRetry={refresh}
-          onClose={() => {
-            setError('')
-            setTable((t) => ({ ...t, error: '' }))
-          }}
-        >
-          {shownError}
-        </Alert>
-      )}
-
-      <div className="stat-grid">
-        <StatTile tone="lavender" icon={GitCompareArrows} label="Fuzzy candidates" value={formatNumber(m.total_fuzzy_candidates)} tip="Similar-looking names" loading={loadingSummary && !summary} />
-        <StatTile tone="sky" icon={Building2} label="Name collisions" value={formatNumber(m.total_collision_pairs)} tip="Same name, different UEI" loading={loadingSummary && !summary} />
-        <StatTile
-          tone="mint"
-          icon={CircleCheck}
-          label="Reviewed"
-          value={formatNumber(reviewed)}
-          tip={`${formatNumber(m.confirmed_matches || 0)} same · ${formatNumber(m.rejected_matches || 0)} different`}
-          loading={loadingSummary && !summary}
-        />
-        <StatTile tone="peach" icon={ShieldAlert} label="Waiting" value={formatNumber(pending)} tip="Pairs without a decision" loading={loadingSummary && !summary} />
-      </div>
-
-      <Card style={{ marginBottom: 16 }}>
-        <CardHeader
-          title="Review progress"
-          subtitle={summary ? `${formatNumber(reviewed)} of ${formatNumber(totalItems)} pairs reviewed` : 'Loading…'}
-          actions={
-            reviewed > 0 && (
-              <Button size="sm" variant="ghost" icon={History} onClick={() => changeMode('decisions')}>
-                See my decisions
-              </Button>
-            )
-          }
-        />
-        <ProgressBar value={totalItems ? (reviewed / totalItems) * 100 : 0} tone="green" />
-      </Card>
-
-      <Card style={{ marginBottom: 16 }}>
-        <CardHeader title="Match strength" tip="Fuzzy candidates grouped by how similar the names are. Click to filter." />
-        <div className="dataset-option-grid">
-          {loadingSummary && !summary
-            ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} style={{ height: 58, borderRadius: 14 }} />)
-            : categories.map((c) => (
-                <button
-                  key={c.match_category}
-                  className={cx('dataset-option', category === c.match_category && tab === 'candidates' && 'active')}
-                  onClick={() => pickCategory(c.match_category)}
-                  disabled={!c.candidate_count}
-                  aria-pressed={category === c.match_category}
-                >
-                  <strong style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                    {c.match_category}
-                    <Badge tone={CATEGORY_TONE[c.match_category] || 'neutral'}>{c.candidate_count}</Badge>
-                  </strong>
-                </button>
-              ))}
-        </div>
-      </Card>
-
-      <Card className="card-flush" id="review-workspace">
-        <CardHeader
-          title="Review workspace"
-          tip={
-            mode === 'decisions'
-              ? 'Every pair you decided, newest first. Change a decision or undo it to send the pair back for review.'
-              : tab === 'candidates'
-                ? 'Pairs of supplier names scored for similarity. Decide whether each pair is the same company.'
-                : 'Suppliers that share a normalised name but have different UEIs'
-          }
-          actions={
+        actions={
+          <>
             <Segmented
-              label="Workspace view"
-              value={mode}
-              onChange={changeMode}
+              label="Page view"
+              value={view}
+              onChange={setView}
               options={[
-                { value: 'review', label: 'To review', count: summary ? formatNumber(pending) : undefined },
-                { value: 'decisions', label: 'My decisions', count: summary ? formatNumber(reviewed) : undefined },
+                { value: 'work', label: 'Review' },
+                { value: 'results', label: 'Results' },
               ]}
             />
-          }
-        />
+            {view === 'work' && <RefreshButton loading={loadingSummary || loadingTable} onClick={refresh} />}
+          </>
+        }
+      />
 
-        {mode === 'decisions' ? (
-          <DecisionsPanel reloadCount={reloadCount} saving={saving} onDecide={decide} onStartReviewing={() => changeMode('review')} />
-        ) : (
-          <>
-            <div className="toolbar">
-              <Segmented
-                label="Record type"
-                value={tab}
-                onChange={changeTab}
-                options={[
-                  { value: 'candidates', label: 'Fuzzy candidates', count: summary ? formatNumber(m.pending_fuzzy_reviews) : undefined },
-                  { value: 'collisions', label: 'Name collisions', count: summary ? formatNumber(m.pending_collision_reviews) : undefined },
-                ]}
-              />
-            </div>
+      {view === 'results' ? (
+        <MatchingResults />
+      ) : (
+        <>
+          {shownError && (
+            <Alert
+              onRetry={refresh}
+              onClose={() => {
+                setError('')
+                setTable((t) => ({ ...t, error: '' }))
+              }}
+            >
+              {shownError}
+            </Alert>
+          )}
 
-            <div className="toolbar">
-              <div className="input-icon">
-                <Search size={16} />
-                <input
-                  className="input"
-                  value={search}
-                  onChange={(e) => {
-                    setSearch(e.target.value)
-                    setPage(0)
-                  }}
-                  placeholder="Search supplier name or UEI…"
-                  aria-label="Search suppliers"
-                />
-              </div>
-              {tab === 'candidates' && (
-                <>
-                  <select
-                    className="select"
-                    value={category}
-                    onChange={(e) => {
-                      setCategory(e.target.value)
-                      setPage(0)
-                    }}
-                    aria-label="Match category"
-                  >
-                    <option value="">All match types</option>
-                    {categories.map((c) => (
-                      <option key={c.match_category} value={c.match_category}>
+          <div className="stat-grid">
+            <StatTile tone="lavender" icon={GitCompareArrows} label="Fuzzy candidates" value={formatNumber(m.total_fuzzy_candidates)} tip="Similar-looking names" loading={loadingSummary && !summary} />
+            <StatTile tone="sky" icon={Building2} label="Name collisions" value={formatNumber(m.total_collision_pairs)} tip="Same name, different UEI" loading={loadingSummary && !summary} />
+            <StatTile
+              tone="mint"
+              icon={CircleCheck}
+              label="Reviewed"
+              value={formatNumber(reviewed)}
+              tip={`${formatNumber(m.confirmed_matches || 0)} same · ${formatNumber(m.rejected_matches || 0)} different`}
+              loading={loadingSummary && !summary}
+            />
+            <StatTile tone="peach" icon={ShieldAlert} label="Waiting" value={formatNumber(pending)} tip="Pairs without a decision" loading={loadingSummary && !summary} />
+          </div>
+
+          <Card style={{ marginBottom: 16 }}>
+            <CardHeader
+              title="Review progress"
+              subtitle={summary ? `${formatNumber(reviewed)} of ${formatNumber(totalItems)} pairs reviewed` : 'Loading…'}
+              actions={
+                reviewed > 0 && (
+                  <Button size="sm" variant="ghost" icon={History} onClick={() => changeMode('decisions')}>
+                    See my decisions
+                  </Button>
+                )
+              }
+            />
+            <ProgressBar value={totalItems ? (reviewed / totalItems) * 100 : 0} tone="green" />
+          </Card>
+
+          <Card style={{ marginBottom: 16 }}>
+            <CardHeader title="Match strength" tip="Fuzzy candidates grouped by how similar the names are. Near-Exact and Strong (90+) are likely the same company; Moderate (80–89) needs a careful look. Click to filter." />
+            <div className="dataset-option-grid">
+              {loadingSummary && !summary
+                ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} style={{ height: 58, borderRadius: 14 }} />)
+                : categories.map((c) => (
+                    <button
+                      key={c.match_category}
+                      className={cx('dataset-option', category === c.match_category && tab === 'candidates' && 'active')}
+                      onClick={() => pickCategory(c.match_category)}
+                      disabled={!c.candidate_count}
+                      aria-pressed={category === c.match_category}
+                    >
+                      <strong style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                         {c.match_category}
-                      </option>
-                    ))}
-                  </select>
-                  <select
-                    className="select"
-                    value={minScore}
-                    onChange={(e) => {
-                      setMinScore(e.target.value)
-                      setPage(0)
-                    }}
-                    aria-label="Minimum similarity score"
-                  >
-                    <option value="0">Any score</option>
-                    <option value="80">Score ≥ 80</option>
-                    <option value="90">Score ≥ 90</option>
-                    <option value="95">Score ≥ 95</option>
-                  </select>
-                </>
-              )}
+                        <Badge tone={CATEGORY_TONE[c.match_category] || 'neutral'}>{c.candidate_count}</Badge>
+                      </strong>
+                    </button>
+                  ))}
             </div>
+          </Card>
 
-            <div className="table-wrap">
-              <table className="table">
-                {tab === 'candidates' ? (
-                  <>
-                    <thead>
-                      <tr>
-                        <th>Supplier A</th>
-                        <th>Supplier B</th>
-                        <th>UEIs</th>
-                        <th style={{ width: 150 }}>Similarity</th>
-                        <th>Match type</th>
-                        <th>Decision</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {records.map((r) => {
-                        const score = Number(r.final_score)
-                        return (
-                          <tr key={pairId(r)}>
-                            <td>
-                              <SupplierCell name={r.supplier_name_1} suffix={r.legal_suffix_1} />
-                            </td>
-                            <td>
-                              <SupplierCell name={r.supplier_name_2} suffix={r.legal_suffix_2} />
-                            </td>
-                            <td className="mono">
-                              {r.uei_1}
-                              <br />
-                              {r.uei_2}
-                            </td>
-                            <td>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                <div style={{ flex: 1 }}>
-                                  <ProgressBar value={score} tone={score >= 95 ? 'green' : score >= 85 ? 'amber' : 'red'} />
-                                </div>
-                                <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{Number.isFinite(score) ? score.toFixed(0) : '—'}</strong>
-                              </div>
-                            </td>
-                            <td>
-                              <Badge tone={CATEGORY_TONE[r.match_category] || 'neutral'}>{r.match_category}</Badge>
-                            </td>
-                            <td>
-                              <DecisionCell row={r} saving={!!saving[`${tab === 'collisions' ? 'collision' : 'candidate'}:${pairId(r)}`]} onDecide={decide} />
+          <Card className="card-flush" id="review-workspace">
+            <CardHeader
+              title="Review workspace"
+              tip={
+                mode === 'decisions'
+                  ? 'Every pair you decided, newest first. Change a decision or undo it to send the pair back for review.'
+                  : tab === 'candidates'
+                    ? 'Pairs of supplier names scored for similarity. Decide whether each pair is the same company.'
+                    : 'Suppliers that share a normalised name but have different UEIs'
+              }
+              actions={
+                <Segmented
+                  label="Workspace view"
+                  value={mode}
+                  onChange={changeMode}
+                  options={[
+                    { value: 'review', label: 'To review', count: summary ? formatNumber(pending) : undefined },
+                    { value: 'decisions', label: 'My decisions', count: summary ? formatNumber(reviewed) : undefined },
+                  ]}
+                />
+              }
+            />
+
+            {mode === 'decisions' ? (
+              <DecisionsPanel reloadCount={reloadCount} saving={saving} onDecide={decide} onStartReviewing={() => changeMode('review')} />
+            ) : (
+              <>
+                <div className="toolbar">
+                  <Segmented
+                    label="Record type"
+                    value={tab}
+                    onChange={changeTab}
+                    options={[
+                      { value: 'candidates', label: 'Fuzzy candidates', count: summary ? formatNumber(m.pending_fuzzy_reviews) : undefined },
+                      { value: 'collisions', label: 'Name collisions', count: summary ? formatNumber(m.pending_collision_reviews) : undefined },
+                    ]}
+                  />
+                </div>
+
+                <div className="toolbar">
+                  <div className="input-icon">
+                    <Search size={16} />
+                    <input
+                      className="input"
+                      value={search}
+                      onChange={(e) => {
+                        setSearch(e.target.value)
+                        setPage(0)
+                      }}
+                      placeholder="Search supplier name or UEI…"
+                      aria-label="Search suppliers"
+                    />
+                  </div>
+                  {tab === 'candidates' && (
+                    <>
+                      <select
+                        className="select"
+                        value={category}
+                        onChange={(e) => {
+                          setCategory(e.target.value)
+                          setPage(0)
+                        }}
+                        aria-label="Match category"
+                      >
+                        <option value="">All match types</option>
+                        {categories.map((c) => (
+                          <option key={c.match_category} value={c.match_category}>
+                            {c.match_category}
+                          </option>
+                        ))}
+                      </select>
+                      <select
+                        className="select"
+                        value={minScore}
+                        onChange={(e) => {
+                          setMinScore(e.target.value)
+                          setPage(0)
+                        }}
+                        aria-label="Minimum similarity score"
+                      >
+                        <option value="0">Any score</option>
+                        <option value="80">Score ≥ 80</option>
+                        <option value="90">Score ≥ 90</option>
+                        <option value="95">Score ≥ 95</option>
+                      </select>
+                    </>
+                  )}
+                </div>
+
+                <div className="table-wrap">
+                  <table className="table">
+                    {tab === 'candidates' ? (
+                      <>
+                        <thead>
+                          <tr>
+                            <th>Supplier A</th>
+                            <th>Supplier B</th>
+                            <th>UEIs</th>
+                            <th style={{ width: 150 }}>Similarity</th>
+                            <th>Match type</th>
+                            <th>Decision</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {records.map((r) => {
+                            const score = Number(r.final_score)
+                            return (
+                              <tr key={pairId(r)}>
+                                <td>
+                                  <SupplierCell name={r.supplier_name_1} suffix={r.legal_suffix_1} />
+                                </td>
+                                <td>
+                                  <SupplierCell name={r.supplier_name_2} suffix={r.legal_suffix_2} />
+                                </td>
+                                <td className="mono">
+                                  {r.uei_1}
+                                  <br />
+                                  {r.uei_2}
+                                </td>
+                                <td>
+                                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                                    <div style={{ flex: 1 }}>
+                                      <ProgressBar value={score} tone={score >= 95 ? 'green' : score >= 85 ? 'amber' : 'red'} />
+                                    </div>
+                                    <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{Number.isFinite(score) ? score.toFixed(0) : '—'}</strong>
+                                  </div>
+                                </td>
+                                <td>
+                                  <Badge tone={CATEGORY_TONE[r.match_category] || 'neutral'}>{r.match_category}</Badge>
+                                </td>
+                                <td>
+                                  <DecisionCell row={r} saving={!!saving[`${tab === 'collisions' ? 'collision' : 'candidate'}:${pairId(r)}`]} onDecide={decide} />
+                                </td>
+                              </tr>
+                            )
+                          })}
+                        </tbody>
+                      </>
+                    ) : (
+                      <>
+                        <thead>
+                          <tr>
+                            <th>Normalised name</th>
+                            <th>Supplier A</th>
+                            <th>Supplier B</th>
+                            <th>UEI A</th>
+                            <th>UEI B</th>
+                            <th>Decision</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {records.map((r) => (
+                            <tr key={pairId(r)}>
+                              <td className="strong">{r.normalized_name}</td>
+                              <td>{r.supplier_name_1}</td>
+                              <td>{r.supplier_name_2}</td>
+                              <td className="mono">{r.uei_1}</td>
+                              <td className="mono">{r.uei_2}</td>
+                              <td>
+                                <DecisionCell row={r} saving={!!saving[`${tab === 'collisions' ? 'collision' : 'candidate'}:${pairId(r)}`]} onDecide={decide} />
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </>
+                    )}
+                    {loadingTable && (
+                      <tbody>
+                        {Array.from({ length: 6 }).map((_, i) => (
+                          <tr key={i}>
+                            <td colSpan={6}>
+                              <Skeleton style={{ height: 22 }} />
                             </td>
                           </tr>
-                        )
-                      })}
-                    </tbody>
-                  </>
-                ) : (
-                  <>
-                    <thead>
-                      <tr>
-                        <th>Normalised name</th>
-                        <th>Supplier A</th>
-                        <th>Supplier B</th>
-                        <th>UEI A</th>
-                        <th>UEI B</th>
-                        <th>Decision</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {records.map((r) => (
-                        <tr key={pairId(r)}>
-                          <td className="strong">{r.normalized_name}</td>
-                          <td>{r.supplier_name_1}</td>
-                          <td>{r.supplier_name_2}</td>
-                          <td className="mono">{r.uei_1}</td>
-                          <td className="mono">{r.uei_2}</td>
-                          <td>
-                            <DecisionCell row={r} saving={!!saving[`${tab === 'collisions' ? 'collision' : 'candidate'}:${pairId(r)}`]} onDecide={decide} />
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </>
-                )}
-                {loadingTable && (
-                  <tbody>
-                    {Array.from({ length: 6 }).map((_, i) => (
-                      <tr key={i}>
-                        <td colSpan={6}>
-                          <Skeleton style={{ height: 22 }} />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                )}
-              </table>
-              {!loadingTable && records.length === 0 && !table.error && (
-                debouncedSearch || category || minScore !== '0' ? (
-                  <EmptyState compact icon={SearchX} title="No matching pairs">
-                    Nothing waiting for review matches these filters. Try a different search or loosen the filters.
-                  </EmptyState>
-                ) : (
-                  <EmptyState compact icon={CircleCheck} title="All caught up">
-                    Every pair here has a decision. You can find and change them under My decisions.
-                    <div style={{ marginTop: 12 }}>
-                      <Button icon={ListChecks} onClick={() => changeMode('decisions')}>
-                        Open my decisions
-                      </Button>
-                    </div>
-                  </EmptyState>
-                )
-              )}
-            </div>
+                        ))}
+                      </tbody>
+                    )}
+                  </table>
+                  {!loadingTable && records.length === 0 && !table.error && (
+                    debouncedSearch || category || minScore !== '0' ? (
+                      <EmptyState compact icon={SearchX} title="No matching pairs">
+                        Nothing waiting for review matches these filters. Try a different search or loosen the filters.
+                      </EmptyState>
+                    ) : (
+                      <EmptyState compact icon={CircleCheck} title="All caught up">
+                        Every pair here has a decision. You can find and change them under My decisions.
+                        <div style={{ marginTop: 12 }}>
+                          <Button icon={ListChecks} onClick={() => changeMode('decisions')}>
+                            Open my decisions
+                          </Button>
+                        </div>
+                      </EmptyState>
+                    )
+                  )}
+                </div>
 
-            <Pagination page={page} pageSize={PAGE_SIZE} total={table.total} onPageChange={setPage} disabled={loadingTable} />
-          </>
-        )}
-      </Card>
+                <Pagination page={page} pageSize={PAGE_SIZE} total={table.total} onPageChange={setPage} disabled={loadingTable} />
+              </>
+            )}
+          </Card>
 
-      <div className="inline-note" style={{ marginTop: 16 }}>
-        <Info size={16} />
-        A high similarity score means two names look alike. It does not prove they're the same legal entity. Check the UEIs and the company details before
-        marking a pair as the same company. Decisions are saved on the server. Find, change or undo any of them under My decisions.
-      </div>
+          <div className="inline-note" style={{ marginTop: 16 }}>
+            <Info size={16} />
+            A high similarity score means two names look alike. It does not prove they're the same legal entity. Check the UEIs and the company details before
+            marking a pair as the same company. Decisions are saved on the server. Find, change or undo any of them under My decisions.
+          </div>
+        </>
+      )}
     </>
   )
 }

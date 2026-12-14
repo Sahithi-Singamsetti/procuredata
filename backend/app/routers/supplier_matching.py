@@ -32,6 +32,16 @@ COLLISION_FILE = REPORT_DIR / "collision_review_pairs.csv"
 CANDIDATE_FILE = REPORT_DIR / "supplier_match_candidates.csv"
 SUMMARY_FILE = REPORT_DIR / "supplier_match_category_summary.csv"
 
+# Written by evaluate_matching.py (steps 5-7: answer key, metrics, master names).
+METRICS_FILE = REPORT_DIR / "supplier_evaluation_metrics.csv"
+TRADEOFF_FILE = REPORT_DIR / "supplier_cutoff_tradeoff.csv"
+MISTAKES_FILE = REPORT_DIR / "supplier_evaluation_mistakes.csv"
+MASTER_FILE = REPORT_DIR / "supplier_master_names.csv"
+
+# Targets from the project brief.
+PRECISION_TARGET = 0.95
+RECALL_TARGET = 0.85
+
 # Human decisions live apart from the generated reports, so re-running the
 # pipeline never erases them. The data folder is git-ignored.
 DECISIONS_FILE = (
@@ -49,6 +59,7 @@ if str(MODULE_SRC) not in sys.path:
     sys.path.insert(0, str(MODULE_SRC))
 
 import review_store  # noqa: E402  (module folder names start with digits)
+from matching import MATCH_THRESHOLD, REVIEW_THRESHOLD  # noqa: E402
 
 StatusFilter = Query(
     "all",
@@ -434,3 +445,141 @@ def save_review_decision(request: ReviewDecisionRequest):
             "Pending",
         ),
     }
+
+
+# --------------------------------------------------
+# 7. Evaluation against the hand-labelled answer key
+# --------------------------------------------------
+
+def _metric_summary(row: dict) -> dict:
+
+    return {
+        "cutoff": int(row["cutoff"]),
+        "pairs": int(row["pairs"]),
+        "precision": row["precision"],
+        "recall": row["recall"],
+        "f1": row["f1"],
+        "true_positives": int(row["true_positives"]),
+        "false_positives": int(row["false_positives"]),
+        "false_negatives": int(row["false_negatives"]),
+        "true_negatives": int(row["true_negatives"]),
+    }
+
+
+@router.get("/evaluation")
+def get_matching_evaluation():
+
+    metrics = load_report(METRICS_FILE)
+    tradeoff = load_report(TRADEOFF_FILE)
+    mistakes = load_report(MISTAKES_FILE)
+
+    overall = metrics[metrics["scope"] == "All 200 pairs"]
+    by_cutoff = {
+        int(row["cutoff"]): row
+        for row in dataframe_to_records(overall)
+    }
+
+    if MATCH_THRESHOLD not in by_cutoff or REVIEW_THRESHOLD not in by_cutoff:
+        raise HTTPException(
+            status_code=500,
+            detail="Evaluation report is out of date. Re-run evaluate_matching.py.",
+        )
+
+    chosen = _metric_summary(by_cutoff[MATCH_THRESHOLD])
+    original = _metric_summary(by_cutoff[REVIEW_THRESHOLD])
+
+    groups = metrics[
+        (metrics["cutoff"] == MATCH_THRESHOLD)
+        & (metrics["scope"] != "All 200 pairs")
+    ]
+
+    return {
+        "targets": {
+            "precision": PRECISION_TARGET,
+            "recall": RECALL_TARGET,
+        },
+        "meets_targets": bool(
+            chosen["precision"] is not None
+            and chosen["recall"] is not None
+            and chosen["precision"] >= PRECISION_TARGET
+            and chosen["recall"] >= RECALL_TARGET
+        ),
+        "chosen": chosen,
+        "original": original,
+        "labelled": {
+            "same": chosen["true_positives"] + chosen["false_negatives"],
+            "different": chosen["false_positives"] + chosen["true_negatives"],
+        },
+        "groups": [
+            {"group": row["scope"], **_metric_summary(row)}
+            for row in dataframe_to_records(groups)
+        ],
+        "tradeoff": dataframe_to_records(
+            tradeoff[["cutoff", "precision", "recall", "true_positives",
+                      "false_positives", "false_negatives"]]
+        ),
+        "mistakes": dataframe_to_records(
+            mistakes.sort_values(["cutoff", "mistake", "final_score"],
+                                 ascending=[False, True, False])
+        ),
+    }
+
+
+# --------------------------------------------------
+# 8. Master names: original name -> one master name
+# --------------------------------------------------
+
+@router.get("/master-names")
+def get_master_names(
+    search: str = Query(""),
+    merged_only: bool = Query(True, description="Only companies with more than one supplier record"),
+    limit: int = Query(20, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+):
+
+    df = load_report(MASTER_FILE)
+    df["uei"] = df["uei"].astype(str)
+
+    total_companies = int(df["master_id"].nunique())
+    merged = df[df["group_size"] > 1]
+
+    if merged_only:
+        df = merged
+
+    if search:
+        matching_ids = apply_search(
+            df, search, ["master_name", "original_name", "uei"]
+        )["master_id"].unique()
+        df = df[df["master_id"].isin(matching_ids)]
+
+    company_ids = df["master_id"].drop_duplicates().sort_values().tolist()
+    page_ids = company_ids[offset:offset + limit]
+
+    companies = []
+
+    for master_id in page_ids:
+        rows = df[df["master_id"] == master_id]
+        first = rows.iloc[0]
+        companies.append({
+            "master_id": master_id,
+            "master_name": first["master_name"],
+            "group_size": int(first["group_size"]),
+            "group_transactions": int(first["group_transactions"]),
+            "records": dataframe_to_records(
+                rows[["original_name", "uei", "transaction_count", "linked_by"]]
+            ),
+        })
+
+    return {
+        "total": len(company_ids),
+        "limit": limit,
+        "offset": offset,
+        "totals": {
+            "supplier_records": int(len(load_report(MASTER_FILE))),
+            "companies": total_companies,
+            "merged_companies": int(merged["master_id"].nunique()),
+            "merged_records": int(len(merged)),
+        },
+        "companies": companies,
+    }
+
