@@ -120,9 +120,9 @@ npm run dev
 Open http://localhost:5173 and go to **Data Quality**. There you can:
 
 - Choose one of the six sample datasets, or drag and drop your own CSV.
-- Run the checks and see the 0–100 quality score, record and issue counts, and the issue rate.
-- See issues broken down by type (click a type to filter) and by column.
-- Browse every flagged row in a paged table.
+- Run the checks and see the 0–100 quality score, record and issue counts, and the issue rate. The dataset picker then shrinks to one line, with **Run again** and **Change dataset**.
+- **Summary** tab: issues broken down by type and by column. Click a type to open its issues.
+- **Issue details** tab: every flagged row in a paged table.
 - Download the Excel report for the sample datasets.
 
 The page is backed by these API endpoints (`backend/app/routers/data_quality.py`):

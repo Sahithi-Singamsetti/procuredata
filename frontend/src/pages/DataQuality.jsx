@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { CircleCheck, Database, FileSpreadsheet, Play, ShieldCheck, TriangleAlert, Upload, Rows3, Percent } from 'lucide-react'
+import { CircleCheck, Database, FileSpreadsheet, Play, RefreshCw, ShieldCheck, TriangleAlert, Upload, Rows3, Percent } from 'lucide-react'
 
 import {
   Alert,
@@ -12,6 +12,7 @@ import {
   Pagination,
   ProgressBar,
   RefreshButton,
+  Segmented,
   Skeleton,
   StatTile,
   FileDrop,
@@ -83,6 +84,9 @@ export default function DataQuality() {
 
   const [issueFilter, setIssueFilter] = usePageState('dataQuality.issueFilter', '')
   const [page, setPage] = usePageState('dataQuality.page', 0)
+  const [section, setSection] = usePageState('dataQuality.section', 'summary')
+  // After a check, the dataset picker shrinks to one line until you open it again.
+  const [pickerOpen, setPickerOpen] = useState(false)
 
   // Sets state only when the request settles, so it can run from the mount effect.
   const fetchDatasets = useCallback(
@@ -136,6 +140,8 @@ export default function DataQuality() {
       setResults(data.results)
       setIssueFilter('')
       setPage(0)
+      setSection('summary')
+      setPickerOpen(false)
       notify(data.message || 'Quality check complete.')
     } catch (err) {
       setError(err.message || 'The quality check failed.')
@@ -182,6 +188,14 @@ export default function DataQuality() {
   const pageIssues = visibleIssues.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
 
   const canRun = selected && (selected !== UPLOAD || file) && !validating && !loadingDatasets
+  const showPicker = !results || pickerOpen
+  const sample = datasets.find((d) => d.filename === results?.filename)
+
+  function showIssuesOfType(type) {
+    setIssueFilter(type)
+    setPage(0)
+    setSection('issues')
+  }
   const score = Number(results?.quality_score || 0)
   const verdict = scoreTone(score)
   const issueRate = results?.total_records ? (Number(results.total_issues || 0) / Number(results.total_records)) * 100 : 0
@@ -206,55 +220,75 @@ export default function DataQuality() {
         </Alert>
       )}
 
-      <Card style={{ marginBottom: 16 }}>
-        <CardHeader icon={Database} title="Choose a dataset" />
-
-        {loadingDatasets ? (
-          <div className="dataset-option-grid">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <Skeleton key={i} style={{ height: 58, borderRadius: 14 }} />
-            ))}
+      {!showPicker && (
+        <div className="source-bar">
+          <span className="source-bar-icon">
+            <Database size={17} />
+          </span>
+          <div className="source-bar-text">
+            <strong>{sample ? sample.name : 'Your uploaded file'}</strong>
+            <span>{sample ? 'Sample dataset' : 'Uploaded CSV'}</span>
           </div>
-        ) : (
-          <div className="dataset-option-grid">
-            {datasets.map((d) => (
-              <button
-                key={d.id}
-                className={cx('dataset-option', selected === d.id && 'active')}
-                onClick={() => choose(d.id)}
-                disabled={validating}
-                aria-pressed={selected === d.id}
-              >
-                <strong>{d.name}</strong>
-                <span>{d.filename}</span>
-              </button>
-            ))}
-            <button
-              className={cx('dataset-option', selected === UPLOAD && 'active')}
-              onClick={() => choose(UPLOAD)}
-              disabled={validating}
-              aria-pressed={selected === UPLOAD}
-            >
-              <strong style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Upload size={14} /> Upload CSV
-              </strong>
-              <span>Use your own file</span>
-            </button>
-          </div>
-        )}
-
-        {selected === UPLOAD && (
-          <div style={{ marginTop: 14 }}>
-            <FileDrop file={file} onFile={chooseFile} disabled={validating} hint="CSV with purchase records" />
-          </div>
-        )}
-
-        <div className="card-footer">
-          <Button variant="primary" icon={Play} onClick={runCheck} loading={validating} disabled={!canRun} title="Checks blanks, prices, non-numeric values, totals, duplicates and dates">
-            {validating ? 'Running checks…' : 'Run quality check'}
+          <Button variant="ghost" icon={RefreshCw} onClick={runCheck} loading={validating} disabled={!canRun}>
+            Run again
+          </Button>
+          <Button variant="secondary" onClick={() => setPickerOpen(true)}>
+            Change dataset
           </Button>
         </div>
-      </Card>
+      )}
+
+      {showPicker && (
+        <Card style={{ marginBottom: 16 }}>
+          <CardHeader icon={Database} title="Choose a dataset" />
+
+          {loadingDatasets ? (
+            <div className="dataset-option-grid">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <Skeleton key={i} style={{ height: 58, borderRadius: 14 }} />
+              ))}
+            </div>
+          ) : (
+            <div className="dataset-option-grid">
+              {datasets.map((d) => (
+                <button
+                  key={d.id}
+                  className={cx('dataset-option', selected === d.id && 'active')}
+                  onClick={() => choose(d.id)}
+                  disabled={validating}
+                  aria-pressed={selected === d.id}
+                >
+                  <strong>{d.name}</strong>
+                  <span>{d.filename}</span>
+                </button>
+              ))}
+              <button
+                className={cx('dataset-option', selected === UPLOAD && 'active')}
+                onClick={() => choose(UPLOAD)}
+                disabled={validating}
+                aria-pressed={selected === UPLOAD}
+              >
+                <strong style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <Upload size={14} /> Upload CSV
+                </strong>
+                <span>Use your own file</span>
+              </button>
+            </div>
+          )}
+
+          {selected === UPLOAD && (
+            <div style={{ marginTop: 14 }}>
+              <FileDrop file={file} onFile={chooseFile} disabled={validating} hint="CSV with purchase records" />
+            </div>
+          )}
+
+          <div className="card-footer">
+            <Button variant="primary" icon={Play} onClick={runCheck} loading={validating} disabled={!canRun} title="Checks blanks, prices, non-numeric values, totals, duplicates and dates">
+              {validating ? 'Running checks…' : 'Run quality check'}
+            </Button>
+          </div>
+        </Card>
+      )}
 
       {!results && !validating && (
         <Card>
@@ -297,81 +331,94 @@ export default function DataQuality() {
 
           {issues.length > 0 ? (
             <>
-              <div className="grid grid-2">
-                <Card>
-                  <CardHeader title="Issues by type" tip="Click a type to filter the table" />
-                  <div className="breakdown">
-                    {byType.map(([type, count]) => (
-                      <button
-                        key={type}
-                        className="breakdown-row"
-                        onClick={() => {
-                          setIssueFilter(issueFilter === type ? '' : type)
-                          setPage(0)
-                        }}
-                        style={{ border: 0, background: 'transparent', padding: 0, textAlign: 'left', opacity: issueFilter && issueFilter !== type ? 0.45 : 1 }}
-                      >
-                        <span>{humanize(type)}</span>
-                        <strong>{count}</strong>
-                        <ProgressBar value={(count / issues.length) * 100} tone="amber" />
-                      </button>
-                    ))}
-                  </div>
-                </Card>
-                <Card>
-                  <CardHeader title="Most affected columns" />
-                  <div className="breakdown">
-                    {byColumn.length ? (
-                      byColumn.map(([column, count]) => (
-                        <div key={column} className="breakdown-row">
-                          <span className="mono">{column}</span>
-                          <strong>{count}</strong>
-                          <ProgressBar value={(count / issues.length) * 100} tone="red" />
-                        </div>
-                      ))
-                    ) : (
-                      <p className="muted">No column information.</p>
-                    )}
-                  </div>
-                </Card>
+              <div>
+                <Segmented
+                  label="Result sections"
+                  value={section}
+                  onChange={setSection}
+                  options={[
+                    { value: 'summary', label: 'Summary' },
+                    { value: 'issues', label: 'Issue details', count: formatNumber(issues.length) },
+                  ]}
+                />
               </div>
 
-              <Card className="card-flush">
-                <CardHeader
-                  title="Issue details"
-                  subtitle={issueFilter ? `Showing ${humanize(issueFilter).toLowerCase()} issues` : undefined}
-                  actions={
-                    issueFilter && (
-                      <Button size="sm" variant="ghost" onClick={() => setIssueFilter('')}>
-                        Clear filter
-                      </Button>
-                    )
-                  }
-                />
-                <div className="table-wrap">
-                  <table className="table">
-                    <thead>
-                      <tr>
-                        {columns.map((c) => (
-                          <th key={c}>{humanize(c)}</th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {pageIssues.map((issue, i) => (
-                        <tr key={`${issue.row_number}-${issue.column}-${i}`}>
+              {section === 'summary' && (
+                <div className="grid grid-2">
+                  <Card>
+                    <CardHeader title="Issues by type" tip="Click a type to see those issues" />
+                    <div className="breakdown">
+                      {byType.map(([type, count]) => (
+                        <button
+                          key={type}
+                          className="breakdown-row"
+                          onClick={() => showIssuesOfType(type)}
+                          style={{ border: 0, background: 'transparent', padding: 0, textAlign: 'left' }}
+                        >
+                          <span>{humanize(type)}</span>
+                          <strong>{count}</strong>
+                          <ProgressBar value={(count / issues.length) * 100} tone="amber" />
+                        </button>
+                      ))}
+                    </div>
+                  </Card>
+                  <Card>
+                    <CardHeader title="Most affected columns" />
+                    <div className="breakdown">
+                      {byColumn.length ? (
+                        byColumn.map(([column, count]) => (
+                          <div key={column} className="breakdown-row">
+                            <span className="mono">{column}</span>
+                            <strong>{count}</strong>
+                            <ProgressBar value={(count / issues.length) * 100} tone="red" />
+                          </div>
+                        ))
+                      ) : (
+                        <p className="muted">No column information.</p>
+                      )}
+                    </div>
+                  </Card>
+                </div>
+              )}
+
+              {section === 'issues' && (
+                <Card className="card-flush">
+                  <CardHeader
+                    title="Issue details"
+                    subtitle={issueFilter ? `Showing ${humanize(issueFilter).toLowerCase()} issues` : undefined}
+                    actions={
+                      issueFilter && (
+                        <Button size="sm" variant="ghost" onClick={() => setIssueFilter('')}>
+                          Clear filter
+                        </Button>
+                      )
+                    }
+                  />
+                  <div className="table-wrap table-wrap-fit" style={{ '--fit-offset': '686px', '--fit-min': '200px' }}>
+                    <table className="table">
+                      <thead>
+                        <tr>
                           {columns.map((c) => (
-                            <td key={c} className={c === 'column' ? 'mono' : c === 'row_number' ? 'muted' : undefined}>
-                              {c === 'issue_type' ? <Badge tone="amber">{humanize(issue[c])}</Badge> : renderCell(issue[c])}
-                            </td>
+                            <th key={c}>{humanize(c)}</th>
                           ))}
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <Pagination page={page} pageSize={PAGE_SIZE} total={visibleIssues.length} onPageChange={setPage} />
-              </Card>
+                      </thead>
+                      <tbody>
+                        {pageIssues.map((issue, i) => (
+                          <tr key={`${issue.row_number}-${issue.column}-${i}`}>
+                            {columns.map((c) => (
+                              <td key={c} className={c === 'column' ? 'mono' : c === 'row_number' ? 'muted' : undefined}>
+                                {c === 'issue_type' ? <Badge tone="amber">{humanize(issue[c])}</Badge> : renderCell(issue[c])}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <Pagination page={page} pageSize={PAGE_SIZE} total={visibleIssues.length} onPageChange={setPage} />
+                </Card>
+              )}
             </>
           ) : (
             <Card>
