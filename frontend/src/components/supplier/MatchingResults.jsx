@@ -94,7 +94,7 @@ function MistakesTable({ mistakes }) {
   }
 
   return (
-    <div className="table-wrap">
+    <div className="table-wrap table-wrap-fit" style={{ '--fit-offset': '520px' }}>
       <table className="table">
         <thead>
           <tr>
@@ -190,7 +190,7 @@ function MasterNames() {
       ) : data.companies.length === 0 ? (
         <EmptyState compact icon={Building2} title="No merged companies match your search" />
       ) : (
-        <div className="table-wrap" style={{ opacity: loading ? 0.6 : 1 }}>
+        <div className="table-wrap table-wrap-fit" style={{ opacity: loading ? 0.6 : 1, '--fit-offset': '655px' }}>
           <table className="table">
             <thead>
               <tr>
@@ -241,6 +241,7 @@ function MasterNames() {
 export default function MatchingResults() {
   const [state, setState] = useState({ loading: true, data: null, error: '' })
   const [mistakeView, setMistakeView] = usePageState('supplierMatching.mistakeView', 'chosen')
+  const [section, setSection] = usePageState('supplierMatching.resultsSection', 'cutoff')
   const [reload, setReload] = useState(0)
 
   useEffect(() => {
@@ -313,53 +314,70 @@ export default function MatchingResults() {
         />
       </div>
 
-      <Card style={{ marginBottom: 16 }}>
-        <CardHeader
-          title="Choosing the cut-off"
-          tip="Pairs scoring at or above the cut-off are called the same company. A higher cut-off makes fewer wrong merges (precision up) but misses more real matches (recall down). Wrongly merging two companies is worse than missing a match, so the cut-off is 90."
-          actions={d && <Badge tone={d.meets_targets ? 'green' : 'red'}>{d.meets_targets ? 'Targets met' : 'Below target'}</Badge>}
+      <div className="section-tabs">
+        <Segmented
+          label="Results sections"
+          value={section}
+          onChange={setSection}
+          options={[
+            { value: 'cutoff', label: 'Cut-off' },
+            { value: 'mistakes', label: 'Mistakes' },
+            { value: 'master', label: 'Master names' },
+          ]}
         />
-        {loading ? (
-          <Skeleton style={{ height: 280 }} />
-        ) : (
-          <>
-            <CutoffChart data={d.tradeoff} chosen={chosen.cutoff} original={original.cutoff} />
-            <div className="compare-row">
-              <CompareRow label={`Before · cut-off ${original.cutoff}`} stats={original} />
-              <CompareRow label={`Now · cut-off ${chosen.cutoff}`} stats={chosen} />
+      </div>
+
+      {section === 'cutoff' && (
+        <Card>
+          <CardHeader
+            title="Choosing the cut-off"
+            tip="Pairs scoring at or above the cut-off are called the same company. A higher cut-off makes fewer wrong merges (precision up) but misses more real matches (recall down). Wrongly merging two companies is worse than missing a match, so the cut-off is 90."
+            actions={d && <Badge tone={d.meets_targets ? 'green' : 'red'}>{d.meets_targets ? 'Targets met' : 'Below target'}</Badge>}
+          />
+          {loading ? (
+            <Skeleton style={{ height: 280 }} />
+          ) : (
+            <>
+              <CutoffChart data={d.tradeoff} chosen={chosen.cutoff} original={original.cutoff} />
+              <div className="compare-row">
+                <CompareRow label={`Before · cut-off ${original.cutoff}`} stats={original} />
+                <CompareRow label={`Now · cut-off ${chosen.cutoff}`} stats={chosen} />
+              </div>
+            </>
+          )}
+        </Card>
+      )}
+
+      {section === 'mistakes' && (
+        <Card className="card-flush">
+          <CardHeader
+            title="Mistakes and why"
+            tip="Every labelled pair the matcher got wrong. Hover a pair to see the reviewer's note."
+            actions={
+              d && (
+                <Segmented
+                  label="Cut-off"
+                  value={mistakeView}
+                  onChange={setMistakeView}
+                  options={[
+                    { value: 'chosen', label: `At ${chosen.cutoff}`, count: d.mistakes.filter((m) => m.cutoff === chosen.cutoff).length },
+                    { value: 'original', label: `At ${original.cutoff}`, count: d.mistakes.filter((m) => m.cutoff === original.cutoff).length },
+                  ]}
+                />
+              )
+            }
+          />
+          {loading ? (
+            <div style={{ padding: '0 20px 20px' }}>
+              <Skeleton style={{ height: 160 }} />
             </div>
-          </>
-        )}
-      </Card>
+          ) : (
+            <MistakesTable mistakes={mistakes} />
+          )}
+        </Card>
+      )}
 
-      <Card className="card-flush" style={{ marginBottom: 16 }}>
-        <CardHeader
-          title="Mistakes and why"
-          tip="Every labelled pair the matcher got wrong. Hover a pair to see the reviewer's note."
-          actions={
-            d && (
-              <Segmented
-                label="Cut-off"
-                value={mistakeView}
-                onChange={setMistakeView}
-                options={[
-                  { value: 'chosen', label: `At ${chosen.cutoff}`, count: d.mistakes.filter((m) => m.cutoff === chosen.cutoff).length },
-                  { value: 'original', label: `At ${original.cutoff}`, count: d.mistakes.filter((m) => m.cutoff === original.cutoff).length },
-                ]}
-              />
-            )
-          }
-        />
-        {loading ? (
-          <div style={{ padding: '0 20px 20px' }}>
-            <Skeleton style={{ height: 160 }} />
-          </div>
-        ) : (
-          <MistakesTable mistakes={mistakes} />
-        )}
-      </Card>
-
-      <MasterNames />
+      {section === 'master' && <MasterNames />}
     </>
   )
 }
