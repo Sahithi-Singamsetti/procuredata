@@ -149,12 +149,12 @@ The newer unified web application provides a centralized dashboard for accessing
 | Page | URL | What it does |
 |---|---|---|
 | Dashboard | `/` | Spend KPIs, monthly spend chart, top suppliers, category mix, supplier review queue and quick actions |
-| Spend Analytics | `/spend-analytics` | Date, supplier and category filters; spending trend (monthly, running total or quarters); supplier concentration gauge; Top 10 suppliers and Top 10 PSC categories; category share donut; searchable transactions table with CSV download |
+| Spend Analytics | `/spend-analytics` | Four tabs (Overview, Suppliers, Categories, Transactions), so each section fits on one screen. Date, supplier and category filters; spending trend (monthly, running total or quarters); supplier concentration gauge; Top 10 suppliers and Top 10 PSC categories; category share donut; searchable transactions table with CSV download |
 | Data Quality | `/data-quality` | Pick a sample dataset or drop in a CSV; quality score, issue breakdowns, paged issue table; Excel report |
 | Column Mapper | `/column-mapper` | Upload a CSV, automatic mapping, assign unclear columns in the table, export the mapping |
-| Supplier Matching | `/supplier-matching` | **Review:** confirm or reject each fuzzy candidate and name collision; *My decisions* lists every decision, newest first, to change or undo it. **Results:** precision and recall against the targets, a cut-off trade-off chart, every mistake with its reason, and the searchable master-name table |
+| Supplier Matching | `/supplier-matching` | **Review:** confirm or reject each fuzzy candidate and name collision; *My decisions* lists every decision, newest first, to change or undo it. **Results:** precision and recall against the targets, then tabs for a cut-off trade-off chart, every mistake with its reason, and the searchable master-name table |
 
-**Interface features:** light and dark themes, a mobile-friendly layout, a collapsible sidebar (Ctrl+B), Ctrl+K search to jump between pages, a personal greeting and admin profile menu (with a live API status dot on the avatar), clickable Spend Analytics charts that filter the page, compact filter chips, results and filters that are kept when you switch pages, alerts for pending reviews, Undo on review decisions, a back-to-top button, and loading, empty and error states with retry.
+**Interface features:** light and dark themes, a mobile-friendly layout, a collapsible sidebar (Ctrl+B), Ctrl+K search to jump between pages, a personal greeting and admin profile menu (with a live API status dot on the avatar), clickable Spend Analytics charts that filter the page, compact filter chips, tabbed sections and tables that scroll inside their card (so pages need little scrolling), results and filters that are kept when you switch pages, alerts for pending reviews, Undo on review decisions, a back-to-top button, and loading, empty and error states with retry.
 
 **Frontend:**
 - React 19 and Vite

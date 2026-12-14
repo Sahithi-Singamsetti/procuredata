@@ -245,10 +245,10 @@ export function ConcentrationGauge({ suppliers, total, supplierCount }) {
 
 /* ---------- Top suppliers as a ranked leaderboard ---------- */
 
-export function SupplierLeaderboard({ suppliers, total, active, onPick }) {
+export function SupplierLeaderboard({ suppliers, total, active, onPick, columns = false }) {
   const max = Math.max(...suppliers.map((s) => s.value), 0)
   return (
-    <ol className="leaderboard">
+    <ol className={columns ? 'leaderboard leaderboard-columns' : 'leaderboard'}>
       {suppliers.map((s, i) => (
         <li key={s.name}>
           <button
