@@ -1829,7 +1829,7 @@ kbd {
 /* Sized to the window, so the whole card (and its pagination) stays on screen.
    --fit-offset is the space taken above and below the table on that page. */
 .table-wrap-fit {
-  max-height: max(240px, calc(100vh - var(--fit-offset, 585px)));
+  max-height: max(var(--fit-min, 240px), calc(100vh - var(--fit-offset, 585px)));
   overflow: auto;
 }
 
@@ -2827,6 +2827,53 @@ kbd {
   }
 }
 
+/* Slim line that replaces a page's input card once results are showing. */
+.source-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 10px 12px 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.source-bar-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--surface-3);
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.source-bar-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.source-bar-text strong {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.source-bar-text span {
+  font-size: 12.5px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Tabs that switch between a page's sections, one on screen at a time. */
 .section-tabs {
   margin-bottom: 16px;
@@ -2965,7 +3012,11 @@ kbd {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+}
+
+/* In the page header the steps sit beside the actions instead of on a row of their own. */
+.page-actions .steps {
+  margin-right: 8px;
 }
 
 .step {

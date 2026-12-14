@@ -63,7 +63,7 @@ Any other URL shows a 404 page. Pages are lazy-loaded, so each one downloads onl
 - Supplier Matching **Results**: precision and recall against the targets, a precision vs recall chart for every cut-off, the mistakes with their reasons, and a searchable master-name table
 - Spend Analytics filters sit behind one **Filters** button, with the active filters shown as removable chips
 - Uploads, results and filters are kept when you switch pages; each page fades in, and long tables keep their header row visible
-- Little scrolling: Spend Analytics (Overview · Suppliers · Categories · Transactions) and Supplier Matching Results (Cut-off · Mistakes · Master names) show one section at a time, and long tables scroll inside their card, sized to the window
+- Little scrolling: Spend Analytics (Overview · Suppliers · Categories · Transactions), Supplier Matching Results (Cut-off · Mistakes · Master names), Data Quality (Summary · Issue details) and Column Mapper (Mapping · Data preview) show one section at a time. After a run, the dataset picker shrinks to one line and the mapper's upload card hides. Long tables scroll inside their card, sized to the window
 - Loading skeletons, empty states, error messages with *Try again*, and toast confirmations
 
 ## Code structure
