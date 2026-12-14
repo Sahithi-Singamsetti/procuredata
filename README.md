@@ -5,7 +5,7 @@ ProcureData is a procurement analytics platform designed to transform raw procur
 
 The platform combines data processing, spend analytics, data quality validation, and automated column mapping to support better procurement analysis and data-driven decision-making.
 
-ProcureData currently includes three implemented modules, accessible through both the original Streamlit application and a newer unified React + FastAPI web application.
+ProcureData currently includes four implemented modules. All four are available in the unified React + FastAPI web application; the original Streamlit application covers Modules 1–3.
 
 ## Project Modules
 
