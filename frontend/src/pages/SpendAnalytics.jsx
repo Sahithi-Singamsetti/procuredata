@@ -19,6 +19,7 @@ import {
   PageHeader,
   Pagination,
   RefreshButton,
+  Segmented,
   Skeleton,
   StatTile,
 } from '../components/ui.jsx'
@@ -31,6 +32,14 @@ import { formatCompactCurrency, formatCurrency, formatDate, formatMonth, formatN
 import { exportSpendTransactions, getSpendDashboard, getSpendFilters, getSpendTransactions } from '../services/api.js'
 
 const PAGE_SIZE = 10
+
+// One section at a time, so each fits on the screen without scrolling.
+const SECTIONS = [
+  { value: 'overview', label: 'Overview' },
+  { value: 'suppliers', label: 'Suppliers' },
+  { value: 'categories', label: 'Categories' },
+  { value: 'transactions', label: 'Transactions' },
+]
 
 // Empty supplier/category filters are omitted: the backend then defaults to "All".
 function buildParams(filters) {
@@ -75,6 +84,7 @@ export default function SpendAnalytics() {
   const [error, setError] = useState('')
 
   const [trendView, setTrendView] = usePageState('spendAnalytics.trendView', 'monthly')
+  const [section, setSection] = usePageState('spendAnalytics.section', 'overview')
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(0)
 
@@ -382,6 +392,10 @@ export default function SpendAnalytics() {
             </button>
           )}
         </div>
+
+        <div className="filter-strip-end">
+          <Segmented label="Spend sections" options={SECTIONS} value={section} onChange={setSection} />
+        </div>
       </div>
 
       <div className="stat-grid">
@@ -391,7 +405,7 @@ export default function SpendAnalytics() {
         <StatTile tone="peach" icon={Activity} label="Transactions" value={formatNumber(metrics.total_transactions)} tip="Recorded transaction lines" loading={loading} />
       </div>
 
-      <div className="stack">
+      {section === 'overview' && (
         <div className="grid grid-trend">
           <Card>
             <CardHeader
@@ -435,33 +449,54 @@ export default function SpendAnalytics() {
             )}
           </Card>
         </div>
+      )}
 
+      {section === 'suppliers' && (
+        <Card>
+          <CardHeader icon={Trophy} title="Top 10 suppliers" tip="Ranked by net spend. Click a supplier to filter by it." />
+          {loading ? (
+            <Skeleton style={{ height: 280 }} />
+          ) : suppliers.length ? (
+            <SupplierLeaderboard
+              columns
+              suppliers={suppliers}
+              total={Number(metrics.total_spending || 0)}
+              active={applied?.supplier}
+              onPick={(name) => drill({ supplier: name }, `Showing ${name} only.`)}
+            />
+          ) : (
+            <EmptyState compact icon={Building2} title="No supplier data" />
+          )}
+        </Card>
+      )}
+
+      {section === 'categories' && (
         <div className="grid grid-2">
-          <Card>
-            <CardHeader icon={Trophy} title="Top 10 suppliers" tip="Ranked by net spend. Click a supplier to filter by it." />
-            {loading ? (
-              <Skeleton style={{ height: 490 }} />
-            ) : suppliers.length ? (
-              <SupplierLeaderboard
-                suppliers={suppliers}
-                total={Number(metrics.total_spending || 0)}
-                active={applied?.supplier}
-                onPick={(name) => drill({ supplier: name }, `Showing ${name} only.`)}
-              />
-            ) : (
-              <EmptyState compact icon={Building2} title="No supplier data" />
-            )}
-          </Card>
-
           <Card>
             <CardHeader icon={Layers} title="Top 10 PSC categories" tip="Product & service codes ranked by net spend. Click a column to filter." />
             {loading ? (
-              <Skeleton style={{ height: 490 }} />
+              <Skeleton style={{ height: 340 }} />
             ) : categories.length ? (
               <CategoryColumns
                 categories={categories}
                 active={applied?.category}
-                height={490}
+                height={340}
+                onPick={(name) => drill({ category: name }, `Showing category ${name} only.`)}
+              />
+            ) : (
+              <EmptyState compact icon={FileText} title="No category data" />
+            )}
+          </Card>
+
+          <Card>
+            <CardHeader title="Category share" tip="How the top 10 categories split their spend. Hover to see a share, click to filter." />
+            {loading ? (
+              <Skeleton style={{ height: 260 }} />
+            ) : categories.length ? (
+              <CategoryDonut
+                categories={categories}
+                total={Number(metrics.total_spending || 0)}
+                active={applied?.category}
                 onPick={(name) => drill({ category: name }, `Showing category ${name} only.`)}
               />
             ) : (
@@ -469,23 +504,9 @@ export default function SpendAnalytics() {
             )}
           </Card>
         </div>
+      )}
 
-        <Card>
-          <CardHeader title="Category share" tip="How the top 10 categories split their spend. Hover to see a share, click to filter." />
-          {loading ? (
-            <Skeleton style={{ height: 260 }} />
-          ) : categories.length ? (
-            <CategoryDonut
-              categories={categories}
-              total={Number(metrics.total_spending || 0)}
-              active={applied?.category}
-              onPick={(name) => drill({ category: name }, `Showing category ${name} only.`)}
-            />
-          ) : (
-            <EmptyState compact icon={FileText} title="No category data" />
-          )}
-        </Card>
-
+      {section === 'transactions' && (
         <Card className="card-flush">
           <CardHeader
             title="Transactions"
@@ -509,7 +530,7 @@ export default function SpendAnalytics() {
               {query ? `Download ${formatNumber(filteredTx.length)} rows` : 'Download table'}
             </Button>
           </div>
-          <div className="table-wrap">
+          <div className="table-wrap table-wrap-fit">
             <table className="table">
               <thead>
                 <tr>
@@ -559,7 +580,7 @@ export default function SpendAnalytics() {
           </div>
           <Pagination page={page} pageSize={PAGE_SIZE} total={filteredTx.length} onPageChange={setPage} disabled={loading} />
         </Card>
-      </div>
+      )}
     </>
   )
 }
