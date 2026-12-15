@@ -59,3 +59,16 @@ def test_ten_example_mistakes_are_really_mistakes():
     assert len(examples) == 10
     assert (examples["actual"] != examples["predicted"]).all()
     assert examples["reason"].str.len().gt(0).all()
+
+
+COMPARISON_FILE = REPORT_DIR / "product_model_comparison.csv"
+
+
+@pytest.mark.skipif(not COMPARISON_FILE.exists(), reason="run compare_embeddings.py first")
+def test_bonus_comparison_uses_the_same_test_set():
+    comparison = pd.read_csv(COMPARISON_FILE).set_index("approach")
+
+    # The TF-IDF row must reproduce the main script's score exactly.
+    assert comparison.loc["TF-IDF", "test_accuracy"] == pytest.approx(metric("model_accuracy"), abs=0.0001)
+    assert comparison.loc["Keyword rules", "test_accuracy"] == pytest.approx(metric("baseline_accuracy"), abs=0.0001)
+    assert comparison["test_accuracy"].between(0, 1).all()

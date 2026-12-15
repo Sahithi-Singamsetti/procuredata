@@ -10,6 +10,7 @@ import { usePageState } from '../../lib/pageState.js'
 import { useChartTheme } from '../../lib/theme.js'
 import { getProductClassificationMistakes, getProductClassificationSummary } from '../../services/api.js'
 import { LEVEL_TONE } from '../../lib/confidenceLevels.js'
+import ModelComparison from './ModelComparison.jsx'
 
 const pct = (value, digits = 1) => (value == null ? '—' : formatPercent(value * 100, digits))
 
@@ -249,6 +250,7 @@ export default function ClassificationResults() {
             { value: 'categories', label: 'By category' },
             { value: 'confidence', label: 'Confidence' },
             { value: 'mistakes', label: 'Mistakes' },
+            { value: 'compare', label: 'Compare models' },
           ]}
         />
       </div>
@@ -293,6 +295,8 @@ export default function ClassificationResults() {
           )}
         </Card>
       )}
+
+      {section === 'compare' && <ModelComparison />}
 
       {section === 'mistakes' && (
         <Card className="card-flush">
