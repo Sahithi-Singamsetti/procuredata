@@ -12,7 +12,7 @@ Context for Claude Code working in this repo. Keep it short and current.
 | 2 | Data Quality Checker (Faker data, planted errors, 0–100 score, Excel report) | `modules/02_data_quality` | Done |
 | 3 | Smart Column Mapper (rule-based header → standard schema, human review) | `modules/03_column_mapper` | Done |
 | 4 | Supplier Name Matching (normalize, fuzzy match, 200-pair answer key, precision/recall, master names, human review) | `modules/04_supplier_matching` | Done |
-| 5 | Product Classification (USAspending descriptions → 17 categories from PSC codes, keyword baseline vs TF-IDF + logistic regression, High/Medium/Low confidence) | `modules/05_product_classification` | Done (bonus: embeddings comparison not started) |
+| 5 | Product Classification (USAspending descriptions → 17 categories from PSC codes, keyword baseline vs TF-IDF + logistic regression, High/Medium/Low confidence) | `modules/05_product_classification` | Done (bonus embeddings comparison included) |
 | 6–7 | Price Benchmarking, Part Number Extraction | `modules/06–07_*` | Planned (stubs) |
 
 ## Layout
@@ -40,7 +40,7 @@ cd frontend; npm run dev                           # UI on :5173
 ```
 
 - Legacy UI: `streamlit run app.py`
-- Python tests: `python -m pytest` from the root runs all 180 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
+- Python tests: `python -m pytest` from the root runs all 190 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
 - Frontend: `npm run build` / `npm run lint` (oxlint) in `frontend/`
 - Module 1 needs PostgreSQL configured through `.env` (copy `.env.example`: DB_HOST/PORT/NAME/USER/PASSWORD, DB `procureiq`). **Never commit `.env`.**
 

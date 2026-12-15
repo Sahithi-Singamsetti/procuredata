@@ -106,3 +106,16 @@ def test_classify_file_rejects_unknown_column():
         asyncio.run(api.classify_file(file=upload(b"a\nCisco switch\n"), column="nope"))
 
     assert error.value.status_code == 400
+
+
+def test_comparison_lists_every_approach_on_the_same_test_set():
+    if not api.COMPARISON_FILE.exists():
+        pytest.skip("run compare_embeddings.py first")
+
+    result = api.get_comparison()
+    approaches = {row["approach"]: row for row in result["approaches"]}
+
+    assert set(approaches) == {"Keyword rules", "TF-IDF", "Embeddings", "TF-IDF + embeddings"}
+    assert approaches["TF-IDF"]["test_accuracy"] > approaches["Keyword rules"]["test_accuracy"]
+    assert all(row["cost"].startswith("Free") for row in result["approaches"])
+    assert {"category", "TF-IDF", "Embeddings"} <= set(result["by_category"][0])

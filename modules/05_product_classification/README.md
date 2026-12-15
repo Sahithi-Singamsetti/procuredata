@@ -4,7 +4,7 @@
 
 **Goal:** put each purchase description into the right category, with a confidence level (High / Medium / Low), and judge the model honestly.
 
-**Status:** done. The model, its evaluation and the Product Classification page in the React app are complete. The bonus (embeddings or an AI model) is not started.
+**Status:** done, bonus included. The model, its evaluation, the Product Classification page in the React app, and the bonus comparison with sentence embeddings are all complete.
 
 ## Results at a glance
 
@@ -198,6 +198,12 @@ From the project root, with `.venv` activated:
 python modules/05_product_classification/classify_products.py
 ```
 
+Optional bonus comparison (needs `fastembed`, which is in `requirements.txt`; the first run downloads a 65 MB model):
+
+```powershell
+python modules/05_product_classification/compare_embeddings.py
+```
+
 It prints each step and writes:
 
 | File | What it holds |
@@ -219,7 +225,7 @@ It prints each step and writes:
 python -m pytest modules/05_product_classification/tests/ -v
 ```
 
-There are 53 module tests, plus 9 API tests in `tests/integration/test_product_classification_api.py`:
+There are 62 module tests, plus 10 API tests in `tests/integration/test_product_classification_api.py`:
 - **Unit tests:** categories, cleaning, keyword rules, the model, confidence levels and cut-off choice, and the evaluation helpers.
 - **Integration tests:** they check that the committed reports meet the brief. The model beats the baseline by at least 10 points, the split is 80/20, High is right more often than Medium and Medium more often than Low, and there are 10 real example mistakes.
 
@@ -228,16 +234,18 @@ There are 53 module tests, plus 9 API tests in `tests/integration/test_product_c
 ```
 05_product_classification/
 ├── classify_products.py          Steps 1-6: build, train, evaluate, write reports
+├── compare_embeddings.py         Bonus: TF-IDF vs embeddings (accuracy, speed, cost)
 ├── src/
 │   ├── product_categories.py     17 categories and the PSC → category rules
 │   ├── description_cleaning.py   Text cleaning
 │   ├── keyword_baseline.py       Keyword rules (baseline)
 │   ├── classifier.py             TF-IDF + logistic regression, confidence levels
+│   ├── embeddings.py             Bonus: sentence embeddings with fastembed
 │   └── classifier_evaluation.py  Accuracy, category table, mix-ups, mistakes
 ├── tests/unit/ and tests/integration/
 ├── reports/                      Generated reports (committed)
 ├── data/processed/               Labelled set (generated, not committed)
-└── models/                       Trained model (generated, not committed)
+└── models/                       Trained model and embedding model cache (not committed)
 ```
 
 ## Key decisions
@@ -247,6 +255,39 @@ There are 53 module tests, plus 9 API tests in `tests/integration/test_product_c
 - **Balanced class weights.** Research & development is a third of the data, so without balancing the model leans towards it. Balancing gives small categories a fair chance, and overall accuracy is almost the same either way.
 - **Simple model first.** TF-IDF + logistic regression is fast, explainable (we can show which words drove each answer) and clearly beats the baseline.
 
-## Next
+## Bonus: embeddings vs TF-IDF
 
-- **Bonus:** try sentence embeddings or an approved AI model, and compare accuracy, speed and cost.
+The brief's bonus: try embeddings or an approved AI model, and compare accuracy, speed and cost.
+
+**What embeddings are.** An embedding model reads a whole description and turns it into 384 numbers that capture its *meaning*. So "laptop computers" and "notebook PCs" end up close together even though they share no words. TF-IDF only counts the exact words.
+
+**Setup** (`compare_embeddings.py`, `src/embeddings.py`):
+- **Model:** `BAAI/bge-small-en-v1.5`, a small open embedding model, run locally on the CPU through `fastembed`. It needs no API key and costs nothing per use. It is downloaded once (65 MB) into `models/fastembed_cache/`.
+- **Text:** descriptions are only lightly cleaned for it: lower-cased, with tags and contract numbers removed. It reads whole sentences, so the words and their order are kept.
+- **Fair comparison:** the same labelled set, the same 80/20 split and the same 1,705 test descriptions as the main model. Each approach chooses its setting C by cross-validation on the training data.
+- **Approaches:** four were compared. The last one puts the TF-IDF words and the embedding numbers side by side in one model.
+
+| Approach | Test accuracy | High confidence (≥ 80%) | Speed per description | Size | Cost |
+|---|---:|---|---:|---:|---|
+| Keyword rules | 45.1% | – | instant | – | Free |
+| **TF-IDF** (in use) | 67.5% | 93.0% right, 34% of answers | under 0.1 ms | 2 MB | Free |
+| Embeddings | 61.7% | 91.0% right, 28% of answers | 15.6 ms | 64 MB | Free |
+| **TF-IDF + embeddings** | **71.0%** | 92.5% right, **43%** of answers | 15.5 ms | 66 MB | Free |
+
+Speeds were measured on this project's laptop CPU. Most of the time for the embedding approaches is spent turning the text into numbers.
+
+**What we learned:**
+- **Embeddings alone are worse than TF-IDF** (61.7% vs 67.5%). NASA descriptions are full of exact technical terms ("SBIR", "custodial", "helium") that TF-IDF matches directly, and a general-purpose model blurs them.
+- **Together they are best:** 71.0%, which is **+3.5 points**. More answers also reach High confidence (43% vs 34%) and stay about as reliable. The meaning helps most in small product categories, where descriptions use brand names and varied wording. For example, Machinery rose from 24% to 38%, Equipment repair from 40% to 53%, and Education from 81% to 94% (`reports/product_model_comparison_by_category.csv`).
+- **The cost is speed and setup.** Each description takes over 100× longer (about 15 ms vs under 0.1 ms), a 2,000-row CSV takes about 30 s instead of under 1 s, and every computer running the app would need the 65 MB model download.
+
+**Decision:** the app keeps **TF-IDF + logistic regression**. It is fast, has no download, and can show the words behind each answer. If accuracy matters more than speed later on, the combined model is the next step: it is a drop-in change, already measured here. An approved hosted AI model (such as a Claude model through its API) was not tried. It would need mentor approval and an API key, and it costs money per description.
+
+The app shows this comparison under **Results → Compare models**.
+
+Reports:
+
+| File | What it holds |
+|---|---|
+| `reports/product_model_comparison.csv` | One row per approach: accuracy, macro F1, confidence levels, speed, size, cost |
+| `reports/product_model_comparison_by_category.csv` | Test accuracy per category for every approach |

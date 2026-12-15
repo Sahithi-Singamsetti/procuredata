@@ -1,0 +1,5 @@
+approach,test_accuracy,macro_f1,cv_accuracy,high_share,high_accuracy,low_share,low_accuracy,train_seconds,predict_ms_per_item,model_size_mb,cost,notes
+Keyword rules,0.451,0.3131,,,,,,0.0,,0.0,Free: runs on your computer,Hand-written word lists; no learning
+TF-IDF,0.6751,0.5835,0.6653,0.3419,0.9297,0.3889,0.4299,2.3798,0.0205,1.8689,Free: runs on your computer,Counts exact words and two-word phrases
+Embeddings,0.617,0.5107,0.5963,0.2804,0.91,0.444,0.4016,114.1782,15.5067,64.0955,Free: runs on your computer,BAAI/bge-small-en-v1.5 meaning vectors (C = 10.0)
+TF-IDF + embeddings,0.7097,0.6268,0.6837,0.4282,0.9247,0.2821,0.422,116.2478,15.5228,65.9975,Free: runs on your computer,Words and meaning together (C = 10.0)
