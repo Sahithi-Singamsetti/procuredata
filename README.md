@@ -5,7 +5,7 @@ ProcureData is a procurement analytics platform designed to transform raw procur
 
 The platform combines data processing, spend analytics, data quality validation, and automated column mapping to support better procurement analysis and data-driven decision-making.
 
-ProcureData currently includes four implemented modules. All four are available in the unified React + FastAPI web application; the original Streamlit application covers Modules 1–3.
+ProcureData currently includes five implemented modules. All five are available in the unified React + FastAPI web application; the original Streamlit application covers Modules 1–3.
 
 ## Project Modules
 
@@ -15,7 +15,7 @@ ProcureData currently includes four implemented modules. All four are available 
 | 2 | Data Quality Checker | Implemented |
 | 3 | Smart Column Mapper | Implemented |
 | 4 | Supplier Name Matching | Implemented |
-| 5 | Product Classification | In progress (model done; app page next) |
+| 5 | Product Classification | Implemented |
 | 6 | Price Benchmarking | Planned |
 | 7 | Part Number Extraction | Planned |
 
@@ -136,9 +136,9 @@ Groups different spellings of the same company into one supplier. It favours pre
 
 **Documentation:** `modules/04_supplier_matching/README.md`
 
-### Module 5: Product Classification (in progress)
+### Module 5: Product Classification
 
-Puts each purchase description into one of 17 categories, with a High / Medium / Low confidence level. The model and its evaluation are done; the React page comes next.
+Puts each purchase description into one of 17 categories, with a High / Medium / Low confidence level, and judges the model honestly on descriptions it never saw.
 
 **Key features:**
 - A labelled set built from NASA's own product codes: 8,524 unique contract descriptions, each with the category of its official Product and Service Code (PSC)
@@ -146,6 +146,7 @@ Puts each purchase description into one of 17 categories, with a High / Medium /
 - A keyword-rule baseline and a TF-IDF + logistic regression model (scikit-learn)
 - Confidence levels from the model's probability: High ≥ 80%, Medium 55–80%, Low < 55%
 - Accuracy by category, the most common mix-ups and 10 explained example mistakes
+- A Product Classification page: classify typed descriptions or a CSV (with confidence and the words behind each answer, downloadable), plus a **Results** view of the scores
 
 **Results (1,705 test descriptions):**
 
@@ -164,7 +165,7 @@ ProcureData currently provides two application interfaces.
 
 ### 1. React + FastAPI Application
 
-The newer unified web application provides a centralized dashboard for accessing the four implemented modules.
+The newer unified web application provides a centralized dashboard for accessing the five implemented modules.
 
 **Pages:**
 
@@ -175,6 +176,7 @@ The newer unified web application provides a centralized dashboard for accessing
 | Data Quality | `/data-quality` | Pick a sample dataset or drop in a CSV (the picker shrinks to one line after a run); quality score, then Summary and Issue details tabs; Excel report |
 | Column Mapper | `/column-mapper` | Upload a CSV, automatic mapping, assign unclear columns in the table, export the mapping; Mapping and Data preview share one card |
 | Supplier Matching | `/supplier-matching` | **Review:** confirm or reject each fuzzy candidate and name collision; *My decisions* lists every decision, newest first, to change or undo it. **Results:** precision and recall against the targets, then tabs for a cut-off trade-off chart, every mistake with its reason, and the searchable master-name table |
+| Product Classification | `/product-classification` | **Classify:** type descriptions (or try an example) or upload a CSV; each gets a category, a High / Medium / Low confidence badge, the runner-up and the words behind the answer; filter by confidence and download the results. **Results:** model vs keyword-rule accuracy, then tabs for accuracy by category, how the confidence levels were chosen, and the mix-ups with 10 example mistakes |
 
 **Interface features:** light and dark themes, a mobile-friendly layout, a collapsible sidebar (Ctrl+B), Ctrl+K search to jump between pages, a personal greeting and admin profile menu (with a live API status dot on the avatar), clickable Spend Analytics charts that filter the page, compact filter chips, tabbed sections and tables that scroll inside their card (so pages need little scrolling), results and filters that are kept when you switch pages, alerts for pending reviews, Undo on review decisions, a back-to-top button, and loading, empty and error states with retry.
 
@@ -464,7 +466,7 @@ Uses the raw USAspending file from Module 1 (`data/raw/spend_analytics/`). Run f
 python modules/05_product_classification/classify_products.py
 ```
 
-This builds the labelled set, trains and evaluates both classifiers (a few minutes) and writes the reports to `modules/05_product_classification/reports/`. The trained model is saved to `modules/05_product_classification/models/` (not committed).
+This builds the labelled set, trains and evaluates both classifiers (a few minutes) and writes the reports to `modules/05_product_classification/reports/`. The trained model is saved to `modules/05_product_classification/models/` (not committed). The Product Classification page needs this model: until the script has run, its Classify tab shows an error asking you to run it.
 
 ## Running Tests
 
@@ -484,7 +486,7 @@ python -m pytest modules/04_supplier_matching/tests/ -v
 python -m pytest modules/05_product_classification/tests/ -v
 ```
 
-Current status: **171 tests, all passing**.
+Current status: **180 tests, all passing**.
 
 | Module | Tests |
 |---|---:|
@@ -493,7 +495,7 @@ Current status: **171 tests, all passing**.
 | 3 · Smart Column Mapper | 7 |
 | 4 · Supplier Name Matching | 76 |
 | 5 · Product Classification | 53 |
-| Repo-level (`tests/`: supplier review and evaluation API) | 10 |
+| Repo-level (`tests/`: supplier review, supplier evaluation and product classification API) | 19 |
 
 Test discovery is configured in `pytest.ini`. It skips the `notebooks/` folders, which hold exploratory scripts rather than automated tests.
 
@@ -525,7 +527,7 @@ Additional project documentation:
 Future development will focus on expanding the platform with additional procurement analytics capabilities:
 
 - **Module 4:** use the master names to roll up supplier spend in Module 1
-- **Module 5:** a Product Classification page in the React app (classify descriptions, see the scores and the mistakes); bonus: compare with embeddings
+- **Module 5 bonus:** compare the model with sentence embeddings or an approved AI model (accuracy, speed and cost)
 - **Module 6:** Price Benchmarking
 - **Module 7:** Part Number Extraction
 
@@ -534,7 +536,7 @@ Further improvements will include expanded end-to-end testing, additional shared
 ## Current Limitations
 
 - Module 4's precision and recall are measured on the same 200 pairs used to choose the cut-off, and subsidiaries with a different name (such as *Boeing Aerospace Operations*) are not found by name matching.
-- Module 5 has no app page yet, and its labels are NASA's own product codes, which are sometimes inconsistent (similar purchases coded differently), so some "mistakes" are arguable.
+- Module 5's labels are NASA's own product codes, which are sometimes inconsistent (similar purchases coded differently), so some "mistakes" are arguable.
 - Modules 6–7 are planned and have not yet been implemented.
 - Module 1 transaction export is currently limited to the latest 500 matching records.
 - Additional shared utilities and integration tests are planned.

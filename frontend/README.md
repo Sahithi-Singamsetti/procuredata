@@ -44,6 +44,7 @@ The backend only allows requests from `localhost:5173` (CORS), so run the dev se
 | Data Quality | `/data-quality` | `/api/data-quality/*` |
 | Column Mapper | `/column-mapper` | `/api/column-mapper/*` |
 | Supplier Matching | `/supplier-matching` | `/api/supplier-matching/*`, including `GET /decisions`, `POST /review`, `GET /evaluation` and `GET /master-names` |
+| Product Classification | `/product-classification` | `/api/product-classification/*`: `GET /summary`, `GET /mistakes`, `POST /classify`, `POST /classify-file` |
 
 Any other URL shows a 404 page. Pages are lazy-loaded, so each one downloads only when it's first opened.
 
@@ -61,9 +62,10 @@ Any other URL shows a 404 page. Pages are lazy-loaded, so each one downloads onl
 - The transactions table has its own Download button, which saves the rows it shows (search included) as CSV
 - Supplier Matching: mark pairs as the same company or different (each with an **Undo** button in the confirmation), then find every decision under **My decisions**, newest first, to change or undo it
 - Supplier Matching **Results**: precision and recall against the targets, a precision vs recall chart for every cut-off, the mistakes with their reasons, and a searchable master-name table
+- Product Classification: type descriptions (with one-click examples) or upload a CSV, and see each one's category, a High / Medium / Low confidence badge, the runner-up category and the words behind the answer; filter by confidence and download the results as CSV. Its **Results** view shows model vs keyword-rule accuracy, accuracy by category, how the confidence cut-offs were chosen, and the mix-ups with example mistakes
 - Spend Analytics filters sit behind one **Filters** button, with the active filters shown as removable chips
 - Uploads, results and filters are kept when you switch pages; each page fades in, and long tables keep their header row visible
-- Little scrolling: Spend Analytics (Overview · Suppliers · Categories · Transactions), Supplier Matching Results (Cut-off · Mistakes · Master names), Data Quality (Summary · Issue details) and Column Mapper (Mapping · Data preview) show one section at a time. After a run, the dataset picker shrinks to one line and the mapper's upload card hides. Long tables scroll inside their card, sized to the window
+- Little scrolling: Spend Analytics (Overview · Suppliers · Categories · Transactions), Supplier Matching Results (Cut-off · Mistakes · Master names), Product Classification Results (By category · Confidence · Mistakes), Data Quality (Summary · Issue details) and Column Mapper (Mapping · Data preview) show one section at a time. After a run, the dataset picker shrinks to one line and the mapper's upload card hides. Long tables scroll inside their card, sized to the window
 - Loading skeletons, empty states, error messages with *Try again*, and toast confirmations
 
 ## Code structure
@@ -81,6 +83,8 @@ src/
 │   │   └── SpendCharts.jsx   Spend Analytics charts: trend, concentration gauge, supplier leaderboard, PSC columns, category donut
 │   ├── supplier/
 │   │   └── MatchingResults.jsx  Supplier Matching Results view: scores, cut-off chart, mistakes, master names
+│   ├── products/
+│   │   └── ClassificationResults.jsx  Product Classification Results view: scores, confidence chart, mix-ups
 │   ├── ui.jsx                Shared building blocks (see below)
 │   ├── ThemeProvider.jsx     Light/dark theme provider
 │   └── toast.jsx             Toast notification provider
@@ -89,6 +93,7 @@ src/
 │   ├── format.js             Currency, number, date and relative-time formatting
 │   ├── greeting.js           Time-aware dashboard greeting
 │   ├── categoryNames.js      Short names for product & service codes
+│   ├── confidenceLevels.js   Badge colours for High / Medium / Low confidence
 │   ├── download.js           downloadBlob() for CSV/Excel downloads
 │   ├── navigation.js         Sidebar and search items
 │   ├── pageState.js          usePageState(): state kept while you switch pages
