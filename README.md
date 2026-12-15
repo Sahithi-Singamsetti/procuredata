@@ -147,6 +147,7 @@ Puts each purchase description into one of 17 categories, with a High / Medium /
 - Confidence levels from the model's probability: High ≥ 80%, Medium 55–80%, Low < 55%
 - Accuracy by category, the most common mix-ups and 10 explained example mistakes
 - A Product Classification page: classify typed descriptions or a CSV (with confidence and the words behind each answer, downloadable), plus a **Results** view of the scores
+- Bonus: a comparison with local sentence embeddings (`fastembed`, `bge-small-en-v1.5`). Combining them with TF-IDF reaches 71.0% but is over 100× slower, so the app keeps TF-IDF
 
 **Results (1,705 test descriptions):**
 
@@ -156,6 +157,7 @@ Puts each purchase description into one of 17 categories, with a High / Medium /
 | TF-IDF + logistic regression | **67.5%** |
 | Model, High-confidence answers (34% of answers) | **93.0%** |
 | Model, Low-confidence answers (39% of answers) | 43.0% |
+| Bonus: TF-IDF + embeddings combined | 71.0% |
 
 **Documentation:** `modules/05_product_classification/README.md`
 
@@ -176,7 +178,7 @@ The newer unified web application provides a centralized dashboard for accessing
 | Data Quality | `/data-quality` | Pick a sample dataset or drop in a CSV (the picker shrinks to one line after a run); quality score, then Summary and Issue details tabs; Excel report |
 | Column Mapper | `/column-mapper` | Upload a CSV, automatic mapping, assign unclear columns in the table, export the mapping; Mapping and Data preview share one card |
 | Supplier Matching | `/supplier-matching` | **Review:** confirm or reject each fuzzy candidate and name collision; *My decisions* lists every decision, newest first, to change or undo it. **Results:** precision and recall against the targets, then tabs for a cut-off trade-off chart, every mistake with its reason, and the searchable master-name table |
-| Product Classification | `/product-classification` | **Classify:** type descriptions (or try an example) or upload a CSV; each gets a category, a High / Medium / Low confidence badge, the runner-up and the words behind the answer; filter by confidence and download the results. **Results:** model vs keyword-rule accuracy, then tabs for accuracy by category, how the confidence levels were chosen, and the mix-ups with 10 example mistakes |
+| Product Classification | `/product-classification` | **Classify:** type descriptions (or try an example) or upload a CSV; each gets a category, a High / Medium / Low confidence badge, the runner-up and the words behind the answer; filter by confidence and download the results. **Results:** model vs keyword-rule accuracy, then tabs for accuracy by category, how the confidence levels were chosen, the mix-ups with 10 example mistakes, and a bonus comparison of TF-IDF with sentence embeddings (accuracy, speed, cost) |
 
 **Interface features:** light and dark themes, a mobile-friendly layout, a collapsible sidebar (Ctrl+B), Ctrl+K search to jump between pages, a personal greeting and admin profile menu (with a live API status dot on the avatar), clickable Spend Analytics charts that filter the page, compact filter chips, tabbed sections and tables that scroll inside their card (so pages need little scrolling), results and filters that are kept when you switch pages, alerts for pending reviews, Undo on review decisions, a back-to-top button, and loading, empty and error states with retry.
 
@@ -466,6 +468,12 @@ Uses the raw USAspending file from Module 1 (`data/raw/spend_analytics/`). Run f
 python modules/05_product_classification/classify_products.py
 ```
 
+Optional bonus: compare with sentence embeddings (the first run downloads a 65 MB model):
+
+```powershell
+python modules/05_product_classification/compare_embeddings.py
+```
+
 This builds the labelled set, trains and evaluates both classifiers (a few minutes) and writes the reports to `modules/05_product_classification/reports/`. The trained model is saved to `modules/05_product_classification/models/` (not committed). The Product Classification page needs this model: until the script has run, its Classify tab shows an error asking you to run it.
 
 ## Running Tests
@@ -486,7 +494,7 @@ python -m pytest modules/04_supplier_matching/tests/ -v
 python -m pytest modules/05_product_classification/tests/ -v
 ```
 
-Current status: **180 tests, all passing**.
+Current status: **190 tests, all passing**.
 
 | Module | Tests |
 |---|---:|
@@ -494,8 +502,8 @@ Current status: **180 tests, all passing**.
 | 2 · Data Quality Checker | 11 |
 | 3 · Smart Column Mapper | 7 |
 | 4 · Supplier Name Matching | 76 |
-| 5 · Product Classification | 53 |
-| Repo-level (`tests/`: supplier review, supplier evaluation and product classification API) | 19 |
+| 5 · Product Classification | 62 |
+| Repo-level (`tests/`: supplier review, supplier evaluation and product classification API) | 20 |
 
 Test discovery is configured in `pytest.ini`. It skips the `notebooks/` folders, which hold exploratory scripts rather than automated tests.
 
@@ -527,7 +535,7 @@ Additional project documentation:
 Future development will focus on expanding the platform with additional procurement analytics capabilities:
 
 - **Module 4:** use the master names to roll up supplier spend in Module 1
-- **Module 5 bonus:** compare the model with sentence embeddings or an approved AI model (accuracy, speed and cost)
+- **Module 5:** optionally switch the app to the TF-IDF + embeddings model if accuracy matters more than speed
 - **Module 6:** Price Benchmarking
 - **Module 7:** Part Number Extraction
 
