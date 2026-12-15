@@ -62,3 +62,6 @@ modules/*/data/*/*
 node_modules/
 frontend/node_modules/
 frontend/dist/
+
+# Trained models (rebuilt by each module's script)
+modules/*/models/*.joblib

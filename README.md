@@ -15,7 +15,7 @@ ProcureData currently includes four implemented modules. All four are available 
 | 2 | Data Quality Checker | Implemented |
 | 3 | Smart Column Mapper | Implemented |
 | 4 | Supplier Name Matching | Implemented |
-| 5 | Product Classification | Planned |
+| 5 | Product Classification | In progress (model done; app page next) |
 | 6 | Price Benchmarking | Planned |
 | 7 | Part Number Extraction | Planned |
 
@@ -136,6 +136,28 @@ Groups different spellings of the same company into one supplier. It favours pre
 
 **Documentation:** `modules/04_supplier_matching/README.md`
 
+### Module 5: Product Classification (in progress)
+
+Puts each purchase description into one of 17 categories, with a High / Medium / Low confidence level. The model and its evaluation are done; the React page comes next.
+
+**Key features:**
+- A labelled set built from NASA's own product codes: 8,524 unique contract descriptions, each with the category of its official Product and Service Code (PSC)
+- An 80% / 20% training / test split; settings and confidence cut-offs are chosen on the training data only
+- A keyword-rule baseline and a TF-IDF + logistic regression model (scikit-learn)
+- Confidence levels from the model's probability: High ≥ 80%, Medium 55–80%, Low < 55%
+- Accuracy by category, the most common mix-ups and 10 explained example mistakes
+
+**Results (1,705 test descriptions):**
+
+| | Accuracy |
+|---|---:|
+| Keyword rules (baseline) | 45.1% |
+| TF-IDF + logistic regression | **67.5%** |
+| Model, High-confidence answers (34% of answers) | **93.0%** |
+| Model, Low-confidence answers (39% of answers) | 43.0% |
+
+**Documentation:** `modules/05_product_classification/README.md`
+
 ## Application Interfaces
 
 ProcureData currently provides two application interfaces.
@@ -221,7 +243,8 @@ ProcureData/
 │   ├── 02_data_quality/
 │   ├── 03_column_mapper/
 │   ├── 04_supplier_matching/
-│   └── 05–07_*/                    Planned modules (placeholders)
+│   ├── 05_product_classification/
+│   └── 06–07_*/                    Planned modules (placeholders)
 │
 ├── pages/                          Streamlit pages (legacy interface)
 │   ├── 01_Spend_Analytics.py
@@ -433,6 +456,16 @@ python modules/04_supplier_matching/evaluate_matching.py
 
 The reports are saved in `modules/04_supplier_matching/reports/`: the review pairs, the hand-labelled answer key, the precision / recall and cut-off reports, the explained mistakes and the master-name table. The API and the Supplier Matching page read them from there.
 
+## Module 5: Product Classification
+
+Uses the raw USAspending file from Module 1 (`data/raw/spend_analytics/`). Run from the project root:
+
+```powershell
+python modules/05_product_classification/classify_products.py
+```
+
+This builds the labelled set, trains and evaluates both classifiers (a few minutes) and writes the reports to `modules/05_product_classification/reports/`. The trained model is saved to `modules/05_product_classification/models/` (not committed).
+
 ## Running Tests
 
 Run the complete project test suite from the project root:
@@ -448,9 +481,10 @@ python -m pytest modules/01_spend_analytics/tests/ -v
 python -m pytest modules/02_data_quality/tests/ -v
 python -m pytest modules/03_column_mapper/tests/ -v
 python -m pytest modules/04_supplier_matching/tests/ -v
+python -m pytest modules/05_product_classification/tests/ -v
 ```
 
-Current status: **118 tests, all passing**.
+Current status: **171 tests, all passing**.
 
 | Module | Tests |
 |---|---:|
@@ -458,6 +492,7 @@ Current status: **118 tests, all passing**.
 | 2 · Data Quality Checker | 11 |
 | 3 · Smart Column Mapper | 7 |
 | 4 · Supplier Name Matching | 76 |
+| 5 · Product Classification | 53 |
 | Repo-level (`tests/`: supplier review and evaluation API) | 10 |
 
 Test discovery is configured in `pytest.ini`. It skips the `notebooks/` folders, which hold exploratory scripts rather than automated tests.
@@ -478,6 +513,7 @@ Detailed documentation is maintained within each module:
 - Module 2: `modules/02_data_quality/README.md`
 - Module 3: `modules/03_column_mapper/README.md`
 - Module 4: `modules/04_supplier_matching/README.md`
+- Module 5: `modules/05_product_classification/README.md`
 
 Additional project documentation:
 
@@ -489,7 +525,7 @@ Additional project documentation:
 Future development will focus on expanding the platform with additional procurement analytics capabilities:
 
 - **Module 4:** use the master names to roll up supplier spend in Module 1
-- **Module 5:** Product Classification
+- **Module 5:** a Product Classification page in the React app (classify descriptions, see the scores and the mistakes); bonus: compare with embeddings
 - **Module 6:** Price Benchmarking
 - **Module 7:** Part Number Extraction
 
@@ -498,7 +534,8 @@ Further improvements will include expanded end-to-end testing, additional shared
 ## Current Limitations
 
 - Module 4's precision and recall are measured on the same 200 pairs used to choose the cut-off, and subsidiaries with a different name (such as *Boeing Aerospace Operations*) are not found by name matching.
-- Modules 5–7 are planned and have not yet been implemented.
+- Module 5 has no app page yet, and its labels are NASA's own product codes, which are sometimes inconsistent (similar purchases coded differently), so some "mistakes" are arguable.
+- Modules 6–7 are planned and have not yet been implemented.
 - Module 1 transaction export is currently limited to the latest 500 matching records.
 - Additional shared utilities and integration tests are planned.
 - The application requires local backend, frontend, and database setup; deployment configuration is not currently included.
