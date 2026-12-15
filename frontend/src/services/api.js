@@ -232,6 +232,12 @@ export async function getProductClassificationMistakes() {
   return response.json()
 }
 
+// Bonus: keyword rules vs TF-IDF vs embeddings (accuracy, speed, cost).
+export async function getProductClassificationComparison() {
+  const response = await apiRequest('/api/product-classification/comparison')
+  return response.json()
+}
+
 // Classify up to 200 typed descriptions.
 export async function classifyDescriptions(descriptions) {
   const response = await apiRequest('/api/product-classification/classify', {

@@ -34,6 +34,8 @@ LEVELS_FILE = REPORT_DIR / "product_confidence_levels.csv"
 CUTOFFS_FILE = REPORT_DIR / "product_confidence_cutoffs.csv"
 CONFUSION_FILE = REPORT_DIR / "product_confusion_pairs.csv"
 EXAMPLES_FILE = REPORT_DIR / "product_example_mistakes.csv"
+COMPARISON_FILE = REPORT_DIR / "product_model_comparison.csv"
+COMPARISON_CATEGORY_FILE = REPORT_DIR / "product_model_comparison_by_category.csv"
 
 MODULE_SRC = MODULE_DIR / "src"
 
@@ -178,6 +180,25 @@ def get_mistakes(limit: int = 12):
         "total": int(pairs["mistakes"].sum()) if len(pairs) else 0,
         "pairs": to_records(pairs.head(max(1, min(limit, 50)))),
         "examples": to_records(examples),
+    }
+
+
+@router.get("/comparison")
+def get_comparison():
+    """Bonus: keyword rules vs TF-IDF vs embeddings on accuracy, speed and cost."""
+
+    if not COMPARISON_FILE.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Comparison not found. Run python modules/05_product_classification/compare_embeddings.py first.",
+        )
+
+    comparison = pd.read_csv(COMPARISON_FILE)
+    by_category = load_report(COMPARISON_CATEGORY_FILE)
+
+    return {
+        "approaches": to_records(comparison),
+        "by_category": to_records(by_category),
     }
 
 

@@ -65,3 +65,4 @@ frontend/dist/
 
 # Trained models (rebuilt by each module's script)
 modules/*/models/*.joblib
+modules/*/models/*_cache/
