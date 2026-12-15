@@ -14,6 +14,8 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
+from description_cleaning import clean_description, is_usable
+
 
 RANDOM_STATE = 42
 
@@ -182,3 +184,69 @@ def top_words(model, text, category, count=3):
     contributions.sort(key=lambda pair: pair[1], reverse=True)
 
     return [word.lower() for word, score in contributions[:count] if score > 0]
+
+
+def classify_descriptions(
+    model,
+    descriptions,
+    high=HIGH_CONFIDENCE,
+    medium=MEDIUM_CONFIDENCE,
+    alternatives=2,
+):
+    """
+    Classify raw descriptions for the app. One dict per description:
+
+      description  the text as given
+      category     the predicted category (None when too short to classify)
+      confidence   its probability, 0-1
+      level        High / Medium / Low
+      words        the words that pushed the model towards the category
+      alternatives the next most likely categories with their probability
+
+    Descriptions with fewer than two meaningful words after cleaning are
+    not guessed at: they come back with category None and level Low.
+    """
+
+    descriptions = ["" if text is None else str(text) for text in descriptions]
+    cleaned = [clean_description(text) for text in descriptions]
+    usable = [index for index, text in enumerate(cleaned) if is_usable(text)]
+
+    results = [
+        {
+            "description": text,
+            "category": None,
+            "confidence": 0.0,
+            "level": LOW,
+            "words": [],
+            "alternatives": [],
+        }
+        for text in descriptions
+    ]
+
+    if not usable:
+        return results
+
+    probabilities = model.predict_proba([cleaned[index] for index in usable])
+    classes = list(model.classes_)
+
+    for row, index in enumerate(usable):
+        order = np.argsort(probabilities[row])[::-1]
+        best = order[0]
+        category = classes[best]
+        confidence = float(probabilities[row, best])
+
+        results[index].update(
+            category=category,
+            confidence=round(confidence, 4),
+            level=confidence_level(confidence, high, medium),
+            words=top_words(model, cleaned[index], category),
+            alternatives=[
+                {
+                    "category": classes[other],
+                    "confidence": round(float(probabilities[row, other]), 4),
+                }
+                for other in order[1 : alternatives + 1]
+            ],
+        )
+
+    return results

@@ -4,7 +4,7 @@
 
 **Goal:** put each purchase description into the right category, with a confidence level (High / Medium / Low), and judge the model honestly.
 
-**Status:** the model and its evaluation are done. The React page is next.
+**Status:** done. The model, its evaluation and the Product Classification page in the React app are complete. The bonus (embeddings or an AI model) is not started.
 
 ## Results at a glance
 
@@ -167,6 +167,29 @@ The model beats the baseline in **every** category.
 
 > Words like "dell", "poweredge" point to IT hardware & software, but the official code DA01 (IT and Telecom – Application Development Support Services) is IT services.
 
+## In the app
+
+Open **Product Classification** in the sidebar (`/product-classification`). The page has two views.
+
+- **Classify**
+  - Type descriptions, one per line, or click an example. You can also upload a CSV: the description column is found automatically and can be changed, and the first 2,000 rows are classified.
+  - Each description gets a category with a **High / Medium / Low** badge, the runner-up category (when it has at least 5%) and the words behind the answer.
+  - Filter by confidence and download the results as CSV.
+- **Results**
+  - Model vs keyword-rule accuracy.
+  - Three tabs: **By category**, **Confidence** (the training curve behind the cut-offs and how each level did on the test set) and **Mistakes** (the mix-ups and the 10 examples).
+
+API (`backend/app/routers/product_classification.py`, prefix `/api/product-classification`):
+
+| Endpoint | What it returns |
+|---|---|
+| `GET /summary` | Headline scores, cut-offs, confidence levels, accuracy by category, the cut-off sweep |
+| `GET /mistakes` | The most common mix-ups and the 10 example mistakes |
+| `POST /classify` | Category, confidence, level, words and runner-ups for up to 200 typed descriptions |
+| `POST /classify-file` | The same for a CSV upload (5 MB, first 2,000 rows), with counts per level and category |
+
+Classifying needs the trained model, so run `classify_products.py` once first. Until then, the API answers 503 with that instruction.
+
 ## Run it
 
 From the project root, with `.venv` activated:
@@ -196,7 +219,7 @@ It prints each step and writes:
 python -m pytest modules/05_product_classification/tests/ -v
 ```
 
-There are 53 tests:
+There are 53 module tests, plus 9 API tests in `tests/integration/test_product_classification_api.py`:
 - **Unit tests:** categories, cleaning, keyword rules, the model, confidence levels and cut-off choice, and the evaluation helpers.
 - **Integration tests:** they check that the committed reports meet the brief. The model beats the baseline by at least 10 points, the split is 80/20, High is right more often than Medium and Medium more often than Low, and there are 10 real example mistakes.
 
@@ -226,5 +249,4 @@ There are 53 tests:
 
 ## Next
 
-- **React page:** classify a description or a CSV of descriptions, and show the scores, the confidence levels and the mistakes.
 - **Bonus:** try sentence embeddings or an approved AI model, and compare accuracy, speed and cost.
