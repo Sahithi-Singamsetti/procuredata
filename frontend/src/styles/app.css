@@ -529,16 +529,23 @@ button.nav-link {
   min-width: 0;
 }
 
+.topbar-left > div {
+  min-width: 0;
+}
+
 .topbar-crumb {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   font-size: 13.5px;
   color: var(--text-3);
   white-space: nowrap;
 }
 
 .topbar-crumb strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--text);
   font-weight: 700;
 }
@@ -2877,6 +2884,93 @@ kbd {
 /* Tabs that switch between a page's sections, one on screen at a time. */
 .section-tabs {
   margin-bottom: 16px;
+}
+
+.source-bar-select {
+  width: auto;
+  max-width: 220px;
+}
+
+/* ---------- Product classification ---------- */
+
+.textarea {
+  height: auto;
+  min-height: 120px;
+  padding: 10px 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.example-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.example-row > span {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-3);
+  margin-right: 2px;
+}
+
+.example-chip {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12px;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.example-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.form-actions > .muted {
+  margin-right: auto;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bar-cell {
+  display: grid;
+  grid-template-columns: 1fr 52px;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar-cell .mono {
+  text-align: right;
+}
+
+.compare-row-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  .compare-row-3 {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Section tabs sit at the right end of the filter row. */

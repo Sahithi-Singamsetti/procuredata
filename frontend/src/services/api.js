@@ -215,3 +215,42 @@ export async function getSupplierMasterNames(params = {}) {
   const response = await apiRequest(`/api/supplier-matching/master-names?${query.toString()}`)
   return response.json()
 }
+
+// ==========================================
+// PRODUCT CLASSIFICATION
+// ==========================================
+
+// Test-set scores: keyword baseline vs model, confidence levels, accuracy by category.
+export async function getProductClassificationSummary() {
+  const response = await apiRequest('/api/product-classification/summary')
+  return response.json()
+}
+
+// The most common mix-ups between categories and the 10 example mistakes.
+export async function getProductClassificationMistakes() {
+  const response = await apiRequest('/api/product-classification/mistakes')
+  return response.json()
+}
+
+// Classify up to 200 typed descriptions.
+export async function classifyDescriptions(descriptions) {
+  const response = await apiRequest('/api/product-classification/classify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ descriptions }),
+  })
+  return response.json()
+}
+
+// Classify the descriptions in a CSV (first 2,000 rows). column is optional.
+export async function classifyDescriptionFile(file, column) {
+  const formData = new FormData()
+  formData.append('file', file)
+  if (column) formData.append('column', column)
+
+  const response = await apiRequest('/api/product-classification/classify-file', {
+    method: 'POST',
+    body: formData,
+  })
+  return response.json()
+}

@@ -1,0 +1,16 @@
+metric,value
+contracts,9365.0
+usable_descriptions,9265.0
+unique_descriptions,8524.0
+categories,17.0
+training_items,6819.0
+test_items,1705.0
+baseline_accuracy,0.451
+baseline_training_accuracy,0.4311
+model_accuracy,0.6751
+model_cv_accuracy,0.6653
+model_c,10.0
+high_confidence_cutoff,0.8
+medium_confidence_cutoff,0.55
+train_seconds,4.44
+predict_ms_per_item,0.034

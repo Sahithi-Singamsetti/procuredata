@@ -1,0 +1,4 @@
+level,probability,answers,share_of_answers,accuracy
+High,>= 80%,583,0.3419,0.9297
+Medium,55% - 80%,459,0.2692,0.7059
+Low,< 55%,663,0.3889,0.4299
