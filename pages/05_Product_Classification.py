@@ -4,7 +4,7 @@ st.title("05 · Product Classification")
 st.caption("Project 5")
 st.success(
     "Module 5 is complete. On 1,705 test descriptions the TF-IDF model is right "
-    "67.5% of the time (keyword rules: 45.1%), and its High-confidence answers "
+    "68.1% of the time (keyword rules: 43.7%), and its High-confidence answers "
     "are right 93% of the time."
 )
 st.info(

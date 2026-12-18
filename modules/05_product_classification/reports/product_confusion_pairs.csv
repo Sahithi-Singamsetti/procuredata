@@ -1,129 +1,131 @@
 actual,predicted,mistakes,share_of_actual
-Research & development,Professional & admin support,51,0.0906
-Professional & admin support,Research & development,35,0.1464
-IT services,IT hardware & software,32,0.1194
-IT hardware & software,IT services,31,0.2153
-Research & development,Instruments & lab equipment,19,0.0337
-IT hardware & software,Instruments & lab equipment,15,0.1042
-Instruments & lab equipment,IT hardware & software,13,0.115
+Research & development,Professional & admin support,47,0.0835
+IT hardware & software,IT services,37,0.2643
+IT services,IT hardware & software,29,0.1082
+Professional & admin support,Research & development,25,0.1046
+Research & development,Instruments & lab equipment,22,0.0391
+IT hardware & software,Instruments & lab equipment,19,0.1357
+Instruments & lab equipment,IT hardware & software,15,0.1327
+"Machinery, tools & other goods",Instruments & lab equipment,15,0.3261
+Electronics & communications,Instruments & lab equipment,13,0.5
 Instruments & lab equipment,Research & development,13,0.115
-"Machinery, tools & other goods",Instruments & lab equipment,13,0.3095
-Electronics & communications,Instruments & lab equipment,11,0.4231
-Instruments & lab equipment,"Machinery, tools & other goods",11,0.0973
+Instruments & lab equipment,"Machinery, tools & other goods",10,0.0885
 Aircraft & space parts,Research & development,9,0.375
-Equipment repair & inspection,Instruments & lab equipment,9,0.1636
-Instruments & lab equipment,Electronics & communications,9,0.0796
-Professional & admin support,IT services,9,0.0377
-IT services,Professional & admin support,8,0.0299
-IT services,Research & development,8,0.0299
-Professional & admin support,IT hardware & software,8,0.0335
+Equipment repair & inspection,Instruments & lab equipment,8,0.1455
+Professional & admin support,IT services,8,0.0335
+Professional & admin support,Other services,8,0.0335
 Equipment repair & inspection,Research & development,7,0.1273
-Research & development,Aircraft & space parts,7,0.0124
-IT hardware & software,"Machinery, tools & other goods",6,0.0417
-IT hardware & software,Research & development,6,0.0417
-Professional & admin support,Instruments & lab equipment,6,0.0251
-Professional & admin support,Other services,6,0.0251
-Research & development,Facility operations & repair,6,0.0107
-Research & development,IT hardware & software,6,0.0107
-Research & development,"Machinery, tools & other goods",6,0.0107
-Architecture & engineering,Construction,5,0.0962
-"Machinery, tools & other goods",Equipment repair & inspection,5,0.119
-Research & development,"Materials, fuels & chemicals",5,0.0089
+Research & development,"Machinery, tools & other goods",7,0.0124
+Architecture & engineering,Construction,6,0.1154
+IT services,Professional & admin support,6,0.0224
+IT services,Research & development,6,0.0224
+Professional & admin support,IT hardware & software,6,0.0251
+Research & development,Equipment repair & inspection,6,0.0107
+Electronics & communications,IT hardware & software,5,0.1923
+IT hardware & software,Electronics & communications,5,0.0357
+Instruments & lab equipment,Aircraft & space parts,5,0.0442
+Instruments & lab equipment,Electronics & communications,5,0.0442
+"Machinery, tools & other goods",Research & development,5,0.1087
+Professional & admin support,Instruments & lab equipment,5,0.0209
+Research & development,Electronics & communications,5,0.0089
+Research & development,IT hardware & software,5,0.0089
 Architecture & engineering,Professional & admin support,4,0.0769
 Construction,Architecture & engineering,4,0.0976
-Electronics & communications,IT hardware & software,4,0.1538
+Equipment repair & inspection,IT services,4,0.0727
+IT hardware & software,Professional & admin support,4,0.0286
+"Materials, fuels & chemicals",Instruments & lab equipment,4,0.125
 Professional & admin support,Education & training,4,0.0167
-Professional & admin support,"Machinery, tools & other goods",4,0.0167
-Research & development,Equipment repair & inspection,4,0.0071
-Transport & launch,Professional & admin support,4,0.25
+Research & development,Aircraft & space parts,4,0.0071
+Research & development,Construction,4,0.0071
+Research & development,Facility operations & repair,4,0.0071
+"Utilities, security & housekeeping",Professional & admin support,4,0.1818
 Aircraft & space parts,IT hardware & software,3,0.125
 Construction,Facility operations & repair,3,0.0732
-Equipment repair & inspection,IT services,3,0.0545
 Equipment repair & inspection,"Machinery, tools & other goods",3,0.0545
-Facility operations & repair,"Machinery, tools & other goods",3,0.0857
-IT hardware & software,Facility operations & repair,3,0.0208
-IT hardware & software,Professional & admin support,3,0.0208
-Instruments & lab equipment,Aircraft & space parts,3,0.0265
+Facility operations & repair,Construction,3,0.0857
+IT services,Instruments & lab equipment,3,0.0112
 Instruments & lab equipment,Equipment repair & inspection,3,0.0265
-Instruments & lab equipment,Professional & admin support,3,0.0265
-"Machinery, tools & other goods",Professional & admin support,3,0.0714
-"Machinery, tools & other goods",Research & development,3,0.0714
-Other services,Equipment repair & inspection,3,0.1765
-Professional & admin support,Architecture & engineering,3,0.0126
+"Materials, fuels & chemicals",Research & development,3,0.0938
+Professional & admin support,Electronics & communications,3,0.0126
 Professional & admin support,Equipment repair & inspection,3,0.0126
-Professional & admin support,Facility operations & repair,3,0.0126
-Research & development,Construction,3,0.0053
-"Utilities, security & housekeeping",Professional & admin support,3,0.1364
+Professional & admin support,"Machinery, tools & other goods",3,0.0126
+Research & development,Transport & launch,3,0.0053
 Aircraft & space parts,Instruments & lab equipment,2,0.0833
 Architecture & engineering,Research & development,2,0.0385
-Construction,Professional & admin support,2,0.0488
 Construction,Research & development,2,0.0488
 Construction,"Utilities, security & housekeeping",2,0.0488
 Education & training,Professional & admin support,2,0.125
-Electronics & communications,"Machinery, tools & other goods",2,0.0769
+Electronics & communications,Research & development,2,0.0769
 Equipment repair & inspection,Architecture & engineering,2,0.0364
 Equipment repair & inspection,Electronics & communications,2,0.0364
-Equipment repair & inspection,IT hardware & software,2,0.0364
 Equipment repair & inspection,Professional & admin support,2,0.0364
-Facility operations & repair,Construction,2,0.0571
-IT hardware & software,Electronics & communications,2,0.0139
+Facility operations & repair,"Machinery, tools & other goods",2,0.0571
+IT hardware & software,Education & training,2,0.0143
+IT hardware & software,Facility operations & repair,2,0.0143
+IT hardware & software,Research & development,2,0.0143
+IT services,Electronics & communications,2,0.0075
 IT services,Equipment repair & inspection,2,0.0075
 Instruments & lab equipment,"Materials, fuels & chemicals",2,0.0177
-"Machinery, tools & other goods",Other services,2,0.0476
-"Materials, fuels & chemicals",Professional & admin support,2,0.0625
-Other services,Professional & admin support,2,0.1176
+Instruments & lab equipment,Professional & admin support,2,0.0177
+"Machinery, tools & other goods",Equipment repair & inspection,2,0.0435
+"Machinery, tools & other goods",Facility operations & repair,2,0.0435
+"Machinery, tools & other goods",IT services,2,0.0435
+"Machinery, tools & other goods","Materials, fuels & chemicals",2,0.0435
+"Machinery, tools & other goods",Professional & admin support,2,0.0435
+"Materials, fuels & chemicals",Electronics & communications,2,0.0625
+Other services,Instruments & lab equipment,2,0.1176
 Other services,Research & development,2,0.1176
-Professional & admin support,Aircraft & space parts,2,0.0084
-Professional & admin support,Electronics & communications,2,0.0084
-Research & development,Electronics & communications,2,0.0036
-Research & development,IT services,2,0.0036
+Professional & admin support,Architecture & engineering,2,0.0084
+Professional & admin support,Facility operations & repair,2,0.0084
+Professional & admin support,"Utilities, security & housekeeping",2,0.0084
+Research & development,"Materials, fuels & chemicals",2,0.0036
 Research & development,Other services,2,0.0036
 Architecture & engineering,Facility operations & repair,1,0.0192
-Architecture & engineering,IT hardware & software,1,0.0192
 Architecture & engineering,IT services,1,0.0192
 Architecture & engineering,Other services,1,0.0192
+Construction,"Machinery, tools & other goods",1,0.0244
+Construction,Professional & admin support,1,0.0244
 Education & training,IT hardware & software,1,0.0625
-Electronics & communications,Facility operations & repair,1,0.0385
+Electronics & communications,"Machinery, tools & other goods",1,0.0385
 Electronics & communications,Professional & admin support,1,0.0385
-Electronics & communications,Research & development,1,0.0385
 Equipment repair & inspection,Construction,1,0.0182
 Equipment repair & inspection,Education & training,1,0.0182
 Equipment repair & inspection,Facility operations & repair,1,0.0182
-Facility operations & repair,Architecture & engineering,1,0.0286
+Facility operations & repair,Equipment repair & inspection,1,0.0286
 Facility operations & repair,Professional & admin support,1,0.0286
 Facility operations & repair,Research & development,1,0.0286
 Facility operations & repair,"Utilities, security & housekeeping",1,0.0286
-IT hardware & software,Aircraft & space parts,1,0.0069
-IT hardware & software,"Materials, fuels & chemicals",1,0.0069
-IT hardware & software,Other services,1,0.0069
-IT hardware & software,"Utilities, security & housekeeping",1,0.0069
+IT hardware & software,Aircraft & space parts,1,0.0071
+IT hardware & software,Equipment repair & inspection,1,0.0071
+IT hardware & software,"Machinery, tools & other goods",1,0.0071
+IT hardware & software,Other services,1,0.0071
 IT services,Architecture & engineering,1,0.0037
-IT services,Electronics & communications,1,0.0037
-IT services,Facility operations & repair,1,0.0037
-IT services,Instruments & lab equipment,1,0.0037
-IT services,Other services,1,0.0037
-IT services,Transport & launch,1,0.0037
-Instruments & lab equipment,IT services,1,0.0088
-Instruments & lab equipment,Other services,1,0.0088
-"Machinery, tools & other goods",Aircraft & space parts,1,0.0238
-"Machinery, tools & other goods",Construction,1,0.0238
-"Machinery, tools & other goods",Education & training,1,0.0238
-"Machinery, tools & other goods",Electronics & communications,1,0.0238
-"Machinery, tools & other goods",Facility operations & repair,1,0.0238
-"Machinery, tools & other goods",IT hardware & software,1,0.0238
-"Materials, fuels & chemicals",Electronics & communications,1,0.0312
-"Materials, fuels & chemicals",Instruments & lab equipment,1,0.0312
-"Materials, fuels & chemicals","Machinery, tools & other goods",1,0.0312
+IT services,"Machinery, tools & other goods",1,0.0037
+Instruments & lab equipment,Architecture & engineering,1,0.0088
+Instruments & lab equipment,Facility operations & repair,1,0.0088
+"Machinery, tools & other goods",Aircraft & space parts,1,0.0217
+"Machinery, tools & other goods",Construction,1,0.0217
+"Machinery, tools & other goods",Education & training,1,0.0217
+"Machinery, tools & other goods",Electronics & communications,1,0.0217
+"Materials, fuels & chemicals",Aircraft & space parts,1,0.0312
+"Materials, fuels & chemicals",Facility operations & repair,1,0.0312
+"Materials, fuels & chemicals",IT hardware & software,1,0.0312
+"Materials, fuels & chemicals",Professional & admin support,1,0.0312
 "Materials, fuels & chemicals","Utilities, security & housekeeping",1,0.0312
-Other services,Architecture & engineering,1,0.0588
-Other services,Construction,1,0.0588
-Professional & admin support,"Materials, fuels & chemicals",1,0.0042
-Professional & admin support,"Utilities, security & housekeeping",1,0.0042
+Other services,Equipment repair & inspection,1,0.0588
+Other services,IT hardware & software,1,0.0588
+Other services,Professional & admin support,1,0.0588
+Other services,"Utilities, security & housekeeping",1,0.0588
+Professional & admin support,Aircraft & space parts,1,0.0042
+Professional & admin support,Construction,1,0.0042
 Research & development,Architecture & engineering,1,0.0018
 Research & development,Education & training,1,0.0018
-Research & development,"Utilities, security & housekeeping",1,0.0018
-Transport & launch,Electronics & communications,1,0.0625
-Transport & launch,Instruments & lab equipment,1,0.0625
-"Utilities, security & housekeeping",Construction,1,0.0455
+Research & development,IT services,1,0.0018
+Transport & launch,Equipment repair & inspection,1,0.0625
+Transport & launch,Facility operations & repair,1,0.0625
+Transport & launch,"Machinery, tools & other goods",1,0.0625
+Transport & launch,Other services,1,0.0625
+Transport & launch,Professional & admin support,1,0.0625
+Transport & launch,Research & development,1,0.0625
 "Utilities, security & housekeeping",Facility operations & repair,1,0.0455
-"Utilities, security & housekeeping",Research & development,1,0.0455
+"Utilities, security & housekeeping",IT hardware & software,1,0.0455
