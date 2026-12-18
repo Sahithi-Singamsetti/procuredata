@@ -58,7 +58,7 @@ export default function ModelComparison() {
       <CardHeader
         title="Compare models"
         subtitle="Same 1,705 test descriptions for every approach"
-        tip="Embeddings turn a whole description into numbers that capture its meaning, so similar purchases match even with different words. TF-IDF only counts the exact words. Speed is the time to classify one description on this computer; size is what must be stored; none of them costs money to run. The app keeps TF-IDF: combining it with embeddings gains about 3.5 points but is over 100 times slower and needs a 65 MB model download."
+        tip="Embeddings turn a whole description into numbers that capture its meaning, so similar purchases match even with different words. TF-IDF only counts the exact words. Speed is the time to classify one description on this computer; size is what must be stored; none of them costs money to run. The app keeps TF-IDF: combining it with embeddings gains about 3 points but is over 100 times slower and needs a 65 MB model download."
         actions={best && <Badge tone="green" icon={CircleCheck}>Most accurate: {best.approach}</Badge>}
       />
       {state.loading ? (

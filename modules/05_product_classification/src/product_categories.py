@@ -6,7 +6,7 @@ manual groups codes by their first character:
 
   - a letter  -> a service  (A = research, D = IT services, R = support ...)
   - a digit   -> a product  (two digits = the Federal Supply Group,
-                             for example 66 = instruments, 7x = IT products)
+                             for example 66 = instruments, 7A-7K = IT products)
 
 The 500+ detailed codes are too many to learn from ~9,000 examples, so they
 are grouped into 17 plain categories. The grouping only uses the code
@@ -88,7 +88,9 @@ def category_for_code(code):
     Return the category for one product or service code (PSC).
 
     Rules, in order:
-      1. Codes starting with 7 (7A, 7B ... and the old group 70) are IT products.
+      1. IT products: the letter groups 7A, 7B ... 7K and the old group 70.
+         (Groups 71-79 are NOT IT: furniture, office supplies, books,
+         sports and cleaning goods, so they fall through to rule 2.)
       2. Other product codes use their two-digit supply group; anything not
          listed is machinery, tools and other goods.
       3. Service codes use their first letter; letters not listed
@@ -106,7 +108,7 @@ def category_for_code(code):
 
     first = text[0]
 
-    if first == "7":
+    if first == "7" and (text[:2] == "70" or text[1:2].isalpha()):
         return IT_PRODUCTS
 
     if first.isdigit():
