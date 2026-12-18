@@ -1,18 +1,18 @@
 category,Keyword rules,TF-IDF,Embeddings,TF-IDF + embeddings
-Research & development,0.7318,0.794,0.6625,0.8188
-IT services,0.347,0.791,0.7425,0.7985
-IT hardware & software,0.3472,0.5139,0.5417,0.5833
-Professional & admin support,0.4059,0.636,0.5397,0.6778
-Architecture & engineering,0.2885,0.7115,0.7115,0.7308
-Construction,0.1951,0.6829,0.5366,0.7073
+Research & development,0.7176,0.7975,0.6483,0.8259
+IT services,0.3396,0.8134,0.7537,0.806
+IT hardware & software,0.2929,0.4643,0.5429,0.5143
+Professional & admin support,0.3933,0.6946,0.5607,0.7155
+Architecture & engineering,0.2885,0.7115,0.6923,0.75
+Construction,0.1951,0.6829,0.5122,0.6585
 Facility operations & repair,0.3143,0.7429,0.7714,0.8
-Equipment repair & inspection,0.2909,0.4,0.4364,0.5273
-"Utilities, security & housekeeping",0.5909,0.7273,0.6818,0.7727
-Transport & launch,0.1875,0.625,0.5625,0.5625
+Equipment repair & inspection,0.2909,0.4364,0.4545,0.5273
+"Utilities, security & housekeeping",0.6818,0.7273,0.8182,0.7727
+Transport & launch,0.25,0.625,0.3125,0.625
 Education & training,0.375,0.8125,0.9375,0.9375
-Instruments & lab equipment,0.1681,0.4779,0.4956,0.5133
+Instruments & lab equipment,0.1327,0.4956,0.4513,0.531
 Aircraft & space parts,0.0,0.4167,0.5,0.4583
-Electronics & communications,0.1923,0.2308,0.4615,0.1538
-"Materials, fuels & chemicals",0.4375,0.8125,0.7812,0.8438
-"Machinery, tools & other goods",0.0714,0.2381,0.2619,0.381
-Other services,0.2353,0.4706,0.4706,0.4706
+Electronics & communications,0.1923,0.1538,0.4231,0.1154
+"Materials, fuels & chemicals",0.3125,0.5625,0.7812,0.6875
+"Machinery, tools & other goods",0.1087,0.2609,0.4348,0.3261
+Other services,0.2941,0.5294,0.6471,0.5882

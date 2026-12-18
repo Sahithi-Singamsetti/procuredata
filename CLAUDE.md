@@ -40,7 +40,7 @@ cd frontend; npm run dev                           # UI on :5173
 ```
 
 - Legacy UI: `streamlit run app.py`
-- Python tests: `python -m pytest` from the root runs all 190 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
+- Python tests: `python -m pytest` from the root runs all 192 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
 - Frontend: `npm run build` / `npm run lint` (oxlint) in `frontend/`
 - Module 1 needs PostgreSQL configured through `.env` (copy `.env.example`: DB_HOST/PORT/NAME/USER/PASSWORD, DB `procureiq`). **Never commit `.env`.**
 
