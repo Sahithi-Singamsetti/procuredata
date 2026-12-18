@@ -35,6 +35,8 @@ def test_brief_asks_for_10_to_20_categories():
         ("DA01", IT_SERVICES),
         ("7B22", IT_PRODUCTS),
         ("7030", IT_PRODUCTS),
+        ("7110", MACHINERY),  # office furniture is not IT
+        ("7510", MACHINERY),  # office supplies are not IT
         ("R425", PROFESSIONAL),
         ("B544", PROFESSIONAL),
         ("6640", INSTRUMENTS),

@@ -12,18 +12,18 @@ Measured on **1,705 test descriptions** that the model never saw while it was be
 
 | | Accuracy on the test set |
 |---|---:|
-| Keyword rules (baseline) | 45.1% |
-| TF-IDF + logistic regression (model) | **67.5%** |
+| Keyword rules (baseline) | 43.7% |
+| TF-IDF + logistic regression (model) | **68.1%** |
 
 | Confidence | Model probability | Share of answers | Right |
 |---|---|---:|---:|
-| **High** | ≥ 80% | 34% | **93.0%** |
-| Medium | 55% – 80% | 27% | 70.6% |
-| Low | < 55% | 39% | 43.0% |
+| **High** | ≥ 80% | 34% | **92.8%** |
+| Medium | 55% – 80% | 26% | 72.1% |
+| Low | < 55% | 40% | 44.0% |
 
 **Done when** (from the brief):
-- ✅ The model clearly beats the keyword baseline: 67.5% vs 45.1%, which is 22 points higher.
-- ✅ High-confidence answers are right much more often than low-confidence ones: 93% vs 43%.
+- ✅ The model clearly beats the keyword baseline: 68.1% vs 43.7%, which is 24 points higher.
+- ✅ High-confidence answers are right much more often than low-confidence ones: 93% vs 44%.
 
 ## Data
 
@@ -37,7 +37,7 @@ Measured on **1,705 test descriptions** that the model never saw while it was be
 | `product_or_service_code` | The official Product and Service Code (PSC): **the right answer** |
 | `product_or_service_code_description` | The code's official name, used to explain mistakes |
 
-The PSC manual explains each code. Codes starting with a letter are services (A = research, D = IT services, R = support …). Codes starting with digits are products; the first two digits are the supply group (66 = instruments, 7x = IT products …).
+The PSC manual explains each code. Codes starting with a letter are services (A = research, D = IT services, R = support …). Codes starting with digits are products; the first two digits are the supply group (66 = instruments, 7A–7K and the old group 70 = IT products …). Groups 71–79 are furniture, office supplies, books, sports and cleaning goods, not IT.
 
 ## How it works
 
@@ -59,7 +59,7 @@ Result: **8,524 labelled descriptions**.
 |---|---|---:|
 | Research & development | A… | 563 |
 | IT services | D… | 268 |
-| IT hardware & software | 7… | 144 |
+| IT hardware & software | 7A–7K, 70 | 140 |
 | Professional & admin support | R…, B… (special studies) | 239 |
 | Architecture & engineering | C… | 52 |
 | Construction | Y… | 41 |
@@ -72,7 +72,7 @@ Result: **8,524 labelled descriptions**.
 | Aircraft & space parts | 15–18 | 24 |
 | Electronics & communications | 58–63 | 26 |
 | Materials, fuels & chemicals | 68, 80, 83, 91, 93–96 | 32 |
-| Machinery, tools & other goods | other product groups | 42 |
+| Machinery, tools & other goods | other product groups (including 71–79: furniture, office supplies …) | 46 |
 | Other services | other letters (environmental, medical, leases, printing …) | 17 |
 
 ### Step 2: Split 80% / 20%
@@ -87,7 +87,7 @@ Result: **8,524 labelled descriptions**.
 - A description gets the category whose words it contains most often. With no keyword at all, it gets the most common category (*Research & development*).
 - The lists were written once from the category definitions and **not tuned on the test set**.
 
-**Test accuracy: 45.1%.**
+**Test accuracy: 43.7%.**
 
 ### Step 4: Model (TF-IDF + logistic regression)
 
@@ -98,9 +98,9 @@ Result: **8,524 labelled descriptions**.
   - words seen at least twice
   - balanced class weights, so small categories count too
   - C = 10, chosen from 1 / 3 / 10 / 30 by cross-validation on the training data
-- **Speed:** training takes about 4 seconds and predicting about 0.03 ms per description.
+- **Speed:** training takes a few seconds and predicting under 0.1 ms per description.
 
-**Test accuracy: 67.5%.**
+**Test accuracy: 68.1%.**
 
 We also tried adding character pieces (*char n-grams*) and turning class balancing off. Cross-validated accuracy changed by less than 1 point, so we kept the simpler model.
 
@@ -116,10 +116,10 @@ The model's top probability becomes a level:
 
 **Why these cut-offs.** They come from cross-validated predictions on the **training** data (`reports/product_confidence_cutoffs.csv`), using two targets:
 
-- **High** is the lowest probability where answers at or above it are right **at least 90%** of the time. On the training data, everything at 80% or higher was right 91.2% of the time, but from 75% it was just under 90%.
+- **High** is the lowest probability where answers at or above it are right **at least 90%** of the time. On the training data, everything at 80% or higher was right 91.6% of the time, but from 75% it was just under 90% (89.8%).
 - **Medium** is the lowest probability where the band between it and 80% is right **at least 70%** of the time. That is 55%.
 
-On the untouched test set, the levels held up: 93.0%, 70.6% and 43.0% right.
+On the untouched test set, the levels held up: 92.8%, 72.1% and 44.0% right.
 
 ### Step 6: Look at the mistakes
 
@@ -127,41 +127,41 @@ The most common mix-ups on the test set (`reports/product_confusion_pairs.csv`):
 
 | Right answer | Model said | Mistakes | Why they get mixed up |
 |---|---|---:|---|
-| Research & development | Professional & admin support | 51 | Research contracts are full of words like SUPPORT, MANAGEMENT and ANALYSIS |
-| Professional & admin support | Research & development | 35 | Support contracts for science missions mention SCIENCE, MISSION and STUDY |
-| IT services | IT hardware & software | 32 | "Dell PowerEdge **maintenance**" names a product but is coded as a service |
-| IT hardware & software | IT services | 31 | Software **renewals** and subscriptions look like services |
-| Research & development | Instruments & lab equipment | 19 | Building a science instrument is R&D, but it mentions spectrometers and detectors |
+| Research & development | Professional & admin support | 47 | Research contracts are full of words like SUPPORT, MANAGEMENT and ANALYSIS |
+| IT hardware & software | IT services | 37 | Software **renewals** and maintenance subscriptions look like services |
+| IT services | IT hardware & software | 29 | "Dell PowerEdge **maintenance**" names a product but is coded as a service |
+| Professional & admin support | Research & development | 25 | Support contracts for science missions mention SCIENCE, MISSION and STUDY |
+| Research & development | Instruments & lab equipment | 22 | Building a science instrument is R&D, but it mentions spectrometers and detectors |
 
 **The main reasons:**
 
 - **The categories overlap in real life.** A software renewal is both a product and a service. A science-mission support contract is both research and support.
 - **NASA's own codes are not always consistent.** Similar purchases are sometimes coded differently. For example, "Oxford Instruments WDS upgrade" is coded as IT, so some "mistakes" are arguable.
-- **Small product groups** (Electronics, Machinery, Aircraft parts: 24–42 test items each) have too few examples, and their descriptions often name a brand or part number rather than a common word.
+- **Small product groups** (Electronics, Machinery, Aircraft parts: 24–46 test items each) have too few examples, and their descriptions often name a brand or part number rather than a common word.
 
 **Accuracy by category** (`reports/product_category_accuracy.csv`):
 
 | Category | Test items | Baseline | Model |
 |---|---:|---:|---:|
-| Research & development | 563 | 73.2% | **79.4%** |
-| IT services | 268 | 34.7% | **79.1%** |
-| IT hardware & software | 144 | 34.7% | **51.4%** |
-| Professional & admin support | 239 | 40.6% | **63.6%** |
+| Research & development | 563 | 71.8% | **79.8%** |
+| IT services | 268 | 34.0% | **81.3%** |
+| IT hardware & software | 140 | 29.3% | **46.4%** |
+| Professional & admin support | 239 | 39.3% | **69.5%** |
 | Architecture & engineering | 52 | 28.8% | **71.2%** |
 | Construction | 41 | 19.5% | **68.3%** |
 | Facility operations & repair | 35 | 31.4% | **74.3%** |
-| Equipment repair & inspection | 55 | 29.1% | **40.0%** |
-| Utilities, security & housekeeping | 22 | 59.1% | **72.7%** |
-| Transport & launch | 16 | 18.8% | **62.5%** |
+| Equipment repair & inspection | 55 | 29.1% | **43.6%** |
+| Utilities, security & housekeeping | 22 | 68.2% | **72.7%** |
+| Transport & launch | 16 | 25.0% | **62.5%** |
 | Education & training | 16 | 37.5% | **81.3%** |
-| Instruments & lab equipment | 113 | 16.8% | **47.8%** |
+| Instruments & lab equipment | 113 | 13.3% | **49.6%** |
 | Aircraft & space parts | 24 | 0.0% | **41.7%** |
-| Electronics & communications | 26 | 19.2% | **23.1%** |
-| Materials, fuels & chemicals | 32 | 43.8% | **81.3%** |
-| Machinery, tools & other goods | 42 | 7.1% | **23.8%** |
-| Other services | 17 | 23.5% | **47.1%** |
+| Electronics & communications | 26 | **19.2%** | 15.4% |
+| Materials, fuels & chemicals | 32 | 31.3% | **56.3%** |
+| Machinery, tools & other goods | 46 | 10.9% | **26.1%** |
+| Other services | 17 | 29.4% | **52.9%** |
 
-The model beats the baseline in **every** category.
+The model beats the baseline in **16 of 17** categories. The exception is Electronics & communications, where it gets 4 of 26 right against the keyword rules' 5. Small categories move a lot from one item: in a category with 16–46 test items, each description is worth 2–6 points.
 
 **10 example mistakes:** `reports/product_example_mistakes.csv`. There is one example for each of the 10 most common mix-ups, using the most confident wrong answer each time. Each has a reason, such as:
 
@@ -177,7 +177,7 @@ Open **Product Classification** in the sidebar (`/product-classification`). The 
   - Filter by confidence and download the results as CSV.
 - **Results**
   - Model vs keyword-rule accuracy.
-  - Three tabs: **By category**, **Confidence** (the training curve behind the cut-offs and how each level did on the test set) and **Mistakes** (the mix-ups and the 10 examples).
+  - Four tabs: **By category**, **Confidence** (the training curve behind the cut-offs and how each level did on the test set), **Mistakes** (the mix-ups and the 10 examples) and **Compare models** (the bonus).
 
 API (`backend/app/routers/product_classification.py`, prefix `/api/product-classification`):
 
@@ -185,6 +185,7 @@ API (`backend/app/routers/product_classification.py`, prefix `/api/product-class
 |---|---|
 | `GET /summary` | Headline scores, cut-offs, confidence levels, accuracy by category, the cut-off sweep |
 | `GET /mistakes` | The most common mix-ups and the 10 example mistakes |
+| `GET /comparison` | Bonus: keyword rules vs TF-IDF vs embeddings (accuracy, speed, size, cost) |
 | `POST /classify` | Category, confidence, level, words and runner-ups for up to 200 typed descriptions |
 | `POST /classify-file` | The same for a CSV upload (5 MB, first 2,000 rows), with counts per level and category |
 
@@ -225,7 +226,7 @@ It prints each step and writes:
 python -m pytest modules/05_product_classification/tests/ -v
 ```
 
-There are 62 module tests, plus 10 API tests in `tests/integration/test_product_classification_api.py`:
+There are 64 module tests, plus 10 API tests in `tests/integration/test_product_classification_api.py`:
 - **Unit tests:** categories, cleaning, keyword rules, the model, confidence levels and cut-off choice, and the evaluation helpers.
 - **Integration tests:** they check that the committed reports meet the brief. The model beats the baseline by at least 10 points, the split is 80/20, High is right more often than Medium and Medium more often than Low, and there are 10 real example mistakes.
 
@@ -269,16 +270,16 @@ The brief's bonus: try embeddings or an approved AI model, and compare accuracy,
 
 | Approach | Test accuracy | High confidence (≥ 80%) | Speed per description | Size | Cost |
 |---|---:|---|---:|---:|---|
-| Keyword rules | 45.1% | – | instant | – | Free |
-| **TF-IDF** (in use) | 67.5% | 93.0% right, 34% of answers | under 0.1 ms | 2 MB | Free |
-| Embeddings | 61.7% | 91.0% right, 28% of answers | 15.6 ms | 64 MB | Free |
-| **TF-IDF + embeddings** | **71.0%** | 92.5% right, **43%** of answers | 15.5 ms | 66 MB | Free |
+| Keyword rules | 43.7% | – | instant | – | Free |
+| **TF-IDF** (in use) | 68.1% | 92.8% right, 34% of answers | under 0.1 ms | 2 MB | Free |
+| Embeddings | 61.8% | 91.8% right, 27% of answers | 15.5 ms | 64 MB | Free |
+| **TF-IDF + embeddings** | **71.0%** | 92.9% right, **43%** of answers | 15.5 ms | 66 MB | Free |
 
 Speeds were measured on this project's laptop CPU. Most of the time for the embedding approaches is spent turning the text into numbers.
 
 **What we learned:**
-- **Embeddings alone are worse than TF-IDF** (61.7% vs 67.5%). NASA descriptions are full of exact technical terms ("SBIR", "custodial", "helium") that TF-IDF matches directly, and a general-purpose model blurs them.
-- **Together they are best:** 71.0%, which is **+3.5 points**. More answers also reach High confidence (43% vs 34%) and stay about as reliable. The meaning helps most in small product categories, where descriptions use brand names and varied wording. For example, Machinery rose from 24% to 38%, Equipment repair from 40% to 53%, and Education from 81% to 94% (`reports/product_model_comparison_by_category.csv`).
+- **Embeddings alone are worse than TF-IDF** (61.8% vs 68.1%). NASA descriptions are full of exact technical terms ("SBIR", "custodial", "helium") that TF-IDF matches directly, and a general-purpose model blurs them.
+- **Together they are best:** 71.0%, which is **+2.9 points**. More answers also reach High confidence (43% vs 34%) and stay as reliable. The meaning helps most where descriptions use brand names and varied wording. For example, Equipment repair rose from 44% to 53%, Machinery from 26% to 33%, and Education from 81% to 94% (`reports/product_model_comparison_by_category.csv`).
 - **The cost is speed and setup.** Each description takes over 100× longer (about 15 ms vs under 0.1 ms), a 2,000-row CSV takes about 30 s instead of under 1 s, and every computer running the app would need the 65 MB model download.
 
 **Decision:** the app keeps **TF-IDF + logistic regression**. It is fast, has no download, and can show the words behind each answer. If accuracy matters more than speed later on, the combined model is the next step: it is a drop-in change, already measured here. An approved hosted AI model (such as a Claude model through its API) was not tried. It would need mentor approval and an API key, and it costs money per description.

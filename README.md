@@ -153,10 +153,10 @@ Puts each purchase description into one of 17 categories, with a High / Medium /
 
 | | Accuracy |
 |---|---:|
-| Keyword rules (baseline) | 45.1% |
-| TF-IDF + logistic regression | **67.5%** |
-| Model, High-confidence answers (34% of answers) | **93.0%** |
-| Model, Low-confidence answers (39% of answers) | 43.0% |
+| Keyword rules (baseline) | 43.7% |
+| TF-IDF + logistic regression | **68.1%** |
+| Model, High-confidence answers (34% of answers) | **92.8%** |
+| Model, Low-confidence answers (40% of answers) | 44.0% |
 | Bonus: TF-IDF + embeddings combined | 71.0% |
 
 **Documentation:** `modules/05_product_classification/README.md`
@@ -494,7 +494,7 @@ python -m pytest modules/04_supplier_matching/tests/ -v
 python -m pytest modules/05_product_classification/tests/ -v
 ```
 
-Current status: **190 tests, all passing**.
+Current status: **192 tests, all passing**.
 
 | Module | Tests |
 |---|---:|
@@ -502,7 +502,7 @@ Current status: **190 tests, all passing**.
 | 2 · Data Quality Checker | 11 |
 | 3 · Smart Column Mapper | 7 |
 | 4 · Supplier Name Matching | 76 |
-| 5 · Product Classification | 62 |
+| 5 · Product Classification | 64 |
 | Repo-level (`tests/`: supplier review, supplier evaluation and product classification API) | 20 |
 
 Test discovery is configured in `pytest.ini`. It skips the `notebooks/` folders, which hold exploratory scripts rather than automated tests.
