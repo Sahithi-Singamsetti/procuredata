@@ -1,0 +1,2701 @@
+id,description,brand,part_number,situation
+1,Elmar flow meter TGR8701-10CV for Vaisala unit,Elmar,TGR8701-10CV,two_brands
+2,"Power supply for NetApp system, Stenura C526",Stenura,C526,two_brands
+3,Nestlé ground coffee PN: S27-717,Nestlé,S27-717,labelled
+4,"National Instruments heat exchanger, part no. 1M176-P",National Instruments,1M176-P,labelled
+5,Quoloton gas detector SDPF2996 against purchase order PR-239144,Quoloton,SDPF2996,other_codes
+6,"Replacement Moog air compressor 5643830, 16 each",Moog,5643830,digits_only
+7,ADAPTER FOR ROSEMOUNT RACK: HEXAGON 1387FG-2,Hexagon,1387FG-2,two_brands
+8,Setra V8R0B vacuum pump with case,Setra,V8R0B,simple
+9,21 x noraton foods green tea wt990s0,Noraton Foods,WT990S0,messy
+10,CONTRACT 80NSSC25SF166K MARILEY 587-8668-73 TEA BAGS,Mariley,587-8668-73,other_codes
+11,SWAGELOK LASER SOURCE P/N 3034,Swagelok,3034,digits_only
+12,emerson 5a refrigerator #6k893-k,Emerson,6K893-K,messy
+13,ROSTON FILTER 0X452-T FY24,Roston,0X452-T,other_codes
+14,"Overhead crane vacuum pump, Instron B4J3M",Instron,B4J3M,two_meanings
+15,13 STEPPER MOTOR (PVG8401-51LE),,PVG8401-51LE,missing
+16,Dell network switch 14EC7695 for waste waters,Dell,14EC7695,two_meanings
+17,Tool carrier for Shimadzu tube fitting HG250V7,Shimadzu,HG250V7,two_meanings
+18,MOOG CORDLESS DRILL CU40-N26 FY24,Moog,CU40-N26,other_codes
+19,15 EA JOROTRON PRESSURE SENSOR MODEL NO. 933-8876-68,Jorotron,933-8876-68,labelled
+20,QTY 38 HEINZ FRM-1396 GREEN TEA,Heinz,FRM-1396,simple
+21,KNORR GROUND COFFEE PN: TU55-S80,Knorr,TU55-S80,labelled
+22,"CRANE INSPECTION, XEROX FLOW METER XB-5091/B",Xerox,XB-5091/B,two_meanings
+23,REPAIR OF A GARMIN F279 DRILL,Garmin,F279,simple
+24,FY26 buy: Instron network switch 007S659-32,Instron,007S659-32,other_codes
+25,STENRO MODEL 49953 RELAY,Stenro,49953,digits_only
+26,"kelmiro l0121vk tube fitting, 316ss",Kelmiro,L0121VK,messy
+27,MCCAIN GROUND COFFEE MAINTENANCE FY24,McCain,,missing
+28,CANON P8777RV,Canon,P8777RV,simple
+29,BOSCH ACCELEROMETER F6E6S FOR WASTE WATERS,Bosch,F6E6S,two_meanings
+30,20 x Verton tomato soup 3F319-K,Verton,3F319-K,simple
+31,Schneider R7U4W heat exchanger 10mm 3/8in,Schneider,R7U4W,specs
+32,5 WEXRITEK MONITOR FOR FY26,Wexritek,,missing
+33,"BARCODE SCANNER BY CARRIER, 33RR3650",Carrier,33RR3650,two_meanings
+34,120VAC AIR COMPRESSOR GARMIN 064-2084-69 RATED CAT6A,Garmin,064-2084-69,specs
+35,"Crane inspection, Samsung waveguide J6584WV",Samsung,J6584WV,two_meanings
+36,Calibration of Oralex pasta W6E2K S/N: JE929530,Oralex,W6E2K,other_codes
+37,"Tape drive 316SS, 1550nm, Orworth RLPS6536",Orworth,RLPS6536,specs
+38,FKB relay part number 165C764-46,FKB,165C764-46,labelled
+39,Shimadzu air compressor L211 for waste waters,Shimadzu,L211,two_meanings
+40,Allen-Bradley laser source 6B164-M for Siemens unit,Allen-Bradley,6B164-M,two_brands
+41,ULRO 60HZ NETWORK SWITCH HPJ987 1-34GG,Ulro,HPJ9871-34GG,messy
+42,"TDE 3/8IN TAPE DRIVE, 1550NM",TDE,,missing
+43,15 EA Moog refrigerator model no. 37UU6873,Moog,37UU6873,labelled
+44,"SETRA CMN-2231 RADIO CHARGER, RJ45",Setra,CMN-2231,simple
+45,CANON ACCELEROMETER 687-6914-09 FY25,Canon,687-6914-09,other_codes
+46,IXLEY FLOW METER MAINTENANCE FY25,Ixley,,missing
+47,27 Keysight power supply for FY25,Keysight,,missing
+48,27 SCHNEIDER HARD DRIVE 60HZ,Schneider,,missing
+49,Waters calibration kit KERM7052,Waters,KERM7052,two_meanings
+50,Linde 9446KE-4 load cell to replace Zeiss unit,Linde,9446KE-4,two_brands
+51,3M ML149D4 LASER SOURCE TO REPLACE PFEIFFER UNIT,3M,ML149D4,two_brands
+52,"Mitutoyo 361-8006-04 pressure sensor, fits Honeywell",Mitutoyo,361-8006-04,two_brands
+53,"AIR COMPRESSOR, MITUTOYO, P/N: JHD0405-03TT",Mitutoyo,JHD0405-03TT,labelled
+54,P/N:A8F8G sparkling water by Marmira,Marmira,A8F8G,labelled
+55,"Garmin NF775H2 extension cable, fits Vaisala",Garmin,NF775H2,two_brands
+56,"REPAIR FLIR MICROSCOPE 9482LJ-6, SERIAL 46651721",FLIR,9482LJ-6,other_codes
+57,MICROSCOPE ORTON 3329VM-7 (REPLACES FLUKE),Orton,3329VM-7,two_brands
+58,Adapter for Linde rack: Flowserve CG126H0,Flowserve,CG126H0,two_brands
+59,"ZEISS WELDING MASK, PART NO. E828",Zeiss,E828,labelled
+60,MARTON 9199TC-7 RADIO CHARGER AND INSTALLATION,Marton,9199TC-7,simple
+61,15 ROSEMOUNT BARCODE SCANNER 7201828,Rosemount,7201828,digits_only
+62,"FLIR SPECTROMETER NJ30-U57, IP65, 20V",FLIR,NJ30-U57,specs
+63,"Bruker compatible printer, made by TSI, DRAT9406",TSI,DRAT9406,two_brands
+64,"HONEYWELL COMPATIBLE TORQUE WRENCH, MADE BY ARLOCON, 539-5338-94",Arlocon,539-5338-94,two_brands
+65,37 HYDRAULIC HOSE (CXP6887-13TT),,CXP6887-13TT,missing
+66,"NETWORK SWITCH, VAISALA BN82-N51",Vaisala,BN82-N51,simple
+67,"VAISALA COMPATIBLE BARCODE SCANNER, MADE BY PWJ, 99GK6714",PWJ,99GK6714,two_brands
+68,120VAC green tea E3026SU,,E3026SU,missing
+69,CALIBRATION OF BNJ COFFEE PODS 6H749-X S/N: BG104451,BNJ,6H749-X,other_codes
+70,SUPPLY 10 ORTON THERMAL CAMERA 1311J,Orton,1311J,simple
+71,ARMILEX VALVE RJ45,Armilex,,missing
+72,"STENILEY GH-0986/M OSCILLOSCOPE PROBE, 100W",Steniley,GH-0986/M,simple
+73,Tool carrier for Canon flow meter LJA-3523,Canon,LJA-3523,two_meanings
+74,Annual support for FJW multimeter,FJW,,missing
+75,"Canon LVUM5652 welding mask, 50 ft",Canon,LVUM5652,simple
+76,7 X EMERSON ACCELEROMETER MUKP 7032,Emerson,MUKP7032,messy
+77,GORWELL WIND TUNNEL BALANCE A1104SX AGAINST PURCHASE ORDER PR-541652,Gorwell,A1104SX,other_codes
+78,Supply 40 Aremar Tools drill 081-3360-19,Aremar Tools,081-3360-19,simple
+79,"MONITOR, ORUWORTH 4208",Oruworth,4208,digits_only
+80,Tool carrier for Schneider spectrometer FVB9001-71JL,Schneider,FVB9001-71JL,two_meanings
+81,"Thermal camera, 750ml / 316SS, Gorro 002-6023-17",Gorro,002-6023-17,specs
+82,10 kW barcode scanner XXT0858-63TB,,XXT0858-63TB,missing
+83,TSI vacuum pump J4490XR compatible with Bruker,TSI,J4490XR,two_brands
+84,GJP extension cable VUE-9285 (serial no. FM863483),GJP,VUE-9285,other_codes
+85,CORMAR INSTRUMENTS RACK SERVER PO PR-747450,Cormar Instruments,,missing
+86,FY24 BUY: ROSLEY COFFEE PODS 1E264-G,Rosley,1E264-G,other_codes
+87,tsi #057a324-54 printer and installation,TSI,057A324-54,messy
+88,PN 8518BN-5 - Mitutoyo network switch,Mitutoyo,8518BN-5,labelled
+89,P/N: 74SE3549 DANONE PASTA QTY 33,Danone,74SE3549,labelled
+90,Filter model VAV-4305 QTY 7,,VAV-4305,missing
+91,Adapter for FLIR rack: Siemens 3D546-K,Siemens,3D546-K,two_brands
+92,"haluva #l116 tape drive, 15kg",Haluva,L116,messy
+93,Marley Instruments 728J807-47 apple green radio charger,Marley Instruments,728J807-47,two_meanings
+94,Supply 4 Knorr tomato soup A576,Knorr,A576,simple
+95,17 TEA BAGS (5994A),,5994A,missing
+96,REPLACEMENT RELAY FROM CRANE (B74-507),Crane,B74-507,two_meanings
+97,"Lavazza K9981GE pasta, 1550nm",Lavazza,K9981GE,simple
+98,REQUISITION PR-799753 - MAT H3640HV CEREAL BARS,MAT,H3640HV,other_codes
+99,MITUTOYO HYDRAULIC HOSE 594S253-13 FY24,Mitutoyo,594S253-13,other_codes
+100,"Replacement Lumriman Foods heat exchanger 7727138, 38 each",Lumriman Foods,7727138,digits_only
+101,WEXMAN VACUUM PUMP T0573DT FOR WASTE WATERS,Wexman,T0573DT,two_meanings
+102,BARILLA SPARKLING WATER 2226436,Barilla,2226436,digits_only
+103,"EXTENSION CABLE, PARKER, P/N: 4108A",Parker,4108A,labelled
+104,"Flow meter, VBM 477727",VBM,477727,digits_only
+105,MOOG CORDLESS DRILL P/N 7914140,Moog,7914140,digits_only
+106,ROSTAWELL TB-2812/F LAPTOP 2TB 40LB,Rostawell,TB-2812/F,specs
+107,P/N: 769-5220-02 Lummix printer QTY 37,Lummix,769-5220-02,labelled
+108,Annual support for Linde accelerometer,Linde,,missing
+109,NetApp calibration kit RP644B4 for Emerson unit,NetApp,RP644B4,two_brands
+110,tube fitting - tfp ae11-w53,TFP,AE11-W53,messy
+111,ULCO R7J5K INSTANT SOUP WITH CASE,Ulco,R7J5K,simple
+112,"MONITOR (P/N C772), TSI",TSI,C772,labelled
+113,PRESSURE SENSOR BRUKER 076K632-72 (REPLACES SETRA),Bruker,076K632-72,two_brands
+114,Qty 29 Swagelok V33-002 safety glasses,Swagelok,V33-002,simple
+115,National Instruments safety glasses 0967C (serial no. PM646822),National Instruments,0967C,other_codes
+116,"Honeywell X174 tape drive, fits NetApp",Honeywell,X174,two_brands
+117,HEINZ GREEN TEA 2M6 21-B,Heinz,2M621-B,messy
+118,"ZANMITON STEPPER MOTOR 4R409-V, 1550NM, 316SS",Zanmiton,4R409-V,specs
+119,Supply 21 Instron wind tunnel balance 38JH0255,Instron,38JH0255,simple
+120,Xerox rack server XFAM9420,Xerox,XFAM9420,simple
+121,"Network switch, Corson 819896",Corson,819896,digits_only
+122,"RELAY FOR KULITE SYSTEM, KEYSIGHT T4E8X",Keysight,T4E8X,two_brands
+123,"EMERSON 120VAC LOAD CELL, 10 KW",Emerson,,missing
+124,Ormicon pasta part number WMV-4357,Ormicon,WMV-4357,labelled
+125,SHIMADZU VACUUM PUMP 3965638,Shimadzu,3965638,digits_only
+126,20 FENVA BATTERY PACK 79018,Fenva,79018,digits_only
+127,TE Connectivity laptop (1838984),TE Connectivity,1838984,digits_only
+128,HPE welding mask X185 against purchase order 4597569039,HPE,X185,other_codes
+129,"Oscilloscope probe 500GB, 50 ft, Xerox GM455R8",Xerox,GM455R8,specs
+130,KELLOGG'S TEA BAGS T9251FA FY26,Kellogg's,T9251FA,other_codes
+131,Kellogg's cereal bars PO 4578068777,Kellogg's,,missing
+132,24 Jordyne barcode scanner for FY26,Jordyne,,missing
+133,2TB SPECTROMETER CW-3182/J,,CW-3182/J,missing
+134,"TUBE FITTING - WEXCO,0468AT-4",Wexco,0468AT-4,messy
+135,50 ft 120VAC tomato soup (Pratron SU44-P90),Pratron,SU44-P90,specs
+136,34 MOTOROLA LAPTOP 10MM,Motorola,,missing
+137,Knorr D41-143 ground coffee 316SS 15kg,Knorr,D41-143,specs
+138,2 Orman hard drive 500GB,Orman,,missing
+139,Twinings tomato soup (item # F3253KK),Twinings,F3253KK,labelled
+140,PN BR69-G93 - 3M drill,3M,BR69-G93,labelled
+141,11 MICROSCOPE (GT45-L53),,GT45-L53,missing
+142,NORACON FLOW METER 863523,Noracon,863523,digits_only
+143,Emerson HAE0772-22UK stepper motor to replace Instron unit,Emerson,HAE0772-22UK,two_brands
+144,"Replacement Instron oscilloscope probe 76136, 23 each",Instron,76136,digits_only
+145,drill pfeiffer #vvw-6633,Pfeiffer,VVW-6633,messy
+146,TSI AIR COMPRESSOR PN 1701004,TSI,1701004,digits_only
+147,13 Dexwell relay 53167,Dexwell,53167,digits_only
+148,PN GXT-4695 - MARLEX BARCODE SCANNER,Marlex,GXT-4695,labelled
+149,Contract 80NSSC25PX201L McCain F9R0N tea bags,McCain,F9R0N,other_codes
+150,"LAPTOP, TORMAR 3002170",Tormar,3002170,digits_only
+151,ADAPTER FOR ALLEN-BRADLEY RACK: EMERSON 1092D,Emerson,1092D,two_brands
+152,HKV air compressor 745-7538-64 for Shimadzu unit,HKV,745-7538-64,two_brands
+153,Hexagon torque wrench 6182CG-9 for 3M unit,Hexagon,6182CG-9,two_brands
+154,INSTRON VACUUM PUMP HPR6888-29RF TO FIT SEAGATE EQUIPMENT,Instron,HPR6888-29RF,two_brands
+155,CRANE WELDING MASK FEGH4168,Crane,FEGH4168,two_meanings
+156,P/N: 773-0190-01 McCain coffee pods QTY 35,McCain,773-0190-01,labelled
+157,"Dexanix 500GB tape drive, USB2",Dexanix,,missing
+158,"Repair Heinz green tea 6571E, serial FE956572",Heinz,6571E,other_codes
+159,Vaisala pressure sensor TWN-9084 for Nikon unit,Vaisala,TWN-9084,two_brands
+160,INSTRON DDR5 3/8IN FILTER SSV0429-01KL,Instron,SSV0429-01KL,specs
+161,CKL valve 100W 2.5L 6G438-V,CKL,6G438-V,specs
+162,"HPE compatible barcode scanner, made by Orcon, KEB0749-36HP",Orcon,KEB0749-36HP,two_brands
+163,"jfb #re978w5 refrigerator, 24vdc",JFB,RE978W5,messy
+164,500GB MICROSCOPE 6439NG-5,,6439NG-5,missing
+165,"pnd #rsdr5620 wind tunnel balance, ddr5",PND,RSDR5620,messy
+166,Qty 31 Dell TMMH9142 barcode scanner,Dell,TMMH9142,simple
+167,"3M RADIO CHARGER GE985N6, 24VDC, 3/8IN",3M,GE985N6,specs
+168,"Supermicro compatible radio charger, made by Leica, A45-314",Leica,A45-314,two_brands
+169,"Wind tunnel balance by Waters, 060C227-07",Waters,060C227-07,two_meanings
+170,"Replacement Ixtron printer 717408, 2 each",Ixtron,717408,digits_only
+171,3M PRINTER 804V078-09 FOR EMERSON UNIT,3M,804V078-09,two_brands
+172,22 x allen-bradley radio charger #35ux0820,Allen-Bradley,35UX0820,messy
+173,honeywell xt-1489/t power supply and installation,Honeywell,XT-1489/T,messy
+174,3M hydraulic hose 5571A PO PR-254962,3M,5571A,other_codes
+175,TWININGS TEA BAGS MAINTENANCE FY25,Twinings,,missing
+176,LINDE VD78-K04 CORDLESS DRILL TO REPLACE SETRA UNIT,Linde,VD78-K04,two_brands
+177,Setra monitor PN: 762-1869-76,Setra,762-1869-76,labelled
+178,"30 X JOREMAN PASTA,4J784-E",Joreman,4J784-E,messy
+179,Monitor 3214PP-4,,3214PP-4,missing
+180,Order 4526570218: Martason tube fitting 68AV5982,Martason,68AV5982,other_codes
+181,"FLUKE N721 LOAD CELL, FITS NIKON",Fluke,N721,two_brands
+182,LUMESON RADIO CHARGER 9792CX-3 S/N 83799733,Lumeson,9792CX-3,other_codes
+183,HONEYWELL HEAT EXCHANGER 554G615-15 FOR MITUTOYO UNIT,Honeywell,554G615-15,two_brands
+184,WIND TUNNEL BALANCE - FENNEMAR 9742G,Fennemar,9742G,simple
+185,"PRESSURE SENSOR, BELRIVA, P/N: T2E1N",Belriva,T2E1N,labelled
+186,"Repair Rosnero Foods thermal camera 9914WN-0, serial HK778353",Rosnero Foods,9914WN-0,other_codes
+187,Contract 80NSSC25SS520U Moog M32-216 laptop,Moog,M32-216,other_codes
+188,knorr udmn0940,Knorr,UDMN0940,messy
+189,"Oscilloscope probe 3/8in, 40lb, Praera G156",Praera,G156,specs
+190,supply 27 shimadzu cordless drill 6378a,Shimadzu,6378A,messy
+191,Tomato soup - Stenley GEK-3004,Stenley,GEK-3004,simple
+192,100W 4K EXTENSION CABLE (WEXINIX 52RL6216),Wexinix,52RL6216,specs
+193,MITUTOYO 3319WE-4 RACK SERVER 2.5L 1550NM,Mitutoyo,3319WE-4,specs
+194,Shimadzu laptop 5A,Shimadzu,,missing
+195,Fluke 303S203-58 circuit breaker to replace Bosch unit,Fluke,303S203-58,two_brands
+196,750ML TUBE FITTING P/N 520-3218-64,,520-3218-64,missing
+197,"Cereal bars, 20V / 24VDC, Stencon UHW-4250",Stencon,UHW-4250,specs
+198,qty 25 canon #75ka8894 load cell,Canon,75KA8894,messy
+199,60HZ SPARKLING WATER QUONIX MP-3308/K RATED 1/2IN,Quonix,MP-3308/K,specs
+200,CAT6A label maker T3550TM,,T3550TM,missing
+201,HALNIX TOOLS GAS DETECTOR M1728TF,Halnix Tools,M1728TF,simple
+202,Battery pack Hexagon 63ME2241 (replaces Rosemount),Hexagon,63ME2241,two_brands
+203,"THERMAL CAMERA, TSI 41817",TSI,41817,digits_only
+204,ROSMIDYNE NETWORK SWITCH (7906),Rosmidyne,7906,digits_only
+205,Honeywell torque wrench V30-226 for waste waters,Honeywell,V30-226,two_meanings
+206,"Extension cable 60Hz, 5A, Siemens U633",Siemens,U633,specs
+207,KELRA 622S809-69 APPLE GREEN LASER SOURCE,Kelra,622S809-69,two_meanings
+208,"Overhead crane torque wrench, Dell 453-0710-12",Dell,453-0710-12,two_meanings
+209,"Flow meter, BTN 53865",BTN,53865,digits_only
+210,Supply 7 Lavazza green tea 2630S,Lavazza,2630S,simple
+211,Shimadzu power supply 224440,Shimadzu,224440,digits_only
+212,CISCO GAS DETECTOR 103-3172-06 FOR WASTE WATERS,Cisco,103-3172-06,two_meanings
+213,25 tomato soup (UAL6862-87TE),,UAL6862-87TE,missing
+214,Bruker microscope P/N 7177,Bruker,7177,digits_only
+215,Crane accelerometer 5W045-F,Crane,5W045-F,two_meanings
+216,"Supermicro A80-749 power supply, fits Emerson",Supermicro,A80-749,two_brands
+217,"Accelerometer 4K, 10mm, Swagelok BUR2873-04XS",Swagelok,BUR2873-04XS,specs
+218,"HALARA BATTERY PACK, PART NO. U86-336",Halara,U86-336,labelled
+219,VAISALA OSCILLOSCOPE PROBE P/N 29228,Vaisala,29228,digits_only
+220,Motorola microscope MC483T8 PO PR-161677,Motorola,MC483T8,other_codes
+221,"NETAPP 5A WAVEGUIDE,ST-1858/A",NetApp,ST-1858/A,messy
+222,NIKON NB78-D74 LABEL MAKER 316SS 15KG,Nikon,NB78-D74,specs
+223,ARURO INSTRUMENTS PRINTER PN: KD124R8,Aruro Instruments,KD124R8,labelled
+224,Samsung 120VAC 2.5L monitor 675F745-73,Samsung,675F745-73,specs
+225,"Ground coffee, part no. 3034WL-7",,3034WL-7,missing
+226,PDN SPARKLING WATER 10 KW USB3 S2X3S,PDN,S2X3S,specs
+227,"Repair FLIR radio charger TR78-K97, serial 78103295",FLIR,TR78-K97,other_codes
+228,QUORITRON SYSTEMS TUBE FITTING B1A4U AGAINST PURCHASE ORDER 4542563991,Quoritron Systems,B1A4U,other_codes
+229,"REPAIR KULITE THERMAL CAMERA B39-012, SERIAL PE625685",Kulite,B39-012,other_codes
+230,purchase of alr s2446wv stepper motor,ALR,S2446WV,messy
+231,"Load cell (P/N VJ78-J11), Halx",Halx,VJ78-J11,labelled
+232,CALIBRATION OF NIKON LABEL MAKER XK-4590/J S/N: 33208125,Nikon,XK-4590/J,other_codes
+233,"tape drive, emerson 218-5220-74",Emerson,218-5220-74,messy
+234,"Rosemount printer, part no. RE71-F60",Rosemount,RE71-F60,labelled
+235,Order PR-434753: Samsung laser source 82GT3858,Samsung,82GT3858,other_codes
+236,Hexagon MG75-S74 microscope for use with Kulite,Hexagon,MG75-S74,two_brands
+237,"CRANE INSPECTION, FLOWSERVE STEPPER MOTOR T7283KE",Flowserve,T7283KE,two_meanings
+238,Twinings green tea 419-0812-98 PO PR-774418,Twinings,419-0812-98,other_codes
+239,Repair of a Stentawell 038S635-60 filter,Stentawell,038S635-60,simple
+240,31 LOAD CELL (D14-973),,D14-973,missing
+241,"SAMSUNG N3G3S PRESSURE SENSOR, FITS HPE",Samsung,N3G3S,two_brands
+242,"Halmimar tomato soup, part no. H62-007",Halmimar,H62-007,labelled
+243,SEAGATE 64VX6187 RADIO CHARGER FOR USE WITH ZEISS,Seagate,64VX6187,two_brands
+244,1550nm laptop Instron VC10-E97 rated 1/2in,Instron,VC10-E97,specs
+245,allen-bradley x7b4w welding mask with case,Allen-Bradley,X7B4W,messy
+246,SEAGATE 40LB USB3 MICROSCOPE 1541WL-5,Seagate,1541WL-5,specs
+247,TSI 60Hz CAT6A monitor PDC-4184,TSI,PDC-4184,specs
+248,QTY 19 LAVAZZA JVT-5660 TEA BAGS,Lavazza,JVT-5660,simple
+249,BRUKER 10MM WELDING MASK 791-8210-93,Bruker,791-8210-93,simple
+250,Annual support for Kellogg's sparkling water,Kellogg's,,missing
+251,M6x20 4K spectrometer (TVE AV-4102/H),TVE,AV-4102/H,specs
+252,CONTRACT 80NSSC25KW845M NETAPP MKHC0643 DRILL,NetApp,MKHC0643,other_codes
+253,P/N:3752VA-8 WIND TUNNEL BALANCE BY ROSEMOUNT,Rosemount,3752VA-8,labelled
+254,500GB 100W flow meter (Halmicon J11-758),Halmicon,J11-758,specs
+255,"REPAIR OF A NETAPP,6580TJ-9 STEPPER MOTOR",NetApp,6580TJ-9,messy
+256,"wexuley l8221mu accelerometer, 10 kw",Wexuley,L8221MU,messy
+257,"Ariton Tools safety glasses 2732SG-5, 1550nm, 50 ft",Ariton Tools,2732SG-5,specs
+258,"Power supply CAT6A, 3/8in, Torlox KB89-A25",Torlox,KB89-A25,specs
+259,Tool carrier for Roslora accelerometer 318-6181-72,Roslora,318-6181-72,two_meanings
+260,McCain cereal bars 8155S,McCain,8155S,simple
+261,1/2IN 500GB CALIBRATION KIT (NETAPP X54-446),NetApp,X54-446,specs
+262,Cereal bars Kellogg's RK53-P04,Kellogg's,RK53-P04,simple
+263,NEW LINDE THERMAL CAMERA (F480),Linde,F480,simple
+264,2 LINDE RADIO CHARGER 220827,Linde,220827,digits_only
+265,Siemens DL-6715/W tape drive 20V 3/8in,Siemens,DL-6715/W,specs
+266,RJ45 USB3 PRINTER (LUMWELL D0798WS),Lumwell,D0798WS,specs
+267,Replacement spectrometer from Waters (0014FR-5),Waters,0014FR-5,two_meanings
+268,REPAIR OF A HALLOMAR 0789BR-8 BATTERY PACK,Hallomar,0789BR-8,simple
+269,MOTOROLA S85-130 APPLE GREEN STEPPER MOTOR,Motorola,S85-130,two_meanings
+270,PARKER POWER SUPPLY (92028),Parker,92028,digits_only
+271,5A air compressor Marra 7M942-C rated 100W,Marra,7M942-C,specs
+272,ABB radio charger 742-8181-57 for waste waters,ABB,742-8181-57,two_meanings
+273,supply 22 honeywell power supply 70xv0945,Honeywell,70XV0945,messy
+274,NPK drill 27147,NPK,27147,digits_only
+275,Supply 25 Siemens relay PXE-6951,Siemens,PXE-6951,simple
+276,Orcon tube fitting WJB6606-82KS PO 4559677330,Orcon,WJB6606-82KS,other_codes
+277,"Supermicro compatible laptop, made by Leica, 7741AR-1",Leica,7741AR-1,two_brands
+278,Replacement network switch from Crane (329-8674-72),Crane,329-8674-72,two_meanings
+279,HONEYWELL 394W835-50 RELAY WITH CASE,Honeywell,394W835-50,simple
+280,HONEYWELL PRESSURE SENSOR 500GB,Honeywell,,missing
+281,Replacement tube fitting from Apple (UDA1867-17FD),Apple,UDA1867-17FD,two_meanings
+282,"Hardness tester, EKW 41081",EKW,41081,digits_only
+283,ADAPTER FOR FLIR RACK: ALLEN-BRADLEY PG-6235/D,Allen-Bradley,PG-6235/D,two_brands
+284,purchase of halmicon #n0321cg spectrometer,Halmicon,N0321CG,messy
+285,NESTLÉ SPARKLING WATER 316SS 10MM J5946XX,Nestlé,J5946XX,specs
+286,"Air compressor 2TB, RJ45, Pfeiffer JMFB5168",Pfeiffer,JMFB5168,specs
+287,34 Wexra microscope USB2,Wexra,,missing
+288,Annual support for Norro tube fitting,Norro,,missing
+289,"NETWORK SWITCH,TE CONNECTIVITY,DP-7637/E",TE Connectivity,DP-7637/E,messy
+290,"GREEN TEA 50 FT, M6X20, ELIWELL TOOLS FB785D0",Eliwell Tools,FB785D0,specs
+291,VAISALA LAPTOP RU-1580/G (SERIAL NO. 51423262),Vaisala,RU-1580/G,other_codes
+292,TOOL CARRIER FOR ORDYNE LASER SOURCE HHU6021-58KD,Ordyne,HHU6021-58KD,two_meanings
+293,SEAGATE B1 72 REFRIGERATOR WITH CASE,Seagate,B172,messy
+294,purchase of keysight #ja69-x47 waveguide,Keysight,JA69-X47,messy
+295,GORRA SPECTROMETER 923S609-26,Gorra,923S609-26,simple
+296,Canon relay PN: SWN-8256,Canon,SWN-8256,labelled
+297,MARARA LABEL MAKER X1E7M WITH CARRIER PLATE,Marara,X1E7M,two_meanings
+298,"Pfeiffer AKX4351-12CB hard drive, fits Leica",Pfeiffer,AKX4351-12CB,two_brands
+299,"Oscilloscope probe (P/N HK924K3), Ixava",Ixava,HK924K3,labelled
+300,4 EA Corco ground coffee model no. L336,Corco,L336,labelled
+301,BARILLA COFFEE PODS PO PR-474673,Barilla,,missing
+302,LAPTOP SIEMENS 9688RJ-1 (REPLACES KULITE),Siemens,9688RJ-1,two_brands
+303,NOROWORTH 9882VG-4 HEAT EXCHANGER UNDER GSA CONTRACT 80NSSC25DF207L,Noroworth,9882VG-4,other_codes
+304,BRUKER MODEL 3453 SAFETY GLASSES,Bruker,3453,digits_only
+305,EDWARDS K9500HE CALIBRATION KIT WITH CASE,Edwards,K9500HE,simple
+306,REPLACEMENT CIRCUIT BREAKER FROM CRANE (57NN9153),Crane,57NN9153,two_meanings
+307,3 accelerometer (R8N1D),,R8N1D,missing
+308,Supermicro laser source 2929V for waste waters,Supermicro,2929V,two_meanings
+309,FLOWSERVE HYDRAULIC HOSE 98TP5889 COMPATIBLE WITH NATIONAL INSTRUMENTS,Flowserve,98TP5889,two_brands
+310,PFEIFFER 4F5 90-J LABEL MAKER AND INSTALLATION,Pfeiffer,4F590-J,messy
+311,Dell model E39-297 tube fitting,Dell,E39-297,labelled
+312,Bosch 24MA6942 barcode scanner 750ml 1/2in,Bosch,24MA6942,specs
+313,CRANE CALIBRATION KIT K194,Crane,K194,two_meanings
+314,FENTEK HARD DRIVE 589973,Fentek,589973,digits_only
+315,"Refrigerator, Marlora 6B313-R",Marlora,6B313-R,simple
+316,10MM HARDNESS TESTER 1588CP-3,,1588CP-3,missing
+317,repair of a prason 9038um-6 circuit breaker,Prason,9038UM-6,messy
+318,P/N:5D158-W RACK SERVER BY QUOTAMAR TOOLS,Quotamar Tools,5D158-W,labelled
+319,Halco hardness tester NC71-G80 for Flowserve unit,Halco,NC71-G80,two_brands
+320,"Cordless drill, M6x20 / 3/8in, Martron 5A176-A",Martron,5A176-A,specs
+321,20 LOAD CELL (5142BK-1),,5142BK-1,missing
+322,Wexnetron EV782G1 rack server for use with Rosemount,Wexnetron,EV782G1,two_brands
+323,BELSON STEPPER MOTOR NPW0433-56RB WITH CARRIER PLATE,Belson,NPW0433-56RB,two_meanings
+324,VERNENIX TOOLS HARDNESS TESTER 750ML,Vernenix Tools,,missing
+325,Schneider air compressor part number UXC4815-61WN,Schneider,UXC4815-61WN,labelled
+326,MRG SPECTROMETER P/N 2042391,MRG,2042391,digits_only
+327,"SHIMADZU,L7C9X WAVEGUIDE AND INSTALLATION",Shimadzu,L7C9X,messy
+328,Hexagon hydraulic hose part number CT37-X90,Hexagon,CT37-X90,labelled
+329,CISCO 0.5 MICRON OSCILLOSCOPE PROBE SV-7016/T,Cisco,SV-7016/T,simple
+330,AFX sparkling water P/N F757,AFX,F757,labelled
+331,"Laser source, part no. SWV2423-56PV",,SWV2423-56PV,missing
+332,Thermal camera Honeywell 840-6778-61 (replaces Leica),Honeywell,840-6778-61,two_brands
+333,Emerson microscope CDBB8283 for Vaisala unit,Emerson,CDBB8283,two_brands
+334,VAISALA NETWORK SWITCH U5 W9J,Vaisala,U5W9J,messy
+335,ixley foods g1244en,Ixley Foods,G1244EN,messy
+336,purchase of barilla 6148j tea bags,Barilla,6148J,messy
+337,oscilloscope probe 3m #698-5823-69,3M,698-5823-69,messy
+338,CARRIER TORQUE WRENCH HH881E3,Carrier,HH881E3,two_meanings
+339,XEROX RELAY P/N 6230908,Xerox,6230908,digits_only
+340,QUAKER 1/2IN 20V INSTANT SOUP 0938NT-0,Quaker,0938NT-0,specs
+341,KNORR INSTANT SOUP NK-2879/J S/N 65411435,Knorr,NK-2879/J,other_codes
+342,Flow meter Swagelok TPDW1714 (replaces Kulite),Swagelok,TPDW1714,two_brands
+343,ALLEN-BRADLEY CALIBRATION KIT MAINTENANCE FY26,Allen-Bradley,,missing
+344,"SPARKLING WATER, KELLOGG'S T6 T1T",Kellogg's,T6T1T,messy
+345,23 Danone ground coffee for FY26,Danone,,missing
+346,ELWORTH NETWORK SWITCH X8C8P FOR SEAGATE UNIT,Elworth,X8C8P,two_brands
+347,"Rack server, 2.5L / IP65, Flowserve 308-8821-70",Flowserve,308-8821-70,specs
+348,"OVERHEAD CRANE HARDNESS TESTER, ABB DA45-T06",ABB,DA45-T06,two_meanings
+349,RACK SERVER MODEL D11-838 QTY 37,,D11-838,missing
+350,"HONEYWELL COMPATIBLE VALVE, MADE BY CORCO FOODS, 4467J",Corco Foods,4467J,two_brands
+351,"CORALEX D3P9S PRESSURE SENSOR, FITS LEICA",Coralex,D3P9S,two_brands
+352,NETAPP TORQUE WRENCH LF65-H08 COMPATIBLE WITH PFEIFFER,NetApp,LF65-H08,two_brands
+353,"QTY 21 CORSON INSTRUMENTS,E95-804 ACCELEROMETER",Corson Instruments,E95-804,messy
+354,microscope fenedyne #dd72-t26,Fenedyne,DD72-T26,messy
+355,12 FLOW METER (V10-927),,V10-927,missing
+356,Allen-Bradley model 1986 network switch,Allen-Bradley,1986,digits_only
+357,Supply 4 Danone cereal bars EA15-H53,Danone,EA15-H53,simple
+358,"HYDRAULIC HOSE - KELCON,AW131K1",Kelcon,AW131K1,messy
+359,Dexmar calibration kit PN 78902,Dexmar,78902,digits_only
+360,NETAPP TORQUE WRENCH 3/8IN 5A S99-688,NetApp,S99-688,specs
+361,FY26 BUY: SETRA BARCODE SCANNER 3849ML-9,Setra,3849ML-9,other_codes
+362,new leica oscilloscope probe (#846-3454-21),Leica,846-3454-21,messy
+363,SEAGATE LAPTOP PN 90912,Seagate,90912,digits_only
+364,TE Connectivity USB2 cordless drill TXW1871-33RK,TE Connectivity,TXW1871-33RK,simple
+365,PN J412 - Marrison waveguide,Marrison,J412,labelled
+366,"Replacement Zantatron radio charger 1357, 25 each",Zantatron,1357,digits_only
+367,Nestlé tomato soup P/N P2B8V,Nestlé,P2B8V,labelled
+368,FY24 buy: Linde printer S585,Linde,S585,other_codes
+369,"VACUUM PUMP, NIKON 3444333",Nikon,3444333,digits_only
+370,NORDYNE FOODS TH37-A03 CIRCUIT BREAKER FOR USE WITH FLUKE,Nordyne Foods,TH37-A03,two_brands
+371,Artek green tea P/N 7904954,Artek,7904954,digits_only
+372,Vaisala GNL9368-77TA cordless drill and installation,Vaisala,GNL9368-77TA,simple
+373,Instron hydraulic hose KHN8147-23ER S/N UN404065,Instron,KHN8147-23ER,other_codes
+374,Lavazza pasta part number K825,Lavazza,K825,labelled
+375,"LABEL MAKER FOR PFEIFFER SYSTEM, TE CONNECTIVITY 818F547-74",TE Connectivity,818F547-74,two_brands
+376,"LAPTOP, PART NO. 6V406-A",,6V406-A,missing
+377,Arnix accelerometer L456 for Bosch unit,Arnix,L456,two_brands
+378,Belloworth printer repair services,Belloworth,,missing
+379,Supply 27 Seagate extension cable 1J919-A,Seagate,1J919-A,simple
+380,Pramison Instruments G9N1E pasta 500GB 0.5 micron,Pramison Instruments,G9N1E,specs
+381,"WAVEGUIDE, HONEYWELL 507572",Honeywell,507572,digits_only
+382,Annual support for Fenmiley sparkling water,Fenmiley,,missing
+383,XEROX MONITOR GK59-E24 S/N LP609993,Xerox,GK59-E24,other_codes
+384,PARKER CIRCUIT BREAKER P/N 52KT6888,Parker,52KT6888,labelled
+385,Coriwell BD-8787/H instant soup under GSA contract 80NSSC25KR306U,Coriwell,BD-8787/H,other_codes
+386,Annual support for JFE oscilloscope probe,JFE,,missing
+387,APPLE FILTER FCP4432-80BT,Apple,FCP4432-80BT,two_meanings
+388,CALIBRATION OF STENUTON FILTER HA244P3 S/N: WU178733,Stenuton,HA244P3,other_codes
+389,qty 13 pfeiffer 3d220-u microscope,Pfeiffer,3D220-U,messy
+390,TSI POWER SUPPLY P/N 8759,TSI,8759,digits_only
+391,IXLOCON HEAT EXCHANGER (ITEM # 8K683-S),Ixlocon,8K683-S,labelled
+392,NEW VXR MULTIMETER (FLE7032-11VU),VXR,FLE7032-11VU,simple
+393,QTY 31 KULITE WV-1 888/G ACCELEROMETER,Kulite,WV-1888/G,messy
+394,10 KW TORQUE WRENCH CORX FOODS KXT6778-57FR RATED 500GB,Corx Foods,KXT6778-57FR,specs
+395,DELL TORQUE WRENCH G7J7W FOR WASTE WATERS,Dell,G7J7W,two_meanings
+396,40 x Belulex circuit breaker 8876G,Belulex,8876G,simple
+397,ORDER 4502452366: JORVA CEREAL BARS X840,Jorva,X840,other_codes
+398,Linde heat exchanger part number 94HX9507,Linde,94HX9507,labelled
+399,PRESSURE SENSOR - HALRO LGV6190-36UJ,Halro,LGV6190-36UJ,simple
+400,7 x lumtron rack server 69cv7193,Lumtron,69CV7193,messy
+401,"WIND TUNNEL BALANCE BY WATERS, GXMD0612",Waters,GXMD0612,two_meanings
+402,NEW KLG HEAT EXCHANGER (FM90-V55),KLG,FM90-V55,messy
+403,SCHNEIDER 6354L,Schneider,6354L,simple
+404,"EXTENSION CABLE, PART NO. 5U886-C",,5U886-C,missing
+405,"Nikon printer W3869JH, 15kg, 0.5 micron",Nikon,W3869JH,specs
+406,supply 30 arwell safety glasses #hpt-8181,Arwell,HPT-8181,messy
+407,SAMSUNG 678-5 087-37 TAPE DRIVE WITH CASE,Samsung,678-5087-37,messy
+408,"Replacement Bosch multimeter 131546, 2 each",Bosch,131546,digits_only
+409,"SEAGATE KWM2822-12VT VACUUM PUMP, 60HZ",Seagate,KWM2822-12VT,simple
+410,P/N: M40-875 NESTLÉ GREEN TEA QTY 18,Nestlé,M40-875,labelled
+411,"TORWORTH LABEL MAKER,5278PE-9",Torworth,5278PE-9,messy
+412,MCCAIN TEA BAGS PO 4592757099,McCain,,missing
+413,Belaco Systems wind tunnel balance FAF-2563 for waste waters,Belaco Systems,FAF-2563,two_meanings
+414,21 EA Supermicro wind tunnel balance model no. J3P1M,Supermicro,J3P1M,labelled
+415,PURCHASE OF MITUTOYO L575 HARDNESS TESTER,Mitutoyo,L575,simple
+416,Helium compressor HPE model F32-333,HPE,F32-333,labelled
+417,Canon BDAS3750,Canon,BDAS3750,simple
+418,HPE barcode scanner 870P960-99 FY24,HPE,870P960-99,other_codes
+419,"Coffee pods, IP65 / 20V, Wexva KTX9146-16NW",Wexva,KTX9146-16NW,specs
+420,"LASER SOURCE, MOTOROLA ADC-2877",Motorola,ADC-2877,simple
+421,Calibration of Linde pressure sensor JT52-U93 S/N: 37808801,Linde,JT52-U93,other_codes
+422,"TEA BAGS, 120VAC / RJ45, DANONE 532-0304-04",Danone,532-0304-04,specs
+423,new ortek heat exchanger (07ng9095),Ortek,07NG9095,messy
+424,SHIMADZU HYDRAULIC HOSE LXB6088-00PA AGAINST PURCHASE ORDER 4508957994,Shimadzu,LXB6088-00PA,other_codes
+425,15 VALVE (956N440-10),,956N440-10,missing
+426,Contract 80NSSC25FV724C Schneider 4405F tube fitting,Schneider,4405F,other_codes
+427,"Relay by Apple, M927",Apple,M927,two_meanings
+428,PFEIFFER AIR COMPRESSOR MWF-5902 WITH CARRIER PLATE,Pfeiffer,MWF-5902,two_meanings
+429,"CRANE INSPECTION, MOOG LABEL MAKER 3971L",Moog,3971L,two_meanings
+430,WIND TUNNEL BALANCE GARMIN PH-1 326/L,Garmin,PH-1326/L,messy
+431,KEYSIGHT SPECTROMETER P/N 1651P,Keysight,1651P,labelled
+432,Heinz pasta P/N 7167,Heinz,7167,digits_only
+433,purchase of sdv 9958js-9 multimeter,SDV,9958JS-9,messy
+434,"REPLACEMENT ELCON TEA BAGS 3922518, 32 EACH",Elcon,3922518,digits_only
+435,CAT6A valve NJ82-B09,,NJ82-B09,missing
+436,Replacement load cell from Crane (LND-5826),Crane,LND-5826,two_meanings
+437,"CRANE INSPECTION, SIEMENS ACCELEROMETER T76-407",Siemens,T76-407,two_meanings
+438,"Pressure sensor USB2, 100W, FLIR JWS-5588",FLIR,JWS-5588,specs
+439,Setra SWP9129-93VJ circuit breaker for use with Mitutoyo,Setra,SWP9129-93VJ,two_brands
+440,EWG battery pack PN 888964,EWG,888964,digits_only
+441,"REPLACEMENT TSI RACK SERVER 3866, 31 EACH",TSI,3866,digits_only
+442,EBC model 2888176 ground coffee,EBC,2888176,digits_only
+443,HEINZ INSTANT SOUP PART NUMBER E59-844,Heinz,E59-844,labelled
+444,16 x norcon air compressor sv563f8,Norcon,SV563F8,messy
+445,Schneider welding mask XPR-1690 with carrier plate,Schneider,XPR-1690,two_meanings
+446,"Rack server, Praton XFT-4522",Praton,XFT-4522,simple
+447,Wexcon rack server 3V040-N compatible with Rosemount,Wexcon,3V040-N,two_brands
+448,"Repair ABB tape drive N8081PU, serial 64135597",ABB,N8081PU,other_codes
+449,JORUX BATTERY PACK 22802,Jorux,22802,digits_only
+450,LASER SOURCE MODEL 4W141-M QTY 17,,4W141-M,missing
+451,Mariro 8192PX-3 spectrometer for use with TE Connectivity,Mariro,8192PX-3,two_brands
+452,STENTRON VF70-J72 CEREAL BARS 4K IP65,Stentron,VF70-J72,specs
+453,FLIR HELIUM COMPRESSOR PF657A8 PO 4522628840,FLIR,PF657A8,other_codes
+454,Stenman Systems valve 8028798,Stenman Systems,8028798,digits_only
+455,LOAD CELL KULITE MODEL 1G145-F,Kulite,1G145-F,labelled
+456,SCHNEIDER 120VAC MONITOR 271-1246-40,Schneider,271-1246-40,simple
+457,VACUUM PUMP LINDE GB08-W65 (REPLACES SHIMADZU),Linde,GB08-W65,two_brands
+458,Requisition PR-233456 - McCain B6493KB pasta,McCain,B6493KB,other_codes
+459,BELTEK SYSTEMS MODEL 5044 MICROSCOPE,Beltek Systems,5044,digits_only
+460,FLOWSERVE HARD DRIVE DDR5,Flowserve,,missing
+461,TSI waveguide part number 601T870-21,TSI,601T870-21,labelled
+462,"Gas detector, CGA, P/N: L5107WD",CGA,L5107WD,labelled
+463,"Green tea 100W, 24VDC, Nescafé DJ604X5",Nescafé,DJ604X5,specs
+464,KEYSIGHT WELDING MASK 24519,Keysight,24519,digits_only
+465,purchase of mccain 692c493-15 instant soup,McCain,692C493-15,messy
+466,P/N: X4390GR Mitutoyo filter QTY 2,Mitutoyo,X4390GR,labelled
+467,2TB CIRCUIT BREAKER INSTRON KCXC9751 RATED DDR5,Instron,KCXC9751,specs
+468,M6X20 EXTENSION CABLE P/N ACM-4009,,ACM-4009,missing
+469,ZEISS 749M895-25 VALVE USB2 CAT6A,Zeiss,749M895-25,specs
+470,9 MARCON POWER SUPPLY FOR FY24,Marcon,,missing
+471,Zeiss multimeter P/N APF-2740,Zeiss,APF-2740,labelled
+472,new torton drill (#0803ag-7),Torton,0803AG-7,messy
+473,Purchase of Dexoro UBC8373-99ND coffee pods,Dexoro,UBC8373-99ND,simple
+474,REPLACEMENT LABEL MAKER FROM CARRIER (ADH-9583),Carrier,ADH-9583,two_meanings
+475,FAJ air compressor G80-685,FAJ,G80-685,simple
+476,MCCAIN CEREAL BARS AP-6943/G S/N 11981051,McCain,AP-6943/G,other_codes
+477,TSI 120VAC USB3 LASER SOURCE NX32-A55,TSI,NX32-A55,specs
+478,ZEISS HELIUM COMPRESSOR PN: 0G421-F,Zeiss,0G421-F,labelled
+479,"Pranelex radio charger 8369S, 60Hz, 4K",Pranelex,8369S,specs
+480,"ALLEN-BRADLEY CORDLESS DRILL HS252L4, M6X20, 100W",Allen-Bradley,HS252L4,specs
+481,PN 7850S - JORRO LABEL MAKER,Jorro,7850S,labelled
+482,Vaisala 5R707-E relay 2TB 500GB,Vaisala,5R707-E,specs
+483,"REPAIR OF A INSTRON,JEDC2875 RADIO CHARGER",Instron,JEDC2875,messy
+484,"Wind tunnel balance 120VAC, 10mm, Maramar 641N106-73",Maramar,641N106-73,specs
+485,NIKON MODEL 1820449 BARCODE SCANNER,Nikon,1820449,digits_only
+486,lumnix valve #rwv4779-84rs,Lumnix,RWV4779-84RS,messy
+487,PASTA HALTAMAR EM81-D47,Haltamar,EM81-D47,simple
+488,"Pressure sensor, Quomar A139",Quomar,A139,simple
+489,"REPAIR INSTRON AIR COMPRESSOR N14-838, SERIAL KT013933",Instron,N14-838,other_codes
+490,Arva Instruments W172 cordless drill for use with Shimadzu,Arva Instruments,W172,two_brands
+491,"CORVA LABEL MAKER E057, 2.5L, 3/8IN",Corva,E057,specs
+492,"MCCAIN TOMATO SOUP U0118UL, M6X20, USB3",McCain,U0118UL,specs
+493,Requisition PR-147839 - Barilla 085-8227-68 tea bags,Barilla,085-8227-68,other_codes
+494,ROSEDYNE HARD DRIVE X44-315 FOR WASTE WATERS,Rosedyne,X44-315,two_meanings
+495,Belico Tools M6x20 laser source JU05-A35,Belico Tools,JU05-A35,simple
+496,Garmin hard drive P/N RDD-6498,Garmin,RDD-6498,labelled
+497,REPAIR OF A ARNECON L0241MM TOMATO SOUP,Arnecon,L0241MM,simple
+498,Rosemount T479 apple green tube fitting,Rosemount,T479,two_meanings
+499,P/N:M9565HR NETWORK SWITCH BY ULCON INSTRUMENTS,Ulcon Instruments,M9565HR,labelled
+500,M6X20 PASTA KELLOGG'S BC474T5 RATED 5A,Kellogg's,BC474T5,specs
+501,ORDER 4569078432: GARMIN WELDING MASK FV41-S56,Garmin,FV41-S56,other_codes
+502,GORLEX OSCILLOSCOPE PROBE UC272R4 TO FIT CANON EQUIPMENT,Gorlex,UC272R4,two_brands
+503,Stenmar pressure sensor PN 8717,Stenmar,8717,digits_only
+504,Tool carrier for Linde relay 4358NR-9,Linde,4358NR-9,two_meanings
+505,"EXTENSION CABLE, SUPERMICRO 4761287",Supermicro,4761287,digits_only
+506,"OVERHEAD CRANE FLOW METER, SIEMENS 6844GG-4",Siemens,6844GG-4,two_meanings
+507,"Monitor, USB3 / 10mm, Kelcon X2908NK",Kelcon,X2908NK,specs
+508,"Emerson compatible wind tunnel balance, made by Moog, JN-1561/D",Moog,JN-1561/D,two_brands
+509,ADAPTER FOR BOSCH RACK: MITUTOYO 543R596-91,Mitutoyo,543R596-91,two_brands
+510,"corulex bw-3102/n wind tunnel balance, 500gb",Corulex,BW-3102/N,messy
+511,4K torque wrench P/N 1B340-C,,1B340-C,missing
+512,fluke network switch #b366,Fluke,B366,messy
+513,Swagelok helium compressor R928 S/N HF634427,Swagelok,R928,other_codes
+514,purchase of fenloman v1r5f pressure sensor,Fenloman,V1R5F,messy
+515,"Barcode scanner, Zanmar Foods, P/N: 10KD5150",Zanmar Foods,10KD5150,labelled
+516,"GREEN TEA, LAVAZZA T298",Lavazza,T298,simple
+517,Tool carrier for Garmin calibration kit 69BC9814,Garmin,69BC9814,two_meanings
+518,REPAIR OF A NKM BV81 D04 TEA BAGS,NKM,BV81-D04,messy
+519,Stepper motor EBE 1866G (replaces Hexagon),EBE,1866G,two_brands
+520,"LOAD CELL, BELURA 023U544-05",Belura,023U544-05,simple
+521,9 Norlolex wind tunnel balance 4488330,Norlolex,4488330,digits_only
+522,500GB CAT6A cordless drill (Ixtamar F0764JU),Ixtamar,F0764JU,specs
+523,"Vacuum pump, 500GB / USB3, Verton Tools V9232NS",Verton Tools,V9232NS,specs
+524,PURCHASE OF LINDE KXS6608-05BW CORDLESS DRILL,Linde,KXS6608-05BW,simple
+525,RJ45 DRILL ZANTACO T23-253 RATED IP65,Zantaco,T23-253,specs
+526,Cisco hardness tester (9527),Cisco,9527,digits_only
+527,2.5L 1550nm valve (Xerox 057-4785-64),Xerox,057-4785-64,specs
+528,repair of a halaro foods #3m030-x cereal bars,Halaro Foods,3M030-X,messy
+529,6 MCCAIN GREEN TEA FOR FY25,McCain,,missing
+530,Lipton model 50635 tomato soup,Lipton,50635,digits_only
+531,Torque wrench Armar FXDK1278,Armar,FXDK1278,simple
+532,LAVAZZA GREEN TEA REPAIR SERVICES,Lavazza,,missing
+533,34 QUORITEK ACCELEROMETER 6093,Quoritek,6093,digits_only
+534,VPP battery pack GX-3979/V for Canon unit,VPP,GX-3979/V,two_brands
+535,CONTRACT 80NSSC25GG474L NIKON 90KG3628 LOAD CELL,Nikon,90KG3628,other_codes
+536,"Repair Fentek barcode scanner K8G4B, serial 87870771",Fentek,K8G4B,other_codes
+537,HEXAGON VSL685 8-14PF,Hexagon,VSL6858-14PF,messy
+538,"LASER SOURCE, 316SS / 2TB, CWS U9W4T",CWS,U9W4T,specs
+539,3 x Canon hard drive H2884FV,Canon,H2884FV,simple
+540,Mitutoyo label maker P/N 56650,Mitutoyo,56650,digits_only
+541,30 DEXLOLEX RELAY 178796,Dexlolex,178796,digits_only
+542,SWAGELOK POWER SUPPLY REPAIR SERVICES,Swagelok,,missing
+543,Apple monitor PF-0715/R,Apple,PF-0715/R,two_meanings
+544,Annual support for Lummiton label maker,Lummiton,,missing
+545,OSCILLOSCOPE PROBE DELL 25GG8885 (REPLACES SCHNEIDER),Dell,25GG8885,two_brands
+546,HEXAGON EXTENSION CABLE 7287,Hexagon,7287,digits_only
+547,SUPERMICRO LOAD CELL 316SS,Supermicro,,missing
+548,P/N:R4196TM WIND TUNNEL BALANCE BY LEICA,Leica,R4196TM,labelled
+549,Emerson hard drive part number WGU-1801,Emerson,WGU-1801,labelled
+550,EDWARDS TAPE DRIVE IP65 40LB 519-9339-06,Edwards,519-9339-06,specs
+551,"Ground coffee, part no. 9015J",,9015J,missing
+552,Tool carrier for Bosch safety glasses 2765GA-8,Bosch,2765GA-8,two_meanings
+553,NIKON BARCODE SCANNER (517047),Nikon,517047,digits_only
+554,"OVERHEAD CRANE CORDLESS DRILL, STENNIX DHWE3153",Stennix,DHWE3153,two_meanings
+555,Cordless drill Canon W1C2U (replaces Edwards),Canon,W1C2U,two_brands
+556,8 green tea (G082),,G082,missing
+557,Swagelok gas detector G0557SU compatible with Honeywell,Swagelok,G0557SU,two_brands
+558,2TB FILTER P/N 197-0876-70,,197-0876-70,missing
+559,Danone ground coffee PN 377825,Danone,377825,digits_only
+560,Flow meter Flowserve 560-9788-60,Flowserve,560-9788-60,simple
+561,Replacement waveguide from Apple (989X180-26),Apple,989X180-26,two_meanings
+562,"NORLOWORTH STEPPER MOTOR 40BK9593, 40LB, 750ML",Norloworth,40BK9593,specs
+563,32 EA TWININGS TOMATO SOUP MODEL NO. 454-2149-89,Twinings,454-2149-89,labelled
+564,RACK SERVER H4274WP,,H4274WP,missing
+565,IXVA POWER SUPPLY 0.5 MICRON 1/2IN THLF0185,Ixva,THLF0185,specs
+566,MARALEY RACK SERVER P/N 7C594-C,Maraley,7C594-C,labelled
+567,"30 X LBX OSCILLOSCOPE PROBE,FG99-D27",LBX,FG99-D27,messy
+568,INSTANT SOUP - LUMRITON 2F091-R,Lumriton,2F091-R,simple
+569,P/N: 122-2878-21 QUOSON THERMAL CAMERA QTY 4,Quoson,122-2878-21,labelled
+570,"CALIBRATION KIT,DEXLEX,DV-9334/C",Dexlex,DV-9334/C,messy
+571,"Torque wrench by Waters, 667G390-62",Waters,667G390-62,two_meanings
+572,39 PFEIFFER SPECTROMETER FOR FY26,Pfeiffer,,missing
+573,Honeywell helium compressor PN 973119,Honeywell,973119,digits_only
+574,ELX 20V 40LB RACK SERVER 75GB3621,Elx,75GB3621,specs
+575,"LAPTOP, PARKER, P/N: 6283WV-7",Parker,6283WV-7,labelled
+576,Requisition PR-369704 - Bosch F32-540 laptop,Bosch,F32-540,other_codes
+577,4 TE Connectivity hardness tester 8372,TE Connectivity,8372,digits_only
+578,"HARD DRIVE M6X20, 15KG, JOROWORTH M5386TK",Joroworth,M5386TK,specs
+579,KULITE REFRIGERATOR MSK-3557 FY26,Kulite,MSK-3557,other_codes
+580,Lumdyne hard drive 8209344,Lumdyne,8209344,digits_only
+581,"MOTOROLA,VVR-0596",Motorola,VVR-0596,messy
+582,Canon heat exchanger (950526),Canon,950526,digits_only
+583,Emerson printer 60Hz 4K NN-9121/K,Emerson,NN-9121/K,specs
+584,SUPERMICRO HARDNESS TESTER (149248),Supermicro,149248,digits_only
+585,18 JFW TORQUE WRENCH 5455,JFW,5455,digits_only
+586,"GOROLEX SYSTEMS 2TB HARD DRIVE, 0.5 MICRON",Gorolex Systems,,missing
+587,"Oscilloscope probe, 2.5L / 4K, Setra NE429M4",Setra,NE429M4,specs
+588,Cereal bars - Lipton KG41-B14,Lipton,KG41-B14,simple
+589,2 EMERSON LABEL MAKER 4036,Emerson,4036,digits_only
+590,PN 542-1337-74 - Siemens monitor,Siemens,542-1337-74,labelled
+591,Barilla tea bags P/N 7991,Barilla,7991,digits_only
+592,10 KW GREEN TEA P/N ACF-6828,,ACF-6828,missing
+593,ORSON LFD-4396 STEPPER MOTOR WITH CASE,Orson,LFD-4396,simple
+594,"REPLACEMENT STENTEK ACCELEROMETER 83704, 17 EACH",Stentek,83704,digits_only
+595,Heinz tomato soup F35-282 S/N WK236318,Heinz,F35-282,other_codes
+596,CORLEY CORDLESS DRILL PN: GU604B3,Corley,GU604B3,labelled
+597,"OVERHEAD CRANE BARCODE SCANNER, SEAGATE H68-293",Seagate,H68-293,two_meanings
+598,nestlé 60hz pasta #27gv8541,Nestlé,27GV8541,messy
+599,"OVERHEAD CRANE LOAD CELL, SWA P0322WJ",SWA,P0322WJ,two_meanings
+600,"LINDE CALIBRATION KIT 41LM4023, 750ML, 5A",Linde,41LM4023,specs
+601,Marrira 2.5L CAT6A cordless drill 300M085-46,Marrira,300M085-46,specs
+602,ADAPTER FOR NATIONAL INSTRUMENTS RACK: PFEIFFER 5807G,Pfeiffer,5807G,two_brands
+603,Ulnetron cereal bars maintenance FY25,Ulnetron,,missing
+604,"ZEISS 2TB HYDRAULIC HOSE,PV354V1",Zeiss,PV354V1,messy
+605,CONTRACT 80NSSC25KW220U INSTRON 290X047-74 RACK SERVER,Instron,290X047-74,other_codes
+606,Motorola 9V004-K rack server under GSA contract 80NSSC25LX832P,Motorola,9V004-K,other_codes
+607,SHIMADZU HARD DRIVE MAINTENANCE FY24,Shimadzu,,missing
+608,PURCHASE OF TWININGS KGBM9019 TOMATO SOUP,Twinings,KGBM9019,simple
+609,ARRO 3/8IN 10MM HARDNESS TESTER 49EF9596,Arro,49EF9596,specs
+610,REFRIGERATOR INSTRON 69FK5783,Instron,69FK5783,simple
+611,"Rosemount compatible accelerometer, made by Leica, 1502H",Leica,1502H,two_brands
+612,"Vacuum pump, Torova 3864872",Torova,3864872,digits_only
+613,purchase of samsung #v455 stepper motor,Samsung,V455,messy
+614,"SUPERMICRO SAFETY GLASSES V9076BP, 1/2IN, 0.5 MICRON",Supermicro,V9076BP,specs
+615,Parker 10mm network switch 889M123-21,Parker,889M123-21,simple
+616,te connectivity d13-561,TE Connectivity,D13-561,messy
+617,SUPERMICRO THERMAL CAMERA P0K5K AGAINST PURCHASE ORDER 4536335746,Supermicro,P0K5K,other_codes
+618,New Siemens filter (TTX7646-98MM),Siemens,TTX7646-98MM,simple
+619,REPLACEMENT GAS DETECTOR FROM CRANE (TBK5146-03CA),Crane,TBK5146-03CA,two_meanings
+620,rosemount gvm7626-29kj circuit breaker with case,Rosemount,GVM7626-29KJ,messy
+621,Tool carrier for Honeywell drill LSV8449-14TU,Honeywell,LSV8449-14TU,two_meanings
+622,13 SAMSUNG OSCILLOSCOPE PROBE FOR FY25,Samsung,,missing
+623,MARRA PFS-9937 WELDING MASK 0.5 MICRON 316SS,Marra,PFS-9937,specs
+624,30 FLUKE BARCODE SCANNER 7550,Fluke,7550,digits_only
+625,"ABB refrigerator, part no. D7091KJ",ABB,D7091KJ,labelled
+626,"Hard drive (P/N H1318LG), Verman",Verman,H1318LG,labelled
+627,"AIR COMPRESSOR BY WATERS, NW-7254/S",Waters,NW-7254/S,two_meanings
+628,CONTRACT 80NSSC25VT203S IXTRON GD138C0 EXTENSION CABLE,Ixtron,GD138C0,other_codes
+629,"Repair Twinings coffee pods J85-434, serial MC880902",Twinings,J85-434,other_codes
+630,AXN model 14124 valve,AXN,14124,digits_only
+631,REFRIGERATOR MODEL L3L3X QTY 9,,L3L3X,missing
+632,"Replacement Nescafé tomato soup 528048, 6 each",Nescafé,528048,digits_only
+633,new goraley sparkling water (68sh5046),Goraley,68SH5046,messy
+634,40lb relay XB07-M12,,XB07-M12,missing
+635,Wexdyne welding mask P/N 84699,Wexdyne,84699,digits_only
+636,LOAD CELL 273-3081-85,,273-3081-85,missing
+637,2TB 0.5 micron accelerometer (Eloro 1A797-D),Eloro,1A797-D,specs
+638,2.5L waveguide Keysight A38-206 rated DDR5,Keysight,A38-206,specs
+639,"Cisco waveguide SP23-G54, 3/8in, 4K",Cisco,SP23-G54,specs
+640,"Hardness tester, part no. HA76-H74",,HA76-H74,missing
+641,NEW MARLOMAN NETWORK SWITCH (300-4 451-54),Marloman,300-4451-54,messy
+642,"LASER SOURCE, SAMSUNG 71421",Samsung,71421,digits_only
+643,SETRA MODEL NAMW0154 MICROSCOPE,Setra,NAMW0154,labelled
+644,TSI TORQUE WRENCH 0518F S/N VE748133,TSI,0518F,other_codes
+645,CISCO LOAD CELL WCAL2778 S/N 11140417,Cisco,WCAL2778,other_codes
+646,15 EA HEXAGON HARD DRIVE MODEL NO. 8884J,Hexagon,8884J,labelled
+647,NATIONAL INSTRUMENTS FILTER 53HK5001 COMPATIBLE WITH KEYSIGHT,National Instruments,53HK5001,two_brands
+648,"HEXAGON 6793WS-4 FLOW METER, FITS KEYSIGHT",Hexagon,6793WS-4,two_brands
+649,P/N:BN439B0 REFRIGERATOR BY 3M,3M,BN439B0,labelled
+650,3m hn18-k59,3M,HN18-K59,messy
+651,Parker model XCMR7110 welding mask,Parker,XCMR7110,labelled
+652,Setra 848N215-80 oscilloscope probe under GSA contract 80NSSC25FB950H,Setra,848N215-80,other_codes
+653,"Valve (P/N XUMB5918), Setra",Setra,XUMB5918,labelled
+654,Canon pressure sensor P/N GN-0480/E,Canon,GN-0480/E,labelled
+655,"Relay by Crane, BCVX8940",Crane,BCVX8940,two_meanings
+656,P/N: 043-8284-56 LAVAZZA TOMATO SOUP QTY 29,Lavazza,043-8284-56,labelled
+657,"MITUTOYO XU-8316/C RACK SERVER, FITS SETRA",Mitutoyo,XU-8316/C,two_brands
+658,"Setra waveguide, part no. 6635V",Setra,6635V,labelled
+659,REPLACEMENT VALVE FROM CRANE (A437),Crane,A437,two_meanings
+660,Oruworth 2TB air compressor 431X445-38,Oruworth,431X445-38,simple
+661,GMV accelerometer (item # 710-0052-57),GMV,710-0052-57,labelled
+662,"TE CONNECTIVITY 85CL9014 WIND TUNNEL BALANCE, USB2",TE Connectivity,85CL9014,simple
+663,"Overhead crane heat exchanger, National Instruments 32UP6983",National Instruments,32UP6983,two_meanings
+664,Order 4538881692: Pfeiffer hard drive HLRP1430,Pfeiffer,HLRP1430,other_codes
+665,40lb M6x20 hard drive (Edwards 2952X),Edwards,2952X,specs
+666,Leica C34-099 load cell for use with Setra,Leica,C34-099,two_brands
+667,"Replacement Wextaro coffee pods 46911, 29 each",Wextaro,46911,digits_only
+668,"Waveguide for Setra system, Tordyne FB96-D23",Tordyne,FB96-D23,two_brands
+669,supply 37 honeywell barcode scanner #xp57-h20,Honeywell,XP57-H20,messy
+670,KELLOGG'S SPARKLING WATER (2147079),Kellogg's,2147079,digits_only
+671,NEW DELL BARCODE SCANNER (2T3 00-W),Dell,2T300-W,messy
+672,"Gas detector by Carrier, LE-2092/C",Carrier,LE-2092/C,two_meanings
+673,ORWELL 0625WJ-0 HARD DRIVE UNDER GSA CONTRACT 80NSSC25SB023N,Orwell,0625WJ-0,other_codes
+674,Siemens welding mask 90824,Siemens,90824,digits_only
+675,HONEYWELL WELDING MASK USB3,Honeywell,,missing
+676,MITUTOYO WELDING MASK 4996L TO FIT TE CONNECTIVITY EQUIPMENT,Mitutoyo,4996L,two_brands
+677,11 EA Allen-Bradley label maker model no. AAL3642-58VF,Allen-Bradley,AAL3642-58VF,labelled
+678,"Rosemount L831 extension cable, 2.5L",Rosemount,L831,simple
+679,"LINDE 962P949-44 BARCODE SCANNER, FITS EMERSON",Linde,962P949-44,two_brands
+680,WELDING MASK HPE 2447GW-5,HPE,2447GW-5,simple
+681,24VDC 40LB HARD DRIVE (XEROX D99-282),Xerox,D99-282,specs
+682,P/N:0X329-G RADIO CHARGER BY LEICA,Leica,0X329-G,labelled
+683,14 NetApp safety glasses 427052,NetApp,427052,digits_only
+684,Elnix flow meter PN 1132,Elnix,1132,digits_only
+685,316SS waveguide JC-1050/J,,JC-1050/J,missing
+686,2TB 10mm cereal bars (Knorr AKWT1014),Knorr,AKWT1014,specs
+687,Marmilex Tools pressure sensor P/N 247714,Marmilex Tools,247714,digits_only
+688,"Ullex NURJ9386 power supply, fits Hexagon",Ullex,NURJ9386,two_brands
+689,Setra radio charger 10 kW 316SS PVK3229-42BR,Setra,PVK3229-42BR,specs
+690,NEW FENSON POWER SUPPLY (BLK-7397),Fenson,BLK-7397,messy
+691,Setra tape drive P/N 15306,Setra,15306,digits_only
+692,KEYSIGHT MG465H7 BARCODE SCANNER FOR USE WITH TSI,Keysight,MG465H7,two_brands
+693,26 x Halotek coffee pods TSL-6806,Halotek,TSL-6806,simple
+694,Heinz coffee pods (8351),Heinz,8351,digits_only
+695,new siemens tube fitting (#jk414p3),Siemens,JK414P3,messy
+696,"Wind tunnel balance (P/N R29-360), SXG",SXG,R29-360,labelled
+697,"RACK SERVER, LUMTRON 8478",Lumtron,8478,digits_only
+698,"REPLACEMENT CISCO LOAD CELL 3572, 8 EACH",Cisco,3572,digits_only
+699,ADAPTER FOR TSI RACK: EDWARDS 3934PE-0,Edwards,3934PE-0,two_brands
+700,"Replacement ABB hydraulic hose 812937, 12 each",ABB,812937,digits_only
+701,TSI radio charger (item # 8735U),TSI,8735U,labelled
+702,ORVA FOODS ATA-1302 EXTENSION CABLE FOR USE WITH FLUKE,Orva Foods,ATA-1302,two_brands
+703,OSCILLOSCOPE PROBE - ARRIDYNE 3127A,Arridyne,3127A,simple
+704,DELL RACK SERVER PART NUMBER 403-8037-61,Dell,403-8037-61,labelled
+705,FLIR AHN6393-57JJ RELAY UNDER GSA CONTRACT 80NSSC25RT739T,FLIR,AHN6393-57JJ,other_codes
+706,ROSLEY POWER SUPPLY 65UJ9772 (SERIAL NO. BP416753),Rosley,65UJ9772,other_codes
+707,praix vwm1453-31nj,Praix,VWM1453-31NJ,messy
+708,"REPLACEMENT MOOG HARD DRIVE 23944, 9 EACH",Moog,23944,digits_only
+709,"Crane inspection, Instron calibration kit 3864KN-9",Instron,3864KN-9,two_meanings
+710,"Vacuum pump by Apple, C148",Apple,C148,two_meanings
+711,CAT6A 3/8IN RELAY (TE CONNECTIVITY 3369C),TE Connectivity,3369C,specs
+712,TNJ microscope 31BX7275 with carrier plate,TNJ,31BX7275,two_meanings
+713,motorola xe422r6 power supply and installation,Motorola,XE422R6,messy
+714,Wexmar Foods microscope LGFL1232 PO 4530903027,Wexmar Foods,LGFL1232,other_codes
+715,CONTRACT 80NSSC25FF278F CANON MLB-7606 TAPE DRIVE,Canon,MLB-7606,other_codes
+716,"TUBE FITTING, PRAWORTH X38-741",Praworth,X38-741,simple
+717,"SUPPLY 40 NORRA SYSTEMS LASER SOURCE,482E201-69",Norra Systems,482E201-69,messy
+718,CAT6A radio charger Rosax Systems 4986T rated 10 kW,Rosax Systems,4986T,specs
+719,SAMSUNG N355 FILTER FOR USE WITH ABB,Samsung,N355,two_brands
+720,1/2in rack server ABB 99UJ0979 rated DDR5,ABB,99UJ0979,specs
+721,ANNUAL SUPPORT FOR LAVAZZA INSTANT SOUP,Lavazza,,missing
+722,PRANETRON RACK SERVER JB105G0 S/N 87137359,Pranetron,JB105G0,other_codes
+723,Zanlomar 2TB 1550nm oscilloscope probe XMA-1837,Zanlomar,XMA-1837,specs
+724,Pratek model 110972 monitor,Pratek,110972,digits_only
+725,"CRANE INSPECTION, NORWORTH TOOLS LASER SOURCE 5034E",Norworth Tools,5034E,two_meanings
+726,P/N: PFE-8889 3M FLOW METER QTY 34,3M,PFE-8889,labelled
+727,AFL coffee pods TC55-J88 against purchase order PR-163260,AFL,TC55-J88,other_codes
+728,ARNETEK HYDRAULIC HOSE JXF8529-64AK FOR WASTE WATERS,Arnetek,JXF8529-64AK,two_meanings
+729,Pfeiffer multimeter 921F215-34 PO 4549483094,Pfeiffer,921F215-34,other_codes
+730,ABT 750ML USB2 SPECTROMETER 522-5752-74,ABT,522-5752-74,specs
+731,"CORDLESS DRILL - SUPERMICRO,269-5462-65",Supermicro,269-5462-65,messy
+732,REQUISITION PR-620209 - VAISALA 6F715-D LOAD CELL,Vaisala,6F715-D,other_codes
+733,"CALIBRATION KIT, ABB 150216",ABB,150216,digits_only
+734,"Hard drive by Carrier, 6785FV-4",Carrier,6785FV-4,two_meanings
+735,NIKON CALIBRATION KIT GUGF3586 TO FIT PARKER EQUIPMENT,Nikon,GUGF3586,two_brands
+736,CORENIX INSTRUMENTS GREEN TEA (994992),Corenix Instruments,994992,digits_only
+737,Ulmiman valve 94641,Ulmiman,94641,digits_only
+738,Replacement load cell from Waters (U21-060),Waters,U21-060,two_meanings
+739,Fenson network switch 547L296-15 with carrier plate,Fenson,547L296-15,two_meanings
+740,WEXDYNE MULTIMETER 52WG7885 TO FIT KULITE EQUIPMENT,Wexdyne,52WG7885,two_brands
+741,TSI TAPE DRIVE 608-2825-59 WITH CARRIER PLATE,TSI,608-2825-59,two_meanings
+742,"TUBE FITTING (P/N 3698A), KELRILEX",Kelrilex,3698A,labelled
+743,microscope zeiss s12-551,Zeiss,S12-551,messy
+744,NEW ZANMINIX SYSTEMS PASTA (NH-4525/X),Zanminix Systems,NH-4525/X,simple
+745,PN LC15-G05 - Lipton sparkling water,Lipton,LC15-G05,labelled
+746,SUPERMICRO WELDING MASK 7T770-M (SERIAL NO. 72748797),Supermicro,7T770-M,other_codes
+747,"relay, allen-bradley 957-8967-32",Allen-Bradley,957-8967-32,messy
+748,TSI 3/8IN 4K LAPTOP LF143B7,TSI,LF143B7,specs
+749,New TE Connectivity power supply (MS91-J30),TE Connectivity,MS91-J30,simple
+750,Purchase of Elnix 506-4400-86 green tea,Elnix,506-4400-86,simple
+751,"SUPERMICRO TORQUE WRENCH, PART NO. NVFA6183",Supermicro,NVFA6183,labelled
+752,Shimadzu U6316PM,Shimadzu,U6316PM,simple
+753,elmicon pressure sensor #p2661lu,Elmicon,P2661LU,messy
+754,22 x torson gas detector 6656a,Torson,6656A,messy
+755,STENDYNE MODEL W917 HELIUM COMPRESSOR,Stendyne,W917,labelled
+756,Calibration of Linde load cell 6906AP-1 S/N: WU563135,Linde,6906AP-1,other_codes
+757,Ulton Instruments laser source PFS2071-81SV with carrier plate,Ulton Instruments,PFS2071-81SV,two_meanings
+758,32 Rosemount multimeter 359941,Rosemount,359941,digits_only
+759,Bruker pressure sensor FXN3012-28LR,Bruker,FXN3012-28LR,simple
+760,"Seagate compatible thermal camera, made by Keysight, KC-0750/V",Keysight,KC-0750/V,two_brands
+761,Danone pasta 3/8in 5A H6M8H,Danone,H6M8H,specs
+762,supply 23 3m battery pack 8f826-c,3M,8F826-C,messy
+763,SEAGATE 2C906-M AIR COMPRESSOR TO REPLACE MITUTOYO UNIT,Seagate,2C906-M,two_brands
+764,XEROX 316SS BATTERY PACK 7506X,Xerox,7506X,simple
+765,AMD BATTERY PACK (835373),AMD,835373,digits_only
+766,Motorola calibration kit part number HHH7824-75HM,Motorola,HHH7824-75HM,labelled
+767,CANON 0480LM-6,Canon,0480LM-6,simple
+768,22 EA Mitutoyo drill model no. XRAG2277,Mitutoyo,XRAG2277,labelled
+769,15 ALLEN-BRADLEY MICROSCOPE 1866052,Allen-Bradley,1866052,digits_only
+770,P/N: TM44-J23 HALUMAR FLOW METER QTY 12,Halumar,TM44-J23,labelled
+771,PRATALEX PRESSURE SENSOR 23289,Pratalex,23289,digits_only
+772,"REPLACEMENT ELLORA LAPTOP 829741, 11 EACH",Ellora,829741,digits_only
+773,"VALVE 2.5L, USB3, STENMAN 4660B",Stenman,4660B,specs
+774,HONEYWELL STEPPER MOTOR (670832),Honeywell,670832,digits_only
+775,"NETAPP KS80-B07 LABEL MAKER, M6X20",NetApp,KS80-B07,simple
+776,KEYSIGHT NETWORK SWITCH VN688F2 FY24,Keysight,VN688F2,other_codes
+777,Supermicro circuit breaker maintenance FY26,Supermicro,,missing
+778,KULITE 82AE5783 ACCELEROMETER AND INSTALLATION,Kulite,82AE5783,simple
+779,drill - bruker #sjs-4254,Bruker,SJS-4254,messy
+780,repair of a moog #43jv8531 oscilloscope probe,Moog,43JV8531,messy
+781,Laser source Fenneley model NFS1546-28DA,Fenneley,NFS1546-28DA,labelled
+782,QUOMIMAR 316SS RADIO CHARGER 13RV4518,Quomimar,13RV4518,simple
+783,"Repair Nikon hydraulic hose GSJT8267, serial PJ366073",Nikon,GSJT8267,other_codes
+784,TWININGS SPARKLING WATER REPAIR SERVICES,Twinings,,missing
+785,Moog hard drive (item # LWF0556-96SG),Moog,LWF0556-96SG,labelled
+786,10MM IP65 TAPE DRIVE (ALLEN-BRADLEY XLEK8879),Allen-Bradley,XLEK8879,specs
+787,"DEXRITEK 40LB COFFEE PODS,RJHD7707",Dexritek,RJHD7707,messy
+788,Rack server Samsung model 395C025-63,Samsung,395C025-63,labelled
+789,"VERNEDYNE TOOLS COFFEE PODS FD422K5, 500GB, 15KG",Vernedyne Tools,FD422K5,specs
+790,EFL WAVEGUIDE (ITEM # V8G5S),EFL,V8G5S,labelled
+791,SHIMADZU CORDLESS DRILL 406-5249-85 WITH CARRIER PLATE,Shimadzu,406-5249-85,two_meanings
+792,LEICA HELIUM COMPRESSOR ET75-H82 WITH CARRIER PLATE,Leica,ET75-H82,two_meanings
+793,Gornix H567 green tea 10 kW 60Hz,Gornix,H567,specs
+794,Supply 33 Dell vacuum pump TCDM3569,Dell,TCDM3569,simple
+795,Danone 750ml ground coffee 717-8323-55,Danone,717-8323-55,simple
+796,Helium compressor Motorola 4610SG-5,Motorola,4610SG-5,simple
+797,29 EA Areton heat exchanger model no. WGFE9690,Areton,WGFE9690,labelled
+798,PN XTLG2205 - Seagate wind tunnel balance,Seagate,XTLG2205,labelled
+799,40lb microscope Vaisala KK497V8 rated 60Hz,Vaisala,KK497V8,specs
+800,purchase of schneider #0476a hydraulic hose,Schneider,0476A,messy
+801,ANNUAL SUPPORT FOR IXILEX INSTRUMENTS OSCILLOSCOPE PROBE,Ixilex Instruments,,missing
+802,FLOWSERVE BM909D4 HELIUM COMPRESSOR TO REPLACE GARMIN UNIT,Flowserve,BM909D4,two_brands
+803,FLIR SAFETY GLASSES N6V0J WITH CARRIER PLATE,FLIR,N6V0J,two_meanings
+804,"HYDRAULIC HOSE BY CARRIER, 2592A",Carrier,2592A,two_meanings
+805,"QTY 7 ELV,130-0728-68 VACUUM PUMP",ELV,130-0728-68,messy
+806,HPE MODEL 606V694-20 RACK SERVER,HPE,606V694-20,labelled
+807,"WELDING MASK BY CRANE, 5654XA-3",Crane,5654XA-3,two_meanings
+808,ABB vacuum pump V99-372 against purchase order 4557385461,ABB,V99-372,other_codes
+809,EXF network switch A722 against purchase order 4535126151,EXF,A722,other_codes
+810,BSJ printer 750ml,BSJ,,missing
+811,3M UW298D9 PRESSURE SENSOR TO REPLACE TE CONNECTIVITY UNIT,3M,UW298D9,two_brands
+812,ORDER PR-067897: MOOG HYDRAULIC HOSE MR-2573/J,Moog,MR-2573/J,other_codes
+813,FY25 BUY: TE CONNECTIVITY EXTENSION CABLE CM09-J19,TE Connectivity,CM09-J19,other_codes
+814,Fenox G8W2P hydraulic hose for use with Honeywell,Fenox,G8W2P,two_brands
+815,BRUKER PRINTER P/N LJFL6326,Bruker,LJFL6326,labelled
+816,Honeywell relay PN: WD-4229/P,Honeywell,WD-4229/P,labelled
+817,NEW MITUTOYO LAPTOP (VF98 G16),Mitutoyo,VF98-G16,messy
+818,"TUBE FITTING 5A, 500GB, SHIMADZU P969",Shimadzu,P969,specs
+819,Parker 911G680-83 multimeter for use with Dell,Parker,911G680-83,two_brands
+820,27 Lavazza tomato soup 4191865,Lavazza,4191865,digits_only
+821,"SUPPLY 9 PRATAWELL CEREAL BARS,VCE8000-88DT",Pratawell,VCE8000-88DT,messy
+822,ANNUAL SUPPORT FOR TSI HARD DRIVE,TSI,,missing
+823,12 TSI POWER SUPPLY 911431,TSI,911431,digits_only
+824,"CISCO WELDING MASK,C187",Cisco,C187,messy
+825,Supermicro monitor NCHV1185 with carrier plate,Supermicro,NCHV1185,two_meanings
+826,JOROCON TOMATO SOUP MAINTENANCE FY24,Jorocon,,missing
+827,Fenloworth heat exchanger MUT-6257 to fit Zeiss equipment,Fenloworth,MUT-6257,two_brands
+828,EMERSON LEH030 5-04LT CORDLESS DRILL WITH CASE,Emerson,LEH0305-04LT,messy
+829,31 LUMTRON CORDLESS DRILL 9891645,Lumtron,9891645,digits_only
+830,1550nm power supply Kulite 973-8618-34 rated 0.5 micron,Kulite,973-8618-34,specs
+831,APPLE LASER SOURCE NP-9673/L,Apple,NP-9673/L,two_meanings
+832,Carrier oscilloscope probe 3026J,Carrier,3026J,two_meanings
+833,Schneider multimeter N8W4K against purchase order 4505974471,Schneider,N8W4K,other_codes
+834,"BELITON SYSTEMS TUBE FITTING 7538C, DDR5, 316SS",Beliton Systems,7538C,specs
+835,SAMSUNG MONITOR 64PG8384 S/N 00445155,Samsung,64PG8384,other_codes
+836,ZEISS ACCELEROMETER 120VAC 316SS 58GF4224,Zeiss,58GF4224,specs
+837,"WIND TUNNEL BALANCE (P/N 0345P), CORTRON",Cortron,0345P,labelled
+838,Adapter for Zeiss rack: Mitutoyo 8790JR-5,Mitutoyo,8790JR-5,two_brands
+839,13 refrigerator (3061VE-8),,3061VE-8,missing
+840,supply 36 shimadzu air compressor 7s372-e,Shimadzu,7S372-E,messy
+841,BARCODE SCANNER DEXODYNE INSTRUMENTS MMG6508-01WR (REPLACES TSI),Dexodyne Instruments,MMG6508-01WR,two_brands
+842,Seagate laser source PN 8335075,Seagate,8335075,digits_only
+843,ORDER 4510016326: IXOLEY AIR COMPRESSOR JRW5334-80UU,Ixoley,JRW5334-80UU,other_codes
+844,ULOWORTH 8318TT-9 APPLE GREEN CORDLESS DRILL,Uloworth,8318TT-9,two_meanings
+845,Requisition 4598492891 - Linde 2537WP-1 pressure sensor,Linde,2537WP-1,other_codes
+846,"VALVE, 2.5L / 15KG, ELCON V31-543",Elcon,V31-543,specs
+847,Calibration of Elra hard drive E064 S/N: HD776236,Elra,E064,other_codes
+848,"Crane inspection, NetApp tube fitting 2923WH-8",NetApp,2923WH-8,two_meanings
+849,Garmin air compressor 7002,Garmin,7002,digits_only
+850,0.5 MICRON 5A REFRIGERATOR (SUPERMICRO SR814T5),Supermicro,SR814T5,specs
+851,ZEISS TUBE FITTING P/N LTD0777-77WA,Zeiss,LTD0777-77WA,labelled
+852,"calibration kit, mitutoyo #hu783d0",Mitutoyo,HU783D0,messy
+853,35 x allen-bradley tape drive 3s582-c,Allen-Bradley,3S582-C,messy
+854,6 HPE filter 8840079,HPE,8840079,digits_only
+855,Requisition PR-670239 - Marera Instruments CJ72-M70 oscilloscope probe,Marera Instruments,CJ72-M70,other_codes
+856,edwards #ftmm6090 monitor with case,Edwards,FTMM6090,messy
+857,GARMIN WELDING MASK P/N 2449,Garmin,2449,digits_only
+858,"PURCHASE OF FLOWSERVE,4H869-S RADIO CHARGER",Flowserve,4H869-S,messy
+859,"microscope, quomar tools #c60-460",Quomar Tools,C60-460,messy
+860,XEROX MULTIMETER 2TB 500GB 06DJ1223,Xerox,06DJ1223,specs
+861,ZEISS HUXF2732 SPECTROMETER FOR USE WITH MITUTOYO,Zeiss,HUXF2732,two_brands
+862,"wind tunnel balance, kelley 73rw1402",Kelley,73RW1402,messy
+863,te connectivity usb3 spectrometer x8090mg,TE Connectivity,X8090MG,messy
+864,Siemens flow meter 136G448-33 against purchase order PR-785540,Siemens,136G448-33,other_codes
+865,Waters refrigerator 528D819-57,Waters,528D819-57,two_meanings
+866,"Motorola 2T018-M drill, fits Setra",Motorola,2T018-M,two_brands
+867,Waters load cell W25-850,Waters,W25-850,two_meanings
+868,printer halriro #2r462-n,Halriro,2R462-N,messy
+869,10MM 40LB ACCELEROMETER (ORTEK FOODS KXRC9419),Ortek Foods,KXRC9419,specs
+870,"Tea bags, 40lb / M6x20, Ixonix EN203U3",Ixonix,EN203U3,specs
+871,TWININGS CEREAL BARS 3/8IN,Twinings,,missing
+872,Annual support for Jorwell Systems power supply,Jorwell Systems,,missing
+873,QUAKER COFFEE PODS P/N 738075,Quaker,738075,digits_only
+874,Honeywell vacuum pump P/N 779953,Honeywell,779953,digits_only
+875,REPLACEMENT THERMAL CAMERA FROM WATERS (6971K),Waters,6971K,two_meanings
+876,McCain green tea P/N DPF9047-75KE,McCain,DPF9047-75KE,labelled
+877,"Tormicon 100W ground coffee, 60Hz",Tormicon,,missing
+878,ANNUAL SUPPORT FOR LPH LASER SOURCE,LPH,,missing
+879,7 EMERSON HYDRAULIC HOSE 4053,Emerson,4053,digits_only
+880,TSI refrigerator 9667C,TSI,9667C,simple
+881,"STENCO 24VDC TOMATO SOUP, 0.5 MICRON",Stenco,,missing
+882,Barilla 6J707-S tomato soup and installation,Barilla,6J707-S,simple
+883,FENRISON SPECTROMETER 351K704-22 AGAINST PURCHASE ORDER PR-919512,Fenrison,351K704-22,other_codes
+884,PRANETRON TORQUE WRENCH P/N WN86-B92,Pranetron,WN86-B92,labelled
+885,"Siemens GM00-W86 radio charger, 5A",Siemens,GM00-W86,simple
+886,Tornetek Tools green tea (6904831),Tornetek Tools,6904831,digits_only
+887,RACK SERVER HU11-B71,,HU11-B71,missing
+888,LDX model 1027315 filter,LDX,1027315,digits_only
+889,DLV accelerometer 066-7258-78 compatible with Pfeiffer,DLV,066-7258-78,two_brands
+890,GARMIN THERMAL CAMERA 2TB RJ45 AU421L9,Garmin,AU421L9,specs
+891,Mitutoyo helium compressor RC94-E38 S/N UP229069,Mitutoyo,RC94-E38,other_codes
+892,CONTRACT 80NSSC25KU813G VAISALA E947 POWER SUPPLY,Vaisala,E947,other_codes
+893,ABB flow meter part number KPUN8344,ABB,KPUN8344,labelled
+894,Rosmiworth filter KMBG4844 compatible with Fluke,Rosmiworth,KMBG4844,two_brands
+895,"Knorr tea bags, part no. 3S901-P",Knorr,3S901-P,labelled
+896,"Stepper motor (P/N 84KP2487), Vaisala",Vaisala,84KP2487,labelled
+897,REPLACEMENT EXTENSION CABLE FROM CRANE (DVGU1175),Crane,DVGU1175,two_meanings
+898,Wexworth valve (2315389),Wexworth,2315389,digits_only
+899,"WELDING MASK, 10 KW / 316SS, NETAPP D483",NetApp,D483,specs
+900,33 HHH HARDNESS TESTER 60HZ,HHH,,missing
+901,Nestlé coffee pods 151R736-07 against purchase order PR-613065,Nestlé,151R736-07,other_codes
+902,"Tea bags, Kelutek, P/N: B207",Kelutek,B207,labelled
+903,REFRIGERATOR - 3M N041,3M,N041,simple
+904,"DELL COMPATIBLE BATTERY PACK, MADE BY VAISALA, 091-3169-83",Vaisala,091-3169-83,two_brands
+905,VACUUM PUMP EMERSON 497-4702-34 (REPLACES 3M),Emerson,497-4702-34,two_brands
+906,"CEREAL BARS 1/2IN, RJ45, BELURO SYSTEMS LP703R8",Beluro Systems,LP703R8,specs
+907,QTY 15 ZEISS NMP-9908 SAFETY GLASSES,Zeiss,NMP-9908,simple
+908,PN RLLW7955 - Quomiley sparkling water,Quomiley,RLLW7955,labelled
+909,BELRITON TOOLS VDLS7227 APPLE GREEN RADIO CHARGER,Belriton Tools,VDLS7227,two_meanings
+910,NESTLÉ GREEN TEA 0.5 MICRON 60HZ 7683RE-3,Nestlé,7683RE-3,specs
+911,"BOSCH NETWORK SWITCH 74GP6988, 2TB, USB3",Bosch,74GP6988,specs
+912,Flow meter Dexley D884 (replaces Bruker),Dexley,D884,two_brands
+913,Tube fitting National Instruments model CHG-2122,National Instruments,CHG-2122,labelled
+914,Cornetron 3/8in safety glasses 6613C,Cornetron,6613C,simple
+915,BARILLA COFFEE PODS P/N EJ-7389/R,Barilla,EJ-7389/R,labelled
+916,1550nm power supply P/N WGJ-2825,,WGJ-2825,missing
+917,RACK SERVER MODEL CNV2777-06FD QTY 21,,CNV2777-06FD,missing
+918,Network switch Kulite model JNL-6977,Kulite,JNL-6977,labelled
+919,FY25 buy: Jortara tea bags PG38-K53,Jortara,PG38-K53,other_codes
+920,Microscope FRR 9086G,FRR,9086G,simple
+921,"TORQUE WRENCH, PART NO. G88-430",,G88-430,missing
+922,3 DANONE INSTANT SOUP FOR FY26,Danone,,missing
+923,16 X LIPTON GROUND COFFEE 82DK9562,Lipton,82DK9562,simple
+924,NESCAFÉ SPARKLING WATER (ITEM # TNUL8059),Nescafé,TNUL8059,labelled
+925,parker 3/8in printer #jf05-a59,Parker,JF05-A59,messy
+926,"XEROX VHH-4449 LAPTOP, 2TB",Xerox,VHH-4449,simple
+927,3M hard drive 4873,3M,4873,digits_only
+928,"LASER SOURCE, PFEIFFER WFKN3540",Pfeiffer,WFKN3540,simple
+929,CALIBRATION OF LAVAZZA GROUND COFFEE 6975V S/N: 12743068,Lavazza,6975V,other_codes
+930,BOSCH RACK SERVER REPAIR SERVICES,Bosch,,missing
+931,ELMICON INSTRUMENTS PASTA 1199CL-3 FY26,Elmicon Instruments,1199CL-3,other_codes
+932,"Replacement Swagelok power supply 3576, 13 each",Swagelok,3576,digits_only
+933,Pressure sensor Dell J4122CR (replaces Vaisala),Dell,J4122CR,two_brands
+934,shj 5a laser source #055-8964-29,SHJ,055-8964-29,messy
+935,"PRESSURE SENSOR, PARKER JRC-4730",Parker,JRC-4730,simple
+936,rosworth calibration kit 133-1145-69,Rosworth,133-1145-69,messy
+937,Nikon oscilloscope probe 40KH2683 with carrier plate,Nikon,40KH2683,two_meanings
+938,NETAPP ACCELEROMETER PN 360870,NetApp,360870,digits_only
+939,Carrier filter U077,Carrier,U077,two_meanings
+940,FAA hydraulic hose ENG2996-98WT for Supermicro unit,FAA,ENG2996-98WT,two_brands
+941,LIPTON HHB-5116 COFFEE PODS AND INSTALLATION,Lipton,HHB-5116,simple
+942,"NETAPP,3142E",NetApp,3142E,messy
+943,Tool carrier for Kelman gas detector 272-6055-84,Kelman,272-6055-84,two_meanings
+944,"DRILL FOR XEROX SYSTEM, BOSCH EK39-E22",Bosch,EK39-E22,two_brands
+945,Belworth spectrometer maintenance FY25,Belworth,,missing
+946,"HELIUM COMPRESSOR, 750ML / 100W, PRARO N7911PN",Praro,N7911PN,specs
+947,Supply 4 Leica wind tunnel balance 15PG8032,Leica,15PG8032,simple
+948,5A 15kg network switch (Seagate 868P281-84),Seagate,868P281-84,specs
+949,"Tomato soup, part no. BPE4987-51SD",,BPE4987-51SD,missing
+950,BELERA 1M4 94-W,Belera,1M494-W,messy
+951,HCG N664 LABEL MAKER FOR USE WITH INSTRON,HCG,N664,two_brands
+952,"36 X TSI CALIBRATION KIT,BS73-L91",TSI,BS73-L91,messy
+953,"Valve, USB2 / 100W, Vaisala 09NL0310",Vaisala,09NL0310,specs
+954,DDR5 40lb pasta (Quaker 552-8548-38),Quaker,552-8548-38,specs
+955,5 Aretek laser source 50 ft,Aretek,,missing
+956,Replacement label maker from Crane (9470TB-8),Crane,9470TB-8,two_meanings
+957,REQUISITION 4584387490 - DELL W224 RACK SERVER,Dell,W224,other_codes
+958,"TOMATO SOUP, IXEDYNE FOODS, P/N: PF866C6",Ixedyne Foods,PF866C6,labelled
+959,NEW BRUKER LASER SOURCE (5162D),Bruker,5162D,simple
+960,KULITE 21MX2676,Kulite,21MX2676,simple
+961,ELDYNE HELIUM COMPRESSOR R6L6T FOR WASTE WATERS,Eldyne,R6L6T,two_meanings
+962,Oreco 750ml 1550nm drill 749V782-60,Oreco,749V782-60,specs
+963,heat exchanger - pranix 5r236-t,Pranix,5R236-T,messy
+964,Seagate oscilloscope probe 815336,Seagate,815336,digits_only
+965,Vermiley E58-789 printer under GSA contract 80NSSC25PW515B,Vermiley,E58-789,other_codes
+966,SHIMADZU HYDRAULIC HOSE P/N 8526955,Shimadzu,8526955,digits_only
+967,Gortek tomato soup AS-5386/N against purchase order 4578597997,Gortek,AS-5386/N,other_codes
+968,SUPPLY 19 3M MULTIMETER 073L5 90-67,3M,073L590-67,messy
+969,"Repair Parker spectrometer ECV7644-31CL, serial NT184011",Parker,ECV7644-31CL,other_codes
+970,"ROSNENIX REFRIGERATOR JKT-6228, 4K, 0.5 MICRON",Rosnenix,JKT-6228,specs
+971,28 Bosch heat exchanger 100W,Bosch,,missing
+972,PN KGV5549-91BK - VPH MICROSCOPE,VPH,KGV5549-91BK,labelled
+973,"Vacuum pump 20V, 120VAC, Rosley J818",Rosley,J818,specs
+974,Air compressor 4803H,,4803H,missing
+975,Cortron Systems refrigerator 197-4847-96 FY26,Cortron Systems,197-4847-96,other_codes
+976,Lumton Tools 40lb 120VAC printer TE737S2,Lumton Tools,TE737S2,specs
+977,"ground coffee, barilla #477a971-68",Barilla,477A971-68,messy
+978,Battery pack - MLL C177,MLL,C177,simple
+979,PARKER GAS DETECTOR PN 2997602,Parker,2997602,digits_only
+980,Helium compressor - Zanro Tools 6N102-D,Zanro Tools,6N102-D,simple
+981,phf #2c593-d cereal bars with case,PHF,2C593-D,messy
+982,38 EA TWININGS GROUND COFFEE MODEL NO. 118-2541-28,Twinings,118-2541-28,labelled
+983,Welding mask Ulcon PKB-5088 (replaces Edwards),Ulcon,PKB-5088,two_brands
+984,gorro 1550nm instant soup #ac77-m12,Gorro,AC77-M12,messy
+985,QUOSON NETWORK SWITCH PART NUMBER GS-1008/F,Quoson,GS-1008/F,labelled
+986,"RADIO CHARGER, JORX SYSTEMS 788S5 34-95",Jorx Systems,788S534-95,messy
+987,ORDER PR-087481: VAISALA FLOW METER DG-8347/P,Vaisala,DG-8347/P,other_codes
+988,New Canon rack server (M4V9V),Canon,M4V9V,simple
+989,ANNUAL SUPPORT FOR GORTARO LABEL MAKER,Gortaro,,missing
+990,TWININGS TEA BAGS (80534),Twinings,80534,digits_only
+991,Pfeiffer flow meter (item # FA-9496/K),Pfeiffer,FA-9496/K,labelled
+992,"Repair Keysight hydraulic hose FH-8487/D, serial WT783605",Keysight,FH-8487/D,other_codes
+993,"BARILLA 60HZ TEA BAGS, 15KG",Barilla,,missing
+994,"Barcode scanner, Rosemount 2106113",Rosemount,2106113,digits_only
+995,P/N:F0A8E pasta by Kellogg's,Kellogg's,F0A8E,labelled
+996,New Dell accelerometer (AC249J3),Dell,AC249J3,simple
+997,Beloworth hardness tester 2559XP-5 PO 4520009263,Beloworth,2559XP-5,other_codes
+998,"CRANE INSPECTION, BRUKER POWER SUPPLY LA49-U24",Bruker,LA49-U24,two_meanings
+999,Honeywell 0594J drill 2TB 20V,Honeywell,0594J,specs
+1000,39 load cell (U253),,U253,missing
+1001,1550nm 5A network switch (Zandyne 9M608-R),Zandyne,9M608-R,specs
+1002,REPLACEMENT THERMAL CAMERA FROM CRANE (T50-548),Crane,T50-548,two_meanings
+1003,PN C4309HM - Linde heat exchanger,Linde,C4309HM,labelled
+1004,3M relay P/N 8487P,3M,8487P,labelled
+1005,"CRANE INSPECTION, ABB SPECTROMETER 44RE9404",ABB,44RE9404,two_meanings
+1006,TOOL CARRIER FOR HONEYWELL RADIO CHARGER UK-1038/C,Honeywell,UK-1038/C,two_meanings
+1007,"ROSEMOUNT COMPATIBLE RELAY, MADE BY ZEISS, 851-5043-15",Zeiss,851-5043-15,two_brands
+1008,"Verwell 588A068-50 circuit breaker, fits Supermicro",Verwell,588A068-50,two_brands
+1009,29 HONEYWELL GAS DETECTOR 2875,Honeywell,2875,digits_only
+1010,Contract 80NSSC25CT495P Kulite 3997E gas detector,Kulite,3997E,other_codes
+1011,"EMERSON LAPTOP 77BS0042, 24VDC, 120VAC",Emerson,77BS0042,specs
+1012,Nestlé pasta PO 4551522471,Nestlé,,missing
+1013,Supply 32 Stenmiman multimeter BH623A3,Stenmiman,BH623A3,simple
+1014,Flowserve valve JJ96-N39 to fit Cisco equipment,Flowserve,JJ96-N39,two_brands
+1015,VERWORTH WAG6996-02EX TEA BAGS UNDER GSA CONTRACT 80NSSC25GU524B,Verworth,WAG6996-02EX,other_codes
+1016,Repair of a 3M XE-8452/E barcode scanner,3M,XE-8452/E,simple
+1017,5 Edwards circuit breaker for FY25,Edwards,,missing
+1018,Tool carrier for Rosemount air compressor EFG-0542,Rosemount,EFG-0542,two_meanings
+1019,"Green tea, Nescafé 2666556",Nescafé,2666556,digits_only
+1020,"NETWORK SWITCH, 120VAC / 24VDC, VAISALA W5A1S",Vaisala,W5A1S,specs
+1021,Tool carrier for FLIR safety glasses J496,FLIR,J496,two_meanings
+1022,P/N: UH38-U43 Kelutron load cell QTY 10,Kelutron,UH38-U43,labelled
+1023,"VAISALA 20V BARCODE SCANNER,91FL1104",Vaisala,91FL1104,messy
+1024,VERRO FOODS 1242X MICROSCOPE TO REPLACE ROSEMOUNT UNIT,Verro Foods,1242X,two_brands
+1025,"Replacement Verriman green tea 7256, 31 each",Verriman,7256,digits_only
+1026,"ZEISS COMPATIBLE RELAY, MADE BY NIKON, LV514C3",Nikon,LV514C3,two_brands
+1027,Vaisala tube fitting part number SDGD6962,Vaisala,SDGD6962,labelled
+1028,Contract 80NSSC25TD241R NetApp PT-9282/A welding mask,NetApp,PT-9282/A,other_codes
+1029,"REPAIR ULOTEK SPARKLING WATER UL134B8, SERIAL VJ753016",Ulotek,UL134B8,other_codes
+1030,barilla lpn4245-87vl sparkling water with case,Barilla,LPN4245-87VL,messy
+1031,CALIBRATION OF TKB HELIUM COMPRESSOR S849 S/N: PG687165,TKB,S849,other_codes
+1032,M6X20 PASTA KNORR V22-947 RATED USB3,Knorr,V22-947,specs
+1033,10MM WIND TUNNEL BALANCE HONEYWELL GEJB9319 RATED 10 KW,Honeywell,GEJB9319,specs
+1034,RCS model 291651 refrigerator,RCS,291651,digits_only
+1035,"Relay, DDR5 / 10mm, Wexacon JW-3143/W",Wexacon,JW-3143/W,specs
+1036,Barilla sparkling water PN 322913,Barilla,322913,digits_only
+1037,"Elton N6N1S torque wrench, USB3",Elton,N6N1S,simple
+1038,Keysight load cell PO 4578014669,Keysight,,missing
+1039,Samsung battery pack 5556049,Samsung,5556049,digits_only
+1040,Lipton tomato soup P/N 517319,Lipton,517319,digits_only
+1041,Shimadzu accelerometer 10 kW 15kg 2K802-P,Shimadzu,2K802-P,specs
+1042,AKB gas detector G11-178 PO 4529105457,AKB,G11-178,other_codes
+1043,"netapp #et15-t47 hydraulic hose, 2tb",NetApp,ET15-T47,messy
+1044,500GB RELAY SAMSUNG F568 RATED CAT6A,Samsung,F568,specs
+1045,TE CONNECTIVITY RACK SERVER W5A7X FY24,TE Connectivity,W5A7X,other_codes
+1046,Tool carrier for National Instruments wind tunnel balance 3718WS-7,National Instruments,3718WS-7,two_meanings
+1047,HPE GW104H6 apple green pressure sensor,HPE,GW104H6,two_meanings
+1048,23 SIEMENS HYDRAULIC HOSE 806420,Siemens,806420,digits_only
+1049,"REFRIGERATOR, EMERSON LFX-1494",Emerson,LFX-1494,simple
+1050,Contract 80NSSC25DC879U Stenton DFG-1375 safety glasses,Stenton,DFG-1375,other_codes
+1051,Jorco Instruments NM271A0 wind tunnel balance with case,Jorco Instruments,NM271A0,simple
+1052,"RACK SERVER FOR SETRA SYSTEM, NORTEK B3091FA",Nortek,B3091FA,two_brands
+1053,Tool carrier for Prason tube fitting XFW-5196,Prason,XFW-5196,two_meanings
+1054,ORDER PR-070883: DXF TOMATO SOUP 750L627-77,DXF,750L627-77,other_codes
+1055,"hardness tester, wexton instruments nxt3324-85vh",Wexton Instruments,NXT3324-85VH,messy
+1056,TOOL CARRIER FOR BRUKER EXTENSION CABLE 218W304-85,Bruker,218W304-85,two_meanings
+1057,"SUPERMICRO BF31-W52 LOAD CELL, RJ45",Supermicro,BF31-W52,simple
+1058,37 FLIR multimeter USB3,FLIR,,missing
+1059,"Bruker 15kg tape drive, USB3",Bruker,,missing
+1060,"mxv #49cu1558 microscope, ddr5",MXV,49CU1558,messy
+1061,"FLIR MULTIMETER GUTF1370, 20V, 24VDC",FLIR,GUTF1370,specs
+1062,"SUPPLY 30 HEXAGON BARCODE SCANNER,JAE-5423",Hexagon,JAE-5423,messy
+1063,"SAFETY GLASSES FOR ZEISS SYSTEM, SEAGATE 9694CS-2",Seagate,9694CS-2,two_brands
+1064,WIND TUNNEL BALANCE - 3M AGR-0918,3M,AGR-0918,simple
+1065,Nescafé tea bags 5A 2TB HP-7518/F,Nescafé,HP-7518/F,specs
+1066,"ORTRON INSTANT SOUP, PART NO. 56RE6361",Ortron,56RE6361,labelled
+1067,Dell R370 radio charger to replace Moog unit,Dell,R370,two_brands
+1068,Stepper motor Flowserve 7A417-M (replaces TE Connectivity),Flowserve,7A417-M,two_brands
+1069,REPLACEMENT REFRIGERATOR FROM CARRIER (KA71-A73),Carrier,KA71-A73,two_meanings
+1070,Pramar multimeter V154 PO PR-013535,Pramar,V154,other_codes
+1071,"KULITE HEAT EXCHANGER, PART NO. JA374A6",Kulite,JA374A6,labelled
+1072,"EMERSON GAS DETECTOR, PART NO. X41-677",Emerson,X41-677,labelled
+1073,Quoiley 10 kW cereal bars 916X885-83,Quoiley,916X885-83,simple
+1074,"Laser source, part no. 8866X",,8866X,missing
+1075,Multimeter Dexmar Tools 5W203-T (replaces Keysight),Dexmar Tools,5W203-T,two_brands
+1076,Purchase of Nestlé WGFG4422 ground coffee,Nestlé,WGFG4422,simple
+1077,Requisition 4574175586 - Canon J6358WN filter,Canon,J6358WN,other_codes
+1078,HEXAGON HELIUM COMPRESSOR RS423R2 FOR WASTE WATERS,Hexagon,RS423R2,two_meanings
+1079,Allen-Bradley radio charger repair services,Allen-Bradley,,missing
+1080,EMERSON GAS DETECTOR 40LB,Emerson,,missing
+1081,TSI FB-1 611/U POWER SUPPLY WITH CASE,TSI,FB-1611/U,messy
+1082,"GAS DETECTOR, SIEMENS 98363",Siemens,98363,digits_only
+1083,38 HALX DRILL 849762,Halx,849762,digits_only
+1084,Tool carrier for Keysight laser source 8V880-S,Keysight,8V880-S,two_meanings
+1085,Nescafé instant soup USB3 5A PTW-9268,Nescafé,PTW-9268,specs
+1086,"Helium compressor for ABB system, Wexley W7836MU",Wexley,W7836MU,two_brands
+1087,Crane monitor T607,Crane,T607,two_meanings
+1088,REPLACEMENT HARDNESS TESTER FROM CRANE (R0E3V),Crane,R0E3V,two_meanings
+1089,"HARDNESS TESTER, PART NO. 8705AN-3",,8705AN-3,missing
+1090,12 X NORMAR DRILL N5770SV,Normar,N5770SV,simple
+1091,"SAFETY GLASSES, SAMSUNG 1065",Samsung,1065,digits_only
+1092,Zeiss barcode scanner 5809FX-9 for waste waters,Zeiss,5809FX-9,two_meanings
+1093,"laser source, halneman #jfh7375-19dd",Halneman,JFH7375-19DD,messy
+1094,DEF gas detector B6590MK against purchase order 4569585238,DEF,B6590MK,other_codes
+1095,"Heat exchanger, part no. XPT-6102",,XPT-6102,missing
+1096,ELLEY CORDLESS DRILL 6280K WITH CARRIER PLATE,Elley,6280K,two_meanings
+1097,"QUOITEK DDR5 TOMATO SOUP, 4K",Quoitek,,missing
+1098,RJ45 DRILL V489,,V489,missing
+1099,NORTACON TAPE DRIVE 1550NM,Nortacon,,missing
+1100,Rosemount gas detector repair services,Rosemount,,missing
+1101,Marley model TE-4602/E label maker,Marley,TE-4602/E,labelled
+1102,Quaker T876 instant soup under GSA contract 80NSSC25XJ093H,Quaker,T876,other_codes
+1103,5A stepper motor P/N 5709E,,5709E,missing
+1104,"marminix 829-2162-31 rack server, usb2",Marminix,829-2162-31,messy
+1105,pfeiffer #u006,Pfeiffer,U006,messy
+1106,"Crane inspection, Emerson cordless drill L885",Emerson,L885,two_meanings
+1107,2 Nornedyne network switch USB2,Nornedyne,,missing
+1108,"MULTIMETER, 0.5 MICRON / 3/8IN, BRUKER RW757J2",Bruker,RW757J2,specs
+1109,120VAC DDR5 instant soup (Ultacon XG-7569/M),Ultacon,XG-7569/M,specs
+1110,"OSCILLOSCOPE PROBE, PART NO. MM004N3",,MM004N3,missing
+1111,HEINZ M0R5F COFFEE PODS WITH CASE,Heinz,M0R5F,simple
+1112,9 hydraulic hose (02GE3580),,02GE3580,missing
+1113,P/N: 182X845-67 MOTOROLA OSCILLOSCOPE PROBE QTY 19,Motorola,182X845-67,labelled
+1114,ZEISS MODEL 4479561 BARCODE SCANNER,Zeiss,4479561,digits_only
+1115,CANON KDC-2293 STEPPER MOTOR FOR USE WITH MITUTOYO,Canon,KDC-2293,two_brands
+1116,30 EA ARTRON PRINTER MODEL NO. 0G069-K,Artron,0G069-K,labelled
+1117,"Wind tunnel balance for TSI system, HPE 188E316-76",HPE,188E316-76,two_brands
+1118,CALIBRATION OF KELCON BARCODE SCANNER 2757PW-6 S/N: PC654583,Kelcon,2757PW-6,other_codes
+1119,"HONEYWELL,SDS3833-58EJ POWER SUPPLY AND INSTALLATION",Honeywell,SDS3833-58EJ,messy
+1120,"Barcode scanner, Lumton 2089",Lumton,2089,digits_only
+1121,"Tape drive by Carrier, 71JG6355",Carrier,71JG6355,two_meanings
+1122,"MULTIMETER BY CRANE, JEL-3169",Crane,JEL-3169,two_meanings
+1123,AHM drill FP17-T58 for waste waters,AHM,FP17-T58,two_meanings
+1124,BHV GAS DETECTOR CUJ5121-77HF,BHV,CUJ5121-77HF,simple
+1125,ANNUAL SUPPORT FOR SIEMENS BATTERY PACK,Siemens,,missing
+1126,"Overhead crane relay, Swagelok TM357U6",Swagelok,TM357U6,two_meanings
+1127,"Flowserve radio charger U5561NH, 24VDC, 20V",Flowserve,U5561NH,specs
+1128,MFV pressure sensor maintenance FY25,MFV,,missing
+1129,Keliva spectrometer P/N 96718,Keliva,96718,digits_only
+1130,HARDNESS TESTER MODEL T2917NM QTY 24,,T2917NM,missing
+1131,INSTRON BATTERY PACK IP65 24VDC FRS6463-61KB,Instron,FRS6463-61KB,specs
+1132,KELLOGG'S R83-800 TEA BAGS USB2 1550NM,Kellogg's,R83-800,specs
+1133,37 EA ROSINIX PRESSURE SENSOR MODEL NO. ETPF6187,Rosinix,ETPF6187,labelled
+1134,BOSCH OSCILLOSCOPE PROBE 5D043-M S/N 58444733,Bosch,5D043-M,other_codes
+1135,"LAVAZZA GREEN TEA, PART NO. 329-5419-64",Lavazza,329-5419-64,labelled
+1136,ABB laptop CAT6A,ABB,,missing
+1137,Apple microscope 152N118-47,Apple,152N118-47,two_meanings
+1138,"VERMAR 20V RELAY,6700FP-4",Vermar,6700FP-4,messy
+1139,HPE spectrometer (6443224),HPE,6443224,digits_only
+1140,16 x nikon hard drive #pc537d9,Nikon,PC537D9,messy
+1141,22 TORTEK LAPTOP 79931,Tortek,79931,digits_only
+1142,Supply 25 Fluke cordless drill RW32-D61,Fluke,RW32-D61,simple
+1143,Order 4511592020: BBG printer NB095A0,BBG,NB095A0,other_codes
+1144,Contract 80NSSC25NE175H Belley Tools S4M9B spectrometer,Belley Tools,S4M9B,other_codes
+1145,"quoaton 2n877-n safety glasses, 40lb",Quoaton,2N877-N,messy
+1146,BDE 500GB 316SS helium compressor X879,BDE,X879,specs
+1147,BARCODE SCANNER ZANSON INSTRUMENTS VN-0006/L (REPLACES HONEYWELL),Zanson Instruments,VN-0006/L,two_brands
+1148,"Multimeter 100W, IP65, Haltava 649B039-47",Haltava,649B039-47,specs
+1149,NEW LUMRO FOODS TORQUE WRENCH (R36-799),Lumro Foods,R36-799,messy
+1150,NEW KEYSIGHT FLOW METER (R182),Keysight,R182,simple
+1151,"Tape drive by Carrier, DX-0969/U",Carrier,DX-0969/U,two_meanings
+1152,M6x20 safety glasses P/N JDX3543-28LV,,JDX3543-28LV,missing
+1153,24 Veriwell hard drive 1248,Veriwell,1248,digits_only
+1154,Contract 80NSSC25JA119K Haleco BD428C4 instant soup,Haleco,BD428C4,other_codes
+1155,HPE 15kg 500GB rack server DLB9595-09DL,HPE,DLB9595-09DL,specs
+1156,5 valve (637X212-05),,637X212-05,missing
+1157,CRANE RELAY M52-841,Crane,M52-841,two_meanings
+1158,"Wind tunnel balance, VDN 3422",VDN,3422,digits_only
+1159,Lipton tea bags M6703UP (serial no. UV767933),Lipton,M6703UP,other_codes
+1160,"Replacement Torwell radio charger 60442, 21 each",Torwell,60442,digits_only
+1161,"SAFETY GLASSES BY CRANE, 1A694-X",Crane,1A694-X,two_meanings
+1162,"Safety glasses for Pfeiffer system, Schneider UW-8884/J",Schneider,UW-8884/J,two_brands
+1163,LEICA GAS DETECTOR 769W869-42 AGAINST PURCHASE ORDER PR-592393,Leica,769W869-42,other_codes
+1164,SWAGELOK 543-3 630-26 AIR COMPRESSOR AND INSTALLATION,Swagelok,543-3630-26,messy
+1165,"HEAT EXCHANGER BY CARRIER, UR95-K81",Carrier,UR95-K81,two_meanings
+1166,"REPAIR GARMIN VACUUM PUMP SU54-L77, SERIAL UF156463",Garmin,SU54-L77,other_codes
+1167,"SUPPLY 11 NETAPP POWER SUPPLY,L5106HX",NetApp,L5106HX,messy
+1168,"OVERHEAD CRANE LABEL MAKER, MOOG J05-686",Moog,J05-686,two_meanings
+1169,Tool carrier for Kelworth cordless drill J20-382,Kelworth,J20-382,two_meanings
+1170,COFFEE PODS 0022FU-3,,0022FU-3,missing
+1171,Order 4537076407: Knorr cereal bars H475,Knorr,H475,other_codes
+1172,JORDYNE RELAY P/N 4314WH-6,Jordyne,4314WH-6,labelled
+1173,18 NESCAFÉ PASTA 189647,Nescafé,189647,digits_only
+1174,REPAIR OF A NETAPP 8307 NX-3 STEPPER MOTOR,NetApp,8307NX-3,messy
+1175,40 X TSI VACUUM PUMP P33 687,TSI,P33-687,messy
+1176,100W 5A CALIBRATION KIT (PRASON DA43-L48),Prason,DA43-L48,specs
+1177,Order 4539916613: Barilla green tea 8A340-U,Barilla,8A340-U,other_codes
+1178,"Waveguide, M6x20 / USB2, Fentron 819W277-54",Fentron,819W277-54,specs
+1179,Edwards microscope 2.5L,Edwards,,missing
+1180,"Overhead crane rack server, Nikon BBV4649-73DS",Nikon,BBV4649-73DS,two_meanings
+1181,12 network switch (5M747-H),,5M747-H,missing
+1182,12 Gorra filter 40lb,Gorra,,missing
+1183,GARMIN AIR COMPRESSOR B7H4H COMPATIBLE WITH CANON,Garmin,B7H4H,two_brands
+1184,Requisition 4558393546 - TSI GJ-5582/F printer,TSI,GJ-5582/F,other_codes
+1185,9 EA SEAGATE REFRIGERATOR MODEL NO. RAV-5776,Seagate,RAV-5776,labelled
+1186,35 TORLOSON TEA BAGS 474381,Torloson,474381,digits_only
+1187,"GORRA CORDLESS DRILL, PART NO. EUW7321-92FA",Gorra,EUW7321-92FA,labelled
+1188,"Network switch (P/N HL94-D01), Wextaman",Wextaman,HL94-D01,labelled
+1189,Edwards X4J9T apple green oscilloscope probe,Edwards,X4J9T,two_meanings
+1190,Apple flow meter H1G5J,Apple,H1G5J,two_meanings
+1191,Edwards torque wrench 6265480,Edwards,6265480,digits_only
+1192,Cereal bars Lumman Tools model E33-213,Lumman Tools,E33-213,labelled
+1193,"RACK SERVER BY WATERS, ER222G6",Waters,ER222G6,two_meanings
+1194,FY24 buy: National Instruments filter E60-096,National Instruments,E60-096,other_codes
+1195,TE CONNECTIVITY HYDRAULIC HOSE PO PR-741630,TE Connectivity,,missing
+1196,Nestlé 256-7482-75,Nestlé,256-7482-75,simple
+1197,MITUTOYO 20V 316SS TAPE DRIVE MN44-A21,Mitutoyo,MN44-A21,specs
+1198,Torlora model AMVT3555 safety glasses,Torlora,AMVT3555,labelled
+1199,MCCAIN COFFEE PODS (ITEM # ADD0658-78SN),McCain,ADD0658-78SN,labelled
+1200,National Instruments rack server PO 4597781640,National Instruments,,missing
+1201,"WELDING MASK (P/N SH-6632/A), DELL",Dell,SH-6632/A,labelled
+1202,P/N:HS-7413/N LOAD CELL BY STENAMAN,Stenaman,HS-7413/N,labelled
+1203,"OVERHEAD CRANE WAVEGUIDE, NATIONAL INSTRUMENTS H7862GA",National Instruments,H7862GA,two_meanings
+1204,"Crane inspection, Ulman Systems tape drive 9036U",Ulman Systems,9036U,two_meanings
+1205,BATTERY PACK - PRAITON AV-1 312/U,Praiton,AV-1312/U,messy
+1206,23 EA Setra wind tunnel balance model no. XA801C2,Setra,XA801C2,labelled
+1207,REQUISITION 4509659971 - SETRA 7693LD-2 LOAD CELL,Setra,7693LD-2,other_codes
+1208,BJD HARDNESS TESTER 10MM DDR5 KF403S2,BJD,KF403S2,specs
+1209,"Torque wrench, Bosch A018",Bosch,A018,simple
+1210,ZEISS VALVE 533386,Zeiss,533386,digits_only
+1211,STEPPER MOTOR MODEL 051-8011-08 QTY 32,,051-8011-08,missing
+1212,"OVERHEAD CRANE THERMAL CAMERA, FLOWSERVE 58DG9742",Flowserve,58DG9742,two_meanings
+1213,Waters hydraulic hose F0040JT,Waters,F0040JT,two_meanings
+1214,honeywell s4p1w valve and installation,Honeywell,S4P1W,messy
+1215,"CRANE INSPECTION, TSI OSCILLOSCOPE PROBE GE891S4",TSI,GE891S4,two_meanings
+1216,P/N:H00-960 AIR COMPRESSOR BY GGK,GGK,H00-960,labelled
+1217,"Mitutoyo compatible gas detector, made by Parker, JV73-E83",Parker,JV73-E83,two_brands
+1218,"Pressure sensor 120VAC, IP65, Supermicro 710S478-81",Supermicro,710S478-81,specs
+1219,"CISCO JFVP 4114 OSCILLOSCOPE PROBE, 100W",Cisco,JFVP4114,messy
+1220,Beluworth 10mm RJ45 pressure sensor EK292N0,Beluworth,EK292N0,specs
+1221,MITUTOYO DRILL 19993,Mitutoyo,19993,digits_only
+1222,Crane oscilloscope probe 1N033-S,Crane,1N033-S,two_meanings
+1223,LASER SOURCE KULITE MODEL SG157K8,Kulite,SG157K8,labelled
+1224,LIPTON PASTA 59993,Lipton,59993,digits_only
+1225,P/N: FV596F1 Kelcon torque wrench QTY 4,Kelcon,FV596F1,labelled
+1226,"REPLACEMENT ROSEMOUNT MICROSCOPE 83225, 39 EACH",Rosemount,83225,digits_only
+1227,NATIONAL INSTRUMENTS PRESSURE SENSOR 500GB,National Instruments,,missing
+1228,Annual support for Ixrison laser source,Ixrison,,missing
+1229,10 KW 100W HARD DRIVE (MARUTEK 062L038-84),Marutek,062L038-84,specs
+1230,GARMIN BATTERY PACK REPAIR SERVICES,Garmin,,missing
+1231,Garmin barcode scanner (item # 33LV3326),Garmin,33LV3326,labelled
+1232,Coraton oscilloscope probe repair services,Coraton,,missing
+1233,2 NIKON WAVEGUIDE 77706,Nikon,77706,digits_only
+1234,"PRARITON K0J5L RADIO CHARGER, FITS LEICA",Prariton,K0J5L,two_brands
+1235,37 EA Dexrimar power supply model no. 2M588-X,Dexrimar,2M588-X,labelled
+1236,Requisition 4530086800 - Swagelok 051-0970-54 monitor,Swagelok,051-0970-54,other_codes
+1237,GSE TAPE DRIVE 46465,GSE,46465,digits_only
+1238,"TUBE FITTING FOR PARKER SYSTEM, ROSEMOUNT FG406L9",Rosemount,FG406L9,two_brands
+1239,"Ground coffee (P/N VF-6943/H), Fentalex",Fentalex,VF-6943/H,labelled
+1240,"Overhead crane monitor, FCJ J053",FCJ,J053,two_meanings
+1241,P/N:DEH5854-30BH NETWORK SWITCH BY ABB,ABB,DEH5854-30BH,labelled
+1242,National Instruments oscilloscope probe part number 131V864-07,National Instruments,131V864-07,labelled
+1243,CALIBRATION OF JORCO BATTERY PACK 444-8881-24 S/N: 25028635,Jorco,444-8881-24,other_codes
+1244,36 MARTAX RACK SERVER FOR FY24,Martax,,missing
+1245,HPE HGJ-0805 TAPE DRIVE 15KG RJ45,HPE,HGJ-0805,specs
+1246,Veruman coffee pods maintenance FY25,Veruman,,missing
+1247,ORDER PR-461572: SHIMADZU GAS DETECTOR 87BX5989,Shimadzu,87BX5989,other_codes
+1248,28 Artawell label maker RJ45,Artawell,,missing
+1249,2TB waveguide 44EF9205,,44EF9205,missing
+1250,Belara microscope L39-211 S/N WS492227,Belara,L39-211,other_codes
+1251,GAS DETECTOR VAISALA 01JD2220 (REPLACES HPE),Vaisala,01JD2220,two_brands
+1252,NEW DANONE GREEN TEA (PBB 6891),Danone,PBB-6891,messy
+1253,"REPAIR TE CONNECTIVITY REFRIGERATOR NAW-0800, SERIAL WR811093",TE Connectivity,NAW-0800,other_codes
+1254,P/N:WPUB2318 drill by Mitutoyo,Mitutoyo,WPUB2318,labelled
+1255,Calibration of Ellex battery pack 73WJ5687 S/N: 96422665,Ellex,73WJ5687,other_codes
+1256,Purchase of TE Connectivity 9800D vacuum pump,TE Connectivity,9800D,simple
+1257,dexmiton 100w laptop #ae86-k93,Dexmiton,AE86-K93,messy
+1258,"PURCHASE OF PARKER,W5748JN HELIUM COMPRESSOR",Parker,W5748JN,messy
+1259,Danone ground coffee FW14-A82 (serial no. 76656655),Danone,FW14-A82,other_codes
+1260,P/N:RG47-N89 green tea by Twinings,Twinings,RG47-N89,labelled
+1261,NSP 750ML 2.5L COFFEE PODS 9835D,NSP,9835D,specs
+1262,"LASER SOURCE 10MM, USB2, EMERSON FL-5585/P",Emerson,FL-5585/P,specs
+1263,Nescafé coffee pods 4K 40lb 65JP6867,Nescafé,65JP6867,specs
+1264,schneider cat6a label maker k1148fg,Schneider,K1148FG,messy
+1265,Instron 100W oscilloscope probe 562S941-18,Instron,562S941-18,simple
+1266,LINDE MODEL 236737 TAPE DRIVE,Linde,236737,digits_only
+1267,"Overhead crane valve, Bosch 8842ET-8",Bosch,8842ET-8,two_meanings
+1268,PURCHASE OF QUOUDYNE WG-6 830/M COFFEE PODS,Quoudyne,WG-6830/M,messy
+1269,ZANDYNE SYSTEMS CEREAL BARS REPAIR SERVICES,Zandyne Systems,,missing
+1270,Tool carrier for Wexva Instruments gas detector 517-1375-36,Wexva Instruments,517-1375-36,two_meanings
+1271,"HARD DRIVE, 0.5 MICRON / 1/2IN, FENUTON WXL-4288",Fenuton,WXL-4288,specs
+1272,Vaisala drill 421-3935-34 for ABB unit,Vaisala,421-3935-34,two_brands
+1273,SUPPLY 33 BVT TOMATO SOUP 49ME2280,BVT,49ME2280,simple
+1274,wexrison x3237nm cereal bars with case,Wexrison,X3237NM,messy
+1275,PRACON VHX1862-72MH COFFEE PODS WITH CASE,Pracon,VHX1862-72MH,simple
+1276,SIEMENS EN528A9 APPLE GREEN DRILL,Siemens,EN528A9,two_meanings
+1277,CAT6A 1/2in instant soup (Nescafé 33GE8820),Nescafé,33GE8820,specs
+1278,"ARDYNE SMDH7350 EXTENSION CABLE, IP65",Ardyne,SMDH7350,simple
+1279,"GAS DETECTOR - NHG,DUWT0767",NHG,DUWT0767,messy
+1280,HPE DRILL X3090CP COMPATIBLE WITH ZEISS,HPE,X3090CP,two_brands
+1281,"Overhead crane waveguide, FLIR 3X377-F",FLIR,3X377-F,two_meanings
+1282,NEW ZANTACON FLOW METER (L7E8V),Zantacon,L7E8V,simple
+1283,SIEMENS SAFETY GLASSES A3971HD WITH CARRIER PLATE,Siemens,A3971HD,two_meanings
+1284,"Refrigerator, Pranetron 8318",Pranetron,8318,digits_only
+1285,30 X PRATALEX PRINTER AHC4513-93BS,Pratalex,AHC4513-93BS,simple
+1286,CISCO U37-925,Cisco,U37-925,simple
+1287,KULITE HELIUM COMPRESSOR MAINTENANCE FY25,Kulite,,missing
+1288,"NIKON COMPATIBLE RADIO CHARGER, MADE BY HPE, 371-2560-68",HPE,371-2560-68,two_brands
+1289,"Hexagon compatible load cell, made by Honeywell, 5677JU-1",Honeywell,5677JU-1,two_brands
+1290,"SEAGATE 24VDC BATTERY PACK, 0.5 MICRON",Seagate,,missing
+1291,"GORENIX 10 KW WAVEGUIDE, 100W",Gorenix,,missing
+1292,ELWORTH V6W2D WELDING MASK FOR USE WITH ABB,Elworth,V6W2D,two_brands
+1293,Calibration of Siemens laptop S8H0P S/N: SX943098,Siemens,S8H0P,other_codes
+1294,Praotek extension cable RC99-G55 compatible with NetApp,Praotek,RC99-G55,two_brands
+1295,Jorricon Tools green tea D23-456 (serial no. 94698260),Jorricon Tools,D23-456,other_codes
+1296,Annual support for Samsung safety glasses,Samsung,,missing
+1297,new mitutoyo drill (9d636-l),Mitutoyo,9D636-L,messy
+1298,TSI vacuum pump 4W495-V compatible with Rosemount,TSI,4W495-V,two_brands
+1299,ADAPTER FOR GARMIN RACK: FLOWSERVE CSM2223-63LC,Flowserve,CSM2223-63LC,two_brands
+1300,SUPPLY 35 KNORR TOMATO SOUP 030R6 24-73,Knorr,030R624-73,messy
+1301,SEAGATE 96AK7954 LASER SOURCE WITH CASE,Seagate,96AK7954,simple
+1302,"Monitor for Samsung system, 3M 6L545-M",3M,6L545-M,two_brands
+1303,TE CONNECTIVITY 3R839-D,TE Connectivity,3R839-D,simple
+1304,"CIRCUIT BREAKER 40LB, 2.5L, VERERO A0769EL",Verero,A0769EL,specs
+1305,Replacement safety glasses from Carrier (459T939-01),Carrier,459T939-01,two_meanings
+1306,NORVA INSTRUMENTS MICROSCOPE 2643400,Norva Instruments,2643400,digits_only
+1307,PN 07UM0732 - MITUTOYO HELIUM COMPRESSOR,Mitutoyo,07UM0732,labelled
+1308,SUPERMICRO EXTENSION CABLE LDD8513-14VS TO FIT FLUKE EQUIPMENT,Supermicro,LDD8513-14VS,two_brands
+1309,CANON HELIUM COMPRESSOR 4G594-P FOR WASTE WATERS,Canon,4G594-P,two_meanings
+1310,"Printer by Apple, DK-2309/S",Apple,DK-2309/S,two_meanings
+1311,EJP REFRIGERATOR CR-4759/L WITH CARRIER PLATE,EJP,CR-4759/L,two_meanings
+1312,"Replacement Heinz tomato soup 300770, 13 each",Heinz,300770,digits_only
+1313,TE Connectivity drill MP-6958/A compatible with Moog,TE Connectivity,MP-6958/A,two_brands
+1314,PURCHASE OF KNORR A942 COFFEE PODS,Knorr,A942,simple
+1315,"NETAPP VACUUM PUMP 5972KP-5, 316SS, RJ45",NetApp,5972KP-5,specs
+1316,BOSCH HYDRAULIC HOSE MAINTENANCE FY24,Bosch,,missing
+1317,Pradyne valve C52-749 PO 4535798889,Pradyne,C52-749,other_codes
+1318,bruker 2.5l radio charger h0m0k,Bruker,H0M0K,messy
+1319,Valve - HPE NK-0341/S,HPE,NK-0341/S,simple
+1320,9 EA Kelriva waveguide model no. XGG7003-65UU,Kelriva,XGG7003-65UU,labelled
+1321,Knorr cereal bars (249015),Knorr,249015,digits_only
+1322,LINDE HARD DRIVE PN 8246274,Linde,8246274,digits_only
+1323,"3M,FGRX8935 WIND TUNNEL BALANCE AND INSTALLATION",3M,FGRX8935,messy
+1324,Dell GM-7014/J network switch with case,Dell,GM-7014/J,simple
+1325,Zeiss model 3750U safety glasses,Zeiss,3750U,labelled
+1326,Order 4542304639: NetApp filter U512,NetApp,U512,other_codes
+1327,P/N: 4M343-M Siemens cordless drill QTY 26,Siemens,4M343-M,labelled
+1328,Nortaco tape drive part number D5V4J,Nortaco,D5V4J,labelled
+1329,SPB VACUUM PUMP 616-3696-46 FY24,SPB,616-3696-46,other_codes
+1330,HELIUM COMPRESSOR STENRO RKMK5688,Stenro,RKMK5688,simple
+1331,Calibration of Prawell tape drive 3D215-H S/N: BG336014,Prawell,3D215-H,other_codes
+1332,Purchase of McCain 469C171-97 tomato soup,McCain,469C171-97,simple
+1333,WATERS LAPTOP 6112A,Waters,6112A,two_meanings
+1334,25 BARCODE SCANNER (X2N5L),,X2N5L,missing
+1335,"QUONIX SPECTROMETER GT332C1, USB3, 10MM",Quonix,GT332C1,specs
+1336,CMW CIRCUIT BREAKER 4853NV-9,CMW,4853NV-9,simple
+1337,Calibration of Mitutoyo label maker XUB4203-30BJ S/N: 38250790,Mitutoyo,XUB4203-30BJ,other_codes
+1338,"3M EJ-1139/W pressure sensor, fits Swagelok",3M,EJ-1139/W,two_brands
+1339,37 X FLOWSERVE HELIUM COMPRESSOR G4G9A,Flowserve,G4G9A,simple
+1340,Honeywell R208 microscope USB2 316SS,Honeywell,R208,specs
+1341,ORDER PR-870578: HEXAGON PRINTER 8700GW-2,Hexagon,8700GW-2,other_codes
+1342,"Label maker, Ixley 29571",Ixley,29571,digits_only
+1343,ROSIDYNE GUV-6412 MICROSCOPE TO REPLACE KULITE UNIT,Rosidyne,GUV-6412,two_brands
+1344,"Crane inspection, Flowserve flow meter 330F805-14",Flowserve,330F805-14,two_meanings
+1345,PFEIFFER POWER SUPPLY SGLM4219 TO FIT FLOWSERVE EQUIPMENT,Pfeiffer,SGLM4219,two_brands
+1346,"Pressure sensor for ABB system, Zannix ABN4297-74TM",Zannix,ABN4297-74TM,two_brands
+1347,NESTLÉ COFFEE PODS 774U053-03 AGAINST PURCHASE ORDER PR-834258,Nestlé,774U053-03,other_codes
+1348,15 Swagelok safety glasses 757511,Swagelok,757511,digits_only
+1349,"REPLACEMENT NESTLÉ COFFEE PODS 427774, 34 EACH",Nestlé,427774,digits_only
+1350,LEICA BATTERY PACK PN 64559,Leica,64559,digits_only
+1351,"NORX E4415AS HELIUM COMPRESSOR, 0.5 MICRON",Norx,E4415AS,simple
+1352,BATTERY PACK MODEL 93PJ2329 QTY 34,,93PJ2329,missing
+1353,Lipton pasta PN: L0672UB,Lipton,L0672UB,labelled
+1354,Setra network switch 49NJ0032 for TE Connectivity unit,Setra,49NJ0032,two_brands
+1355,LUMWORTH 658L223-12 OSCILLOSCOPE PROBE 5A CAT6A,Lumworth,658L223-12,specs
+1356,Kellogg's instant soup PN: W89-629,Kellogg's,W89-629,labelled
+1357,Stentamar coffee pods PJVH2461,Stentamar,PJVH2461,simple
+1358,Adapter for Siemens rack: Kelura XFVM2472,Kelura,XFVM2472,two_brands
+1359,CANON GK013W1 HARD DRIVE UNDER GSA CONTRACT 80NSSC25FW194U,Canon,GK013W1,other_codes
+1360,"FLOW METER 50 FT, 3/8IN, VERACO 0A816-V",Veraco,0A816-V,specs
+1361,FY25 buy: Nornix valve V5124JU,Nornix,V5124JU,other_codes
+1362,24 X SWAGELOK AIR COMPRESSOR R2J2A,Swagelok,R2J2A,simple
+1363,ULVA X092 COFFEE PODS 2.5L 24VDC,Ulva,X092,specs
+1364,Ardyne relay maintenance FY24,Ardyne,,missing
+1365,FLUKE ACCELEROMETER U8B2E FOR WASTE WATERS,Fluke,U8B2E,two_meanings
+1366,Instron 10mm 20V barcode scanner 306-2965-87,Instron,306-2965-87,specs
+1367,"ZANMIVA VACUUM PUMP, PART NO. B7S8R",Zanmiva,B7S8R,labelled
+1368,"Kelnix gas detector JK-7829/J, 40lb, 0.5 micron",Kelnix,JK-7829/J,specs
+1369,Eloson Tools tape drive EVU-5040 against purchase order PR-076381,Eloson Tools,EVU-5040,other_codes
+1370,TE Connectivity safety glasses B6491VT for waste waters,TE Connectivity,B6491VT,two_meanings
+1371,"ZANCO HARDNESS TESTER XF302C3, 40LB, 5A",Zanco,XF302C3,specs
+1372,ADAPTER FOR SEAGATE RACK: HALWELL K4903MJ,Halwell,K4903MJ,two_brands
+1373,"ARWORTH GROUND COFFEE,MLJE0350",Arworth,MLJE0350,messy
+1374,ADAPTER FOR BRUKER RACK: CISCO 539F063-11,Cisco,539F063-11,two_brands
+1375,te connectivity m6x20 rack server 291v488-71,TE Connectivity,291V488-71,messy
+1376,"Motorola M6x20 valve, 2TB",Motorola,,missing
+1377,Motorola barcode scanner PN 278181,Motorola,278181,digits_only
+1378,Torlowell Instruments ground coffee 6083155,Torlowell Instruments,6083155,digits_only
+1379,Lumley laser source KSRN1636,Lumley,KSRN1636,simple
+1380,repair of a twinings vtt-5991 tomato soup,Twinings,VTT-5991,messy
+1381,750ml pasta P/N 963V789-56,,963V789-56,missing
+1382,39 EA ULRITON FILTER MODEL NO. GBMR9285,Ulriton,GBMR9285,labelled
+1383,EDWARDS TV51-G79 APPLE GREEN SAFETY GLASSES,Edwards,TV51-G79,two_meanings
+1384,Replacement microscope from Waters (AVU-4053),Waters,AVU-4053,two_meanings
+1385,Setra extension cable (8679282),Setra,8679282,digits_only
+1386,TE Connectivity E635 load cell 5A 1/2in,TE Connectivity,E635,specs
+1387,stepper motor - garmin #v5571lr,Garmin,V5571LR,messy
+1388,2.5L tomato soup Pratek H1V5T rated 316SS,Pratek,H1V5T,specs
+1389,10mm pressure sensor P/N P820,,P820,missing
+1390,FCB MODEL 5392027 PASTA,FCB,5392027,digits_only
+1391,LASER SOURCE MODEL NDKJ3540 QTY 31,,NDKJ3540,missing
+1392,2 PRAMIMAR TOOLS LABEL MAKER 15KG,Pramimar Tools,,missing
+1393,"Shimadzu compatible extension cable, made by Wexman, 50KA4930",Wexman,50KA4930,two_brands
+1394,"Repair LHK instant soup 5480M, serial 99691562",LHK,5480M,other_codes
+1395,SIEMENS NETWORK SWITCH P/N 1426,Siemens,1426,digits_only
+1396,HPE MODEL 1633 GAS DETECTOR,HPE,1633,digits_only
+1397,"Refrigerator by Apple, JKP-2927",Apple,JKP-2927,two_meanings
+1398,25 SETRA POWER SUPPLY 3796783,Setra,3796783,digits_only
+1399,SEAGATE BATTERY PACK P/N L429,Seagate,L429,labelled
+1400,FY26 buy: 3M hardness tester MFL3568-60SF,3M,MFL3568-60SF,other_codes
+1401,NEW XEROX BATTERY PACK (X38 462),Xerox,X38-462,messy
+1402,"Calibration kit, 100W / 1/2in, Cisco 445-6862-66",Cisco,445-6862-66,specs
+1403,"DRILL FOR ABB SYSTEM, ELLOX 6777KP-3",Ellox,6777KP-3,two_brands
+1404,"EXTENSION CABLE NATIONAL INSTRUMENTS,150-9798-20",National Instruments,150-9798-20,messy
+1405,"CRANE INSPECTION, SETRA AIR COMPRESSOR GD999L3",Setra,GD999L3,two_meanings
+1406,SPARKLING WATER - DANONE 966-3942-23,Danone,966-3942-23,simple
+1407,"LINDE,HNLL2437",Linde,HNLL2437,messy
+1408,Repair of a Torro 97DP9855 calibration kit,Torro,97DP9855,simple
+1409,New Praworth sparkling water (3B654-P),Praworth,3B654-P,simple
+1410,35 monitor (15TM6326),,15TM6326,missing
+1411,ANNUAL SUPPORT FOR FENCO POWER SUPPLY,Fenco,,missing
+1412,Carrier oscilloscope probe TPK-6791,Carrier,TPK-6791,two_meanings
+1413,Oscilloscope probe Zanmar F7720EC,Zanmar,F7720EC,simple
+1414,11 Jorrison refrigerator for FY25,Jorrison,,missing
+1415,33 X HPE RELAY 5704 ES-8,HPE,5704ES-8,messy
+1416,Fluke pressure sensor P/N 8676B,Fluke,8676B,labelled
+1417,Lavazza ground coffee RJ45 60Hz 2463E,Lavazza,2463E,specs
+1418,"STEPPER MOTOR FOR EMERSON SYSTEM, KEYSIGHT 8747SK-8",Keysight,8747SK-8,two_brands
+1419,STENTEK LABEL MAKER NKTM7924 FY25,Stentek,NKTM7924,other_codes
+1420,CEREAL BARS MODEL 9345NK-1 QTY 18,,9345NK-1,missing
+1421,LUMIMAN LW-3948/X TOMATO SOUP UNDER GSA CONTRACT 80NSSC25TR781D,Lumiman,LW-3948/X,other_codes
+1422,APPLE MULTIMETER UTLL3997,Apple,UTLL3997,two_meanings
+1423,Contract 80NSSC25TN162P Quocon 3N684-W heat exchanger,Quocon,3N684-W,other_codes
+1424,Verson rack server 20GG3835 with carrier plate,Verson,20GG3835,two_meanings
+1425,P/N:886-4433-37 LAPTOP BY SIEMENS,Siemens,886-4433-37,labelled
+1426,"MULTIMETER (P/N K043), ULOX",Ulox,K043,labelled
+1427,BOSCH REFRIGERATOR SKV-2761 (SERIAL NO. 70566606),Bosch,SKV-2761,other_codes
+1428,NATIONAL INSTRUMENTS CALIBRATION KIT PLX-6905 WITH CARRIER PLATE,National Instruments,PLX-6905,two_meanings
+1429,8 GARMIN THERMAL CAMERA FOR FY24,Garmin,,missing
+1430,Kulite laser source 24VDC DDR5 9F678-G,Kulite,9F678-G,specs
+1431,qty 40 honeywell #p66-791 circuit breaker,Honeywell,P66-791,messy
+1432,"REFRIGERATOR BY APPLE, M808",Apple,M808,two_meanings
+1433,elson cordless drill #x9w5l,Elson,X9W5L,messy
+1434,SWAGELOK USB2 RJ45 AIR COMPRESSOR V4676WF,Swagelok,V4676WF,specs
+1435,tea bags - lumetron c62-116,Lumetron,C62-116,messy
+1436,"FILTER, KELVA, P/N: 3S065-K",Kelva,3S065-K,labelled
+1437,Hexagon welding mask part number 1891TJ-0,Hexagon,1891TJ-0,labelled
+1438,QUOLEX MODEL 948102 RELAY,Quolex,948102,digits_only
+1439,Vertek 043-0078-35 calibration kit to replace Keysight unit,Vertek,043-0078-35,two_brands
+1440,Requisition PR-154785 - Canon X0K9W stepper motor,Canon,X0K9W,other_codes
+1441,15kg 500GB sparkling water (Wexco MU-3993/J),Wexco,MU-3993/J,specs
+1442,CAT label maker 1A293-S against purchase order PR-172587,CAT,1A293-S,other_codes
+1443,"HYDRAULIC HOSE, ZEISS, P/N: D4374XK",Zeiss,D4374XK,labelled
+1444,gorx 316ss network switch p27-183,Gorx,P27-183,messy
+1445,Elson model 222478 rack server,Elson,222478,digits_only
+1446,WES FLOW METER P/N 4333JJ-2,WES,4333JJ-2,labelled
+1447,Heat exchanger Bellex Systems 981-1963-08 (replaces Linde),Bellex Systems,981-1963-08,two_brands
+1448,CALIBRATION KIT - HALMAR G549,Halmar,G549,simple
+1449,Samsung extension cable WRSF8939 FY26,Samsung,WRSF8939,other_codes
+1450,Supply 3 Canon heat exchanger 2955KD-0,Canon,2955KD-0,simple
+1451,ARWORTH THERMAL CAMERA 045-2915-51 S/N 70887539,Arworth,045-2915-51,other_codes
+1452,LEICA 9900K RACK SERVER WITH CASE,Leica,9900K,simple
+1453,STENNEVA FLOW METER JBP7322-14WL FOR WASTE WATERS,Stenneva,JBP7322-14WL,two_meanings
+1454,"Swagelok compatible hard drive, made by Arritron, PJG3620-54EU",Arritron,PJG3620-54EU,two_brands
+1455,TOOL CARRIER FOR HONEYWELL MICROSCOPE XF-4067/F,Honeywell,XF-4067/F,two_meanings
+1456,Rosemount laptop 885-2724-53 for Linde unit,Rosemount,885-2724-53,two_brands
+1457,Xerox oscilloscope probe 699L421-26 for waste waters,Xerox,699L421-26,two_meanings
+1458,"Overhead crane valve, Torava EK99-T82",Torava,EK99-T82,two_meanings
+1459,Siemens load cell 1550nm 5A TN94-A33,Siemens,TN94-A33,specs
+1460,"SUPPLY 21 CISCO PRESSURE SENSOR,3892E",Cisco,3892E,messy
+1461,3M X1E5W microscope for use with Vaisala,3M,X1E5W,two_brands
+1462,Gas detector BWN0460-69GC,,BWN0460-69GC,missing
+1463,"TORQUE WRENCH BY CARRIER, H7F8V",Carrier,H7F8V,two_meanings
+1464,Honeywell gas detector (178044),Honeywell,178044,digits_only
+1465,McCain model 850N475-99 pasta,McCain,850N475-99,labelled
+1466,ELMAR GREEN TEA P/N 598073,Elmar,598073,digits_only
+1467,30 hydraulic hose (HL57-N05),,HL57-N05,missing
+1468,LEICA MONITOR MAINTENANCE FY26,Leica,,missing
+1469,"JPR,REK6818-17WN",JPR,REK6818-17WN,messy
+1470,TOOL CARRIER FOR DEXSON TORQUE WRENCH E0P2K,Dexson,E0P2K,two_meanings
+1471,P/N: NB-9310/E ROSRILEX EXTENSION CABLE QTY 31,Rosrilex,NB-9310/E,labelled
+1472,SUPERMICRO MONITOR DN80-G15 TO FIT ALLEN-BRADLEY EQUIPMENT,Supermicro,DN80-G15,two_brands
+1473,"OVERHEAD CRANE TORQUE WRENCH, PFEIFFER AH584W3",Pfeiffer,AH584W3,two_meanings
+1474,LINDE 469F879-47 RADIO CHARGER UNDER GSA CONTRACT 80NSSC25CK614P,Linde,469F879-47,other_codes
+1475,Normar hard drive 2TB 1/2in S0T7X,Normar,S0T7X,specs
+1476,Nestlé tea bags P/N 488419,Nestlé,488419,digits_only
+1477,BELMIWELL CAE2321-55JT CORDLESS DRILL FOR USE WITH ZEISS,Belmiwell,CAE2321-55JT,two_brands
+1478,Rosva laser source 3958JW-7 compatible with Mitutoyo,Rosva,3958JW-7,two_brands
+1479,Tool carrier for Supermicro oscilloscope probe 89AA6121,Supermicro,89AA6121,two_meanings
+1480,ADAPTER FOR HEXAGON RACK: RVT G9G2U,RVT,G9G2U,two_brands
+1481,Belley model 74DU0279 cereal bars,Belley,74DU0279,labelled
+1482,Parker accelerometer RGL-6381 against purchase order 4503290183,Parker,RGL-6381,other_codes
+1483,PARKER EXTENSION CABLE 16AM9803 FOR GARMIN UNIT,Parker,16AM9803,two_brands
+1484,repair of a torley #0205nx-0 tube fitting,Torley,0205NX-0,messy
+1485,Zeiss 24VDC 100W air compressor 3650AF-6,Zeiss,3650AF-6,specs
+1486,repair of a tcg #mhaf8432 rack server,TCG,MHAF8432,messy
+1487,purchase of fenmar #2000mt-6 extension cable,Fenmar,2000MT-6,messy
+1488,"Extension cable 100W, 500GB, Swagelok W8619AD",Swagelok,W8619AD,specs
+1489,Repair of a Wextek 474K903-75 tea bags,Wextek,474K903-75,simple
+1490,"ACCELEROMETER FOR SHIMADZU SYSTEM, PFEIFFER 721-3223-57",Pfeiffer,721-3223-57,two_brands
+1491,Gorra laser source BBRJ9426 for waste waters,Gorra,BBRJ9426,two_meanings
+1492,Shimadzu extension cable PN 4922,Shimadzu,4922,digits_only
+1493,HONEYWELL HEAT EXCHANGER 55735,Honeywell,55735,digits_only
+1494,STEPPER MOTOR - MOTOROLA X1384SH,Motorola,X1384SH,simple
+1495,new zanton foods pasta (#80st1102),Zanton Foods,80ST1102,messy
+1496,LABEL MAKER SCHNEIDER D24 21GV,Schneider,D2421GV,messy
+1497,"Refrigerator, USB2 / 3/8in, Keysight 2447H",Keysight,2447H,specs
+1498,"Cereal bars, WMR BU261V9",WMR,BU261V9,simple
+1499,Xerox SXK1152-27NX printer under GSA contract 80NSSC25EH335M,Xerox,SXK1152-27NX,other_codes
+1500,halra foods tape drive 273b039-09,Halra Foods,273B039-09,messy
+1501,Wexmilex battery pack VNU3593-49GP against purchase order PR-336106,Wexmilex,VNU3593-49GP,other_codes
+1502,ANNUAL SUPPORT FOR MITUTOYO HELIUM COMPRESSOR,Mitutoyo,,missing
+1503,"RADIO CHARGER (P/N 756K085-79), 3M",3M,756K085-79,labelled
+1504,Keysight 123-7778-86 load cell for use with Kulite,Keysight,123-7778-86,two_brands
+1505,2TB cereal bars E788,,E788,missing
+1506,National Instruments spectrometer 754-6378-01 S/N 45185739,National Instruments,754-6378-01,other_codes
+1507,4K instant soup P/N E429,,E429,missing
+1508,"Laptop M6x20, 120VAC, Siemens 123E735-97",Siemens,123E735-97,specs
+1509,Artek calibration kit 50 ft USB2 73CL4445,Artek,73CL4445,specs
+1510,Rosemount NJX7125-48UN air compressor under GSA contract 80NSSC25KH277M,Rosemount,NJX7125-48UN,other_codes
+1511,purchase of lumman dtvn1466 oscilloscope probe,Lumman,DTVN1466,messy
+1512,Supermicro WTM2353-41FD valve and installation,Supermicro,WTM2353-41FD,simple
+1513,10 KW TORQUE WRENCH 7X600-B,,7X600-B,missing
+1514,"SAFETY GLASSES, ROSEMOUNT 9023",Rosemount,9023,digits_only
+1515,12 NetApp hard drive 83610,NetApp,83610,digits_only
+1516,"PFEIFFER COMPATIBLE GAS DETECTOR, MADE BY HALCO, 4F698-G",Halco,4F698-G,two_brands
+1517,PN 119-9176-47 - ABB barcode scanner,ABB,119-9176-47,labelled
+1518,AIR COMPRESSOR HALWORTH MODEL 5182NT-5,Halworth,5182NT-5,labelled
+1519,XKG barcode scanner PN 156181,XKG,156181,digits_only
+1520,Cisco hard drive T457 with carrier plate,Cisco,T457,two_meanings
+1521,"KELLOGG'S GREEN TEA, PART NO. WB-5946/B",Kellogg's,WB-5946/B,labelled
+1522,"LOAD CELL 10MM, 316SS, ORIDYNE BH-9559/E",Oridyne,BH-9559/E,specs
+1523,XBA DRILL 37CD4316 TO FIT CISCO EQUIPMENT,XBA,37CD4316,two_brands
+1524,REPAIR OF A FEP RVE 5412 ACCELEROMETER,FEP,RVE-5412,messy
+1525,PURCHASE OF HPE LM35 C81 SAFETY GLASSES,HPE,LM35-C81,messy
+1526,Refrigerator Ixtatron GPG-4241 (replaces Moog),Ixtatron,GPG-4241,two_brands
+1527,REPAIR OF A HJG 19PP 9314 SPARKLING WATER,HJG,19PP9314,messy
+1528,SETRA DRILL TKR-5096 FOR EDWARDS UNIT,Setra,TKR-5096,two_brands
+1529,ORDER 4568333573: KULITE LABEL MAKER 79FF6778,Kulite,79FF6778,other_codes
+1530,"QUOMAR DCWL 5840 TAPE DRIVE, 1550NM",Quomar,DCWL5840,messy
+1531,QTY 25 SCHNEIDER 774V518-79 VACUUM PUMP,Schneider,774V518-79,simple
+1532,supply 29 prawell printer 355k850-56,Prawell,355K850-56,messy
+1533,BRUKER S5390VR SAFETY GLASSES UNDER GSA CONTRACT 80NSSC25UE897K,Bruker,S5390VR,other_codes
+1534,New Knorr ground coffee (2P083-K),Knorr,2P083-K,simple
+1535,Kulite air compressor 871D228-53 for waste waters,Kulite,871D228-53,two_meanings
+1536,"Battery pack, part no. LMW4007-68BN",,LMW4007-68BN,missing
+1537,Mitutoyo pressure sensor P/N U532,Mitutoyo,U532,labelled
+1538,PN A11-339 - SEAGATE TUBE FITTING,Seagate,A11-339,labelled
+1539,QTY 6 SAMSUNG RE61-N75 CALIBRATION KIT,Samsung,RE61-N75,simple
+1540,LINDE SPECTROMETER P/N CMMT1608,Linde,CMMT1608,labelled
+1541,"Replacement Hexagon filter 8967, 12 each",Hexagon,8967,digits_only
+1542,CANON OSCILLOSCOPE PROBE 4P870-S COMPATIBLE WITH SWAGELOK,Canon,4P870-S,two_brands
+1543,"REPLACEMENT EMERSON HEAT EXCHANGER 74816, 6 EACH",Emerson,74816,digits_only
+1544,"Quoinix N037 waveguide, fits Keysight",Quoinix,N037,two_brands
+1545,"Allen-Bradley compatible power supply, made by Roslova, 06ER0943",Roslova,06ER0943,two_brands
+1546,Flowserve tape drive P/N 179239,Flowserve,179239,digits_only
+1547,"Heat exchanger, FTN H98-802",FTN,H98-802,simple
+1548,SETRA VACUUM PUMP BG93-K41 TO FIT BOSCH EQUIPMENT,Setra,BG93-K41,two_brands
+1549,CORIWORTH INSTRUMENTS MODEL 588926 GREEN TEA,Coriworth Instruments,588926,digits_only
+1550,WNV hydraulic hose PO 4502050477,WNV,,missing
+1551,"lipton #j696 cereal bars, 4k",Lipton,J696,messy
+1552,"Accelerometer for TSI system, FLIR 8080JP-3",FLIR,8080JP-3,two_brands
+1553,FY24 buy: Barilla sparkling water 8061BK-3,Barilla,8061BK-3,other_codes
+1554,"QUOTEK 316SS SPARKLING WATER,2665VE-2",Quotek,2665VE-2,messy
+1555,POWER SUPPLY BOSCH 1254K (REPLACES SWAGELOK),Bosch,1254K,two_brands
+1556,"Replacement Motorola extension cable 270260, 16 each",Motorola,270260,digits_only
+1557,FENLEY MODEL 1750 PASTA,Fenley,1750,digits_only
+1558,22 CORCO PRESSURE SENSOR 4591,Corco,4591,digits_only
+1559,POWER SUPPLY - ARLEX LVJU7045,Arlex,LVJU7045,simple
+1560,Order PR-405183: Shimadzu cordless drill 8258K,Shimadzu,8258K,other_codes
+1561,New ABB heat exchanger (GS34-R43),ABB,GS34-R43,simple
+1562,BRUKER SPECTROMETER R8819SM,Bruker,R8819SM,simple
+1563,Belva hard drive B0N8G compatible with Honeywell,Belva,B0N8G,two_brands
+1564,"MICROSCOPE, IP65 / DDR5, SHIMADZU T46-574",Shimadzu,T46-574,specs
+1565,"Repair Vaisala microscope KS666J1, serial DW089965",Vaisala,KS666J1,other_codes
+1566,DEXEWORTH STEPPER MOTOR (9357),Dexeworth,9357,digits_only
+1567,Crane hardness tester LNP6257-67KW,Crane,LNP6257-67KW,two_meanings
+1568,purchase of barilla kcm8518-00cd instant soup,Barilla,KCM8518-00CD,messy
+1569,HEINZ TEA BAGS PART NUMBER GBW-8913,Heinz,GBW-8913,labelled
+1570,2TB LABEL MAKER X4004KK,,X4004KK,missing
+1571,Quoodyne gas detector (item # W711),Quoodyne,W711,labelled
+1572,VERTEK 0.5 MICRON 40LB LAPTOP F6M9L,Vertek,F6M9L,specs
+1573,Fenitron tape drive M8692JS for waste waters,Fenitron,M8692JS,two_meanings
+1574,"CRANE INSPECTION, FLUKE TORQUE WRENCH 2A024-G",Fluke,2A024-G,two_meanings
+1575,Tool carrier for Corworth power supply E42-761,Corworth,E42-761,two_meanings
+1576,"RELAY 500GB, 750ML, ORTEK SU55-W15",Ortek,SU55-W15,specs
+1577,P/N: 5665K McCain instant soup QTY 18,McCain,5665K,labelled
+1578,"CRANE INSPECTION, MARECO LASER SOURCE 8834G",Mareco,8834G,two_meanings
+1579,Praley green tea K41-233 against purchase order 4569270989,Praley,K41-233,other_codes
+1580,"CALIBRATION KIT, DEXTEK SYSTEMS, P/N: 552B048-55",Dextek Systems,552B048-55,labelled
+1581,"ARNETRON REFRIGERATOR NXA0161-91EF, M6X20, 4K",Arnetron,NXA0161-91EF,specs
+1582,LOAD CELL T4R9E,,T4R9E,missing
+1583,"CRANE INSPECTION, BOSCH RELAY RN-0566/G",Bosch,RN-0566/G,two_meanings
+1584,"OVERHEAD CRANE HARDNESS TESTER, GARMIN ND-6125/N",Garmin,ND-6125/N,two_meanings
+1585,"relay, dell 800k586-16",Dell,800K586-16,messy
+1586,XEROX LASER SOURCE 3812,Xerox,3812,digits_only
+1587,34 ORX HYDRAULIC HOSE FOR FY26,Orx,,missing
+1588,SIEMENS RACK SERVER LEU4020-97FM WITH CARRIER PLATE,Siemens,LEU4020-97FM,two_meanings
+1589,10MM TUBE FITTING HEXAGON 200F935-01 RATED 50 FT,Hexagon,200F935-01,specs
+1590,ABB 4470FU-7 apple green calibration kit,ABB,4470FU-7,two_meanings
+1591,"OVERHEAD CRANE WELDING MASK, BRUKER 90NB5503",Bruker,90NB5503,two_meanings
+1592,"xerox l2204ej hardness tester, 4k",Xerox,L2204EJ,messy
+1593,"OSCILLOSCOPE PROBE, GORTEK, P/N: WD585U4",Gortek,WD585U4,labelled
+1594,Schneider extension cable PO PR-223174,Schneider,,missing
+1595,26 Ixuwell pasta M6x20,Ixuwell,,missing
+1596,"Hard drive (P/N XE420W5), Dell",Dell,XE420W5,labelled
+1597,36 x Pfeiffer microscope KJ68-T26,Pfeiffer,KJ68-T26,simple
+1598,XGR RELAY P193,XGR,P193,simple
+1599,FLIR model GA985E9 cordless drill,FLIR,GA985E9,labelled
+1600,Swagelok valve 582T191-57 with carrier plate,Swagelok,582T191-57,two_meanings
+1601,MITUTOYO LASER SOURCE HKCP9762 FOR WASTE WATERS,Mitutoyo,HKCP9762,two_meanings
+1602,"HARD DRIVE FOR MITUTOYO SYSTEM, BELIWORTH A5K2W",Beliworth,A5K2W,two_brands
+1603,Emerson tube fitting B5323TC S/N 15607931,Emerson,B5323TC,other_codes
+1604,supply 37 hpe label maker #perx6920,HPE,PERX6920,messy
+1605,DELL SAFETY GLASSES T4272UV COMPATIBLE WITH SWAGELOK,Dell,T4272UV,two_brands
+1606,Goreman tube fitting PO PR-339556,Goreman,,missing
+1607,"REPLACEMENT JORRA THERMAL CAMERA 2437670, 27 EACH",Jorra,2437670,digits_only
+1608,SWAGELOK MONITOR P/N 40282,Swagelok,40282,digits_only
+1609,NOROLEX 333U7 71-96,Norolex,333U771-96,messy
+1610,P/N:T74-277 SPARKLING WATER BY DANONE,Danone,T74-277,labelled
+1611,SWAGELOK FLOW METER 2TB 50 FT 023-5577-57,Swagelok,023-5577-57,specs
+1612,NEW CISCO GAS DETECTOR (WN-9109/A),Cisco,WN-9109/A,messy
+1613,Replacement accelerometer from Apple (P9650FG),Apple,P9650FG,two_meanings
+1614,"DELL COMPATIBLE NETWORK SWITCH, MADE BY FENTON, 1235T",Fenton,1235T,two_brands
+1615,PURCHASE OF HONEYWELL 277-3817-12 MONITOR,Honeywell,277-3817-12,simple
+1616,"Replacement McCain tomato soup 160141, 33 each",McCain,160141,digits_only
+1617,COFFEE PODS - LAVAZZA MPG 7116,Lavazza,MPG-7116,messy
+1618,Replacement filter from Waters (R7W0L),Waters,R7W0L,two_meanings
+1619,Heat exchanger GNB LR013G3 (replaces Keysight),GNB,LR013G3,two_brands
+1620,PURCHASE OF INSTRON 831T2 53-62 WIND TUNNEL BALANCE,Instron,831T253-62,messy
+1621,USB3 tomato soup Zandyne LW18-K28 rated 60Hz,Zandyne,LW18-K28,specs
+1622,Seagate tape drive (1349),Seagate,1349,digits_only
+1623,CORDLESS DRILL INSTRON KN-1 044/U,Instron,KN-1044/U,messy
+1624,"ZEISS VALVE,3652E",Zeiss,3652E,messy
+1625,"Pressure sensor M6x20, 2.5L, Edwards 6V401-T",Edwards,6V401-T,specs
+1626,vjj u154 stepper motor and installation,VJJ,U154,messy
+1627,"LOAD CELL 2.5L, 0.5 MICRON, IXRIWORTH DM277K3",Ixriworth,DM277K3,specs
+1628,BOSCH 331-4 860-41,Bosch,331-4860-41,messy
+1629,QUOURA TEA BAGS LS899T5 AGAINST PURCHASE ORDER 4568744839,Quoura,LS899T5,other_codes
+1630,"Overhead crane monitor, Dextron Systems 861M431-70",Dextron Systems,861M431-70,two_meanings
+1631,MOOG VBA-2948 LABEL MAKER AND INSTALLATION,Moog,VBA-2948,simple
+1632,KEYSIGHT NNVJ7018 APPLE GREEN BATTERY PACK,Keysight,NNVJ7018,two_meanings
+1633,10mm battery pack LFS 906B680-53 rated 2TB,LFS,906B680-53,specs
+1634,"REPLACEMENT TORSON GREEN TEA 60941, 39 EACH",Torson,60941,digits_only
+1635,VAISALA UC-2201/A STEPPER MOTOR FOR USE WITH DELL,Vaisala,UC-2201/A,two_brands
+1636,NDX power supply 79KB0656 to fit Honeywell equipment,NDX,79KB0656,two_brands
+1637,XPW 2TB 0.5 MICRON TUBE FITTING 525-3965-80,XPW,525-3965-80,specs
+1638,"SCHNEIDER COMPATIBLE WAVEGUIDE, MADE BY JRS, M437",JRS,M437,two_brands
+1639,Extension cable model J3E9B QTY 8,,J3E9B,missing
+1640,te connectivity laser source #r9c0s,TE Connectivity,R9C0S,messy
+1641,"Instant soup, Lipton 548901",Lipton,548901,digits_only
+1642,Instron helium compressor P/N 109547,Instron,109547,digits_only
+1643,MOTOROLA 26 05U RADIO CHARGER AND INSTALLATION,Motorola,2605U,messy
+1644,NEW KULITE WAVEGUIDE (S26-377),Kulite,S26-377,simple
+1645,MULTIMETER KBL 460-8362-02 (REPLACES HPE),KBL,460-8362-02,two_brands
+1646,XHX DRJF2285 tube fitting under GSA contract 80NSSC25VF210H,XHX,DRJF2285,other_codes
+1647,9 Nestlé pasta 12305,Nestlé,12305,digits_only
+1648,WEXIRO FOODS HARDNESS TESTER DNE-8933,Wexiro Foods,DNE-8933,simple
+1649,New Pfeiffer pressure sensor (W4363TX),Pfeiffer,W4363TX,simple
+1650,CORTRON HBN6612-11BU,Cortron,HBN6612-11BU,simple
+1651,DEXILEY MODEL 578020 BARCODE SCANNER,Dexiley,578020,digits_only
+1652,NetApp refrigerator U1G0D (serial no. BB882578),NetApp,U1G0D,other_codes
+1653,"LAPTOP (P/N VN-6148/U), WEXWORTH INSTRUMENTS",Wexworth Instruments,VN-6148/U,labelled
+1654,"Rosemount heat exchanger GVMW9541, 1550nm, 10 kW",Rosemount,GVMW9541,specs
+1655,Cereal bars - Orcon Systems C967,Orcon Systems,C967,simple
+1656,Edwards hard drive 54LB2344 for Supermicro unit,Edwards,54LB2344,two_brands
+1657,21 X STENVA REFRIGERATOR 272E5 83-92,Stenva,272E583-92,messy
+1658,Allen-Bradley cordless drill RNEU7484 to fit Shimadzu equipment,Allen-Bradley,RNEU7484,two_brands
+1659,2TB HARDNESS TESTER EMERSON H144 RATED 120VAC,Emerson,H144,specs
+1660,"SPECTROMETER 5A, 60HZ, CANON AL74-S55",Canon,AL74-S55,specs
+1661,TOOL CARRIER FOR SEAGATE WAVEGUIDE UEFD6515,Seagate,UEFD6515,two_meanings
+1662,TSI calibration kit S0020RL PO 4559557662,TSI,S0020RL,other_codes
+1663,qty 35 schneider #c16-001 torque wrench,Schneider,C16-001,messy
+1664,LMG STEPPER MOTOR CAT6A,LMG,,missing
+1665,STENRILEY C0973TP GREEN TEA UNDER GSA CONTRACT 80NSSC25DH882V,Stenriley,C0973TP,other_codes
+1666,MLP model PE94-P64 pasta,MLP,PE94-P64,labelled
+1667,ALLEN-BRADLEY MULTIMETER PO PR-879764,Allen-Bradley,,missing
+1668,24VDC 1/2IN GAS DETECTOR (HPE TL-8694/V),HPE,TL-8694/V,specs
+1669,Hexagon power supply PN 2602,Hexagon,2602,digits_only
+1670,60HZ BATTERY PACK JD-3456/X,,JD-3456/X,missing
+1671,4K 60Hz relay (Bruker 6896K),Bruker,6896K,specs
+1672,"Bosch 00EV0533 calibration kit, fits Mitutoyo",Bosch,00EV0533,two_brands
+1673,repair of a fluke 8t578-u stepper motor,Fluke,8T578-U,messy
+1674,repair of a emerson #l1f0l flow meter,Emerson,L1F0L,messy
+1675,Order 4582475432: Allen-Bradley wind tunnel balance MULN6493,Allen-Bradley,MULN6493,other_codes
+1676,FY24 BUY: INSTRON LASER SOURCE HL904F9,Instron,HL904F9,other_codes
+1677,TOOL CARRIER FOR EDWARDS REFRIGERATOR MW37-A45,Edwards,MW37-A45,two_meanings
+1678,HPE calibration kit XJMM8435 (serial no. 31935012),HPE,XJMM8435,other_codes
+1679,"WIND TUNNEL BALANCE,KELNETON,U6W3C",Kelneton,U6W3C,messy
+1680,qty 20 elson instruments #m1p4e coffee pods,Elson Instruments,M1P4E,messy
+1681,"TMG 500GB RELAY, M6X20",TMG,,missing
+1682,Shimadzu rack server P/N 58948,Shimadzu,58948,digits_only
+1683,TE Connectivity model 246T913-05 laptop,TE Connectivity,246T913-05,labelled
+1684,Requisition PR-641299 - Lipton 6797FC-4 coffee pods,Lipton,6797FC-4,other_codes
+1685,Fluke extension cable T29-069 to fit Hexagon equipment,Fluke,T29-069,two_brands
+1686,HONEYWELL 10MM 2TB LASER SOURCE G038,Honeywell,G038,specs
+1687,PN 4J366-M - Nikon gas detector,Nikon,4J366-M,labelled
+1688,repair of a shimadzu #x3e9w laser source,Shimadzu,X3E9W,messy
+1689,REPAIR OF A DELL RPPW 9027 RADIO CHARGER,Dell,RPPW9027,messy
+1690,"JORMISON PRINTER CN43-P84, 10 KW, RJ45",Jormison,CN43-P84,specs
+1691,"Waveguide for Honeywell system, FLIR KSP2224-60MW",FLIR,KSP2224-60MW,two_brands
+1692,50 ft power supply KN759W5,,KN759W5,missing
+1693,Edwards drill V0457HC to fit Garmin equipment,Edwards,V0457HC,two_brands
+1694,Stenaworth tube fitting (9352282),Stenaworth,9352282,digits_only
+1695,LOAD CELL NORTALEX FOODS MODEL 269-1365-88,Nortalex Foods,269-1365-88,labelled
+1696,3M EXTENSION CABLE REPAIR SERVICES,3M,,missing
+1697,Barilla tea bags JA-9284/H S/N UK380913,Barilla,JA-9284/H,other_codes
+1698,PURCHASE OF STENDYNE 093-2451-01 TEA BAGS,Stendyne,093-2451-01,simple
+1699,HPE battery pack P/N 63322,HPE,63322,digits_only
+1700,"MCCAIN PASTA, PART NO. 7169F",McCain,7169F,labelled
+1701,REPLACEMENT AIR COMPRESSOR FROM CRANE (07DG0441),Crane,07DG0441,two_meanings
+1702,Ixtaworth Foods pasta UAW3077-27BG against purchase order 4568423777,Ixtaworth Foods,UAW3077-27BG,other_codes
+1703,Garmin calibration kit P/N 5728,Garmin,5728,digits_only
+1704,Honeywell network switch WGKX9302 with carrier plate,Honeywell,WGKX9302,two_meanings
+1705,4 TORMITRON HELIUM COMPRESSOR 14585,Tormitron,14585,digits_only
+1706,qty 13 honeywell #2b569-n valve,Honeywell,2B569-N,messy
+1707,HONEYWELL MONITOR 7B657-B AGAINST PURCHASE ORDER 4516356849,Honeywell,7B657-B,other_codes
+1708,17 SUPERMICRO TUBE FITTING 13060,Supermicro,13060,digits_only
+1709,"ACCELEROMETER BY WATERS, UUBP1131",Waters,UUBP1131,two_meanings
+1710,Moog valve 8291,Moog,8291,digits_only
+1711,Belman Instruments tube fitting RVAL4640 for waste waters,Belman Instruments,RVAL4640,two_meanings
+1712,FY25 buy: Knorr cereal bars 6G874-T,Knorr,6G874-T,other_codes
+1713,4 Dexx hard drive 10 kW,Dexx,,missing
+1714,18 x GET extension cable 6589UE-9,GET,6589UE-9,simple
+1715,"Helium compressor for Leica system, TSI PTU-4789",TSI,PTU-4789,two_brands
+1716,QUOSON MODEL 2293 GROUND COFFEE,Quoson,2293,digits_only
+1717,"INSTRON K4B9J TORQUE WRENCH, FITS KULITE",Instron,K4B9J,two_brands
+1718,"Power supply by Crane, U0C5S",Crane,U0C5S,two_meanings
+1719,SUPERMICRO WELDING MASK AA014L0 TO FIT MOOG EQUIPMENT,Supermicro,AA014L0,two_brands
+1720,Keysight helium compressor 796U041-88 with carrier plate,Keysight,796U041-88,two_meanings
+1721,Nestlé coffee pods PN 74149,Nestlé,74149,digits_only
+1722,"Relay, Arcon 2298441",Arcon,2298441,digits_only
+1723,26 EA Fluke cordless drill model no. MGK8420-49DW,Fluke,MGK8420-49DW,labelled
+1724,Fenlox 068-0538-55 accelerometer with case,Fenlox,068-0538-55,simple
+1725,KELLOGG'S GREEN TEA PO 4581262556,Kellogg's,,missing
+1726,"FLOWSERVE,UB-2653/F ACCELEROMETER AND INSTALLATION",Flowserve,UB-2653/F,messy
+1727,MITUTOYO LASER SOURCE P/N 774409,Mitutoyo,774409,digits_only
+1728,"VEROLEY NETWORK SWITCH S4G0C, 750ML, 2TB",Veroley,S4G0C,specs
+1729,Xerox waveguide A021 PO 4522643043,Xerox,A021,other_codes
+1730,"OVERHEAD CRANE CALIBRATION KIT, KELX 978P038-23",Kelx,978P038-23,two_meanings
+1731,Corlotron radio charger UANT5145 for Honeywell unit,Corlotron,UANT5145,two_brands
+1732,"Corara Foods 8143N spectrometer, fits Pfeiffer",Corara Foods,8143N,two_brands
+1733,VERACO 120VAC 10 KW ACCELEROMETER BV25-C08,Veraco,BV25-C08,specs
+1734,Laser source - Instron EPJ5552-08KW,Instron,EPJ5552-08KW,simple
+1735,Canon 69HA6694 vacuum pump to replace NetApp unit,Canon,69HA6694,two_brands
+1736,"GAS DETECTOR, ROSEMOUNT 1501",Rosemount,1501,digits_only
+1737,Order PR-931488: Fluke extension cable 06NE6164,Fluke,06NE6164,other_codes
+1738,"Haluwell safety glasses, part no. 111F698-56",Haluwell,111F698-56,labelled
+1739,"GAS DETECTOR,ORTON,GB576B4",Orton,GB576B4,messy
+1740,"LAA 0.5 MICRON PASTA, 100W",LAA,,missing
+1741,17 X TSI VACUUM PUMP 751-3350-84,TSI,751-3350-84,simple
+1742,ULNEMAN WIND TUNNEL BALANCE AX28-H57 PO 4544634294,Ulneman,AX28-H57,other_codes
+1743,21 EA KELRIRO SPECTROMETER MODEL NO. 179C393-35,Kelriro,179C393-35,labelled
+1744,IP65 60HZ LAPTOP (CISCO 8L953-L),Cisco,8L953-L,specs
+1745,xerox #e0e6g relay and installation,Xerox,E0E6G,messy
+1746,TE CONNECTIVITY STEPPER MOTOR P/N F1895EF,TE Connectivity,F1895EF,labelled
+1747,Belworth oscilloscope probe 227L676-88 PO 4593046281,Belworth,227L676-88,other_codes
+1748,"REPLACEMENT SIEMENS LABEL MAKER 1520, 25 EACH",Siemens,1520,digits_only
+1749,JORMITEK RADIO CHARGER REPAIR SERVICES,Jormitek,,missing
+1750,11 FLOWSERVE VALVE 1014511,Flowserve,1014511,digits_only
+1751,"3M PA151L9 POWER SUPPLY, FITS SCHNEIDER",3M,PA151L9,two_brands
+1752,"Load cell, 10 kW / 1550nm, Canon G0K3J",Canon,G0K3J,specs
+1753,Bellomar stepper motor P/N JPCP4306,Bellomar,JPCP4306,labelled
+1754,"LABEL MAKER, SCHNEIDER 4J985-C",Schneider,4J985-C,simple
+1755,LASER SOURCE EBB MODEL ED258B5,EBB,ED258B5,labelled
+1756,FLOWSERVE PHML0643 WELDING MASK WITH CASE,Flowserve,PHML0643,simple
+1757,Lavazza tea bags (3195),Lavazza,3195,digits_only
+1758,BATTERY PACK - HONEYWELL 75 37V,Honeywell,7537V,messy
+1759,3 X LUMLEX SYSTEMS THERMAL CAMERA 77EX6335,Lumlex Systems,77EX6335,simple
+1760,Pfeiffer load cell 409P940-73,Pfeiffer,409P940-73,simple
+1761,PN BD209N9 - Rosava Tools wind tunnel balance,Rosava Tools,BD209N9,labelled
+1762,"WELDING MASK BY CRANE, 4U622-M",Crane,4U622-M,two_meanings
+1763,Danone 85KU8279 pasta and installation,Danone,85KU8279,simple
+1764,Stepper motor Pfeiffer 0872JA-7 (replaces Supermicro),Pfeiffer,0872JA-7,two_brands
+1765,20 oscilloscope probe (F99-299),,F99-299,missing
+1766,GARMIN GAS DETECTOR PN 554306,Garmin,554306,digits_only
+1767,CAT6A FILTER P/N T9P1A,,T9P1A,missing
+1768,M6X20 INSTANT SOUP NESTLÉ 21LJ4940 RATED 1/2IN,Nestlé,21LJ4940,specs
+1769,Replacement spectrometer from Carrier (AK-8813/E),Carrier,AK-8813/E,two_meanings
+1770,"Cisco barcode scanner, part no. 088U423-44",Cisco,088U423-44,labelled
+1771,Welding mask DF-1151/E,,DF-1151/E,missing
+1772,Ixmira safety glasses P/N 5399,Ixmira,5399,digits_only
+1773,CISCO MODEL 7195680 WIND TUNNEL BALANCE,Cisco,7195680,digits_only
+1774,LEICA STEPPER MOTOR UP-4623/H FOR PFEIFFER UNIT,Leica,UP-4623/H,two_brands
+1775,TEA BAGS F696,,F696,missing
+1776,REPLACEMENT LASER SOURCE FROM APPLE (636H730-23),Apple,636H730-23,two_meanings
+1777,National Instruments hardness tester S007 for waste waters,National Instruments,S007,two_meanings
+1778,"POWER SUPPLY,PFEIFFER,XL321H5",Pfeiffer,XL321H5,messy
+1779,dell #kx55-j20 battery pack with case,Dell,KX55-J20,messy
+1780,"Moog circuit breaker A313, 2TB, 100W",Moog,A313,specs
+1781,Moog radio charger PN 38009,Moog,38009,digits_only
+1782,25 X HEINZ GREEN TEA 81HF4603,Heinz,81HF4603,simple
+1783,CAT6A 2.5L NETWORK SWITCH (HPE C3J6W),HPE,C3J6W,specs
+1784,"Welding mask by Carrier, 400L943-02",Carrier,400L943-02,two_meanings
+1785,NORCON MODEL 8J781-A FILTER,Norcon,8J781-A,labelled
+1786,"TAPE DRIVE, M6X20 / 20V, ZANURA P4170UF",Zanura,P4170UF,specs
+1787,"OVERHEAD CRANE WAVEGUIDE, LINDE 826J447-77",Linde,826J447-77,two_meanings
+1788,Tool carrier for Dell load cell GM-4018/R,Dell,GM-4018/R,two_meanings
+1789,1550nm refrigerator Elva K316 rated 2.5L,Elva,K316,specs
+1790,IP65 thermal camera P/N CGR-3351,,CGR-3351,missing
+1791,VALVE MODEL MS68-B65 QTY 18,,MS68-B65,missing
+1792,18 PASTA (WAP-4584),,WAP-4584,missing
+1793,"INSTANT SOUP, TORCO 63135",Torco,63135,digits_only
+1794,WEXCO LOAD CELL 628-0327-54 S/N 52424436,Wexco,628-0327-54,other_codes
+1795,TORWELL HARD DRIVE LC565L1,Torwell,LC565L1,simple
+1796,23 EA CORNEWORTH CEREAL BARS MODEL NO. 17RH5627,Corneworth,17RH5627,labelled
+1797,EDWARDS NDC9407-47BD DRILL 20V 10 KW,Edwards,NDC9407-47BD,specs
+1798,LINDE K458 RADIO CHARGER AND INSTALLATION,Linde,K458,simple
+1799,"halx er-9961/c flow meter, 20v",Halx,ER-9961/C,messy
+1800,"TSI LABEL MAKER X2E4N, 2.5L, 120VAC",TSI,X2E4N,specs
+1801,"Shimadzu laser source, part no. AH-7956/E",Shimadzu,AH-7956/E,labelled
+1802,PARKER 530K7 05-75 TUBE FITTING WITH CASE,Parker,530K705-75,messy
+1803,Schneider USB2 DDR5 safety glasses VS-5388/X,Schneider,VS-5388/X,specs
+1804,MITUTOYO RLG-2267 DRILL FOR USE WITH SCHNEIDER,Mitutoyo,RLG-2267,two_brands
+1805,11 ELEX GAS DETECTOR 10 KW,Elex,,missing
+1806,SUPPLY 28 DELL LAPTOP 7J537-T,Dell,7J537-T,simple
+1807,PN 91PU8337 - ABB CIRCUIT BREAKER,ABB,91PU8337,labelled
+1808,Elx Instruments instant soup TRJK8204 against purchase order PR-681959,Elx Instruments,TRJK8204,other_codes
+1809,HPE 410V145-61 TORQUE WRENCH FOR USE WITH CISCO,HPE,410V145-61,two_brands
+1810,CORTRON BATTERY PACK XS38-F16 PO 4565311708,Cortron,XS38-F16,other_codes
+1811,MCCAIN F465,McCain,F465,simple
+1812,"OSCILLOSCOPE PROBE, 2.5L / USB3, NIKON XVX-8070",Nikon,XVX-8070,specs
+1813,TAPE DRIVE XEROX MODEL MR-8918/H,Xerox,MR-8918/H,labelled
+1814,Tomato soup Quaker LVVH4265,Quaker,LVVH4265,simple
+1815,"CEREAL BARS (P/N U6V5T), BELNIX",Belnix,U6V5T,labelled
+1816,SUPPLY 4 CISCO MONITOR EF04 T68,Cisco,EF04-T68,messy
+1817,Contract 80NSSC25TV341L Vaisala 625-0540-37 cordless drill,Vaisala,625-0540-37,other_codes
+1818,"BARCODE SCANNER, SWAGELOK 6463G",Swagelok,6463G,simple
+1819,Honeywell 45CW6986 apple green extension cable,Honeywell,45CW6986,two_meanings
+1820,"Overhead crane microscope, TE Connectivity 27VB1613",TE Connectivity,27VB1613,two_meanings
+1821,20V valve UXS5169-09US,,UXS5169-09US,missing
+1822,qty 36 motorola #465-3870-66 drill,Motorola,465-3870-66,messy
+1823,McCain sparkling water (23631),McCain,23631,digits_only
+1824,"Welding mask, 60Hz / 0.5 micron, Toramar TF45-U08",Toramar,TF45-U08,specs
+1825,REPLACEMENT WAVEGUIDE FROM APPLE (107E404-30),Apple,107E404-30,two_meanings
+1826,Supermicro V0796VB,Supermicro,V0796VB,simple
+1827,40 Emerson gas detector 316SS,Emerson,,missing
+1828,CONTRACT 80NSSC25RU691D MITUTOYO 9F625-F RELAY,Mitutoyo,9F625-F,other_codes
+1829,TUBE FITTING SUPERMICRO MODEL 539-6504-25,Supermicro,539-6504-25,labelled
+1830,"Instant soup, Halra Foods 37616",Halra Foods,37616,digits_only
+1831,38 SUPERMICRO BATTERY PACK 20V,Supermicro,,missing
+1832,"Air compressor for Bosch system, Wexloworth Foods DDW-8106",Wexloworth Foods,DDW-8106,two_brands
+1833,"BARCODE SCANNER, SHIMADZU 30005",Shimadzu,30005,digits_only
+1834,"Gas detector for Supermicro system, ABB 9S294-H",ABB,9S294-H,two_brands
+1835,CONTRACT 80NSSC25SM571W KEYSIGHT X52-659 CORDLESS DRILL,Keysight,X52-659,other_codes
+1836,EJS HARD DRIVE PN 7199,EJS,7199,digits_only
+1837,Pfeiffer drill PN 818820,Pfeiffer,818820,digits_only
+1838,Ulcon 9774M accelerometer with case,Ulcon,9774M,simple
+1839,"TOMATO SOUP (P/N RWMR9443), TNB",TNB,RWMR9443,labelled
+1840,"Barcode scanner, Garmin 3987",Garmin,3987,digits_only
+1841,Leica printer P/N 660189,Leica,660189,digits_only
+1842,20 FLIR SPECTROMETER 3/8IN,FLIR,,missing
+1843,12 EMERSON THERMAL CAMERA 5968010,Emerson,5968010,digits_only
+1844,12 x nestlé instant soup 1411jt-1,Nestlé,1411JT-1,messy
+1845,Order 4533921746: Emerson monitor VHA-6470,Emerson,VHA-6470,other_codes
+1846,DAT SPECTROMETER IP65,DAT,,missing
+1847,DDR5 RJ45 gas detector (Wexwell J93-750),Wexwell,J93-750,specs
+1848,FENMAR PGB 3579 FILTER AND INSTALLATION,Fenmar,PGB-3579,messy
+1849,REQUISITION PR-610167 - EDL 006-9629-72 CEREAL BARS,EDL,006-9629-72,other_codes
+1850,"Tea bags, Barilla 36619",Barilla,36619,digits_only
+1851,Calibration of TSI accelerometer 0D252-U S/N: LW905805,TSI,0D252-U,other_codes
+1852,HYDRAULIC HOSE LT22-F03,,LT22-F03,missing
+1853,TORTEK MICROSCOPE P/N 177399,Tortek,177399,digits_only
+1854,DDR5 INSTANT SOUP ORRA DWW-8014 RATED M6X20,Orra,DWW-8014,specs
+1855,Gortason barcode scanner (3350900),Gortason,3350900,digits_only
+1856,Supermicro network switch NKGH3358 compatible with Nikon,Supermicro,NKGH3358,two_brands
+1857,"Replacement Keldyne gas detector 60017, 34 each",Keldyne,60017,digits_only
+1858,ROSEMOUNT MODEL 3546 HEAT EXCHANGER,Rosemount,3546,digits_only
+1859,REQUISITION PR-988524 - ROSNIX INSTRUMENTS H3750MA HYDRAULIC HOSE,Rosnix Instruments,H3750MA,other_codes
+1860,ORMAR BATTERY PACK R82-877 FOR HONEYWELL UNIT,Ormar,R82-877,two_brands
+1861,Ulaton pasta P/N R149,Ulaton,R149,labelled
+1862,WEXTADYNE 10 KW 20V GROUND COFFEE 285-1326-82,Wextadyne,285-1326-82,specs
+1863,"TEA BAGS, NESTLÉ LN174T3",Nestlé,LN174T3,simple
+1864,GARMIN LABEL MAKER P/N 55HL5606,Garmin,55HL5606,labelled
+1865,Siemens WNW1227-26PH drill to replace Kulite unit,Siemens,WNW1227-26PH,two_brands
+1866,HYDRAULIC HOSE SETRA MODEL 7649B,Setra,7649B,labelled
+1867,repair of a supermicro 6166j extension cable,Supermicro,6166J,messy
+1868,CANON FJ450E7 APPLE GREEN HYDRAULIC HOSE,Canon,FJ450E7,two_meanings
+1869,seagate nr86-g51 multimeter with case,Seagate,NR86-G51,messy
+1870,"Repair National Instruments thermal camera H001, serial NK437070",National Instruments,H001,other_codes
+1871,ORSON INSTRUMENTS S2803TM LAPTOP AND INSTALLATION,Orson Instruments,S2803TM,simple
+1872,Knorr green tea maintenance FY25,Knorr,,missing
+1873,Shimadzu printer (72199),Shimadzu,72199,digits_only
+1874,24 Fenaworth filter 6125,Fenaworth,6125,digits_only
+1875,"OVERHEAD CRANE BARCODE SCANNER, CORTON LW94-R97",Corton,LW94-R97,two_meanings
+1876,PURCHASE OF NESTLÉ DH-0151/R INSTANT SOUP,Nestlé,DH-0151/R,simple
+1877,"CRANE INSPECTION, CORLEY LOAD CELL LW945U6",Corley,LW945U6,two_meanings
+1878,ABB 599K386-11 CIRCUIT BREAKER TO REPLACE SHIMADZU UNIT,ABB,599K386-11,two_brands
+1879,Norwell 2TB 0.5 micron printer M43-064,Norwell,M43-064,specs
+1880,"HARDNESS TESTER BY APPLE, 7S510-K",Apple,7S510-K,two_meanings
+1881,20 EA Leica thermal camera model no. M2X0R,Leica,M2X0R,labelled
+1882,DDR5 PASTA QUAKER 95LK5358 RATED CAT6A,Quaker,95LK5358,specs
+1883,New Nescafé ground coffee (E08-959),Nescafé,E08-959,simple
+1884,Wexx pasta G1A6G PO PR-440068,Wexx,G1A6G,other_codes
+1885,21 3M tape drive 8535896,3M,8535896,digits_only
+1886,DEXITON FILTER 8024,Dexiton,8024,digits_only
+1887,DTM WIND TUNNEL BALANCE RLDP0499 TO FIT XEROX EQUIPMENT,DTM,RLDP0499,two_brands
+1888,garmin oscilloscope probe 5b533-m,Garmin,5B533-M,messy
+1889,"SHIMADZU COMPATIBLE FLOW METER, MADE BY DEXUNIX, XS-9013/U",Dexunix,XS-9013/U,two_brands
+1890,"PURCHASE OF LIPTON,6320X INSTANT SOUP",Lipton,6320X,messy
+1891,ABB valve 2486HG-1 against purchase order 4589451544,ABB,2486HG-1,other_codes
+1892,ANNUAL SUPPORT FOR CXV LABEL MAKER,CXV,,missing
+1893,Repair of a Marx 0642TL-3 cereal bars,Marx,0642TL-3,simple
+1894,5 EA FENRIRO HEAT EXCHANGER MODEL NO. F666,Fenriro,F666,labelled
+1895,PN V52-146 - Seagate label maker,Seagate,V52-146,labelled
+1896,Nikon filter 120VAC IP65 M791,Nikon,M791,specs
+1897,40LB MONITOR P/N BMD7078-48DJ,,BMD7078-48DJ,missing
+1898,REQUISITION PR-315377 - CISCO S15-713 TUBE FITTING,Cisco,S15-713,other_codes
+1899,Replacement tape drive from Crane (5835PD-2),Crane,5835PD-2,two_meanings
+1900,"PASTA 20V, IP65, MCCAIN JFHK1263",McCain,JFHK1263,specs
+1901,"SUPERMICRO,M475 SAFETY GLASSES,2TB",Supermicro,M475,messy
+1902,TOOL CARRIER FOR CISCO REFRIGERATOR MBLG7752,Cisco,MBLG7752,two_meanings
+1903,Contract 80NSSC25JP667F Canon 9770B accelerometer,Canon,9770B,other_codes
+1904,Emerson 393K358-79 multimeter with case,Emerson,393K358-79,simple
+1905,Vaisala safety glasses (7760339),Vaisala,7760339,digits_only
+1906,LEICA FLOW METER URD-4113 PO 4505044306,Leica,URD-4113,other_codes
+1907,NORMIWELL HYDRAULIC HOSE DFT2994-36PU (SERIAL NO. UW359267),Normiwell,DFT2994-36PU,other_codes
+1908,25 hydraulic hose (BPSH4649),,BPSH4649,missing
+1909,Toratek calibration kit 638-8752-55 to fit Dell equipment,Toratek,638-8752-55,two_brands
+1910,NetApp USB2 1/2in radio charger L4837CB,NetApp,L4837CB,specs
+1911,"VCC RADIO CHARGER, PART NO. SNS8315-08TD",VCC,SNS8315-08TD,labelled
+1912,ORDER 4591773695: WEXOWELL INSTRUMENTS SAFETY GLASSES 6028KJ-3,Wexowell Instruments,6028KJ-3,other_codes
+1913,ULOCO RACK SERVER 957J462-95 WITH CARRIER PLATE,Uloco,957J462-95,two_meanings
+1914,P/N: PFG7104-47GK FLIR MICROSCOPE QTY 39,FLIR,PFG7104-47GK,labelled
+1915,SAMSUNG CR-2086/N APPLE GREEN DRILL,Samsung,CR-2086/N,two_meanings
+1916,"Oscilloscope probe, Zeiss 542958",Zeiss,542958,digits_only
+1917,ZANNELEY VALVE LW70-E02 WITH CARRIER PLATE,Zanneley,LW70-E02,two_meanings
+1918,Oreworth Instruments radio charger 40lb 500GB P5586HJ,Oreworth Instruments,P5586HJ,specs
+1919,REPLACEMENT CALIBRATION KIT FROM WATERS (59WT7980),Waters,59WT7980,two_meanings
+1920,MITUTOYO 5A 1550NM GAS DETECTOR FW-2812/D,Mitutoyo,FW-2812/D,specs
+1921,KULITE THERMAL CAMERA R956 FOR SETRA UNIT,Kulite,R956,two_brands
+1922,Replacement load cell from Carrier (TRD8247-86CK),Carrier,TRD8247-86CK,two_meanings
+1923,ground coffee heinz 4b259-s,Heinz,4B259-S,messy
+1924,Honeywell label maker 1731C for Keysight unit,Honeywell,1731C,two_brands
+1925,DRILL FLOWSERVE MODEL 5257AG-6,Flowserve,5257AG-6,labelled
+1926,"DRILL, HEXAGON 1297528",Hexagon,1297528,digits_only
+1927,Annual support for Bellex multimeter,Bellex,,missing
+1928,"Cordless drill, Mitutoyo 8C488-N",Mitutoyo,8C488-N,simple
+1929,"Microscope 2.5L, USB2, Motorola DRA-7658",Motorola,DRA-7658,specs
+1930,CALIBRATION OF SHIMADZU CIRCUIT BREAKER FT655A0 S/N: NS409592,Shimadzu,FT655A0,other_codes
+1931,LABEL MAKER A002,,A002,missing
+1932,TNT VACUUM PUMP P/N 310740,TNT,310740,digits_only
+1933,3 X ARX PASTA MU857D5,Arx,MU857D5,simple
+1934,Radio charger Dexton 135-5490-31,Dexton,135-5490-31,simple
+1935,"POWER SUPPLY 2TB, USB2, BRUKER G420",Bruker,G420,specs
+1936,"Stenva 975D476-33 multimeter, fits Emerson",Stenva,975D476-33,two_brands
+1937,Supply 32 Kulite printer R98-900,Kulite,R98-900,simple
+1938,Tool carrier for Pfeiffer calibration kit UJ58-W99,Pfeiffer,UJ58-W99,two_meanings
+1939,Helium compressor U3207ED,,U3207ED,missing
+1940,"QTY 13 VAISALA,X930 GAS DETECTOR",Vaisala,X930,messy
+1941,Roscon V90-561 tea bags under GSA contract 80NSSC25KM771L,Roscon,V90-561,other_codes
+1942,KELLOTRON VACUUM PUMP 247-2302-98 WITH CARRIER PLATE,Kellotron,247-2302-98,two_meanings
+1943,danone #013-8898-59,Danone,013-8898-59,messy
+1944,Gas detector model TB47-L84 QTY 34,,TB47-L84,missing
+1945,Hexagon filter PN: 3705V,Hexagon,3705V,labelled
+1946,ZEISS 151V1 47-49 CORDLESS DRILL WITH CASE,Zeiss,151V147-49,messy
+1947,Canon circuit breaker NH-7485/N compatible with TSI,Canon,NH-7485/N,two_brands
+1948,"Helium compressor, Wextron Instruments 1564",Wextron Instruments,1564,digits_only
+1949,TOOL CARRIER FOR QUOLEX LASER SOURCE K5731XK,Quolex,K5731XK,two_meanings
+1950,"Tube fitting USB3, 20V, Noraton T089",Noraton,T089,specs
+1951,Gorimar calibration kit P/N 1291518,Gorimar,1291518,digits_only
+1952,quaker tg-4816/w sparkling water with case,Quaker,TG-4816/W,messy
+1953,"Tomato soup, Barilla 82037",Barilla,82037,digits_only
+1954,"JORMAR BARCODE SCANNER 5942CC-8, 500GB, USB2",Jormar,5942CC-8,specs
+1955,35 McCain coffee pods 12864,McCain,12864,digits_only
+1956,keysight cucs9569 laser source with case,Keysight,CUCS9569,messy
+1957,SHIMADZU LASER SOURCE APGD9354 PO 4503187816,Shimadzu,APGD9354,other_codes
+1958,"Crane inspection, Nikon network switch EX356L1",Nikon,EX356L1,two_meanings
+1959,"REPLACEMENT ABB VALVE 575970, 16 EACH",ABB,575970,digits_only
+1960,"QUOUTRON FE742G9 LOAD CELL, FITS MITUTOYO",Quoutron,FE742G9,two_brands
+1961,Dexlotron 136-6495-85 coffee pods and installation,Dexlotron,136-6495-85,simple
+1962,HPE 0.5 MICRON HARD DRIVE W0 W3A,HPE,W0W3A,messy
+1963,HEAT EXCHANGER STENDYNE G6K4H (REPLACES FLUKE),Stendyne,G6K4H,two_brands
+1964,P/N:A3S8S GAS DETECTOR BY PARKER,Parker,A3S8S,labelled
+1965,Wind tunnel balance - Shimadzu 100-2516-78,Shimadzu,100-2516-78,simple
+1966,new bosch safety glasses (htvc1850),Bosch,HTVC1850,messy
+1967,"Label maker by Waters, T548",Waters,T548,two_meanings
+1968,LEICA RADIO CHARGER 906W956-58 (SERIAL NO. UD758326),Leica,906W956-58,other_codes
+1969,Stenco model 287-8310-21 extension cable,Stenco,287-8310-21,labelled
+1970,60Hz calibration kit P/N 16HK2701,,16HK2701,missing
+1971,Supply 14 Motorola hard drive 1N817-X,Motorola,1N817-X,simple
+1972,"Keysight NGV6208-57FS vacuum pump, fits Siemens",Keysight,NGV6208-57FS,two_brands
+1973,Instron stepper motor P/N 31730,Instron,31730,digits_only
+1974,P/N:0042L rack server by ABB,ABB,0042L,labelled
+1975,60HZ 24VDC TOMATO SOUP (WEXTAX 8945W),Wextax,8945W,specs
+1976,1550NM OSCILLOSCOPE PROBE SIEMENS C99-345 RATED 120VAC,Siemens,C99-345,specs
+1977,GARMIN 1/2IN LASER SOURCE SEA4239-98BN,Garmin,SEA4239-98BN,simple
+1978,FLUKE ACCELEROMETER PN 303534,Fluke,303534,digits_only
+1979,Zeiss model 5585644 valve,Zeiss,5585644,digits_only
+1980,Elaley ground coffee part number 71KS8430,Elaley,71KS8430,labelled
+1981,SAMSUNG S6C6B APPLE GREEN GAS DETECTOR,Samsung,S6C6B,two_meanings
+1982,WIND TUNNEL BALANCE - PFEIFFER 932-1765-41,Pfeiffer,932-1765-41,simple
+1983,Haldyne Tools welding mask XH-3045/J compatible with Moog,Haldyne Tools,XH-3045/J,two_brands
+1984,vaisala ejs-1347 radio charger with case,Vaisala,EJS-1347,messy
+1985,"Mitutoyo XLER0122 rack server, fits Rosemount",Mitutoyo,XLER0122,two_brands
+1986,HPE laptop XX13-W32 for waste waters,HPE,XX13-W32,two_meanings
+1987,"CRANE INSPECTION, KELNIX RACK SERVER KX607A6",Kelnix,KX607A6,two_meanings
+1988,CONTRACT 80NSSC25TA512W BOSCH AL444N2 REFRIGERATOR,Bosch,AL444N2,other_codes
+1989,Cortacon 546H699-92 valve for use with Fluke,Cortacon,546H699-92,two_brands
+1990,"EDWARDS COMPATIBLE TORQUE WRENCH, MADE BY HEXAGON, JMVS9820",Hexagon,JMVS9820,two_brands
+1991,SIEMENS LASER SOURCE XT335N7 TO FIT FLUKE EQUIPMENT,Siemens,XT335N7,two_brands
+1992,ALLEN-BRADLEY FLOW METER L54-484 AGAINST PURCHASE ORDER PR-660065,Allen-Bradley,L54-484,other_codes
+1993,VERRIWORTH FOODS DRILL 100W,Verriworth Foods,,missing
+1994,Calibration of Dell wind tunnel balance 4237UV-8 S/N: 51647924,Dell,4237UV-8,other_codes
+1995,Keysight MGR-1224 calibration kit and installation,Keysight,MGR-1224,simple
+1996,"Quaker 120VAC sparkling water, IP65",Quaker,,missing
+1997,"MONITOR 50 FT, 2TB, NIKON T59-592",Nikon,T59-592,specs
+1998,NATIONAL INSTRUMENTS ACCELEROMETER M6C2G PO PR-713841,National Instruments,M6C2G,other_codes
+1999,REPLACEMENT ACCELEROMETER FROM WATERS (AMPR5716),Waters,AMPR5716,two_meanings
+2000,"Coffee pods CAT6A, 2.5L, Stenra 3846D",Stenra,3846D,specs
+2001,repair of a ulley v4351ss wind tunnel balance,Ulley,V4351SS,messy
+2002,2TB 120VAC LAPTOP (HONEYWELL EDX3878-03PX),Honeywell,EDX3878-03PX,specs
+2003,CONTRACT 80NSSC25UP148D PARKER N3299FV LAPTOP,Parker,N3299FV,other_codes
+2004,MICROSCOPE - FENWELL M332,Fenwell,M332,simple
+2005,"HARD DRIVE, PART NO. WD24-X80",,WD24-X80,missing
+2006,"CRANE INSPECTION, INSTRON REFRIGERATOR 3027VW-3",Instron,3027VW-3,two_meanings
+2007,NIKON MICROSCOPE 98KE0798 WITH CARRIER PLATE,Nikon,98KE0798,two_meanings
+2008,"OVERHEAD CRANE LOAD CELL, LEICA 0320M",Leica,0320M,two_meanings
+2009,New Siemens pressure sensor (532-5792-21),Siemens,532-5792-21,simple
+2010,EDWARDS VMLC5413 LAPTOP FOR USE WITH ZEISS,Edwards,VMLC5413,two_brands
+2011,REPLACEMENT PRINTER FROM CRANE (UMEH2710),Crane,UMEH2710,two_meanings
+2012,"Zaniley ATAB6146 filter, M6x20",Zaniley,ATAB6146,simple
+2013,RFG refrigerator 5A 3/8in RTJ-2758,RFG,RTJ-2758,specs
+2014,PRATEK PU-3344/P LASER SOURCE 1550NM 3/8IN,Pratek,PU-3344/P,specs
+2015,Siemens T5F1F hard drive 15kg 500GB,Siemens,T5F1F,specs
+2016,12 Hexagon hardness tester for FY24,Hexagon,,missing
+2017,MOOG EXTENSION CABLE K3735SC WITH CARRIER PLATE,Moog,K3735SC,two_meanings
+2018,Supply 2 TSI battery pack TT-6675/B,TSI,TT-6675/B,simple
+2019,"Emerson 6024UP-8 hard drive, 5A",Emerson,6024UP-8,simple
+2020,"RADIO CHARGER, FLOWSERVE 60318",Flowserve,60318,digits_only
+2021,PFEIFFER MLB 2825 VACUUM PUMP AND INSTALLATION,Pfeiffer,MLB-2825,messy
+2022,"HYDRAULIC HOSE, SEAGATE, P/N: WPR2725-05DF",Seagate,WPR2725-05DF,labelled
+2023,Ixtron 0973L,Ixtron,0973L,simple
+2024,Pressure sensor Pfeiffer BR-0088/F (replaces Honeywell),Pfeiffer,BR-0088/F,two_brands
+2025,DELL THERMAL CAMERA MAINTENANCE FY24,Dell,,missing
+2026,"WAVEGUIDE FOR SIEMENS SYSTEM, ARRIMAN 8J644-D",Arriman,8J644-D,two_brands
+2027,"REPAIR SEAGATE TUBE FITTING S521, SERIAL 81601716",Seagate,S521,other_codes
+2028,QTY 37 SWAGELOK V87 042 WAVEGUIDE,Swagelok,V87-042,messy
+2029,ULTRON M3G9P HARD DRIVE UNDER GSA CONTRACT 80NSSC25TK612T,Ultron,M3G9P,other_codes
+2030,"BATTERY PACK, 120VAC / 1550NM, SIEMENS RGU-1967",Siemens,RGU-1967,specs
+2031,"Label maker 2.5L, 15kg, Vaisala 4790VC-6",Vaisala,4790VC-6,specs
+2032,"ulcon #d4v1t instant soup, ip65",Ulcon,D4V1T,messy
+2033,"OVERHEAD CRANE RELAY, BOSCH K6840LU",Bosch,K6840LU,two_meanings
+2034,EDWARDS 06DX0524,Edwards,06DX0524,simple
+2035,P/N:PMEC4784 HARD DRIVE BY FLUKE,Fluke,PMEC4784,labelled
+2036,2.5L network switch HF390W7,,HF390W7,missing
+2037,"ROSTACO N21-830 HEAT EXCHANGER, FITS FLOWSERVE",Rostaco,N21-830,two_brands
+2038,"OSCILLOSCOPE PROBE, ELLOVA, P/N: 87MW5828",Ellova,87MW5828,labelled
+2039,Spectrometer Ultron model 946-4905-99,Ultron,946-4905-99,labelled
+2040,PRARIRO TORQUE WRENCH P/N S52-531,Prariro,S52-531,labelled
+2041,ADAPTER FOR LEICA RACK: MITUTOYO 645L853-31,Mitutoyo,645L853-31,two_brands
+2042,SUPPLY 25 QUONERO BATTERY PACK PP920U4,Quonero,PP920U4,simple
+2043,Qty 21 Nikon W2083DF torque wrench,Nikon,W2083DF,simple
+2044,4 ROSEMOUNT SPECTROMETER FOR FY26,Rosemount,,missing
+2045,"REPAIR SHIMADZU NETWORK SWITCH EM897R8, SERIAL SA862153",Shimadzu,EM897R8,other_codes
+2046,10mm extension cable FLIR XC94-F85 rated IP65,FLIR,XC94-F85,specs
+2047,PURCHASE OF ARNIX TOOLS KRD-2577 RELAY,Arnix Tools,KRD-2577,simple
+2048,"PASTA, ELOMAR 2921273",Elomar,2921273,digits_only
+2049,XEROX BATTERY PACK AN512T6 FY24,Xerox,AN512T6,other_codes
+2050,purchase of pfeiffer xrc-9136 tube fitting,Pfeiffer,XRC-9136,messy
+2051,Annual support for Elaro oscilloscope probe,Elaro,,missing
+2052,Parker barcode scanner 3311SH-6 against purchase order PR-296890,Parker,3311SH-6,other_codes
+2053,NETAPP BATTERY PACK JR161H5 WITH CARRIER PLATE,NetApp,JR161H5,two_meanings
+2054,"POWER SUPPLY, MED 98640",MED,98640,digits_only
+2055,ROSEMOUNT CALIBRATION KIT 5167V S/N BK765333,Rosemount,5167V,other_codes
+2056,CONTRACT 80NSSC25CV114G CANON GT48-B95 LAPTOP,Canon,GT48-B95,other_codes
+2057,"Lavazza ground coffee F6471TU, 1550nm, 2.5L",Lavazza,F6471TU,specs
+2058,TEA BAGS HALRO MODEL T7S9T,Halro,T7S9T,labelled
+2059,Orriton refrigerator 780-8389-95 FY26,Orriton,780-8389-95,other_codes
+2060,"Motorola 6841D waveguide, RJ45",Motorola,6841D,simple
+2061,IP65 network switch AA-1347/D,,AA-1347/D,missing
+2062,Goriman 5A laptop BSV-3312,Goriman,BSV-3312,simple
+2063,ABB thermal camera P/N C93-769,ABB,C93-769,labelled
+2064,ULTEK 2TB USB2 MONITOR 5235C,Ultek,5235C,specs
+2065,"Nestlé 0.5 micron green tea, 50 ft",Nestlé,,missing
+2066,HEXAGON AG144W1,Hexagon,AG144W1,simple
+2067,Swagelok safety glasses XW-1360/F for waste waters,Swagelok,XW-1360/F,two_meanings
+2068,TWININGS CEREAL BARS 33LE5090 S/N 40245156,Twinings,33LE5090,other_codes
+2069,PURCHASE OF SCHNEIDER H8W5W OSCILLOSCOPE PROBE,Schneider,H8W5W,simple
+2070,5A coffee pods Praaman T49-513 rated 24VDC,Praaman,T49-513,specs
+2071,Calibration of Nikon load cell 35RC0001 S/N: GK619443,Nikon,35RC0001,other_codes
+2072,Elwell circuit breaker PN: 7B443-W,Elwell,7B443-W,labelled
+2073,"monitor, halcon #lj-2803/f",Halcon,LJ-2803/F,messy
+2074,"CIRCUIT BREAKER FOR MITUTOYO SYSTEM, KJH 883C966-16",KJH,883C966-16,two_brands
+2075,"HELIUM COMPRESSOR BY WATERS, C94-988",Waters,C94-988,two_meanings
+2076,26 helium compressor (GGSR6733),,GGSR6733,missing
+2077,P/N:CLB-3892 helium compressor by Halwell,Halwell,CLB-3892,labelled
+2078,"Crane inspection, Fluke safety glasses X2323DX",Fluke,X2323DX,two_meanings
+2079,EDWARDS 25XM9919 CIRCUIT BREAKER FOR USE WITH MOTOROLA,Edwards,25XM9919,two_brands
+2080,"Crane inspection, Parker battery pack H7628KU",Parker,H7628KU,two_meanings
+2081,LAVAZZA GROUND COFFEE MW78-P25 S/N 13128210,Lavazza,MW78-P25,other_codes
+2082,"TORQUE WRENCH (P/N X317), RJV",RJV,X317,labelled
+2083,Heat exchanger - Setra LAN1839-45UW,Setra,LAN1839-45UW,simple
+2084,SUPERMICRO KR70-P29 HARD DRIVE TO REPLACE VAISALA UNIT,Supermicro,KR70-P29,two_brands
+2085,Belwell drill part number TWXA8604,Belwell,TWXA8604,labelled
+2086,qty 5 xerox #k29-538 pressure sensor,Xerox,K29-538,messy
+2087,Lumtaman M6x20 15kg calibration kit BF-4259/C,Lumtaman,BF-4259/C,specs
+2088,Emerson 748U971-27 printer and installation,Emerson,748U971-27,simple
+2089,Annual support for Marley Tools label maker,Marley Tools,,missing
+2090,"MCCAIN 24VDC COFFEE PODS, DDR5",McCain,,missing
+2091,keysight #57nn6717,Keysight,57NN6717,messy
+2092,Setra 85HC0646 tape drive with case,Setra,85HC0646,simple
+2093,"MULTIMETER, HONEYWELL 405359",Honeywell,405359,digits_only
+2094,EMERSON CDN-0390 NETWORK SWITCH RJ45 2TB,Emerson,CDN-0390,specs
+2095,ANNUAL SUPPORT FOR CJK REFRIGERATOR,CJK,,missing
+2096,Zanmidyne 640F191-26 spectrometer to replace Swagelok unit,Zanmidyne,640F191-26,two_brands
+2097,BARILLA 50 FT INSTANT SOUP 3282E,Barilla,3282E,simple
+2098,TEA BAGS H2U7S,,H2U7S,missing
+2099,Adapter for Parker rack: Roswell LP40-R95,Roswell,LP40-R95,two_brands
+2100,31 LUMTRON WIND TUNNEL BALANCE 5835943,Lumtron,5835943,digits_only
+2101,BELASON LAPTOP SC-2268/T TO FIT SCHNEIDER EQUIPMENT,Belason,SC-2268/T,two_brands
+2102,VERMAN WAVEGUIDE PO PR-770771,Verman,,missing
+2103,"LABEL MAKER, PART NO. F36-899",,F36-899,missing
+2104,Waters gas detector 6255D,Waters,6255D,two_meanings
+2105,PN AGLH7907 - Parker thermal camera,Parker,AGLH7907,labelled
+2106,SUPERMICRO POWER SUPPLY 8856JC-8 (SERIAL NO. DK281172),Supermicro,8856JC-8,other_codes
+2107,supply 4 arloman cereal bars #484-9431-13,Arloman,484-9431-13,messy
+2108,"Replacement Parker network switch 620175, 25 each",Parker,620175,digits_only
+2109,PGS RACK SERVER MBB4720-01PV FOR WASTE WATERS,PGS,MBB4720-01PV,two_meanings
+2110,EMERSON REFRIGERATOR 33FL5605,Emerson,33FL5605,simple
+2111,"MARULEY HELIUM COMPRESSOR 28NH1007, 50 FT, 1550NM",Maruley,28NH1007,specs
+2112,repair of a bosch le734m2 filter,Bosch,LE734M2,messy
+2113,CORTEK RELAY (ITEM # F6685JP),Cortek,F6685JP,labelled
+2114,Beldyne safety glasses UG29-J74 for Seagate unit,Beldyne,UG29-J74,two_brands
+2115,MOTOROLA 2002T APPLE GREEN MONITOR,Motorola,2002T,two_meanings
+2116,AREWELL PASTA PN 19022,Arewell,19022,digits_only
+2117,"MITUTOYO,166-1268-08 HARD DRIVE,316SS",Mitutoyo,166-1268-08,messy
+2118,LUMRA ACCELEROMETER MG-8081/A COMPATIBLE WITH EDWARDS,Lumra,MG-8081/A,two_brands
+2119,"Verro safety glasses 183-6575-98, IP65, 50 ft",Verro,183-6575-98,specs
+2120,"Microscope 50 ft, 5A, Bosch EN-3954/P",Bosch,EN-3954/P,specs
+2121,"PASTA, USB3 / 4K, HEINZ 1W458-S",Heinz,1W458-S,specs
+2122,WELDING MASK MODEL JS21-K34 QTY 20,,JS21-K34,missing
+2123,FY25 buy: Beldyne network switch UUR7253-68TP,Beldyne,UUR7253-68TP,other_codes
+2124,LASER SOURCE J329,,J329,missing
+2125,"PRINTER, 2TB / 120VAC, HEXAGON 4A966-N",Hexagon,4A966-N,specs
+2126,"FLOW METER BY APPLE, P853",Apple,P853,two_meanings
+2127,"MOOG,1155XE-8",Moog,1155XE-8,messy
+2128,MAG SPECTROMETER S744 FOR CANON UNIT,MAG,S744,two_brands
+2129,USB3 GROUND COFFEE P/N 646-8139-02,,646-8139-02,missing
+2130,QTY 25 BKR H37-477 HARD DRIVE,BKR,H37-477,simple
+2131,ANNUAL SUPPORT FOR LINDE CALIBRATION KIT,Linde,,missing
+2132,SUPERMICRO CIRCUIT BREAKER 249-3572-61 WITH CARRIER PLATE,Supermicro,249-3572-61,two_meanings
+2133,P/N: 450-5237-12 Kelro printer QTY 15,Kelro,450-5237-12,labelled
+2134,Kelworth model 44VD2730 instant soup,Kelworth,44VD2730,labelled
+2135,ORDER 4568521238: LINDE RACK SERVER 3067DG-5,Linde,3067DG-5,other_codes
+2136,EDWARDS LASER SOURCE 8978,Edwards,8978,digits_only
+2137,Tube fitting Allen-Bradley model JC73-T37,Allen-Bradley,JC73-T37,labelled
+2138,DDR5 TEA BAGS P/N AV81-H06,,AV81-H06,missing
+2139,Xerox barcode scanner EL28-K66 for NetApp unit,Xerox,EL28-K66,two_brands
+2140,Elritek Systems 5289P load cell and installation,Elritek Systems,5289P,simple
+2141,Beluco heat exchanger M42-348 with carrier plate,Beluco,M42-348,two_meanings
+2142,PARKER M6X20 2TB STEPPER MOTOR 641F176-15,Parker,641F176-15,specs
+2143,Arnix welding mask VRX-8125 FY25,Arnix,VRX-8125,other_codes
+2144,Gorodyne thermal camera PO 4509883785,Gorodyne,,missing
+2145,BELRO HELIUM COMPRESSOR (ITEM # E605),Belro,E605,labelled
+2146,"Replacement Mitutoyo accelerometer 57900, 10 each",Mitutoyo,57900,digits_only
+2147,Repair of a Praax Instruments 9973B load cell,Praax Instruments,9973B,simple
+2148,Apple printer HRK8303-21US,Apple,HRK8303-21US,two_meanings
+2149,NETAPP 3724T HELIUM COMPRESSOR TO REPLACE LEICA UNIT,NetApp,3724T,two_brands
+2150,QTY 22 ORLEX KE220C9 CIRCUIT BREAKER,Orlex,KE220C9,simple
+2151,PURCHASE OF EDWARDS KK39-C60 FILTER,Edwards,KK39-C60,simple
+2152,SUPPLY 33 MITUTOYO CALIBRATION KIT W0 A5U,Mitutoyo,W0A5U,messy
+2153,BRUKER WAVEGUIDE B36-465 AGAINST PURCHASE ORDER 4598528971,Bruker,B36-465,other_codes
+2154,Annual support for Parker label maker,Parker,,missing
+2155,WEXMIWORTH FOODS VALVE G96-218 FOR XEROX UNIT,Wexmiworth Foods,G96-218,two_brands
+2156,"ARLEX PASTA 95ER6593, 1550NM, 316SS",Arlex,95ER6593,specs
+2157,LAVAZZA TEA BAGS P/N 0795PU-1,Lavazza,0795PU-1,labelled
+2158,20 Rosley multimeter for FY25,Rosley,,missing
+2159,SETRA CIRCUIT BREAKER PN: KN-3183/W,Setra,KN-3183/W,labelled
+2160,PARKER TORQUE WRENCH LX334M1 FY25,Parker,LX334M1,other_codes
+2161,21 x canon extension cable #thgb1117,Canon,THGB1117,messy
+2162,Barilla coffee pods MG46-K11 PO PR-179733,Barilla,MG46-K11,other_codes
+2163,"TEA BAGS, BARILLA KT77 F77",Barilla,KT77-F77,messy
+2164,ELMIWORTH XWNM4393 CIRCUIT BREAKER FOR USE WITH 3M,Elmiworth,XWNM4393,two_brands
+2165,ARTAMAR F7N0T EXTENSION CABLE 20V 50 FT,Artamar,F7N0T,specs
+2166,"OVERHEAD CRANE MONITOR, DELL XJ-7882/V",Dell,XJ-7882/V,two_meanings
+2167,KULITE CIRCUIT BREAKER (ITEM # S85-974),Kulite,S85-974,labelled
+2168,MONITOR 8483SB-0,,8483SB-0,missing
+2169,ALLEN-BRADLEY LOAD CELL 5826DR-0 S/N 38634539,Allen-Bradley,5826DR-0,other_codes
+2170,"Overhead crane vacuum pump, Siemens L380",Siemens,L380,two_meanings
+2171,"LASER SOURCE BRUKER,D43-619",Bruker,D43-619,messy
+2172,Calibration of Rosley extension cable N0W6M S/N: RD240957,Rosley,N0W6M,other_codes
+2173,SCHNEIDER KSAX1883 REFRIGERATOR 40LB 0.5 MICRON,Schneider,KSAX1883,specs
+2174,18 SIEMENS TUBE FITTING 6385086,Siemens,6385086,digits_only
+2175,"CISCO USB2 LABEL MAKER,BV33-K19",Cisco,BV33-K19,messy
+2176,"SPECTROMETER, 2.5L / RJ45, ZANLEX RB-1319/T",Zanlex,RB-1319/T,specs
+2177,"Vaisala K3476VL pressure sensor, fits Bruker",Vaisala,K3476VL,two_brands
+2178,Nikon BE06-E19 multimeter to replace Bruker unit,Nikon,BE06-E19,two_brands
+2179,Pressure sensor Ixson DE077R7,Ixson,DE077R7,simple
+2180,BELOCO L6958WR SAFETY GLASSES 100W 316SS,Beloco,L6958WR,specs
+2181,"WELDING MASK BY WATERS, 125H463-33",Waters,125H463-33,two_meanings
+2182,15kg hardness tester HE50-T36,,HE50-T36,missing
+2183,"OVERHEAD CRANE HEAT EXCHANGER, VERLEX KKK7469-29AV",Verlex,KKK7469-29AV,two_meanings
+2184,Ixva 3452P hydraulic hose to replace Garmin unit,Ixva,3452P,two_brands
+2185,Garmin safety glasses 39NA1209 for waste waters,Garmin,39NA1209,two_meanings
+2186,Requisition 4588991802 - Stenuwell RDC0608-72FT drill,Stenuwell,RDC0608-72FT,other_codes
+2187,Garmin rack server FHD-2107 to fit Bosch equipment,Garmin,FHD-2107,two_brands
+2188,PFEIFFER CORDLESS DRILL 1S252-W,Pfeiffer,1S252-W,simple
+2189,"Replacement Corwell heat exchanger 5809710, 7 each",Corwell,5809710,digits_only
+2190,"Crane inspection, Vaisala drill AHPB8940",Vaisala,AHPB8940,two_meanings
+2191,13 X CORRITEK CEREAL BARS WV-6921/T,Corritek,WV-6921/T,simple
+2192,ORDER PR-691055: ABB PRESSURE SENSOR G57-904,ABB,G57-904,other_codes
+2193,22 VAISALA TUBE FITTING 7343199,Vaisala,7343199,digits_only
+2194,APPLE BARCODE SCANNER JV967A3,Apple,JV967A3,two_meanings
+2195,PURCHASE OF LIPTON 289A257-97 GROUND COFFEE,Lipton,289A257-97,simple
+2196,16 Siemens hardness tester 196361,Siemens,196361,digits_only
+2197,"Air compressor by Carrier, DHT-7970",Carrier,DHT-7970,two_meanings
+2198,qty 27 heinz #jgkx3787 green tea,Heinz,JGKX3787,messy
+2199,ORDER 4574108450: KELELEX SYSTEMS INSTANT SOUP 8343MM-2,Kelelex Systems,8343MM-2,other_codes
+2200,REQUISITION PR-107404 - NIKON 66PA1443 POWER SUPPLY,Nikon,66PA1443,other_codes
+2201,Tomato soup A5F1R,,A5F1R,missing
+2202,USB2 24VDC air compressor (Siemens TJ-0919/K),Siemens,TJ-0919/K,specs
+2203,REPAIR OF A HONEYWELL 611E565-17 NETWORK SWITCH,Honeywell,611E565-17,simple
+2204,TOOL CARRIER FOR NORRISON FOODS LASER SOURCE UVE0973-26UM,Norrison Foods,UVE0973-26UM,two_meanings
+2205,LEICA MODEL XFN6981-30RM DRILL,Leica,XFN6981-30RM,labelled
+2206,Motorola TPX2848-38GP safety glasses and installation,Motorola,TPX2848-38GP,simple
+2207,"Swagelok extension cable UGK-2262, 40lb, 24VDC",Swagelok,UGK-2262,specs
+2208,2TB VALVE WEXMIDYNE 5X835-P RATED 2.5L,Wexmidyne,5X835-P,specs
+2209,ADAPTER FOR LEICA RACK: HWT 877K795-72,HWT,877K795-72,two_brands
+2210,ABB 5C748-X SAFETY GLASSES UNDER GSA CONTRACT 80NSSC25BH081S,ABB,5C748-X,other_codes
+2211,purchase of allen-bradley kl250j9 cordless drill,Allen-Bradley,KL250J9,messy
+2212,Allen-Bradley 8567GF-6,Allen-Bradley,8567GF-6,simple
+2213,ROSCON FILTER B14-712,Roscon,B14-712,simple
+2214,"Safety glasses, Xerox 5433029",Xerox,5433029,digits_only
+2215,Order PR-729674: Torlolex safety glasses 1369A,Torlolex,1369A,other_codes
+2216,Requisition PR-376754 - Honeywell DUE1621-81MU multimeter,Honeywell,DUE1621-81MU,other_codes
+2217,CANON CAT6A 5A TAPE DRIVE 9U593-X,Canon,9U593-X,specs
+2218,REQUISITION 4597781081 - PRV WTK1671-31LS SPECTROMETER,PRV,WTK1671-31LS,other_codes
+2219,SHIMADZU LASER SOURCE P/N JSFF7633,Shimadzu,JSFF7633,labelled
+2220,3M 368-0485-67,3M,368-0485-67,simple
+2221,"gortason #d3h3p pressure sensor, 1550nm",Gortason,D3H3P,messy
+2222,11 Praneman Tools helium compressor 474215,Praneman Tools,474215,digits_only
+2223,TOOL CARRIER FOR CISCO HYDRAULIC HOSE NGL9953-38LR,Cisco,NGL9953-38LR,two_meanings
+2224,Fluke cordless drill V5H3C against purchase order PR-143484,Fluke,V5H3C,other_codes
+2225,QTY 24 DELL 129F600-43 ACCELEROMETER,Dell,129F600-43,simple
+2226,NEW KELUX CORDLESS DRILL (XCK-5139),Kelux,XCK-5139,messy
+2227,Siemens calibration kit 375G683-55 FY24,Siemens,375G683-55,other_codes
+2228,Qty 30 FLIR 34GC1485 welding mask,FLIR,34GC1485,simple
+2229,2 X KULITE EXTENSION CABLE 3137G,Kulite,3137G,simple
+2230,BELTEK LOAD CELL N2U7J AGAINST PURCHASE ORDER PR-131435,Beltek,N2U7J,other_codes
+2231,MOOG MODEL 5999UD-4 NETWORK SWITCH,Moog,5999UD-4,labelled
+2232,NEW CANON SAFETY GLASSES (K8340PM),Canon,K8340PM,simple
+2233,Bruker circuit breaker maintenance FY24,Bruker,,missing
+2234,"Laser source, Schneider, P/N: 5248RX-8",Schneider,5248RX-8,labelled
+2235,DDR5 1/2in hydraulic hose (Shimadzu G233),Shimadzu,G233,specs
+2236,"XEROX LOAD CELL, PART NO. NRGA0929",Xerox,NRGA0929,labelled
+2237,Calibration of Edwards calibration kit BCV6893-76GN S/N: GC605667,Edwards,BCV6893-76GN,other_codes
+2238,33 Flowserve accelerometer 6004839,Flowserve,6004839,digits_only
+2239,NetApp stepper motor PS-3879/T for Mitutoyo unit,NetApp,PS-3879/T,two_brands
+2240,CALIBRATION OF HEXAGON WELDING MASK LN796L2 S/N: AP157151,Hexagon,LN796L2,other_codes
+2241,GROUND COFFEE R2104AJ,,R2104AJ,missing
+2242,"OVERHEAD CRANE WAVEGUIDE, KELCO SYSTEMS 01VH4283",Kelco Systems,01VH4283,two_meanings
+2243,750ML NETWORK SWITCH 126-3033-26,,126-3033-26,missing
+2244,Cordless drill - HPE 66XT4981,HPE,66XT4981,simple
+2245,"Drill 24VDC, 316SS, Flowserve 4904LB-8",Flowserve,4904LB-8,specs
+2246,"Thermal camera, M6x20 / IP65, Leica 6949L",Leica,6949L,specs
+2247,FY25 buy: Fluke safety glasses X38-962,Fluke,X38-962,other_codes
+2248,LUMVA LAPTOP P/N 2441,Lumva,2441,digits_only
+2249,"OVERHEAD CRANE WAVEGUIDE, INSTRON 632H264-07",Instron,632H264-07,two_meanings
+2250,"Gas detector 120VAC, 2.5L, Supermicro 73SX6530",Supermicro,73SX6530,specs
+2251,Nikon helium compressor 2.5L,Nikon,,missing
+2252,Multimeter FLIR 253T126-04,FLIR,253T126-04,simple
+2253,HONEYWELL F9C6R FILTER UNDER GSA CONTRACT 80NSSC25CM287X,Honeywell,F9C6R,other_codes
+2254,"25 X GORNETON LAPTOP,PL-8053/J",Gorneton,PL-8053/J,messy
+2255,Apple battery pack RF174N3,Apple,RF174N3,two_meanings
+2256,Belnemar green tea (1408252),Belnemar,1408252,digits_only
+2257,Safety glasses model T57-718 QTY 14,,T57-718,missing
+2258,"PRESSURE SENSOR, NIKON JXL 3692",Nikon,JXL-3692,messy
+2259,3M LOAD CELL 7X227-V FY25,3M,7X227-V,other_codes
+2260,REQUISITION PR-906370 - ULNIX FOODS GW-9948/J COFFEE PODS,Ulnix Foods,GW-9948/J,other_codes
+2261,5A safety glasses ABB 5877K rated 1/2in,ABB,5877K,specs
+2262,60HZ FLOW METER P/N FG62-N80,,FG62-N80,missing
+2263,ADAPTER FOR KEYSIGHT RACK: GORUWELL WL-0679/U,Goruwell,WL-0679/U,two_brands
+2264,FLUKE HYDRAULIC HOSE PN: F131,Fluke,F131,labelled
+2265,Fenro Instruments barcode scanner PN 85711,Fenro Instruments,85711,digits_only
+2266,REPAIR OF A SWAGELOK L94-996 LASER SOURCE,Swagelok,L94-996,simple
+2267,REPAIR OF A TORNIX L1 35 WIND TUNNEL BALANCE,Tornix,L135,messy
+2268,Supply 24 Cisco safety glasses 295L253-60,Cisco,295L253-60,simple
+2269,Rosemount label maker PBT3379-02TB to fit Kulite equipment,Rosemount,PBT3379-02TB,two_brands
+2270,3M RACK SERVER MVE-8688 FOR WASTE WATERS,3M,MVE-8688,two_meanings
+2271,ground coffee - belnelex 236u528-52,Belnelex,236U528-52,messy
+2272,"LASER SOURCE 2TB, M6X20, MITUTOYO D6B8L",Mitutoyo,D6B8L,specs
+2273,38 X NETAPP ACCELEROMETER KE99-B32,NetApp,KE99-B32,simple
+2274,ZEISS MODEL AW850S2 HARD DRIVE,Zeiss,AW850S2,labelled
+2275,prauro jccr4512 multimeter and installation,Prauro,JCCR4512,messy
+2276,2 EA Mitutoyo waveguide model no. GGC4624-19LP,Mitutoyo,GGC4624-19LP,labelled
+2277,Barilla HPR-1712 instant soup and installation,Barilla,HPR-1712,simple
+2278,"Circuit breaker by Waters, 1721TG-7",Waters,1721TG-7,two_meanings
+2279,"VALVE - STENOMAN,V0X8S",Stenoman,V0X8S,messy
+2280,Annual support for SLF tea bags,SLF,,missing
+2281,STENOTON PRINTER P/N 8191173,Stenoton,8191173,digits_only
+2282,BATTERY PACK FENX MODEL 4P958-N,Fenx,4P958-N,labelled
+2283,17 Goricon waveguide for FY24,Goricon,,missing
+2284,Roswell model 54WX8163 pressure sensor,Roswell,54WX8163,labelled
+2285,PRAEMAN WIND TUNNEL BALANCE MAINTENANCE FY25,Praeman,,missing
+2286,"LOAD CELL, 120VAC / 500GB, PRATACON PV689F7",Pratacon,PV689F7,specs
+2287,National Instruments model 5578288 network switch,National Instruments,5578288,digits_only
+2288,APPLE PRESSURE SENSOR MHLB4503,Apple,MHLB4503,two_meanings
+2289,Bosch hydraulic hose 7B351-S FY24,Bosch,7B351-S,other_codes
+2290,LINDE LOAD CELL SD142E8,Linde,SD142E8,simple
+2291,"fluke #w53-848 barcode scanner, usb3",Fluke,W53-848,messy
+2292,Contract 80NSSC25TC847D TSI GFG0119-08RH printer,TSI,GFG0119-08RH,other_codes
+2293,HEXAGON SP-9606/B TORQUE WRENCH RJ45 60HZ,Hexagon,SP-9606/B,specs
+2294,WAVEGUIDE LINDE GGBF6102,Linde,GGBF6102,simple
+2295,"POWER SUPPLY, FCH 243-0011-13",FCH,243-0011-13,simple
+2296,FY26 buy: Wexra Foods coffee pods UAG8486-10GR,Wexra Foods,UAG8486-10GR,other_codes
+2297,BOSCH LVJP2236 RELAY WITH CASE,Bosch,LVJP2236,simple
+2298,Belrilex 095-6135-07 welding mask for use with HPE,Belrilex,095-6135-07,two_brands
+2299,"Pasta 120VAC, 20V, Kelx GLE-0519",Kelx,GLE-0519,specs
+2300,"Repair TE Connectivity hard drive G0D1G, serial 13335657",TE Connectivity,G0D1G,other_codes
+2301,26 GORTARA SYSTEMS HARD DRIVE 5A,Gortara Systems,,missing
+2302,Battery pack Hexagon 165-9610-97 (replaces Linde),Hexagon,165-9610-97,two_brands
+2303,RJ45 waveguide Xerox 1C281-X rated M6x20,Xerox,1C281-X,specs
+2304,allen-bradley #370l710-85 refrigerator with case,Allen-Bradley,370L710-85,messy
+2305,Pressure sensor GVLG1499,,GVLG1499,missing
+2306,"Fluke compatible relay, made by EKR, 512-8827-30",EKR,512-8827-30,two_brands
+2307,"Noridyne Systems 917F003-49 printer, fits Bruker",Noridyne Systems,917F003-49,two_brands
+2308,EMERSON RJ45 4K BARCODE SCANNER B0983FJ,Emerson,B0983FJ,specs
+2309,CALIBRATION OF LXB BATTERY PACK 3812LG-9 S/N: 84865226,LXB,3812LG-9,other_codes
+2310,Edwards laptop part number LT-7221/F,Edwards,LT-7221/F,labelled
+2311,"REPAIR SETRA FLOW METER BM115B2, SERIAL WA009101",Setra,BM115B2,other_codes
+2312,"Instant soup USB2, CAT6A, Quova Systems 90AC0666",Quova Systems,90AC0666,specs
+2313,Tool carrier for Quouman calibration kit R5199KH,Quouman,R5199KH,two_meanings
+2314,"Zeiss K11-167 radio charger, fits Bosch",Zeiss,K11-167,two_brands
+2315,P/N: 9N929-L IXNIX AIR COMPRESSOR QTY 8,Ixnix,9N929-L,labelled
+2316,FLIR waveguide 4K 40lb F353,FLIR,F353,specs
+2317,Pressure sensor Leica model 87EK3937,Leica,87EK3937,labelled
+2318,REQUISITION PR-841157 - KEYSIGHT B364 LASER SOURCE,Keysight,B364,other_codes
+2319,SUPPLY 6 SETRA PRESSURE SENSOR 3H532-N,Setra,3H532-N,simple
+2320,ORDER PR-701501: ROSEMOUNT SPECTROMETER 0542J,Rosemount,0542J,other_codes
+2321,IXLEY 3N684-K FILTER WITH CASE,Ixley,3N684-K,simple
+2322,"NETWORK SWITCH (P/N 67HN4009), ROSMAN TOOLS",Rosman Tools,67HN4009,labelled
+2323,MICROSCOPE TE CONNECTIVITY MODEL H8645AS,TE Connectivity,H8645AS,labelled
+2324,"Thermal camera for National Instruments system, Verava 9676PU-6",Verava,9676PU-6,two_brands
+2325,"FILTER FOR BOSCH SYSTEM, MARWORTH 4131KH-4",Marworth,4131KH-4,two_brands
+2326,FY24 buy: Ixtek torque wrench E39-593,Ixtek,E39-593,other_codes
+2327,"Valve for Emerson system, National Instruments L1031EH",National Instruments,L1031EH,two_brands
+2328,"OSCILLOSCOPE PROBE, JORTALEX, P/N: EVT5602-55UP",Jortalex,EVT5602-55UP,labelled
+2329,Requisition PR-546571 - Torara 780X742-49 flow meter,Torara,780X742-49,other_codes
+2330,Vacuum pump model 0738PP-2 QTY 17,,0738PP-2,missing
+2331,PURCHASE OF HONEYWELL 720-6 471-34 HELIUM COMPRESSOR,Honeywell,720-6471-34,messy
+2332,35 BRUKER OSCILLOSCOPE PROBE 2095420,Bruker,2095420,digits_only
+2333,QUAKER PASTA P/N 727658,Quaker,727658,digits_only
+2334,"Crane inspection, Zancon laptop NM326M3",Zancon,NM326M3,two_meanings
+2335,"TE CONNECTIVITY 457K6 15-21 LASER SOURCE, CAT6A",TE Connectivity,457K615-21,messy
+2336,P/N:U00-603 torque wrench by HPE,HPE,U00-603,labelled
+2337,NESTLÉ GREEN TEA 9718,Nestlé,9718,digits_only
+2338,PTV CIRCUIT BREAKER FGA6693-75SA FOR WASTE WATERS,PTV,FGA6693-75SA,two_meanings
+2339,LUMWORTH K6L8M RADIO CHARGER TO REPLACE KEYSIGHT UNIT,Lumworth,K6L8M,two_brands
+2340,"IXNEDYNE B1H3L SPECTROMETER, FITS ALLEN-BRADLEY",Ixnedyne,B1H3L,two_brands
+2341,"KEYSIGHT COMPATIBLE RACK SERVER, MADE BY MITUTOYO, L62-530",Mitutoyo,L62-530,two_brands
+2342,TE CONNECTIVITY 2941GB-7,TE Connectivity,2941GB-7,simple
+2343,supply 23 arworth instant soup #u874,Arworth,U874,messy
+2344,PFEIFFER HELIUM COMPRESSOR B3063RC S/N TK422564,Pfeiffer,B3063RC,other_codes
+2345,3M TAPE DRIVE 197-9553-70 AGAINST PURCHASE ORDER PR-263076,3M,197-9553-70,other_codes
+2346,Order PR-615407: Honeywell battery pack 2S959-A,Honeywell,2S959-A,other_codes
+2347,Vernix filter UM22-A32 to fit Moog equipment,Vernix,UM22-A32,two_brands
+2348,HONEYWELL WELDING MASK 57TN3131 TO FIT CISCO EQUIPMENT,Honeywell,57TN3131,two_brands
+2349,Instron 4720L apple green laser source,Instron,4720L,two_meanings
+2350,Replacement hard drive from Crane (9653G),Crane,9653G,two_meanings
+2351,NESCAFÉ 5528 NT-9 INSTANT SOUP AND INSTALLATION,Nescafé,5528NT-9,messy
+2352,"LEICA 2TB GAS DETECTOR, 5A",Leica,,missing
+2353,ADAPTER FOR MOOG RACK: GARMIN USP5679-67GR,Garmin,USP5679-67GR,two_brands
+2354,Calibration of Emerson hardness tester P006 S/N: 51915074,Emerson,P006,other_codes
+2355,PFV 72LR8735 FLOW METER TO REPLACE PFEIFFER UNIT,PFV,72LR8735,two_brands
+2356,"Refrigerator 40lb, RJ45, Schneider 6E229-D",Schneider,6E229-D,specs
+2357,Mitutoyo model 188D032-82 cordless drill,Mitutoyo,188D032-82,labelled
+2358,"MICROSCOPE 50 FT, 100W, FLIR 12CS5872",FLIR,12CS5872,specs
+2359,SETRA EXTENSION CABLE P/N TH23-C56,Setra,TH23-C56,labelled
+2360,Quaker tomato soup 1725B,Quaker,1725B,simple
+2361,Fenrilex R903,Fenrilex,R903,simple
+2362,"Circuit breaker by Apple, 2144JV-7",Apple,2144JV-7,two_meanings
+2363,NEW NESCAFÉ INSTANT SOUP (510W298-92),Nescafé,510W298-92,messy
+2364,Parker 0E857-S valve for use with Xerox,Parker,0E857-S,two_brands
+2365,"REPAIR PFEIFFER NETWORK SWITCH DB-6946/F, SERIAL 60082466",Pfeiffer,DB-6946/F,other_codes
+2366,P/N:641-0625-27 COFFEE PODS BY LAVAZZA,Lavazza,641-0625-27,labelled
+2367,NESCAFÉ DDR5 24VDC CEREAL BARS 552-7354-54,Nescafé,552-7354-54,specs
+2368,22 Nestlé ground coffee 60Hz,Nestlé,,missing
+2369,"REPAIR OF A NESCAFÉ,3655MN-3 SPARKLING WATER",Nescafé,3655MN-3,messy
+2370,Emerson pressure sensor maintenance FY24,Emerson,,missing
+2371,50 ft oscilloscope probe Belley WUC-4218 rated 0.5 micron,Belley,WUC-4218,specs
+2372,"XEROX USN 8288 PRESSURE SENSOR, 100W",Xerox,USN-8288,messy
+2373,"cereal bars, knorr #nv18-g78",Knorr,NV18-G78,messy
+2374,Orra tape drive HR107H7 compatible with National Instruments,Orra,HR107H7,two_brands
+2375,Torman 03RH4319 extension cable CAT6A RJ45,Torman,03RH4319,specs
+2376,KEYSIGHT CH76-M52 LABEL MAKER FOR USE WITH BRUKER,Keysight,CH76-M52,two_brands
+2377,National Instruments printer UPS5907-98TC against purchase order 4549589072,National Instruments,UPS5907-98TC,other_codes
+2378,"TSI compatible gas detector, made by National Instruments, LE61-M50",National Instruments,LE61-M50,two_brands
+2379,NEW KELLOGG'S TOMATO SOUP (R4261ME),Kellogg's,R4261ME,messy
+2380,HARDNESS TESTER - CANON 84CK0780,Canon,84CK0780,simple
+2381,PARKER FLOW METER 48JV9899 FOR TE CONNECTIVITY UNIT,Parker,48JV9899,two_brands
+2382,"EXTENSION CABLE, PART NO. U38-241",,U38-241,missing
+2383,"Multimeter for National Instruments system, Fluke UJF-9124",Fluke,UJF-9124,two_brands
+2384,PURCHASE OF LINDE M85-417 HARDNESS TESTER,Linde,M85-417,simple
+2385,ABB 10mm tube fitting MGC9088-75HF,ABB,MGC9088-75HF,simple
+2386,XEROX HELIUM COMPRESSOR PPN2105-69BW (SERIAL NO. XV177060),Xerox,PPN2105-69BW,other_codes
+2387,"welding mask, quoudyne #875-6867-48",Quoudyne,875-6867-48,messy
+2388,Replacement printer from Crane (E4U3L),Crane,E4U3L,two_meanings
+2389,18 Stennetek accelerometer 4868,Stennetek,4868,digits_only
+2390,"OVERHEAD CRANE MONITOR, BOSCH RE-5312/N",Bosch,RE-5312/N,two_meanings
+2391,Drill model B554 QTY 35,,B554,missing
+2392,ULNIX FOODS ACCELEROMETER (4714217),Ulnix Foods,4714217,digits_only
+2393,GORINIX OSCILLOSCOPE PROBE 3/8IN 10 KW P87-883,Gorinix,P87-883,specs
+2394,ground coffee - kellogg's #2323t,Kellogg's,2323T,messy
+2395,SMJ 9827N NETWORK SWITCH UNDER GSA CONTRACT 80NSSC25UG381T,SMJ,9827N,other_codes
+2396,ABB KN-6 841/B TAPE DRIVE WITH CASE,ABB,KN-6841/B,messy
+2397,KELLEY GROUND COFFEE 2.5L,Kelley,,missing
+2398,"Pfeiffer 10 kW air compressor, 15kg",Pfeiffer,,missing
+2399,5A instant soup S3656SJ,,S3656SJ,missing
+2400,FENNEDYNE SPECTROMETER PART NUMBER L7S7A,Fennedyne,L7S7A,labelled
+2401,P/N:291-6019-69 torque wrench by Mitutoyo,Mitutoyo,291-6019-69,labelled
+2402,"GORDYNE SYSTEMS,255-9216-82 BATTERY PACK AND INSTALLATION",Gordyne Systems,255-9216-82,messy
+2403,31 BGF laptop 310071,BGF,310071,digits_only
+2404,"PFEIFFER 3/8IN SAFETY GLASSES, 20V",Pfeiffer,,missing
+2405,"PRINTER (P/N LGL7093-85DK), DELL",Dell,LGL7093-85DK,labelled
+2406,TXE oscilloscope probe (56070),TXE,56070,digits_only
+2407,RACK SERVER ELNEMAR SYSTEMS MODEL 8V391-L,Elnemar Systems,8V391-L,labelled
+2408,Order PR-991194: Elton waveguide 640M579-40,Elton,640M579-40,other_codes
+2409,"Replacement Corman stepper motor 8729829, 4 each",Corman,8729829,digits_only
+2410,Cormar monitor XHTR3475 for HPE unit,Cormar,XHTR3475,two_brands
+2411,"Monitor, Moog 7325",Moog,7325,digits_only
+2412,"Drill by Apple, 4774D",Apple,4774D,two_meanings
+2413,"Ground coffee, Fenlex Foods, P/N: 794-7406-73",Fenlex Foods,794-7406-73,labelled
+2414,ANNUAL SUPPORT FOR CTX SAFETY GLASSES,CTX,,missing
+2415,FLOWSERVE 7T605-F APPLE GREEN GAS DETECTOR,Flowserve,7T605-F,two_meanings
+2416,Flowserve gas detector SCVS1099 FY26,Flowserve,SCVS1099,other_codes
+2417,Replacement hardness tester from Carrier (TA-3469/G),Carrier,TA-3469/G,two_meanings
+2418,HALMAN LASER SOURCE PN: B8763AA,Halman,B8763AA,labelled
+2419,P/N: MJPR8208 ORELEY HARD DRIVE QTY 35,Oreley,MJPR8208,labelled
+2420,"WIND TUNNEL BALANCE, 15KG / 20V, KULITE 50FR2872",Kulite,50FR2872,specs
+2421,SIEMENS MONITOR FRG3720-33KN AGAINST PURCHASE ORDER PR-715533,Siemens,FRG3720-33KN,other_codes
+2422,NORWELL LABEL MAKER JW-3751/E FOR WASTE WATERS,Norwell,JW-3751/E,two_meanings
+2423,40lb 500GB network switch (TSI LLD-5689),TSI,LLD-5689,specs
+2424,BARCODE SCANNER - ALLEN-BRADLEY 235W837-64,Allen-Bradley,235W837-64,simple
+2425,ULLOWELL 237J784-73 MONITOR TO REPLACE SWAGELOK UNIT,Ullowell,237J784-73,two_brands
+2426,"Hydraulic hose, 24VDC / CAT6A, Mitutoyo J0F3P",Mitutoyo,J0F3P,specs
+2427,BOSCH LABEL MAKER PART NUMBER B6P4D,Bosch,B6P4D,labelled
+2428,zeiss 096-0425-24 tube fitting and installation,Zeiss,096-0425-24,messy
+2429,Order 4560346293: National Instruments tape drive GPPC1210,National Instruments,GPPC1210,other_codes
+2430,"Crane inspection, Edwards heat exchanger 067L616-76",Edwards,067L616-76,two_meanings
+2431,"CIRCUIT BREAKER, ULMAN, P/N: 68UH6411",Ulman,68UH6411,labelled
+2432,REPLACEMENT TORQUE WRENCH FROM CARRIER (192-0868-20),Carrier,192-0868-20,two_meanings
+2433,IP65 1/2in coffee pods (Quaker TXH0358-07KA),Quaker,TXH0358-07KA,specs
+2434,HPE welding mask PN 82903,HPE,82903,digits_only
+2435,3 Rosricon instant soup for FY25,Rosricon,,missing
+2436,ROSEMOUNT 538M4 15-88 TORQUE WRENCH AND INSTALLATION,Rosemount,538M415-88,messy
+2437,GAS DETECTOR PRAORA ESJ0001-15GK (REPLACES MOTOROLA),Praora,ESJ0001-15GK,two_brands
+2438,PN 0S855-F - Cormidyne cordless drill,Cormidyne,0S855-F,labelled
+2439,HALX A28-195 GAS DETECTOR WITH CASE,Halx,A28-195,simple
+2440,P/N:S7T8W RACK SERVER BY TSI,TSI,S7T8W,labelled
+2441,SEAGATE R3J3K APPLE GREEN WIND TUNNEL BALANCE,Seagate,R3J3K,two_meanings
+2442,NIKON TUBE FITTING HSR-1327 COMPATIBLE WITH TSI,Nikon,HSR-1327,two_brands
+2443,4 X SCHNEIDER WIND TUNNEL BALANCE UC33-V69,Schneider,UC33-V69,simple
+2444,ground coffee - nestlé #1k272-d,Nestlé,1K272-D,messy
+2445,QTY 28 WFL KPWJ7136 CORDLESS DRILL,WFL,KPWJ7136,simple
+2446,ARVA STEPPER MOTOR (ITEM # 924L517-38),Arva,924L517-38,labelled
+2447,Valve Vaisala ADK5392-26KD,Vaisala,ADK5392-26KD,simple
+2448,"ELLOLEY BATTERY PACK G30-090, USB3, 5A",Elloley,G30-090,specs
+2449,accelerometer - verley b351,Verley,B351,messy
+2450,"ZANTEK 100W MULTIMETER, USB2",Zantek,,missing
+2451,SCHNEIDER HNP 2166 NETWORK SWITCH AND INSTALLATION,Schneider,HNP-2166,messy
+2452,Dexmiman torque wrench 115-4444-27,Dexmiman,115-4444-27,simple
+2453,Praoro Foods model 57622 coffee pods,Praoro Foods,57622,digits_only
+2454,Gorrix tomato soup 2TB 24VDC 9392R,Gorrix,9392R,specs
+2455,TOOL CARRIER FOR FLUKE HYDRAULIC HOSE U885,Fluke,U885,two_meanings
+2456,PN A3422GF - STENTEK SYSTEMS EXTENSION CABLE,Stentek Systems,A3422GF,labelled
+2457,Samsung 070P180-39 laser source to replace Emerson unit,Samsung,070P180-39,two_brands
+2458,Printer Keysight model MDR-9687,Keysight,MDR-9687,labelled
+2459,"TAPE DRIVE, DELL, P/N: NG97-K02",Dell,NG97-K02,labelled
+2460,NESCAFÉ COFFEE PODS PO 4594002701,Nescafé,,missing
+2461,JORERA HEAT EXCHANGER REPAIR SERVICES,Jorera,,missing
+2462,ABB VACUUM PUMP 1H061-K FOR WASTE WATERS,ABB,1H061-K,two_meanings
+2463,Belnecon KF-2460/W label maker to replace Setra unit,Belnecon,KF-2460/W,two_brands
+2464,"Repair Quaker instant soup 2003G, serial UH823023",Quaker,2003G,other_codes
+2465,NEW GARMIN WELDING MASK (8369TG-2),Garmin,8369TG-2,simple
+2466,JKX 24VDC hydraulic hose 074D374-84,JKX,074D374-84,simple
+2467,"Multimeter, KPR 354172",KPR,354172,digits_only
+2468,Replacement calibration kit from Apple (DE41-P98),Apple,DE41-P98,two_meanings
+2469,39 x flir heat exchanger 5902f,FLIR,5902F,messy
+2470,Orneco extension cable repair services,Orneco,,missing
+2471,"CRANE INSPECTION, ORTEK MICROSCOPE UC215M7",Ortek,UC215M7,two_meanings
+2472,CANON THERMAL CAMERA (ITEM # KNG-9353),Canon,KNG-9353,labelled
+2473,Annual support for Ixdyne hydraulic hose,Ixdyne,,missing
+2474,Honeywell calibration kit 5138J compatible with Bosch,Honeywell,5138J,two_brands
+2475,Shimadzu C1775UW apple green drill,Shimadzu,C1775UW,two_meanings
+2476,"PURCHASE OF ALLEN-BRADLEY,P143 DRILL",Allen-Bradley,P143,messy
+2477,ORDER PR-070348: MOTOROLA RELAY 517-5950-19,Motorola,517-5950-19,other_codes
+2478,13 HONEYWELL CALIBRATION KIT 1800,Honeywell,1800,digits_only
+2479,5A LABEL MAKER 915-9351-76,,915-9351-76,missing
+2480,Tool carrier for Leica waveguide U583,Leica,U583,two_meanings
+2481,TE CONNECTIVITY HARD DRIVE P/N 14825,TE Connectivity,14825,digits_only
+2482,FY25 buy: MCJ battery pack DE268K9,MCJ,DE268K9,other_codes
+2483,"Bosch multimeter, part no. 6629T",Bosch,6629T,labelled
+2484,Adapter for Xerox rack: Bruker 3153U,Bruker,3153U,two_brands
+2485,"OVERHEAD CRANE FLOW METER, XEROX C3888NG",Xerox,C3888NG,two_meanings
+2486,NORIMAN P1137WA HYDRAULIC HOSE 316SS 1550NM,Noriman,P1137WA,specs
+2487,15 MCCAIN TEA BAGS 3077300,McCain,3077300,digits_only
+2488,Vaisala heat exchanger N416 for Honeywell unit,Vaisala,N416,two_brands
+2489,Coretron monitor 7139GM-5 with carrier plate,Coretron,7139GM-5,two_meanings
+2490,EMERSON BATTERY PACK V5621BL WITH CARRIER PLATE,Emerson,V5621BL,two_meanings
+2491,STENALEY FOODS 7149B BARCODE SCANNER 1550NM RJ45,Stenaley Foods,7149B,specs
+2492,FLIR VMX1768-77LW multimeter under GSA contract 80NSSC25GR973M,FLIR,VMX1768-77LW,other_codes
+2493,supply 12 hpe waveguide gm-4792/f,HPE,GM-4792/F,messy
+2494,120VAC CAT6A accelerometer (Marson BRMV5825),Marson,BRMV5825,specs
+2495,ABB 100W accelerometer 07RN4265,ABB,07RN4265,simple
+2496,Dexlomar tube fitting (959064),Dexlomar,959064,digits_only
+2497,"LINDE,36LA5154 STEPPER MOTOR AND INSTALLATION",Linde,36LA5154,messy
+2498,"refrigerator, parker agj-6378",Parker,AGJ-6378,messy
+2499,FLUKE 3167R HEAT EXCHANGER WITH CASE,Fluke,3167R,simple
+2500,qty 27 twinings #jv314t0 pasta,Twinings,JV314T0,messy
+2501,HEXAGON UK271R2 CORDLESS DRILL 0.5 MICRON 40LB,Hexagon,UK271R2,specs
+2502,FY24 buy: Nestlé cereal bars DGLL0386,Nestlé,DGLL0386,other_codes
+2503,PN 345-1125-02 - STENTEK CIRCUIT BREAKER,Stentek,345-1125-02,labelled
+2504,"OVERHEAD CRANE OSCILLOSCOPE PROBE, SIEMENS UB730L2",Siemens,UB730L2,two_meanings
+2505,5A CIRCUIT BREAKER P/N ENGS2225,,ENGS2225,missing
+2506,PARKER HARDNESS TESTER 13102,Parker,13102,digits_only
+2507,2 FENMICO LASER SOURCE 9409,Fenmico,9409,digits_only
+2508,NetApp 8K378-G thermal camera for use with Rosemount,NetApp,8K378-G,two_brands
+2509,ADAPTER FOR NIKON RACK: MOOG BCJ4401-77JK,Moog,BCJ4401-77JK,two_brands
+2510,Instron model A1S9C battery pack,Instron,A1S9C,labelled
+2511,4K RADIO CHARGER P/N CL824B0,,CL824B0,missing
+2512,"Mitutoyo 7807WD-3 heat exchanger, fits Emerson",Mitutoyo,7807WD-3,two_brands
+2513,QTY 6 HEXAGON GPX-9154 WELDING MASK,Hexagon,GPX-9154,simple
+2514,PN DATT7150 - ABB printer,ABB,DATT7150,labelled
+2515,QTY 22 STENWELL DX409W0 NETWORK SWITCH,Stenwell,DX409W0,simple
+2516,REPLACEMENT CORDLESS DRILL FROM CARRIER (6855FW-9),Carrier,6855FW-9,two_meanings
+2517,HPE SAFETY GLASSES 74AA4201 FOR WASTE WATERS,HPE,74AA4201,two_meanings
+2518,LUMVA DBWH6274 APPLE GREEN RELAY,Lumva,DBWH6274,two_meanings
+2519,PURCHASE OF HEXAGON 2581L SAFETY GLASSES,Hexagon,2581L,simple
+2520,qty 38 vaisala #61ng9224 stepper motor,Vaisala,61NG9224,messy
+2521,FLUKE UG-4 584/B,Fluke,UG-4584/B,messy
+2522,MOTOROLA ACCELEROMETER USB3 1/2IN 5013UW-5,Motorola,5013UW-5,specs
+2523,Dell circuit breaker maintenance FY24,Dell,,missing
+2524,Honeywell welding mask PDLH3770 compatible with Zeiss,Honeywell,PDLH3770,two_brands
+2525,"STENMILEX,GSK-0244 OSCILLOSCOPE PROBE,50 FT",Stenmilex,GSK-0244,messy
+2526,RMC helium compressor G40-041 FY24,RMC,G40-041,other_codes
+2527,Honeywell network switch JGK-2564 compatible with Pfeiffer,Honeywell,JGK-2564,two_brands
+2528,11 X XEROX LASER SOURCE C6D5P,Xerox,C6D5P,simple
+2529,"LASER SOURCE, 100W / 60HZ, SAMSUNG SE55-M81",Samsung,SE55-M81,specs
+2530,"Monitor (P/N AXP8256-67MC), Dell",Dell,AXP8256-67MC,labelled
+2531,Zeiss monitor PO 4560110339,Zeiss,,missing
+2532,"Tomato soup, RJ45 / 750ml, Arson 3725VS-9",Arson,3725VS-9,specs
+2533,"Replacement Keysight thermal camera 8284463, 24 each",Keysight,8284463,digits_only
+2534,Replacement waveguide from Apple (V6119GS),Apple,V6119GS,two_meanings
+2535,Edwards W9743JG helium compressor for use with Supermicro,Edwards,W9743JG,two_brands
+2536,ORDER 4524314088: CORNIX NETWORK SWITCH H8A9A,Cornix,H8A9A,other_codes
+2537,CORDLESS DRILL ARMAN U0 N6G,Arman,U0N6G,messy
+2538,"CORNIX,T7T4H DRILL AND INSTALLATION",Cornix,T7T4H,messy
+2539,VERDYNE LABEL MAKER PO PR-428489,Verdyne,,missing
+2540,QUOIX RJ45 AIR COMPRESSOR XMU0231-00FG,Quoix,XMU0231-00FG,simple
+2541,Haledyne heat exchanger V301 with carrier plate,Haledyne,V301,two_meanings
+2542,DDR5 waveguide Fenmar 7233VT-4 rated 10mm,Fenmar,7233VT-4,specs
+2543,Thermal camera - Siemens T6176PL,Siemens,T6176PL,simple
+2544,"HARDNESS TESTER, SETRA, P/N: P2K5V",Setra,P2K5V,labelled
+2545,ULOCO MODEL 880138 EXTENSION CABLE,Uloco,880138,digits_only
+2546,PURCHASE OF WEXTRON S51-571 COFFEE PODS,Wextron,S51-571,simple
+2547,HEXAGON MULTIMETER LCH-8413 FY24,Hexagon,LCH-8413,other_codes
+2548,Zanson NR55-M75 microscope to replace Edwards unit,Zanson,NR55-M75,two_brands
+2549,"NETWORK SWITCH, PART NO. 217N110-59",,217N110-59,missing
+2550,REPLACEMENT FLOW METER FROM APPLE (B632),Apple,B632,two_meanings
+2551,Filter model 3J583-A QTY 21,,3J583-A,missing
+2552,BELRO POWER SUPPLY XPB-5755 FOR CISCO UNIT,Belro,XPB-5755,two_brands
+2553,VAISALA MODEL 241-1218-88 SAFETY GLASSES,Vaisala,241-1218-88,labelled
+2554,QTY 33 SAMSUNG UV176L0 GAS DETECTOR,Samsung,UV176L0,simple
+2555,GARMIN OSCILLOSCOPE PROBE P/N C50-536,Garmin,C50-536,labelled
+2556,"Valve, Tortron, P/N: 2289S",Tortron,2289S,labelled
+2557,"INSTANT SOUP, 1/2IN / IP65, MCCAIN J034",McCain,J034,specs
+2558,60Hz safety glasses Fenonix VCD-1017 rated 316SS,Fenonix,VCD-1017,specs
+2559,29 X ROSEMOUNT MONITOR FXGU5633,Rosemount,FXGU5633,simple
+2560,PASTA - PRANIX 4E889-V,Pranix,4E889-V,simple
+2561,"CALIBRATION KIT, PART NO. 668D352-81",,668D352-81,missing
+2562,"QUORA,J641",Quora,J641,messy
+2563,Adapter for Bosch rack: Zeiss WXC-1231,Zeiss,WXC-1231,two_brands
+2564,STENMAN SYSTEMS FLOW METER 2.5L,Stenman Systems,,missing
+2565,USB2 POWER SUPPLY 8570H,,8570H,missing
+2566,ORDER PR-012298: ZANUCO MONITOR 821-5666-15,Zanuco,821-5666-15,other_codes
+2567,120VAC RJ45 INSTANT SOUP (HEINZ 7998N),Heinz,7998N,specs
+2568,BOSCH GAS DETECTOR ETB5452-52GP WITH CARRIER PLATE,Bosch,ETB5452-52GP,two_meanings
+2569,NESTLÉ GREEN TEA PN: X01-170,Nestlé,X01-170,labelled
+2570,"REPAIR OF A XEROX,RHTM5191 VALVE",Xerox,RHTM5191,messy
+2571,HPE RV-6962/B,HPE,RV-6962/B,simple
+2572,"CORDLESS DRILL BY CRANE, AB68-G86",Crane,AB68-G86,two_meanings
+2573,Shimadzu laser source (86037),Shimadzu,86037,digits_only
+2574,"THERMAL CAMERA (P/N 161D602-20), TORRO",Torro,161D602-20,labelled
+2575,CANON LOAD CELL S24-129 WITH CARRIER PLATE,Canon,S24-129,two_meanings
+2576,COFFEE PODS MODEL FK-3383/A QTY 13,,FK-3383/A,missing
+2577,LLC wind tunnel balance 743-7463-98 for Flowserve unit,LLC,743-7463-98,two_brands
+2578,"REPAIR OF A NESTLÉ,N8056RJ SPARKLING WATER",Nestlé,N8056RJ,messy
+2579,"Replacement Linde tube fitting 293503, 15 each",Linde,293503,digits_only
+2580,27 LIPTON INSTANT SOUP FOR FY25,Lipton,,missing
+2581,SAMSUNG MODEL 9719 OSCILLOSCOPE PROBE,Samsung,9719,digits_only
+2582,Hallocon circuit breaker (4750288),Hallocon,4750288,digits_only
+2583,Qty 12 Gordyne CB67-W24 microscope,Gordyne,CB67-W24,simple
+2584,Valve LGV 604N939-21 (replaces Vaisala),LGV,604N939-21,two_brands
+2585,Jorlex C293 apple green relay,Jorlex,C293,two_meanings
+2586,NESCAFÉ SPARKLING WATER RJ45,Nescafé,,missing
+2587,"Siemens compatible relay, made by TE Connectivity, 0B483-P",TE Connectivity,0B483-P,two_brands
+2588,"HYDRAULIC HOSE ELCON,JG43-A79",Elcon,JG43-A79,messy
+2589,Replacement flow meter from Waters (1962GB-8),Waters,1962GB-8,two_meanings
+2590,P/N:3607L BARCODE SCANNER BY NIKON,Nikon,3607L,labelled
+2591,P/N:RX-3954/L multimeter by Swagelok,Swagelok,RX-3954/L,labelled
+2592,Tea bags - XBX 941-6170-15,XBX,941-6170-15,simple
+2593,Nortek safety glasses 4983VC-7 against purchase order 4514106926,Nortek,4983VC-7,other_codes
+2594,Spectrometer model SC93-M32 QTY 24,,SC93-M32,missing
+2595,KELLOGG'S MODEL 545766 TOMATO SOUP,Kellogg's,545766,digits_only
+2596,NEW JORTEK EXTENSION CABLE (K6H3H),Jortek,K6H3H,messy
+2597,38 ROSEMOUNT POWER SUPPLY 91478,Rosemount,91478,digits_only
+2598,Dell hydraulic hose PN: NAG-8402,Dell,NAG-8402,labelled
+2599,"Calibration kit, Setra R9200WM",Setra,R9200WM,simple
+2600,SIEMENS REFRIGERATOR VRA9342-11UP COMPATIBLE WITH ALLEN-BRADLEY,Siemens,VRA9342-11UP,two_brands
+2601,"Belmitron 92CD5006 microscope, fits Keysight",Belmitron,92CD5006,two_brands
+2602,Marilex gas detector DC-0677/V for Edwards unit,Marilex,DC-0677/V,two_brands
+2603,SWAGELOK SAFETY GLASSES CTT-1565 TO FIT HONEYWELL EQUIPMENT,Swagelok,CTT-1565,two_brands
+2604,ADAPTER FOR LEICA RACK: ORRO 7B430-G,Orro,7B430-G,two_brands
+2605,Flowserve battery pack PN 3112,Flowserve,3112,digits_only
+2606,20 LOAD CELL (XDC-7792),,XDC-7792,missing
+2607,2TB MONITOR KELCO EKD-5997 RATED 5A,Kelco,EKD-5997,specs
+2608,MULTIMETER KKM TJT5371-53LK,KKM,TJT5371-53LK,simple
+2609,Elx hydraulic hose 15kg,Elx,,missing
+2610,PARKER MICROSCOPE 6004XS-2,Parker,6004XS-2,simple
+2611,moog 861r723-78 power supply and installation,Moog,861R723-78,messy
+2612,HEXAGON HELIUM COMPRESSOR ELB-4418 PO PR-701340,Hexagon,ELB-4418,other_codes
+2613,"INSTANT SOUP (P/N D28-432), ARMAN TOOLS",Arman Tools,D28-432,labelled
+2614,ARVA PRESSURE SENSOR P5138LU FY24,Arva,P5138LU,other_codes
+2615,Zeiss refrigerator R9J9L with carrier plate,Zeiss,R9J9L,two_meanings
+2616,"Stepper motor, Fenason C694",Fenason,C694,simple
+2617,VERMITON LH993H5 APPLE GREEN MULTIMETER,Vermiton,LH993H5,two_meanings
+2618,Stentax green tea HR-6467/X PO 4580635503,Stentax,HR-6467/X,other_codes
+2619,"KEYSIGHT COMPATIBLE SPECTROMETER, MADE BY BELUMAR, B136",Belumar,B136,two_brands
+2620,13 Pfeiffer filter for FY25,Pfeiffer,,missing
+2621,Cortek 100W 50 ft torque wrench 8925KR-2,Cortek,8925KR-2,specs
+2622,GARMIN 6139PK-0 GAS DETECTOR FOR USE WITH BOSCH,Garmin,6139PK-0,two_brands
+2623,repair of a flir 0100nm-5 cordless drill,FLIR,0100NM-5,messy
+2624,FLIR ABUV4595 HYDRAULIC HOSE WITH CASE,FLIR,ABUV4595,simple
+2625,"Overhead crane spectrometer, Keltalex MMA-4092",Keltalex,MMA-4092,two_meanings
+2626,Halcon tape drive PN: RT49-K87,Halcon,RT49-K87,labelled
+2627,VACUUM PUMP ROSEMOUNT D6092CN (REPLACES FLIR),Rosemount,D6092CN,two_brands
+2628,QTY 5 LIPTON 4947K PASTA,Lipton,4947K,simple
+2629,"WELDING MASK (P/N S6H9U), ULECO",Uleco,S6H9U,labelled
+2630,9 Ixmar valve for FY24,Ixmar,,missing
+2631,"SAFETY GLASSES, KELX G536",Kelx,G536,simple
+2632,34 accelerometer (6A380-P),,6A380-P,missing
+2633,Emerson model 98228 thermal camera,Emerson,98228,digits_only
+2634,Linde battery pack 100W 316SS 98RG6369,Linde,98RG6369,specs
+2635,BOSCH 10 KW 100W TORQUE WRENCH 6T119-T,Bosch,6T119-T,specs
+2636,ADAPTER FOR FLIR RACK: FLOWSERVE TMC1695-00BJ,Flowserve,TMC1695-00BJ,two_brands
+2637,FY26 buy: Setra safety glasses 8221BH-5,Setra,8221BH-5,other_codes
+2638,Linde spectrometer 8650D for Canon unit,Linde,8650D,two_brands
+2639,30 X KELLOGG'S SPARKLING WATER ELD5260-53NA,Kellogg's,ELD5260-53NA,simple
+2640,CONTRACT 80NSSC25AT333M CORTRON BC35-R16 CEREAL BARS,Cortron,BC35-R16,other_codes
+2641,2.5L refrigerator 290N941-89,,290N941-89,missing
+2642,"multimeter, hexagon rkvu8390",Hexagon,RKVU8390,messy
+2643,"Replacement Keysight air compressor 453072, 13 each",Keysight,453072,digits_only
+2644,Setra stepper motor PN 464548,Setra,464548,digits_only
+2645,"NIKON VACUUM PUMP, PART NO. 644S027-51",Nikon,644S027-51,labelled
+2646,31 VALVE (8603EX-9),,8603EX-9,missing
+2647,Calibration of Mitutoyo refrigerator 7384W S/N: KV203014,Mitutoyo,7384W,other_codes
+2648,"INSTANT SOUP 10 KW, 316SS, TORNECO RB311M2",Torneco,RB311M2,specs
+2649,"INSTANT SOUP, PART NO. K0X1D",,K0X1D,missing
+2650,750ML LABEL MAKER 546T328-13,,546T328-13,missing
+2651,SAMSUNG TORQUE WRENCH 5527ME-6 COMPATIBLE WITH VAISALA,Samsung,5527ME-6,two_brands
+2652,28 x kulite barcode scanner #300a066-86,Kulite,300A066-86,messy
+2653,"SWAGELOK WIND TUNNEL BALANCE ETH0230-19NB, 1550NM, 316SS",Swagelok,ETH0230-19NB,specs
+2654,"moog #130-9920-76 torque wrench, 20v",Moog,130-9920-76,messy
+2655,PN 2263BR-7 - Shimadzu welding mask,Shimadzu,2263BR-7,labelled
+2656,ROSRIRA TOOLS GREEN TEA REPAIR SERVICES,Rosrira Tools,,missing
+2657,316SS spectrometer P/N 464T096-05,,464T096-05,missing
+2658,"Repair Quora cereal bars JB028M8, serial VU466503",Quora,JB028M8,other_codes
+2659,SAMSUNG X354 APPLE GREEN VALVE,Samsung,X354,two_meanings
+2660,PN WJEE5991 - Kulite drill,Kulite,WJEE5991,labelled
+2661,TSI ELLL0018 apple green air compressor,TSI,ELLL0018,two_meanings
+2662,Microscope Fenro KE-3850/M,Fenro,KE-3850/M,simple
+2663,"NETWORK SWITCH, 1/2IN / 20V, DELL KF623A7",Dell,KF623A7,specs
+2664,"Replacement Bosch microscope 69935, 7 each",Bosch,69935,digits_only
+2665,REPLACEMENT BATTERY PACK FROM WATERS (PKF-1843),Waters,PKF-1843,two_meanings
+2666,supply 38 schneider load cell lv877s2,Schneider,LV877S2,messy
+2667,Bosch wind tunnel balance S429 S/N 56269622,Bosch,S429,other_codes
+2668,Siemens barcode scanner VK-1040/X FY24,Siemens,VK-1040/X,other_codes
+2669,Purchase of VVF 396-1835-61 waveguide,VVF,396-1835-61,simple
+2670,NORMIWELL SPARKLING WATER PART NUMBER H28-107,Normiwell,H28-107,labelled
+2671,TSI valve 2B974-M against purchase order 4590890455,TSI,2B974-M,other_codes
+2672,QTY 12 INSTRON 589S932-18 GAS DETECTOR,Instron,589S932-18,simple
+2673,Order PR-834888: PJW power supply 9535UE-4,PJW,9535UE-4,other_codes
+2674,2.5L SAFETY GLASSES FTG SCS-1509 RATED 5A,FTG,SCS-1509,specs
+2675,XEROX 526-5712-66 TORQUE WRENCH TO REPLACE SHIMADZU UNIT,Xerox,526-5712-66,two_brands
+2676,P/N: BB03-P20 MITUTOYO DRILL QTY 24,Mitutoyo,BB03-P20,labelled
+2677,Annual support for Quoton accelerometer,Quoton,,missing
+2678,DEG NM-6847/J wind tunnel balance for use with Pfeiffer,DEG,NM-6847/J,two_brands
+2679,Battery pack - Zeiss DC90-B68,Zeiss,DC90-B68,simple
+2680,PARKER LASER SOURCE P/N 6901,Parker,6901,digits_only
+2681,KULITE MODEL 86858 LASER SOURCE,Kulite,86858,digits_only
+2682,tsi cordless drill #e269,TSI,E269,messy
+2683,Canon label maker T2705LH for Xerox unit,Canon,T2705LH,two_brands
+2684,Corlotek waveguide 3S239-T compatible with Dell,Corlotek,3S239-T,two_brands
+2685,"Vaisala compatible flow meter, made by Bruker, J611",Bruker,J611,two_brands
+2686,Qty 4 Leica F0L8K valve,Leica,F0L8K,simple
+2687,PURCHASE OF NESCAFÉ FT-7 831/R TOMATO SOUP,Nescafé,FT-7831/R,messy
+2688,SCHNEIDER GAS DETECTOR H9L4M TO FIT NATIONAL INSTRUMENTS EQUIPMENT,Schneider,H9L4M,two_brands
+2689,TSI 0317R calibration kit and installation,TSI,0317R,simple
+2690,Edwards calibration kit P/N A533,Edwards,A533,labelled
+2691,NATIONAL INSTRUMENTS HYDRAULIC HOSE (ITEM # CS80-L08),National Instruments,CS80-L08,labelled
+2692,Leica NMBK6694 label maker and installation,Leica,NMBK6694,simple
+2693,hpe #pv-9616/e refrigerator with case,HPE,PV-9616/E,messy
+2694,Elawell Tools load cell part number RH175L9,Elawell Tools,RH175L9,labelled
+2695,NETAPP MODEL 6590 NETWORK SWITCH,NetApp,6590,digits_only
+2696,qty 31 gev #1175d hard drive,GEV,1175D,messy
+2697,"REPLACEMENT DEXTON FOODS HARDNESS TESTER 116963, 23 EACH",Dexton Foods,116963,digits_only
+2698,35 Nikon safety glasses for FY24,Nikon,,missing
+2699,"Label maker, 15kg / 500GB, TE Connectivity 22GV6892",TE Connectivity,22GV6892,specs
+2700,"Arton valve GM-6787/J, 3/8in, DDR5",Arton,GM-6787/J,specs

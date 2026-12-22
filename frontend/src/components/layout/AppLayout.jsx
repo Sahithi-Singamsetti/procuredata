@@ -111,12 +111,23 @@ const API_LABELS = { online: 'API connected', offline: 'API unreachable', checki
 function DatasetCard() {
   const { pathname, search } = useLocation()
   const retail = pathname === '/price-benchmarking' && new URLSearchParams(search).get('view') === 'prices'
+  const madeUp = pathname === '/part-numbers'
+
+  let name = 'NASA contracts · FY2025'
+  let source = 'USAspending.gov'
+  if (retail) {
+    name = 'Online Retail II · 2009–11'
+    source = 'UCI Repository'
+  } else if (madeUp) {
+    name = '300 test descriptions'
+    source = 'made for this project'
+  }
 
   return (
     <div className="dataset-card">
       <span className="dataset-card-label">Active dataset</span>
-      <strong>{retail ? 'Online Retail II · 2009–11' : 'NASA contracts · FY2025'}</strong>
-      <span>Source: {retail ? 'UCI Repository' : 'USAspending.gov'}</span>
+      <strong>{name}</strong>
+      <span>Source: {source}</span>
     </div>
   )
 }

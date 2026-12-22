@@ -1,0 +1,242 @@
+method,id,field,reason,result,description,answer,found
+rules,6,brand,New brand not recognised,missed,"Charge amplifier spares, Ametek 3961F",Ametek,
+rules,20,brand,New brand not recognised,missed,"AMETEK CHARGE AMPLIFIER 1080P, 75IN, AN051-13-249V",Ametek,
+rules,20,part_number,Took a size or another word as the part number,wrong,"AMETEK CHARGE AMPLIFIER 1080P, 75IN, AN051-13-249V",AN051-13-249V,1080P
+rules,21,part_number,Took a size or another word as the part number,wrong,"TE CONNECTIVITY DC CONVERTER 60 HZ, 1080P, BJ343-81-721N",BJ343-81-721N,1080P
+rules,29,brand,Two brands: picked the one the item is for,wrong,ABB SYSTEM UPGRADE WITH INSTRON RCB934-7681 HONEYCOMB PANEL,Instron,ABB
+rules,30,part_number,Very short part number,missed,Instron T31 hydrocarbon analyzer,T31,
+rules,34,brand,New brand not recognised,missed,38 EA OATLY PART #CU113 FRUIT JUICE,Oatly,
+rules,43,part_number,Very short part number,missed,"CANNED BEANS SPARES, TWININGS P92",P92,
+rules,47,part_number,Took a size or another word as the part number,wrong,"Honeywell calibrator 6 meter, 1080p, TUS-810C-0T1B",TUS-810C-0T1B,1080p
+rules,51,brand,Two brands: picked the one the item is for,wrong,HPE SYSTEM UPGRADE WITH BRUKER 530029-4686-5070 MOTOR CONTROLLER,Bruker,HPE
+rules,52,part_number,Very short part number,missed,vaisala wire harness u73 and accessories,U73,
+rules,55,brand,New brand not recognised,missed,(21) KIKKOMAN TJX-45,Kikkoman,
+rules,66,part_number,Took a size or another word as the part number,made_up,NETAPP DIGITAL MANOMETER 12-BIT,,12-BIT
+rules,67,brand,New brand not recognised,missed,SOURCEMETER CAT7 60 HZ MENSOR 1J4326,Mensor,
+rules,68,part_number,Very short part number,missed,"KEYSIGHT,E08 BUTTERFLY VALVE",E08,
+rules,77,brand,Two brands: picked the one the item is for,wrong,Allen-Bradley system upgrade with Kulite NC203 charge amplifier,Kulite,Allen-Bradley
+rules,84,brand,New brand not recognised,missed,DC CONVERTER 802.11AC 1.5 MIL MENSOR VMH-63,Mensor,
+rules,84,part_number,Took a size or another word as the part number,wrong,DC CONVERTER 802.11AC 1.5 MIL MENSOR VMH-63,VMH-63,11AC
+rules,91,brand,New brand not recognised,missed,TRANE 208495-1553-2614 FLUOROMETER,Trane,
+rules,96,brand,Two brands: picked the one the item is for,wrong,HEXAGON SYSTEM UPGRADE WITH TSI N-834-D DC CONVERTER,TSI,Hexagon
+rules,97,part_number,Part number typed with a space inside,missed,REPLACEMENT OF ZEISS 5N0 144 ANTENNA BRACKET,5N0144,
+rules,98,part_number,Very short part number,missed,CALL ORDER #19 - INSTRON K09 WIRE HARNESS,K09,
+rules,102,part_number,Took a size or another word as the part number,wrong,"802.11ac Emerson L-708-G microscopy camera, 30kW",L-708-G,11ac
+rules,106,brand,New brand not recognised,missed,EXCHANGE OF STRATASYS TURBO PUMPING STATION P/N: RG653,Stratasys,
+rules,109,part_number,Part number typed with a space inside,missed,(22) FLOWSERVE 86 89D,8689D,
+rules,113,brand,New brand not recognised,missed,PROCURE 39 STRATASYS J38 BALL VALVES,Stratasys,
+rules,113,part_number,Very short part number,missed,PROCURE 39 STRATASYS J38 BALL VALVES,J38,
+rules,117,brand,New brand not recognised,missed,"DN40 HARDINGE JH63T-R HYDROCARBON ANALYZER, 12-BIT",Hardinge,
+rules,117,part_number,Took a size or another word as the part number,wrong,"DN40 HARDINGE JH63T-R HYDROCARBON ANALYZER, 12-BIT",JH63T-R,DN40
+rules,121,brand,New brand not recognised,missed,Procure 22 Starbucks NG544 hot chocolates,Starbucks,
+rules,122,part_number,Part number typed with a space inside,wrong,REPLACEMENT OF GARMIN LG071 83-016B BUTTERFLY VALVE,LG071-83-016B,LG071
+rules,133,brand,New brand not recognised,missed,"OAT MILK, KIKKOMAN P/N EA7453-LVT",Kikkoman,
+rules,137,brand,New brand not recognised,missed,"Teledyne calibrator 802.11ac, HDMI 2.1, 9N6636",Teledyne,
+rules,137,part_number,Took a size or another word as the part number,wrong,"Teledyne calibrator 802.11ac, HDMI 2.1, 9N6636",9N6636,11ac
+rules,141,part_number,Very short part number,missed,Replacement of Bosch C82 wheel assembly,C82,
+rules,149,brand,New brand not recognised,missed,P/N: BE9006-AFN KIKKOMAN FRUIT JUICE QTY 12,Kikkoman,
+rules,155,part_number,Part number typed with a space inside,wrong,FLUKE CB0 4P-W DC CONVERTER,CB04P-W,4P-W
+rules,174,brand,New brand not recognised,missed,AMETEK 6128W SEISMIC ACCELEROMETER HDMI 2.1 WITH 256GB,Ametek,
+rules,175,brand,Two brands: picked the one the item is for,wrong,Fluke system upgrade with Zeiss 5X8664 ball valve,Zeiss,Fluke
+rules,176,part_number,Part number typed with a space inside,missed,KELLOGG'S JAB 19 SOY SAUCE QTY 20,JAB-19,
+rules,185,part_number,Part number typed with a space inside,wrong,FLUKE GWU52 9-6334 HYDROCARBON ANALYZER QTY 33,GWU529-6334,GWU52
+rules,186,brand,New brand not recognised,missed,Replacement of Mensor UMH794B71 calibrator,Mensor,
+rules,190,brand,New brand not recognised,missed,"Kikkoman soy sauce Cat7, 75in, UCL-00",Kikkoman,
+rules,199,part_number,Very short part number,missed,MOOG L82 SOURCEMETER,L82,
+rules,201,part_number,Took a size or another word as the part number,wrong,Honeycomb panel DN40 2K Pfeiffer N81,N81,DN40
+rules,202,part_number,Part number typed with a space inside,wrong,"CHARGE AMPLIFIER SPARES, NATIONAL INSTRUMENTS SF8 5B-B",SF85B-B,5B-B
+rules,204,part_number,Very short part number,missed,R52 seismic accelerometer,R52,
+rules,205,brand,New brand not recognised,missed,"Starbucks oat milk GEM017P57, installation included",Starbucks,
+rules,206,part_number,Took a size or another word as the part number,wrong,"MITUTOYO STORAGE ARRAY 150 PSI, 802.11AC, 2683R",2683R,11AC
+rules,207,part_number,Very short part number,missed,MFR SHIMADZU MFR PART N23 CHARGE AMPLIFIER,N23,
+rules,223,brand,New brand not recognised,missed,"Hardinge digital manometer WNV055D21, installation included",Hardinge,
+rules,224,part_number,Very short part number,missed,Keysight R64 replaces obsolete TSI heat flux sensor,R64,
+rules,228,brand,New brand not recognised,missed,"TEKTRONIX CHARGE AMPLIFIER 30KW, 75IN, JX5633-TPJ",Tektronix,
+rules,232,brand,New brand not recognised,missed,Mfr Tektronix mfr part MBW645W90 butterfly valve,Tektronix,
+rules,235,brand,New brand not recognised,missed,"Ametek digital manometer UVB548-1133, installation included",Ametek,
+rules,236,brand,New brand not recognised,missed,Soy sauce 2K NEMA 4X Perrier 7822F,Perrier,
+rules,248,brand,New brand not recognised,missed,"Cat7 Stratasys EU191-98-799C seismic accelerometer, 40A",Stratasys,
+rules,258,brand,New brand not recognised,missed,"TRANE STORAGE ARRAY WJ464, INSTALLATION INCLUDED",Trane,
+rules,266,brand,Two brands: picked the one the item is for,wrong,TSI SYSTEM UPGRADE WITH FLOWSERVE JP861-52-418S DC CONVERTER,Flowserve,TSI
+rules,268,brand,New brand not recognised,missed,OATLY MGN-208G-0K1E HOT CHOCOLATE,Oatly,
+rules,272,part_number,Took a size or another word as the part number,wrong,Canned beans 12-bit 1080p McCain UA7826WM50,UA7826WM50,12-bit
+rules,276,brand,New brand not recognised,missed,36 ea Trane part #BW03F-N motor controller,Trane,
+rules,278,part_number,Very short part number,missed,"Contract # 80NSSC25ST326X, Flowserve V84 fluorometer",V84,
+rules,279,brand,New brand not recognised,missed,"OATLY OAT MILK, MODEL VV607",Oatly,
+rules,283,part_number,Very short part number,missed,6 METER MICROSCOPY CAMERA (X09),X09,
+rules,287,brand,New brand not recognised,missed,"TELEDYNE TURBO PUMPING STATION, MODEL SE578-63-905S",Teledyne,
+rules,290,brand,New brand not recognised,missed,"Model 0J6271 digital manometers, Keithley",Keithley,
+rules,293,part_number,Part number typed with a space inside,missed,"SETRA TURBO PUMPING STATION T5 1, INSTALLATION INCLUDED",T51,
+rules,299,part_number,Very short part number,missed,CRANE HOOK ANTENNA BRACKET NATIONAL INSTRUMENTS E49,E49,
+model,3,part_number,Part number not recognised,missed,"Heinz decaf coffee 6 meter, 30kW, KCL-866F-7C2M",KCL-866F-7C2M,
+model,5,brand,Took an ordinary word as the brand,made_up,P/N: E63 WIRE HARNESS QTY 11,,WIRE
+model,5,part_number,Very short part number,missed,P/N: E63 WIRE HARNESS QTY 11,E63,
+model,6,brand,Took an ordinary word as the brand,wrong,"Charge amplifier spares, Ametek 3961F",Ametek,Charge
+model,7,brand,Took an ordinary word as the brand,wrong,"DSC sample carrier, National Instruments K-497-R",National Instruments,DSC
+model,8,part_number,Part number not recognised,missed,Procure 33 Rosemount THS555-5974 calibrators,THS555-5974,
+model,12,part_number,Part number not recognised,missed,LIPTON DECAF COFFEE P/N: 77407,77407,
+model,13,brand,Took an ordinary word as the brand,wrong,"Aircraft carrier deck seismic accelerometer, National Instruments 571474-4171-2755",National Instruments,Aircraft
+model,18,part_number,Part number not recognised,missed,Carrier WAH-199G-6K7V ball valve,WAH-199G-6K7V,
+model,20,part_number,Took a size or another word as the part number,wrong,"AMETEK CHARGE AMPLIFIER 1080P, 75IN, AN051-13-249V",AN051-13-249V,1080P
+model,21,part_number,Took a size or another word as the part number,wrong,"TE CONNECTIVITY DC CONVERTER 60 HZ, 1080P, BJ343-81-721N",BJ343-81-721N,1080P
+model,23,part_number,Part number not recognised,missed,"Linde seismic accelerometer HDMI 2.1, 60 Hz, XEE-386D-6F5T",XEE-386D-6F5T,
+model,24,part_number,Part number not recognised,missed,P/N: KE482-96-017V Kulite butterfly valve QTY 2,KE482-96-017V,
+model,27,part_number,"Part number found, with extra words attached",wrong,Xerox UX6354KP44 seismic accelerometer FWR 4503049417,UX6354KP44,UX6354KP44 seismic
+model,29,brand,Two brands: picked the one the item is for,wrong,ABB SYSTEM UPGRADE WITH INSTRON RCB934-7681 HONEYCOMB PANEL,Instron,ABB
+model,29,part_number,Part number not recognised,missed,ABB SYSTEM UPGRADE WITH INSTRON RCB934-7681 HONEYCOMB PANEL,RCB934-7681,
+model,30,part_number,"Part number found, with extra words attached",wrong,Instron T31 hydrocarbon analyzer,T31,T31 hydrocarbon
+model,32,part_number,"Part number found, with extra words attached",wrong,GARMIN CN389 REPLACES OBSOLETE BRUKER MOTOR CONTROLLER,CN389,CN389 REPLACES
+model,33,part_number,Part number not recognised,missed,MITUTOYO RJ759-46-273T FLUOROMETER FOR GROUND WATERS STUDY,RJ759-46-273T,
+model,37,brand,Took an ordinary word as the brand,wrong,"HOT CHOCOLATE, LAVAZZA P/N KL26B-P",Lavazza,HOT
+model,38,brand,Took an ordinary word as the brand,wrong,"DSC SAMPLE CARRIER, BRUKER GV568",Bruker,DSC
+model,38,part_number,Part number not recognised,missed,"DSC SAMPLE CARRIER, BRUKER GV568",GV568,
+model,39,part_number,Part number not recognised,missed,(9) MOTOROLA AH304-28-451J,AH304-28-451J,
+model,40,brand,Took an ordinary word as the brand,wrong,CRANE HOOK MOTOR CONTROLLER ALLEN-BRADLEY 4303F,Allen-Bradley,HOOK
+model,43,part_number,Very short part number,missed,"CANNED BEANS SPARES, TWININGS P92",P92,
+model,47,part_number,Took a size or another word as the part number,wrong,"Honeywell calibrator 6 meter, 1080p, TUS-810C-0T1B",TUS-810C-0T1B,1080p
+model,50,part_number,Part number not recognised,missed,(2) honeywell #fv8667wm03,FV8667WM03,
+model,51,brand,Two brands: picked the one the item is for,wrong,HPE SYSTEM UPGRADE WITH BRUKER 530029-4686-5070 MOTOR CONTROLLER,Bruker,HPE
+model,56,part_number,Took a size or another word as the part number,wrong,"Danone hot chocolate W-869-U, installation included",W-869-U,hot chocolate
+model,61,part_number,Part number not recognised,missed,P/N: 947221-5943-1562 CALIBRATOR QTY 8,947221-5943-1562,
+model,62,part_number,Part number not recognised,missed,"flir fluorometer #ga4288-npx, installation included",GA4288-NPX,
+model,63,brand,Known brand not recognised,missed,FY26 GARMIN CHARGE AMPLIFIER PK413,Garmin,
+model,64,part_number,Took a size or another word as the part number,wrong,PR 4592710017 HEINZ OAT MILK 4210G,4210G,OAT MILK
+model,65,brand,Known brand not recognised,missed,APPLE HG52C-J BUTTERFLY VALVE,Apple,
+model,66,part_number,Took a size or another word as the part number,made_up,NETAPP DIGITAL MANOMETER 12-BIT,,12-BIT
+model,67,brand,New brand not recognised,missed,SOURCEMETER CAT7 60 HZ MENSOR 1J4326,Mensor,
+model,70,part_number,Part number not recognised,missed,"NESTLÉ SOY SAUCE AU244-56-078R, INSTALLATION INCLUDED",AU244-56-078R,
+model,71,brand,Took an ordinary word as the brand,wrong,Display 75in 1.5 mil Cisco XT300,Cisco,Display
+model,73,brand,Took an ordinary word as the brand,made_up,2K decaf coffee (0916U),,2K
+model,75,brand,Took an ordinary word as the brand,wrong,Turbo pumping station 256GB 30kW Dell LUV-204F-0J6U,Dell,Turbo
+model,75,part_number,Part number not recognised,missed,Turbo pumping station 256GB 30kW Dell LUV-204F-0J6U,LUV-204F-0J6U,
+model,77,brand,Known brand not recognised,missed,Allen-Bradley system upgrade with Kulite NC203 charge amplifier,Kulite,
+model,79,part_number,Part number not recognised,missed,"Quaker fruit juice 256GB, 2K, FR973-67-666W",FR973-67-666W,
+model,80,brand,Took an ordinary word as the brand,wrong,CRANE HOOK MOTOR CONTROLLER MOOG RN355,Moog,HOOK
+model,81,part_number,Part number not recognised,missed,NIKON A-637-S BUTTERFLY VALVE FWR PR-649335,A-637-S,
+model,83,part_number,"Part number found, with extra words attached",wrong,"75in Samsung BS7257-LMB digital manometer, 60 Hz",BS7257-LMB,BS7257-LMB digital
+model,84,brand,New brand not recognised,missed,DC CONVERTER 802.11AC 1.5 MIL MENSOR VMH-63,Mensor,
+model,84,part_number,Took a size or another word as the part number,wrong,DC CONVERTER 802.11AC 1.5 MIL MENSOR VMH-63,VMH-63,802.11AC 1.5
+model,86,part_number,Part number not recognised,missed,Dell butterfly valve P/N: 943751,943751,
+model,87,part_number,"Part number found, with extra words attached",wrong,Bosch S-093-S turbo pumping station (works with Instron),S-093-S,S-093-S turbo
+model,90,part_number,Part number not recognised,missed,Carrier DC converter P/N SLR-317D-6E1U QTY 7,SLR-317D-6E1U,
+model,93,part_number,Part number not recognised,missed,EXCHANGE OF ABB CHARGE AMPLIFIER P/N: XD243,XD243,
+model,95,brand,Took an ordinary word as the brand,wrong,"Seismic accelerometer, ABB P/N 554850-6635-1676",ABB,Seismic
+model,96,brand,Known brand not recognised,missed,HEXAGON SYSTEM UPGRADE WITH TSI N-834-D DC CONVERTER,TSI,
+model,96,part_number,Part number not recognised,missed,HEXAGON SYSTEM UPGRADE WITH TSI N-834-D DC CONVERTER,N-834-D,
+model,98,brand,Took an ordinary word as the brand,wrong,CALL ORDER #19 - INSTRON K09 WIRE HARNESS,Instron,CALL
+model,98,part_number,Very short part number,missed,CALL ORDER #19 - INSTRON K09 WIRE HARNESS,K09,
+model,99,brand,Took an ordinary word as the brand,wrong,SOY SAUCE TWININGS 97895 QTY 8,Twinings,SOY SAUCE
+model,100,part_number,Part number not recognised,missed,Swagelok sourcemeter P/N: 3764,3764,
+model,101,part_number,"Part number found, with extra words attached",wrong,Vaisala A-026-J microscopy camera 802.11ac with 75in,A-026-J,A-026-J microscopy
+model,102,brand,Known brand not recognised,missed,"802.11ac Emerson L-708-G microscopy camera, 30kW",Emerson,
+model,102,part_number,"Part number found, with extra words attached",wrong,"802.11ac Emerson L-708-G microscopy camera, 30kW",L-708-G,L-708-G microscopy
+model,103,part_number,"Part number found, with extra words attached",wrong,replacement of shimadzu km984-30-291e fluorometer,KM984-30-291E,km984-30-291e fluorometer
+model,104,brand,Took an ordinary word as the brand,wrong,"DSC SAMPLE CARRIER, EMERSON VL099",Emerson,DSC
+model,106,brand,"Brand found, with extra words attached",wrong,EXCHANGE OF STRATASYS TURBO PUMPING STATION P/N: RG653,Stratasys,STRATASYS TURBO
+model,106,part_number,Part number not recognised,missed,EXCHANGE OF STRATASYS TURBO PUMPING STATION P/N: RG653,RG653,
+model,107,brand,Two brands: picked the one the item is for,wrong,"Honeycomb panel for 3M analyzer, Nikon P/N EA3514-FDV",Nikon,3M
+model,109,part_number,Part number typed with a space inside,missed,(22) FLOWSERVE 86 89D,8689D,
+model,110,brand,Took an ordinary word as the brand,wrong,CRANE HOOK HEAT FLUX SENSOR LEICA WR646,Leica,HOOK
+model,114,brand,Known brand not recognised,missed,FY26 Supermicro charge amplifier PU370,Supermicro,
+model,114,part_number,Part number not recognised,missed,FY26 Supermicro charge amplifier PU370,PU370,
+model,116,part_number,"Part number found, with extra words attached",wrong,NETAPP HL1406VL53 REPLACES OBSOLETE HONEYWELL DISPLAY,HL1406VL53,HL1406VL53 REPLACES
+model,117,brand,New brand not recognised,missed,"DN40 HARDINGE JH63T-R HYDROCARBON ANALYZER, 12-BIT",Hardinge,
+model,118,part_number,Part number not recognised,missed,heinz #ck246 canned beans qty 22,CK246,
+model,121,part_number,"Part number found, with extra words attached",wrong,Procure 22 Starbucks NG544 hot chocolates,NG544,NG544 hot
+model,123,part_number,Part number not recognised,missed,ZEISS 354869 DISPLAY,354869,
+model,125,part_number,"Part number found, with extra words attached",wrong,Kellogg's FC4584ED08 hot chocolate,FC4584ED08,FC4584ED08 hot
+model,128,brand,Took an ordinary word as the brand,wrong,HOT CHOCOLATE NESCAFÉ 22582 QTY 18,Nescafé,HOT
+model,129,part_number,Part number not recognised,missed,CANON DISPLAY P/N: 9941340,9941340,
+model,132,part_number,Took a size or another word as the part number,wrong,"NESCAFÉ HOT CHOCOLATE AH74U-J, SERIAL NUMBER 24932796",AH74U-J,HOT CHOCOLATE
+model,133,brand,Took an ordinary word as the brand,wrong,"OAT MILK, KIKKOMAN P/N EA7453-LVT",Kikkoman,OAT MILK
+model,135,brand,Took an ordinary word as the brand,made_up,2K sourcemeter (XU5352-VDD),,2K
+model,136,brand,Took an ordinary word as the brand,wrong,"DSC SAMPLE CARRIER, NATIONAL INSTRUMENTS PV467-53-315S",National Instruments,DSC
+model,136,part_number,Part number not recognised,missed,"DSC SAMPLE CARRIER, NATIONAL INSTRUMENTS PV467-53-315S",PV467-53-315S,
+model,137,part_number,Took a size or another word as the part number,wrong,"Teledyne calibrator 802.11ac, HDMI 2.1, 9N6636",9N6636,802.11ac
+model,139,part_number,Part number not recognised,missed,Procure 38 FLIR JCA-646A-0D3A microscopy cameras,JCA-646A-0D3A,
+model,140,brand,Took an ordinary word as the brand,made_up,P/N: K45 motor controller QTY 22,,K45
+model,140,part_number,Very short part number,missed,P/N: K45 motor controller QTY 22,K45,
+model,141,part_number,Very short part number,missed,Replacement of Bosch C82 wheel assembly,C82,
+model,142,part_number,Took a size or another word as the part number,wrong,LINDE DIGITAL MANOMETER BUM-38 AND ACCESSORIES,BUM-38,DIGITAL MANOMETER
+model,143,part_number,Part number not recognised,missed,Crane hook butterfly valve Mitutoyo CLW-888E-6R6U,CLW-888E-6R6U,
+model,147,part_number,Part number not recognised,missed,Siemens wire harness (PN: XTW049-9531),XTW049-9531,
+model,148,brand,Took an ordinary word as the brand,wrong,"Aircraft carrier deck sourcemeter, Leica GD8599CN58",Leica,Aircraft
+model,149,brand,"Brand found, with extra words attached",wrong,P/N: BE9006-AFN KIKKOMAN FRUIT JUICE QTY 12,Kikkoman,BE9006-AFN KIKKOMAN
+model,149,part_number,Part number not recognised,missed,P/N: BE9006-AFN KIKKOMAN FRUIT JUICE QTY 12,BE9006-AFN,
+model,152,part_number,Part number not recognised,missed,"XEROX TURBO PUMPING STATION,PJW-114H-2J3B AND ACCESSORIES",PJW-114H-2J3B,
+model,153,part_number,Part number not recognised,missed,(4) nestlé #mf428,MF428,
+model,154,brand,Took an ordinary word as the brand,wrong,Service Kellogg's VVG-35 canned beans S/N 39769981,Kellogg's,Service
+model,155,part_number,Part number typed with a space inside,missed,FLUKE CB0 4P-W DC CONVERTER,CB04P-W,
+model,157,part_number,"Part number found, with extra words attached",wrong,TSI TP6941-LMG display FWR PR-408862,TP6941-LMG,TP6941-LMG display
+model,159,brand,Took an ordinary word as the brand,wrong,"AIRCRAFT CARRIER DECK MICROSCOPY CAMERA, ALLEN-BRADLEY N-054-U",Allen-Bradley,AIRCRAFT
+model,164,brand,Took an ordinary word as the brand,wrong,CALL ORDER #27 - CISCO 489919-7951-0054 MICROSCOPY CAMERA,Cisco,CALL
+model,165,part_number,Part number not recognised,missed,"motor controller spares, bruker tk9090uf08",TK9090UF08,
+model,168,brand,Took an ordinary word as the brand,wrong,"HONEYCOMB PANEL, SHIMADZU P/N EL2845-PCT",Shimadzu,HONEYCOMB
+model,171,brand,Took an ordinary word as the brand,made_up,P/N: 2A7244 digital manometer QTY 27,,digital
+model,171,part_number,Part number not recognised,missed,P/N: 2A7244 digital manometer QTY 27,2A7244,
+model,175,brand,Known brand not recognised,missed,Fluke system upgrade with Zeiss 5X8664 ball valve,Zeiss,
+model,177,brand,Took an ordinary word as the brand,made_up,"DISPLAYS, P/N VRH-31",,DISPLAYS
+model,179,part_number,Part number not recognised,missed,"Model RND-341J-6C7L calibrators, Siemens",RND-341J-6C7L,
+model,182,brand,Took an ordinary word as the brand,wrong,"MODEL 2B9876 WIRE HARNESSS, SAMSUNG",Samsung,HARNESSS
+model,185,part_number,Part number typed with a space inside,missed,FLUKE GWU52 9-6334 HYDROCARBON ANALYZER QTY 33,GWU529-6334,
+model,187,part_number,Took a size or another word as the part number,wrong,"150 PSI DELL PD9227-MLH DIGITAL MANOMETER, 12-BIT",PD9227-MLH,150
+model,189,part_number,Part number not recognised,missed,PFEIFFER UN301-34-354K WIRE HARNESS FOR BOSCH SERVER,UN301-34-354K,
+model,191,part_number,Part number not recognised,missed,"charge amplifier spares, bruker #ctw432-8420",CTW432-8420,
+model,193,brand,Took an ordinary word as the brand,wrong,"DSC sample carrier, TE Connectivity RC2834BW12",TE Connectivity,DSC
+model,193,part_number,Part number not recognised,missed,"DSC sample carrier, TE Connectivity RC2834BW12",RC2834BW12,
+model,197,brand,Took an ordinary word as the brand,wrong,"Hydrocarbon analyzer, Supermicro P/N EJ4317-RJP",Supermicro,Hydrocarbon
+model,199,part_number,"Part number found, with extra words attached",wrong,MOOG L82 SOURCEMETER,L82,L82 SOURCEMETER
+model,200,part_number,Part number not recognised,missed,SIEMENS HONEYCOMB PANEL (PN: VN1213-TMN),VN1213-TMN,
+model,202,part_number,Part number typed with a space inside,wrong,"CHARGE AMPLIFIER SPARES, NATIONAL INSTRUMENTS SF8 5B-B",SF85B-B,5B-B
+model,206,part_number,Took a size or another word as the part number,wrong,"MITUTOYO STORAGE ARRAY 150 PSI, 802.11AC, 2683R",2683R,150
+model,207,brand,Known brand not recognised,missed,MFR SHIMADZU MFR PART N23 CHARGE AMPLIFIER,Shimadzu,
+model,209,part_number,Part number not recognised,missed,Moog KSK459-2945 sourcemeter for ground waters study,KSK459-2945,
+model,210,part_number,Part number not recognised,missed,KULITE S-967-T WHEEL ASSEMBLY QTY 4,S-967-T,
+model,212,part_number,Part number not recognised,missed,SETRA SEISMIC ACCELEROMETER P/N: 7359,7359,
+model,214,part_number,Part number not recognised,missed,EXCHANGE OF TWININGS FRUIT JUICE P/N: HB57B-G,HB57B-G,
+model,216,brand,Took an ordinary word as the brand,wrong,"BUTTERFLY VALVE FOR EDWARDS ANALYZER, BRUKER P/N 0H7652",Bruker,BUTTERFLY
+model,217,part_number,"Part number found, with extra words attached",wrong,SUPERMICRO BPK-388N-6X6U ANTENNA BRACKET FOR GROUND WATERS STUDY,BPK-388N-6X6U,BPK-388N-6X6U ANTENNA
+model,218,part_number,Part number not recognised,missed,seagate fluorometer kt5542nb87 and accessories,KT5542NB87,
+model,220,part_number,Part number not recognised,missed,LAVAZZA DECAF COFFEE P/N: 36543,36543,
+model,224,part_number,"Part number found, with extra words attached",wrong,Keysight R64 replaces obsolete TSI heat flux sensor,R64,R64 replaces
+model,226,brand,Took an ordinary word as the brand,made_up,"Calibrators, P/N TS5585AK29",,Calibrators
+model,228,part_number,Took a size or another word as the part number,wrong,"TEKTRONIX CHARGE AMPLIFIER 30KW, 75IN, JX5633-TPJ",JX5633-TPJ,75IN
+model,230,brand,Took an ordinary word as the brand,made_up,"Storage arrays, P/N ME4622DT55",,Storage
+model,232,part_number,Took a size or another word as the part number,wrong,Mfr Tektronix mfr part MBW645W90 butterfly valve,MBW645W90,mfr part
+model,233,brand,Known brand not recognised,missed,APPLE STORAGE ARRAY P/N 640256-4143-4926 QTY 14,Apple,
+model,235,part_number,Took a size or another word as the part number,wrong,"Ametek digital manometer UVB548-1133, installation included",UVB548-1133,digital manometer
+model,237,brand,Took an ordinary word as the brand,wrong,APPLE DIGITAL MANOMETER P/N P66 QTY 24,Apple,DIGITAL
+model,242,brand,Took an ordinary word as the brand,wrong,"Digital manometer for Supermicro analyzer, Pfeiffer P/N V20",Pfeiffer,Digital
+model,244,part_number,Part number not recognised,missed,Call order #39 - Flowserve BXD-486C-2J1M sourcemeter,BXD-486C-2J1M,
+model,245,part_number,Part number not recognised,missed,Repair of Waters wire harness GSC-437W-0A0W,GSC-437W-0A0W,
+model,246,brand,"Brand found, with extra words attached",wrong,"SAMSUNG TURBO PUMPING STATION 150 PSI, CAT7, VV9619-LGB",Samsung,SAMSUNG TURBO
+model,246,part_number,Took a size or another word as the part number,wrong,"SAMSUNG TURBO PUMPING STATION 150 PSI, CAT7, VV9619-LGB",VV9619-LGB,150
+model,247,brand,"Brand found, with extra words attached",wrong,4 MCCAIN CANNED BEANSS,McCain,MCCAIN CANNED
+model,248,part_number,Part number not recognised,missed,"Cat7 Stratasys EU191-98-799C seismic accelerometer, 40A",EU191-98-799C,
+model,254,part_number,Took a size or another word as the part number,made_up,KNORR HOT CHOCOLATE CALIBRATION SERVICES,,HOT CHOCOLATE
+model,255,brand,Took an ordinary word as the brand,wrong,FY25 SHIMADZU BUTTERFLY VALVE 7407U,Shimadzu,BUTTERFLY
+model,257,part_number,Part number not recognised,missed,(7) setra #7t3151,7T3151,
+model,259,part_number,Very short part number,missed,P/N: S39 fluorometer QTY 7,S39,
+model,262,brand,Took an ordinary word as the brand,wrong,"Aircraft carrier deck digital manometer, Kulite F-485-X",Kulite,Aircraft
+model,262,part_number,Part number not recognised,missed,"Aircraft carrier deck digital manometer, Kulite F-485-X",F-485-X,
+model,264,part_number,Part number not recognised,missed,Sourcemeter 256GB 30kW Edwards AXK-915G-2D6T,AXK-915G-2D6T,
+model,266,brand,Two brands: picked the one the item is for,wrong,TSI SYSTEM UPGRADE WITH FLOWSERVE JP861-52-418S DC CONVERTER,Flowserve,TSI
+model,266,part_number,"Part number found, with extra words attached",wrong,TSI SYSTEM UPGRADE WITH FLOWSERVE JP861-52-418S DC CONVERTER,JP861-52-418S,JP861-52-418S DC
+model,268,part_number,Part number not recognised,missed,OATLY MGN-208G-0K1E HOT CHOCOLATE,MGN-208G-0K1E,
+model,272,brand,Took an ordinary word as the brand,wrong,Canned beans 12-bit 1080p McCain UA7826WM50,McCain,beans
+model,272,part_number,Took a size or another word as the part number,wrong,Canned beans 12-bit 1080p McCain UA7826WM50,UA7826WM50,1080p
+model,273,brand,Known brand not recognised,missed,CARRIER CHARGE AMPLIFIER P/N 662818-5458-0716 QTY 17,Carrier,
+model,278,part_number,"Part number found, with extra words attached",wrong,"Contract # 80NSSC25ST326X, Flowserve V84 fluorometer",V84,V84 fluorometer
+model,280,part_number,Part number not recognised,missed,Nestlé 4M2877 decaf coffee 40A with NEMA 4X,4M2877,
+model,284,part_number,Took a size or another word as the part number,wrong,"McCain hot chocolate 150 psi, 256GB, CHD-78",CHD-78,hot chocolate
+model,285,part_number,Took a size or another word as the part number,wrong,"355nm Xerox GDB-417F-6C4E fluorometer, 150 psi",GDB-417F-6C4E,150
+model,287,brand,"Brand found, with extra words attached",wrong,"TELEDYNE TURBO PUMPING STATION, MODEL SE578-63-905S",Teledyne,TELEDYNE TURBO
+model,287,part_number,Part number not recognised,missed,"TELEDYNE TURBO PUMPING STATION, MODEL SE578-63-905S",SE578-63-905S,
+model,288,brand,Took an ordinary word as the brand,wrong,BALL VALVE CANON 8609730 QTY 10,Canon,BALL
+model,292,brand,Took an ordinary word as the brand,wrong,Turbo pumping station Swagelok 8379112 QTY 33,Swagelok,Turbo
+model,293,brand,"Brand found, with extra words attached",wrong,"SETRA TURBO PUMPING STATION T5 1, INSTALLATION INCLUDED",Setra,SETRA TURBO
+model,293,part_number,Part number typed with a space inside,missed,"SETRA TURBO PUMPING STATION T5 1, INSTALLATION INCLUDED",T51,
+model,294,part_number,Part number not recognised,missed,"Motorola heat flux sensor 18 AWG, HDMI 2.1, LA526-51-703H",LA526-51-703H,
+model,296,part_number,Part number not recognised,missed,Mfr Dell mfr part LX1566-WRW charge amplifier,LX1566-WRW,
+model,297,brand,Took an ordinary word as the brand,wrong,BUTTERFLY VALVE 40A HDMI 2.1 SAMSUNG 4997V,Samsung,BUTTERFLY
+model,299,part_number,Very short part number,missed,CRANE HOOK ANTENNA BRACKET NATIONAL INSTRUMENTS E49,E49,

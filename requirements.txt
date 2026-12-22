@@ -17,5 +17,7 @@ python-multipart
 # Module 6: SQL steps over the purchase data, and the cached copy of the raw file
 duckdb
 pyarrow
+# Module 7: the trained text model it compares with patterns
+spacy
 # Module 5 bonus only (compare_embeddings.py): local sentence embeddings
 fastembed

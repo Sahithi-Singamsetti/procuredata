@@ -1,0 +1,201 @@
+id,award_id_piid,description,brand,part_number,longer_brand,longer_part_number,longer_brand_result,longer_part_result,longer_right,rules_brand,rules_part_number,rules_brand_result,rules_part_result,rules_right,model_brand,model_part_number,model_brand_result,model_part_result,model_right
+1,80NSSC25PA683,WAVE MAGNETOMETER INSTRUMENTATION,,,,,right,right,True,,,right,right,True,WAVE,,made_up,right,False
+2,80NSSC25PA449,STRYKER LIFEPAK CR2 DEFIBRILLATOR,Stryker,CR2|Lifepak CR2,,,missed,missed,False,,,missed,missed,False,STRYKER,,right,missed,False
+3,80NSSC25PB901,PHOENIXKONNECT / QUANTUSSERIES: 20-CHANNEL ALI-25 DATA SYSTEMS 5MSA/S 24BIT SHOCK MEASUREMENT SYSTEM,PhoenixKonnect,ALI-25,,20-CHANNEL,missed,wrong,False,,20-CHANNEL,missed,wrong,False,20-CHANNEL,ALI-25,wrong,right,False
+4,80GSFC21CA004,UCB SHALL BE DIRECTLY RESPONSIBLE FOR THE CONDUCT OF ALL PHASES AND ASPECTS OF THE SPAN-BE INSTRUMENT,,,,,right,right,True,,,right,right,True,UCB SHALL,SPAN-BE,made_up,made_up,False
+5,80NSSC25PB308,"YSI FIELD ENGINEER, HARDWARE INSTALLATION & ON-SITE SERVICES",YSI,,,,missed,right,False,,,missed,right,False,YSI,& ON-SITE,right,made_up,False
+6,80NSSC25FA191,MICROCHIP HPSC KIT AND 16-PORT ETHERNET,Microchip,,Microchip,16-PORT,right,made_up,False,,16-PORT,missed,made_up,False,MICROCHIP,,right,right,True
+7,80NSSC24PC197,OPTICAL EXTENSOMETER,,,,,right,right,True,,,right,right,True,OPTICAL,,made_up,right,False
+8,80NSSC25FA220,FY25 GARLAND MAINTENANCE RENEWAL,Garland,,Garland,,right,right,True,,,missed,right,False,,,missed,right,False
+9,80AFRC25FA030,MAIN WHEEL ASSEMBLY OVERHAUL,,,,,right,right,True,,,right,right,True,MAIN,,made_up,right,False
+10,80NSSC24FA916,PRECISION POWER ANALYZER,,,,,right,right,True,,,right,right,True,PRECISION,,made_up,right,False
+11,80NSSC25PA405,STAMINA MID-BENCH HT CHAIR,Stamina|(blank),,,,right,right,True,,,right,right,True,STAMINA,,right,right,True
+12,80NSSC25PB936,"NSN 4810010549843, VALVE,REGULATING,FLUID PRESSURE, QTY 1 EA 2750038-101",,2750038-101,,2750038-101,right,right,True,,2750038-101,right,right,True,NSN,4810010549843,made_up,wrong,False
+13,80NSSC25FA647,IBM POWER SYSTEM S1022S,IBM,S1022S,,S1022S,missed,right,False,,S1022S,missed,right,False,IBM,S1022S,right,right,True
+14,80NSSC25FA408,API BASE & GHPC TOOL KIT,API|(blank),,,,right,right,True,,,right,right,True,API,,right,right,True
+15,80JSC019F0043,DELIVER THE UNIVERSAL WASTE MANAGEMENT SYSTEM (UWMS) FOR TECHNOLOGY DEMONSTRATION TO THE INTERNATIONAL SPACE STATION (ISS). PROVIDE SUSTAINING ENGINEERING SERVICES FOR THREE YEARS OF UWMS OPERATIONS.,,,,,right,right,True,,,right,right,True,DELIVER,THE UNIVERSAL,made_up,made_up,False
+16,80NSSC25PA384,MANUFACTURE OF MULTIPLE ADAPTERS FOR BE7 STRAIN GAUGE TEST,,,,,right,right,True,,,right,right,True,,,right,right,True
+17,80NSSC24PC080,NEW ND:YAD AND DYE LASER SYSTEM ELMT STANDALONE,,,,,right,right,True,,,right,right,True,YAD,DYE LASER,made_up,made_up,False
+18,NNG10XA01C,ENGINEERING SERVICES AND DEVELOPMENT LEADING TO THE DELIVERY OF THE OMPS PROTOFLIGHT MODEL AND SUPPORT.,,,,,right,right,True,,,right,right,True,THE,OMPS PROTOFLIGHT,made_up,made_up,False
+19,80NSSC25FA910,RA TURNKEY & RA IAAS CLOUD HOSTING RENEWAL FOR OEO,RA|(blank),,,,right,right,True,,,right,right,True,IAAS,&,wrong,made_up,False
+20,80NSSC25PB881,HITACHI VSP HARDWARE,Hitachi,,Hitachi,,right,right,True,,,missed,right,False,HITACHI,,right,right,True
+21,80NSSC25PB779,HAMAMATSU ORCA-QUEST 2 DIGITAL QCMOS CAMERA AND INTERFACE KITS OR EQUAL,Hamamatsu,ORCA-Quest 2|(blank),,,missed,right,False,,,missed,right,False,HAMAMATSU,,right,right,True
+22,80NSSC25PA343,JULABO FP90-SL CIRCULATING CHILLER/HEATER,Julabo,FP90-SL,Julabo,FP90-SL,right,right,True,,FP90-SL,missed,right,False,JULABO,,right,missed,False
+23,80NSSC25PB238,STRATASYS EMERALD CARE RENEWAL,Stratasys,,Stratasys,,right,right,True,,,missed,right,False,STRATASYS,,right,right,True
+24,80JSC022CA015,"THIS SOLE-SOURCE PROCUREMENT IS FOR THE MANUFACTURE, INSTRUMENTATION, STRUCTURAL ANALYSES, AND TESTING OF FIVE 5LBF CLASS NTO/MMH THRUSTERS (THREE CB AND TWO PT/RH) WITH THE FLIGHT DESIGNS BEING FLOWN ON THE MAXAR HERITAGE LS1300 SERIES BUS.",Maxar|(blank),LS1300|(blank),,5LBF,right,wrong,False,,5LBF,right,wrong,False,INSTRUMENTATION,5LBF,wrong,wrong,False
+25,80NSSC25PB221,"THREE (3) VACUUM PUMP PACKAGES, WITH CLASS 1, DIV. 2, GROUP B MOTORS AND SOLENOIDS FOR A1",,,,,right,right,True,,,right,right,True,THREE,,made_up,right,False
+26,80NSSC25FA376,STARLINK HARDWARE AND SERVICE FOR ER-2,Starlink,,,ER-2,missed,made_up,False,,ER-2,missed,made_up,False,STARLINK,ER-2,right,made_up,False
+27,80NSSC25PA385,NVIDIA INFINIBAND ADAPTER CARD,NVIDIA,,,,missed,right,False,,,missed,right,False,,,missed,right,False
+28,80NSSC25FA828,PURCHASE OF CODE STX (EXOBIOLOGY BRANCH) GLASSWARE WASHERS,,,,,right,right,True,,,right,right,True,,,right,right,True
+29,80NSSC25PA859,QUANTUM OPUS,Quantum Opus,,,,missed,right,False,,,missed,right,False,QUANTUM,,wrong,right,False
+30,80NSSC25FA490,"40-FOOT FREIGHT DECK FLATBED TRAILER 30,000 GVWR, NO RAMPS, 15,000 LB. ELECTRIC DRUM BRAKE AXLES 50,000 2-SPEED JOST JACKS, 17.5"" 16 PLY WHEEL/TIRE COMBO, 44,000 LB. SUSPENSION, KING PIN OPTION MATCHING OR COMPARABLE TO SPECS LISTED BELOW.",Jost|(blank),,,40-FOOT,right,made_up,False,,40-FOOT,right,made_up,False,RAMPS,,wrong,right,False
+31,80NSSC25PA398,EMISSIVITY MEASUREMENT DEVICE,,,,,right,right,True,,,right,right,True,,,right,right,True
+32,80NSSC25FA976,DELL ANNUAL MAINTENANCE RENEWAL FY25,Dell,,Dell,,right,right,True,Dell,,right,right,True,DELL,,right,right,True
+33,80KSC024FA047,FABRICATE ML2 EXPLORATION UPPER STAGE UMBILICAL (EUSU) RETRACT PANEL,,,,,right,right,True,,,right,right,True,,ML2 EXPLORATION,right,made_up,False
+34,80NSSC25PB695,E-BEAM HIGH-ENERGY ELECTRON SOURCE- SPLICE,,,,,right,right,True,,,right,right,True,E-BEAM HIGH-ENERGY,,made_up,right,False
+35,NNG15VE05D,"JOINT POLAR SATELLITE SYSTEM-2 SPACECRAFT. GD-300HP CORE SPACECRAFT INCLUDING ALL ASSOCIATED HARDWARE, SOFTWARE, SOURCE CODE, MAINTENANCE SYSTEM AND DOCUMENTATION FOR THE JPSS-2 SPACECRAFT MISSION.",,GD-300HP|(blank),,SYSTEM-2,right,wrong,False,,SYSTEM-2,right,wrong,False,JOINT,GD-300HP,made_up,right,False
+36,80NSSC24PB960,AERODYNE CAVITY ATTENUATED PHASE SHIFT MONITOR (CAPS) INSTRUMENT,Aerodyne,,,,missed,right,False,,,missed,right,False,AERODYNE,,right,right,True
+37,80NSSC25FA835,CISCO SDA HARDWARE,Cisco,,Cisco,,right,right,True,Cisco,,right,right,True,CISCO,,right,right,True
+38,80NSSC24PC357,OPTIONS CONTRACT PR ITEM: 4-CARD MAINFRAME W/PS AND CONTROL CARD,,,,4-CARD,right,made_up,False,,4-CARD,right,made_up,False,OPTIONS,W/PS,made_up,made_up,False
+39,80NSSC25PB475,MSI GEFORCE RTX 5080 INSPIRE 3X OC GRAPHICS CARDS,MSI|GeForce,5080|RTX 5080,,5080,missed,right,False,,5080,missed,right,False,MSI,RTX 5080,right,right,True
+40,80NSSC24PA326,"FOR FRONTGRADE ICS ""VRG8602-S"" (X10), ""RHD8544-S"" (X10), ""VRG8608-S"" (X10)",Frontgrade,VRG8602-S|RHD8544-S|VRG8608-S,,VRG8602-S,missed,right,False,,VRG8602-S,missed,right,False,"""",VRG8602-S,wrong,right,False
+41,80LARC21F0113,DEWAR HELIUM,,,,,right,right,True,,,right,right,True,DEWAR,,made_up,right,False
+42,80NSSC25FA950,"BUILDING 100 SPARE EQUIPMENT, DELL ULTRA SHARP 27 MONITOR & LANTRONIX-TRANSITION NETWORKS MEDIA CONVERTER",Dell|Lantronix,,Dell,,right,right,True,Dell,,right,right,True,DELL ULTRA,& LANTRONIX-TRANSITION,wrong,made_up,False
+43,80TECH25FA436,FY 25 CISCO LAN OBSOLESCENCE FOR JOHNSON SPACE CENTER (JSC).,Cisco,,Cisco,,right,right,True,Cisco,,right,right,True,CISCO,JSC,right,made_up,False
+44,80NSSC24PC445,THERMOELECTRIC COOLING HOT/COLD PLATE,,,,,right,right,True,,,right,right,True,THERMOELECTRIC,,made_up,right,False
+45,80NSSC25FA739,MEMORY AND STORAGE DEVICES,,,,,right,right,True,,,right,right,True,MEMORY,,made_up,right,False
+46,80NSSC25PA992,GOLD-COATED FIBER FROM MOLEX,Molex,,,,missed,right,False,,,missed,right,False,MOLEX,,right,right,True
+47,80NSSC22PC268,LARGE APERTURE OPTICAL MOUNT,,,,,right,right,True,,,right,right,True,LARGE,,made_up,right,False
+48,80NSSC25PA856,0-15 PSIA PRESSURE TRANSDUCER,,,,0-15,right,made_up,False,,0-15,right,made_up,False,PSIA,,made_up,right,False
+49,80NSSC25FA393,OT DELL/APOSE HARDWARE AND SOFTWARE,Dell,,Dell,,right,right,True,Dell,,right,right,True,HARDWARE,,wrong,right,False
+50,80NSSC25PB466,3 HUMAN CYTOKINE/CHEMOKINE/GROWTH FACTOR PANEL A 48 PLEX KITS,,,,,right,right,True,,,right,right,True,HUMAN,,made_up,right,False
+51,80MSFC25FA035,PURCHASING UPS BATTERIES.,,,,,right,right,True,,,right,right,True,,,right,right,True
+52,80NSSC25PB171,"FABRICATION AND DELIVERY OF A CERAMIC TUBE, SIC TUBEGRADE: SINTERED SICSIZE: PER DRAWINGCERAMIC_SHELL_80MM (WALL THICKNESS:0.08"" TO 0.12"")",,,,,right,right,True,,,right,right,True,CERAMIC,DRAWINGCERAMIC_SHELL_80MM,made_up,made_up,False
+53,80NSSC25PB789,MTS FLEXTEST 40 CONTROLLER,MTS,40|FlexTest 40,MTS,,right,missed,False,,,missed,missed,False,MTS,,right,missed,False
+54,80NSSC25PB964,ANTON PARR CORA 5001 SPECTROMETER AND INSTALLATION,Anton Parr,5001|Cora 5001,,5001,missed,right,False,,5001,missed,right,False,ANTON,5001,wrong,right,False
+55,80LARC25PA002,"DESIGN, ANALYSIS, AND FABRICATION OF A SLIP RING SYSTEM.",,,,,right,right,True,,,right,right,True,DESIGN,,made_up,right,False
+56,80NSSC25PA864,MERCURY CRYOSTAT,Mercury|(blank),,,,right,right,True,,,right,right,True,,,right,right,True
+57,80NSSC25PA156,OT MOTORIZED TILT STAGE,,,,,right,right,True,,,right,right,True,MOTORIZED TILT,,made_up,right,False
+58,80NSSC25PB253,SPAD512 PHOTON COUNTING CAMERA,,SPAD512,,SPAD512,right,right,True,,SPAD512,right,right,True,PHOTON,,made_up,missed,False
+59,80NSSC24PA706,TURBO PUMP,,,,,right,right,True,,,right,right,True,TURBO,,made_up,right,False
+60,80NSSC25FA067,FUSE THOR EQUIPMENT - CITM AUTH REQUIRED PRIOR TO AWARD,Thor|(blank),,,,right,right,True,,,right,right,True,FUSE,,wrong,right,False
+61,80NSSC25PB572,ACUTROL 3000 UPGRADE,Acutrol,3000|Acutrol 3000,,3000,missed,right,False,,3000,missed,right,False,ACUTROL,3000,right,right,True
+62,80LARC25FW034,ALLOY SHEET,,,,,right,right,True,,,right,right,True,ALLOY,,made_up,right,False
+63,80NSSC25FA485,CISCO ROOM KIT,Cisco,,Cisco,,right,right,True,Cisco,,right,right,True,CISCO,,right,right,True
+64,80NSSC25PA737,(4) DAWN VME RME-5553 CPCI CHASSIS,Dawn VME,RME-5553,Dawn Vme,RME-5553,right,right,True,,RME-5553,missed,right,False,DAWN,RME-5553,wrong,right,False
+65,80LARC24PA009,BUILD AND DELIVER ONE CONTAINER FOR TRANSPORTATION AND STORAGE OF THE GEOSTATIONARY CARBON CYCLE OBSERVATORY (GEOCARB) INSTRUMENT ASSEMBLY.,,,,,right,right,True,,,right,right,True,THE,,made_up,right,False
+66,80NSSC25PA670,"25-POLARIZATION DIVERSITY DETECTOR, SM FIBER, FC/APC CONNECTORS.1550 NM - PDD-001-15-SM-FC/APC",,PDD-001-15-SM-FC/APC,APC,25-POLARIZATION,made_up,wrong,False,,25-POLARIZATION,right,wrong,False,FIBER,FC/APC,made_up,wrong,False
+67,80NSSC25PB788,1064 NM LASER,,,,1064,right,made_up,False,,1064,right,made_up,False,,1064,right,made_up,False
+68,80NSSC24FA403,UNIVERSAL SOFTWARE RADIO PERIPHERAL (USRP) X410,,X410,,X410,right,right,True,,X410,right,right,True,UNIVERSAL,X410,made_up,right,False
+69,80NSSC24PC132,NON-CONTRACT SPECTROPYROMETER,,,,,right,right,True,,,right,right,True,,,right,right,True
+70,80MSFC25F0065,DELIVERY ORDER FOR THE BULK PURCHASE OF HELIUM FOR MICHOUD ASSEMBLY FACILITY (MAF).,,,,,right,right,True,,,right,right,True,ASSEMBLY,MAF,made_up,made_up,False
+71,80NSSC24PB064,PRT EM UNITS,,,,,right,right,True,,,right,right,True,PRT,,made_up,right,False
+72,80NSSC25PB589,INSTRUMENT TO ACCURATELY MEASURE THE LEAK RATE OF LI-ION CELLS.,,,,,right,right,True,,,right,right,True,,LI-ION,right,made_up,False
+73,80JSC022FA099,NASA STANDARD INITIATORS (NSIS) P/N SEB26100001,,SEB26100001,,SEB26100001,right,right,True,,SEB26100001,right,right,True,NASA,,made_up,missed,False
+74,80NSSC24PB025,8 BALANCED PHOTODIODES AND 1 PHASE MODULATOR,,,,,right,right,True,,,right,right,True,BALANCED,,made_up,right,False
+75,80NSSC25PA980,MAINTENANCE & SUPPOSRT FOR GODDARD OWNED OXFORD INSTRUMENT EQUIPMENT IN CODE,Oxford Instrument|Oxford Instruments,,Oxford,,wrong,right,False,,,missed,right,False,,,missed,right,False
+76,80ARC025F0027,"INTEGRATION, OPERATION, AND DEMONSTRATION OF ALOFT'S X-BAND SYNTHETIC APERTURE RADAR (SAR) AND MOVING TARGET INDICATION (MTI) PAYLOAD DURING A LONG-ENDURANCE FLIGHT DEMONSTRATION OF THE AEROSTAR THUNDERHEAD HIGH-ALTITUDE BALLOON.",Aloft|Aerostar,,,,missed,right,False,,,missed,right,False,INTEGRATION,SAR),wrong,made_up,False
+77,80NSSC25PB116,LARC CHILD DEVELOPMENT CENTER PLAYGROUND EQUIPMENT REPLACEMENT,,,,,right,right,True,,,right,right,True,LARC,,made_up,right,False
+78,80NSSC25FA703,RSA TOKEN PURCHASE,RSA,,RSA,,right,right,True,,,missed,right,False,RSA TOKEN,,wrong,right,False
+79,80NSSC19P2031,BU 330-004 2.4XLC-2.4M (2.4AEBP-2.4M) ANTENNA BUNDLE,BU|(blank),330-004|BU 330-004,,330-004,right,right,True,,330-004,right,right,True,,,right,missed,False
+80,80NSSC25PB320,WATER-COOLED COMPRESSOR AND REQUIRED ACCESSORIES FOR OPERATION,,,,,right,right,True,,,right,right,True,,,right,right,True
+81,80NSSC25FA996,POD HARDWARE REFRESH & WARRANTY EXTENSIONS,,,,,right,right,True,,,right,right,True,POD,,made_up,right,False
+82,80NSSC25PB451,235 INTERMET RADIOSONDES FOR SHADOZ NETWORK,Intermet,,,,missed,right,False,,,missed,right,False,SHADOZ,,wrong,right,False
+83,80NSSC25PA270,TUNGSTEN BALL 9.0MM (50LBS),,,,,right,right,True,,,right,right,True,,,right,right,True
+84,80NSSC25PA309,86 MALE AND 86 FEMALE C57BL/6J (STOCK #000664) MICE WITH EAR NOTCH. VIVARIUM HOUSING AND SHIPPING: BLOOD PLASMA ANALYSIS,,000664|C57BL/6J|(blank),,C57BL/6J,right,right,True,,C57BL/6J,right,right,True,MALE,000664,made_up,right,False
+85,80NSSC25PB616,MASS FLOW CONTROLLER,,,,,right,right,True,,,right,right,True,MASS,,made_up,right,False
+86,80NSSC25FA127,LABSPHERE UPGRADE KIT,Labsphere,,,,missed,right,False,,,missed,right,False,LABSPHERE,,right,right,True
+87,80NSSC25PB907,LABORATORY POWER SUPPLIES,,,,,right,right,True,,,right,right,True,LABORATORY,,made_up,right,False
+88,80NSSC25PB141,MACHINED ALUMINUM PARTS FOR GCAS2 SPECTROMETER HOUSING.,,,,GCAS2,right,made_up,False,,GCAS2,right,made_up,False,MACHINED,,made_up,right,False
+89,80NSSC25FA634,CISCO EQUIPMENT NEEDED FOR SPARE DEVICES,Cisco,,Cisco,,right,right,True,Cisco,,right,right,True,CISCO,,right,right,True
+90,80NSSC25PB265,SYNC SERVER,,,,,right,right,True,,,right,right,True,SYNC,,made_up,right,False
+91,80NSSC25PB376,TA INSTRUMENTS TMA 450,TA Instruments,TMA 450|450,TA Instruments,,right,missed,False,,,missed,missed,False,TMA,450,wrong,right,False
+92,80NSSC25PA604,FY25 GW ACSSL FY25 X1900 LAB BUY JSC,,X1900|(blank),,X1900,right,right,True,,X1900,right,right,True,ACSSL,,made_up,right,False
+93,80NSSC25PB413,FY25 CLARITY NODE-S AND LICENSE RENEWAL,Clarity|(blank),,,,right,right,True,,,right,right,True,,,right,right,True
+94,80NSSC25PA844,GEER MASS FLOW METER,Geer,,,,missed,right,False,,,missed,right,False,MASS,,wrong,right,False
+95,80NSSC25PA919,TURBINE FLOW METERS WITH ASSOCIATED ELECTRONICS,,,,,right,right,True,,,right,right,True,TURBINE,,made_up,right,False
+96,80NSSC25PA720,"LOCKS & HARDWARE 50 B SERIES BRASS PADLOCK 10 BEST GRADE 1 STOREROOM CYLINDRICAL LOCK 5 ELECTRIFIED MORTISE LOCK, FAIL SECURER, 15 LEVER, H ROSE, SATIN CHROME FINISH, LESS SFIC CORE",Best,,,,missed,right,False,,,missed,right,False,LOCKS,& HARDWARE,wrong,made_up,False
+97,80NSSC25PA291,OPTICAL QUALITY (2) DYSON LENS W/O BOSS UNCOATED & (2) DYSON LENS W/O BOSS COATED,Dyson|(blank),,,,right,right,True,,,right,right,True,DYSON LENS,&,wrong,made_up,False
+98,80NSSC25PC015,MACH 6 NOZZLE INVESTIGATION AND ANALYSIS,,,,,right,right,True,,,right,right,True,NOZZLE INVESTIGATION,,made_up,right,False
+99,80NSSC25PB311,QUANTEL LASER SHG/THG UNIT PURCHASE,Quantel,,,,missed,right,False,,,missed,right,False,QUANTEL,,right,right,True
+100,80NSSC25PB245,TTTECH TTE-END SYSTEM LAB SPACE,TTTech,,TTTech,,right,right,True,,,missed,right,False,TTTECH,,right,right,True
+101,80JSC023PA014,INTEGRATED TEST FIELD COMMUNICATIONS ARCHITECTURE SUPPORT,,,,,right,right,True,,,right,right,True,,,right,right,True
+102,80NSSC25PA442,"MODULAR ELECTRON GUN WITH COLLIMATED, FOCUSABLE BEAM AND SMALL SPOT SIZE",,,,,right,right,True,,,right,right,True,MODULAR,,made_up,right,False
+103,80NSSC25PB631,DELTA MOTOR CONTROLLERS,Delta,,,,missed,right,False,,,missed,right,False,DELTA,,right,right,True
+104,80NSSC25FA468,NCCIPS CALL MANAGER HARDWARE REFRESH,,,,,right,right,True,,,right,right,True,,,right,right,True
+105,80NSSC25PB597,MSE LITE TVAC HARNESSES,MSE|(blank),,,,right,right,True,,,right,right,True,MSE,,right,right,True
+106,80NSSC25FA610,DELL POWERSTORE 1200T STORAGE APPLIANCE,Dell,1200T|PowerStore 1200T,Dell,1200T,right,right,True,Dell,1200T,right,right,True,DELL,1200T,right,right,True
+107,80LARC20P0029,VARIABLE SPOT SIZE LASER BASED HEATER,,,,,right,right,True,,,right,right,True,VARIABLE SPOT,,made_up,right,False
+108,80NSSC25FA472,TWO RACK-MOUNTABLE UNIVERSAL POWER SUPPLY (UPS) UNITS TO SUPPORT THE VARIOUS WORKSTATION SYSTEMS RUNNING MISSION CRITICAL ANALYSIS,,,,,right,right,True,,,right,right,True,TWO,,made_up,right,False
+109,80NSSC25PA409,ROLSES 2.0 PFM ANTENNA,,,,,right,right,True,,,right,right,True,ROLSES,2.0 PFM,made_up,made_up,False
+110,80NSSC25PB886,FOREFLIGHT SUBSCRIPTION ANNUAL RENEWAL FOR AIRCREW,ForeFlight,,,,missed,right,False,,,missed,right,False,FOREFLIGHT,,right,right,True
+111,80LARC19F0091,BULK LIQUID NITROGEN,,,,,right,right,True,,,right,right,True,BULK,,made_up,right,False
+112,80NSSC25PB243,"LAB ESD SUPPLIES AND 24 HEAVY DUTY STORAGE CABINETS, TRASH CANS, HAZMAT SORBENT PADS",,,,,right,right,True,,,right,right,True,LAB,,made_up,right,False
+113,80NSSC25FA555,"APPLE 16IN MACBOOKS, NAG SUPPORT, CABLES & PERIPHERALS",Apple,,Apple,,right,right,True,Apple,,right,right,True,APPLE,,right,right,True
+114,80GSFC23CA061,MERCURY CADMIUM TELLURIDE (HGCDTE) AVALANCHE PHOTODIODE (APD) GATED IMAGING SENSOR AND 4X4 PIXEL INTEGRATED DETECTOR COOLER ASSEMBLY (IDCA) LIDAR DETECTOR.,,,,,right,right,True,,,right,right,True,AVALANCHE,APD),made_up,made_up,False
+115,80GSFC20F0070,SPACE WEATHER FOLLOW ON - LAGRANGE 1 (SWFO-L1) SPACECRAFT,,,,SWFO-L1,right,made_up,False,,SWFO-L1,right,made_up,False,SPACE,,made_up,right,False
+116,80NSSC25PB335,ALTITUDE-SIMULATION CHAMBER AND PUMP ENCLOSURE FOR DC ARC FAULT TESTING,,,,,right,right,True,,,right,right,True,ENCLOSURE,,made_up,right,False
+117,80NSSC24PC018,1GSPS 4-CHANNEL 14-BIT RESOLUTION DIGITIZER W/ USB INTERFACE & DC-COUPLED INPUT & REAL-TIME PULSE DETECTION FIRMWARE,,,,1GSPS,right,made_up,False,,1GSPS,right,made_up,False,14-BIT,& DC-COUPLED,made_up,made_up,False
+118,80NSSC25PB037,PURCHASING OPTICS FOR LASER DEVELOPMENT ACTIVITIES,,,,,right,right,True,,,right,right,True,,,right,right,True
+119,80LARC25FW036,METAL CHANNEL,,,,,right,right,True,,,right,right,True,METAL,,made_up,right,False
+120,80NSSC25PA440,ELECTROMETER KIT,,,,,right,right,True,,,right,right,True,,,right,right,True
+121,80NSSC25FA434,DURAVISTA-40A HARDNESS TESTER WITH OVERVIEW CAMERA,DuraVista|(blank),DuraVista-40A,,DURAVISTA-40A,right,right,True,,DURAVISTA-40A,right,right,True,,DURAVISTA-40A,right,right,True
+122,80NSSC25PA672,MICROSCOPY CAMERA AXIOCAM (QTY 1),Axiocam|(blank),,,,right,right,True,,,right,right,True,MICROSCOPY,,wrong,right,False
+123,80NSSC25PA728,AIR-CONDITIONED CABINET,,,,,right,right,True,,,right,right,True,,,right,right,True
+124,80KSC019F0173,"THIS DELIVERY ORDER IS ISSUED PURSUANT TO CONTRACT 80KSC019D0020. THE PERIOD OF PERFORMANCE IS JULY 9, 2019 THROUGH JUNE 30, 2024. LIQUID NITROGEN FOR KENNEDY SPACE CENTER/CAPE CANAVERAL AIR FORCE STATION.",,,,2019,right,made_up,False,,2019,right,made_up,False,ISSUED,PURSUANT TO,made_up,made_up,False
+125,80NSSC25FA644,"LPG FORKLIFT. 8000 LB. PNEUMATIC TIRES. STANDARD MAST (SIDE SHIFTER OPTIONAL) ENGINES TIER 4F COMPLIANT AUTO TRANS WITH TRANS COOLER HEADLIGHT REAR BACK UP LIGHTS, TURN SIGNALS, SWING OUT LPG BRACKET STROBE & BACK UP ALARM MIRRORS 48 L",,,,8000,right,made_up,False,,8000,right,made_up,False,LPG,8000,made_up,made_up,False
+126,80NSSC25FA711,FY25 SDIL - NETAPP HARDWARE/SOFTWARE MAINTENANCE RENEWAL,NetApp,,NetApp,,right,right,True,NetApp,,right,right,True,NETAPP,,right,right,True
+127,80NSSC25FA309,OFFICE/CUBICLE SIGNS,,,,,right,right,True,,,right,right,True,,,right,right,True
+128,80NSSC25PB624,VACUUM ULTRAVIOLET INTERLINE CAMERA,,,,,right,right,True,,,right,right,True,,,right,right,True
+129,80NSSC25PB747,BULK PADJACK PURCHASE FOR IT,Padjack|(blank),,,,right,right,True,,,right,right,True,BULK,,wrong,right,False
+130,80NSSC22FA763,NETWORK EQUIPMENT AND RELATED ACCESSORIES TO SUPPORT PACE,,,,,right,right,True,,,right,right,True,,,right,right,True
+131,80NSSC25PB405,TO RENEW SOFTWARE LICENSES FOR ADS FROM KEYSIGHT TECHNOLOGIES.,Keysight|Keysight Technologies,,Keysight,,right,right,True,Keysight,,right,right,True,KEYSIGHT,,right,right,True
+132,80NSSC25P0011,PRECISION FILTERS CHASSIS PURCHASE,Precision Filters,,Precision Filters,,right,right,True,,,missed,right,False,,,missed,right,False
+133,80NSSC24PB902,FY24 ZERTO SW MAINTENANCE RENEWAL,Zerto,,,,missed,right,False,,,missed,right,False,ZERTO,,right,right,True
+134,80NSSC24PB210,P/N: AA202-77-850A ALUMINUM HONEYCOMB PANEL QTY 10,,AA202-77-850A,,AA202-77-850A,right,right,True,,AA202-77-850A,right,right,True,,,right,missed,False
+135,80NSSC24PC475,ZUKEN DS.E3 LICENSE DATA AND CONFIGURATION MANAGEMENT POP: 10/1/24 - 9/30/25,Zuken,DS.E3|E3|(blank),Zuken,10/1/24,right,wrong,False,,10/1/24,missed,wrong,False,ZUKEN,DS.E3,right,right,True
+136,80NSSC25PB274,DEVELOPMENT SYSTEM HIGH SPEED TEST HARNESSES CONNECTORS,,,,,right,right,True,,,right,right,True,,,right,right,True
+137,80NSSC22PA314,REPAIR AND CALIBRATE THE CESIUM FREQUENCY STANDARD,,,,,right,right,True,,,right,right,True,,,right,right,True
+138,80NSSC25FA723,CISCO JSC WEBEX LICENSES,Cisco,,Cisco,,right,right,True,Cisco,,right,right,True,CISCO,JSC WEBEX,right,made_up,False
+139,80NSSC23PA035,DETECTOR TESTING AND CRYOGENIC TESTBED DEVELOPMENT SUPPORT,,,,,right,right,True,,,right,right,True,,,right,right,True
+140,80TECH25F0007,CALL ORDER #7 - JSC DELL EXPANSION FOR C25 CLUSTER,Dell,,Dell,,right,right,True,Dell,,right,right,True,CALL,,wrong,right,False
+141,80NSSC25FA903,ECOSTRUXURE IT DATA CENTER LICENSES,EcoStruxure|(blank),,,,right,right,True,,,right,right,True,ECOSTRUXURE,,right,right,True
+142,80NSSC25FA620,AXIS Q6318-LE PTZ CAMERA PURCHASE,Axis,Q6318-LE,,Q6318-LE,missed,right,False,,Q6318-LE,missed,right,False,AXIS,,right,missed,False
+143,80NSSC24PA445,POTENTIOMETERS FOR CCE TEST,,,,,right,right,True,,,right,right,True,POTENTIOMETERS,,made_up,right,False
+144,80NSSC24PC474,280MM INNER DIAMETER INTEGRATING SPHERE,,,,,right,right,True,,,right,right,True,INNER,,made_up,right,False
+145,80NSSC25FA783,FY25 TECPLUS RENEWAL,Tecplus,,,,missed,right,False,,,missed,right,False,,,missed,right,False
+146,80AFRC23FA042,WHEEL ASSEMBLY OVERHAUL,,,,,right,right,True,,,right,right,True,,,right,right,True
+147,80NSSC24PC324,HPSC DEV KIT - MICROCHIP,Microchip,,Microchip,,right,right,True,,,missed,right,False,HPSC,,wrong,right,False
+148,80JSC021C0002,VOLATILES INVESTIGATING POLAR EXPLORATION ROVER (VIPER) ROVER INTEGRATED AVIONICS UNIT (IAU),,,,,right,right,True,,,right,right,True,VOLATILES,,made_up,right,False
+149,80NSSC25PA839,GHMOF BARD AC UNIT,Bard,,,,missed,right,False,,,missed,right,False,GHMOF,,wrong,right,False
+150,80NSSC25FA774,CISCO STRUCTURES TEST LABORATORY NETWORK UPGRADE,Cisco,,Cisco,,right,right,True,Cisco,,right,right,True,CISCO,,right,right,True
+151,80NSSC20P2139,"REFRIGERATED, RECIRCULATING, LABORATORY-SCALE WIND TUNNEL FOR USE WITH ICING SPRAYS",,,,,right,right,True,,,right,right,True,RECIRCULATING,,made_up,right,False
+152,80NSSC21P2182,PREVENTATIVE MAINTENANCE SERVICES,,,,,right,right,True,,,right,right,True,,,right,right,True
+153,80NSSC24PC014,MELTTOOL CUSTOM WELDING CAMERA,Melttool,,,,missed,right,False,,,missed,right,False,MELTTOOL,,right,right,True
+154,80NSSC25PB556,HEBI ROBOTICS,HEBI Robotics|HEBI,,Hebi Robotics,,right,right,True,,,missed,right,False,,,missed,right,False
+155,80NSSC25PA296,A CRITICAL TOOL FOR MICROFABRICATION OF ARRAYS AND ASSOCIATED DELIVERABLES FOR THE ATHENA MISSION 94-MA1014335,,,,94-MA1014335,right,made_up,False,,94-MA1014335,right,made_up,False,CRITICAL,,made_up,right,False
+156,80LARC25FW018,FLAT BAR,,,,,right,right,True,,,right,right,True,FLAT,,made_up,right,False
+157,80NSSC25PB410,"MEMBRANE CONTACTOR SHEET: HFA X50, 215, 29 IN PRODUCT # 70-0203-5200-4",,70-0203-5200-4|X50,,70-0203-5200-4,right,right,True,,70-0203-5200-4,right,right,True,MEMBRANE,"X50,",made_up,wrong,False
+158,80NSSC25PA750,"PROCUREMENT OF NEW REPLACEMENT SIGNAL GENERATOR FROM MANUFACTURER, KEYSIGHT TECHNOLOGIES.",Keysight|Keysight Technologies,,Keysight,,right,right,True,Keysight,,right,right,True,SIGNAL,,wrong,right,False
+159,80NSSC25PB687,HIGH ENERGY LASER,,,,,right,right,True,,,right,right,True,ENERGY,,made_up,right,False
+160,80NSSC25PB477,2X FLUKE NORMA 6004 POWER ANALYZERS,Fluke,6004|Norma 6004,Fluke,6004,right,right,True,Fluke,6004,right,right,True,,NORMA 6004,missed,right,False
+161,80NSSC25PB912,CUSTOM CONTAINMENT TENT,,,,,right,right,True,,,right,right,True,,,right,right,True
+162,80AFRC25P0003,INSTRUMENTATION ENCODERS IN SUPPORT OF THE LOW BOOM FLIGHT DEMONSTRATION (LBFD) PROJECT,,,,,right,right,True,,,right,right,True,THE,,made_up,right,False
+163,80NSSC25PB889,P/N: 2680BM14-202 CHARGE AMPLIFIER QTY 3 CHARGE AMPLIFIER FOR PROJECT X-59,,2680BM14-202,,2680BM14-202,right,right,True,,2680BM14-202,right,right,True,CHARGE,X-59,made_up,wrong,False
+164,80NSSC25PA571,4D TECH NANOCAM HD DYNAMIC OPTICAL PROFILER,4D Tech,,,,missed,right,False,,,missed,right,False,,,missed,right,False
+165,80NSSC24PB944,SILVUS STREAMCASTER 4410,Silvus,4410|StreamCaster 4410,,4410,missed,right,False,,4410,missed,right,False,SILVUS,4410,right,right,True
+166,80NSSC25PB472,FY25 GPS HARDWARE/SOFTWARE REFRESH & FY25 WFF GPS SOFTWARE/HARDWARE REFRESH,,,,,right,right,True,,,right,right,True,,,right,right,True
+167,80NSSC25PA340,ALICAT & ACROSS MUFFLE FURNACE,Alicat|Across,,Alicat,,right,right,True,,,missed,right,False,ALICAT,,right,right,True
+168,80NSSC25FA576,CISCO SWITCHES,Cisco,,Cisco,,right,right,True,Cisco,,right,right,True,CISCO SWITCHES,,wrong,right,False
+169,80NSSC25PB945,I-STAT CHEMISTRY ANALYZER,i-STAT|(blank),,,,right,right,True,,,right,right,True,CHEMISTRY,,wrong,right,False
+170,80NSSC24FB123,OT ARISTA SWITCH ROUTER / SOFTWARE HARDWARE REPLACEMENT,Arista,,,,missed,right,False,,,missed,right,False,,,missed,right,False
+171,80NSSC25FA386,SPIRENT N12U CHASSIS-CONTROLLER & WARRANTY,Spirent,N12U,,N12U,missed,right,False,,N12U,missed,right,False,WARRANTY,N12U,wrong,right,False
+172,80NSSC25PB443,MODEL PM-DV5-60-PFA-PFA-LV-SNA1224 LOW VPI 1550NM ULTRA-BROADBAND Z-CUT LITHIUM NIOBATE PHASE MODULATOR WITH EXTENDED FREQUENCY OPERATION TO ~60GHZ 2QTY,,PM-DV5-60-PFA-PFA-LV-SNA1224,,PM-DV5-60-PFA-PFA-LV-SNA1224,right,right,True,,PM-DV5-60-PFA-PFA-LV-SNA1224,right,right,True,,Z-CUT,right,wrong,False
+173,80NSSC25FA271,DELL MOBILE PRECISION 7680 WORKSTATIONS,Dell,7680|Precision 7680,Dell,7680,right,right,True,Dell,7680,right,right,True,DELL,7680,right,right,True
+174,80NSSC25PB583,ANDOR CAMERAS,Andor,,,,missed,right,False,,,missed,right,False,ANDOR,,right,right,True
+175,80NSSC25PB676,TWO AE TECHRON 8512 AMPLIFIERS,AE Techron,8512,,8512,missed,right,False,,8512,missed,right,False,TWO,8512,wrong,right,False
+176,80NSSC25FA504,DELL SERVER PURCHASE,Dell,,Dell,,right,right,True,Dell,,right,right,True,DELL,,right,right,True
+177,80NSSC25PB389,"NEW & REBUILT CRYOPUMPS, COMPONENTS & SPARE PARTS",,,,,right,right,True,,,right,right,True,& REBUILT,& SPARE,made_up,made_up,False
+178,80NSSC25FA803,CISCO 8875 NR PHONES,Cisco,8875|8875 NR,Cisco,8875,right,right,True,Cisco,8875,right,right,True,CISCO,8875,right,right,True
+179,80NSSC25PB122,"10.5-2 VI-IH BG 1PH YAS TELESCOPE DOME. THE DOME MUST BE A FIXED, NON-ROTATIONAL, CLAMSHELL SHUTTER DESIGN, PROVIDING A FULL 360 HEMISPHERICAL VIEW WHEN FULLY OPENED.",,,,,right,right,True,,,right,right,True,YAS,360,made_up,made_up,False
+180,80NSSC25PB090,8 MB EEPROM MEMORY CHIPS,,,,,right,right,True,,,right,right,True,MEMORY,,made_up,right,False
+181,80NSSC25PB946,P/N: SHS511-1006 DATAS INTERFACE QTY 1,,SHS511-1006,,SHS511-1006,right,right,True,,SHS511-1006,right,right,True,DATAS INTERFACE,,made_up,missed,False
+182,80NSSC22PA666,WIRELESS CHARGER ENGINEERING MODULES,,,,,right,right,True,,,right,right,True,,,right,right,True
+183,80NSSC25FA916,CISCO HOSC ISE APPLIANCE,Cisco,,Cisco,,right,right,True,Cisco,,right,right,True,CISCO,,right,right,True
+184,80NSSC25PB790,"VARIOUS VALVE TYPES, REGULATORS, AND PRESSURE GAUGES FOR CCF HELIUM SYSTEM",,,,,right,right,True,,,right,right,True,VARIOUS,,made_up,right,False
+185,NNG10EK25C,"SOLAR ORBITER MEASUREMENT INVESTIGATION ""HEAVY ION SENSOR"". THE CONTRACTOR SHALL BE DIRECTLY RESPONSIBLE FOR THE CONDUCT OF ALL PHASES AND ASPECTS OF THE HEAVY ION SENSOR TIME OF FLIGHT (HIS-TOF) SOLID STATE DETECTOR INCLUDING: 1) LIFE-CYCLE PROJECT MANAGEMENT; 2) DESIGN, TEST, DEVELOPMENT, AND OPERATIONS; AND 3) POST OPERATIONS DATA REDUCTION AND ARCHIVING.",,,,,right,right,True,,,right,right,True,SOLAR,HIS-TOF,made_up,made_up,False
+186,80NSSC25PB179,PRESS BRAKE TOOLING,,,,,right,right,True,,,right,right,True,BRAKE,,made_up,right,False
+187,80NSSC25PA481,UPGRADE TO CRYOSTAT,,,,,right,right,True,,,right,right,True,UPGRADE,,made_up,right,False
+188,80NSSC25FA149,"OT HIGHPOINT CONTROLLERS, SAMSUNG PRO DRIVES",HighPoint|Samsung,,Samsung,,right,right,True,Samsung,,right,right,True,SAMSUNG,PRO DRIVES,right,made_up,False
+189,80GSFC24CA036,PURCHASE OF 14 BRUKER EM27/SUN INSTRUMENTS AS WELL AS THE PURCHASE OF A SINGLE BRUKER INFRARED FOURIER SPECTROMETER (IFS) 125HR SYSTEM.,Bruker,EM27/SUN|EM27|125HR|IFS 125HR,Bruker,EM27/SUN,right,right,True,Bruker,EM27/SUN,right,right,True,BRUKER,EM27/SUN,right,right,True
+190,80NSSC25PA415,PLUG AND PLAY 6KVA POWER CONDITIONER,,,,6KVA,right,made_up,False,,6KVA,right,made_up,False,,6KVA,right,made_up,False
+191,80NSSC25FA593,DELL POWEREDGE XR7620,Dell,XR7620|PowerEdge XR7620,Dell,XR7620,right,right,True,Dell,XR7620,right,right,True,DELL,,right,missed,False
+192,80NSSC25PA476,"ENCRYPTOR / CASE,ELECTRONIC COMMUNICATIONS / CABLE ASSEMBLY",,,,,right,right,True,,,right,right,True,ELECTRONIC,,made_up,right,False
+193,80NSSC25PB277,FLIGHT HARDWARE (LASERS AND COMPONENTS),,,,,right,right,True,,,right,right,True,FLIGHT,,made_up,right,False
+194,80NSSC25PB322,PROTOTYPE PLATES,,,,,right,right,True,,,right,right,True,PROTOTYPE,,made_up,right,False
+195,80NSSC25FA486,CISCO HARDWARE FOR THE SDA PROJECT,Cisco,,Cisco,,right,right,True,Cisco,,right,right,True,CISCO,,right,right,True
+196,80NSSC25PA538,"OT HP DESIGNJET T950 36"" MFP WITH 3 YEAR WARRANTY",HP,T950|DesignJet T950,HP,T950,right,right,True,,T950,missed,right,False,MFP,T950,wrong,right,False
+197,80NSSC25PC026,MECHANICAL VACUUM PUMP,,,,,right,right,True,,,right,right,True,MECHANICAL,,made_up,right,False
+198,80NSSC25PA934,AIR COOLED MULTI-ROOTS BACKING PUMPS,,,,,right,right,True,,,right,right,True,,,right,right,True
+199,80NSSC25PB220,MAPLE LEAF SD-100 OPTICAL PROBE STATION,Maple Leaf,SD-100,Maple Leaf,SD-100,right,right,True,,SD-100,missed,right,False,MAPLE,,wrong,missed,False
+200,80NSSC25FA792,CISCO--ISRS AND SFPS,Cisco,,,,missed,right,False,,,missed,right,False,,,missed,right,False

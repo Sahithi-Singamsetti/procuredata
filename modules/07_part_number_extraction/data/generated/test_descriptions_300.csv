@@ -1,0 +1,301 @@
+id,description,brand,part_number,situation
+1,Swagelok XUL494D69 digital manometer (works with Parker),Swagelok,XUL494D69,two_brands
+2,REPLACEMENT OF ALLEN-BRADLEY 0314L SOURCEMETER,Allen-Bradley,0314L,simple
+3,"Heinz decaf coffee 6 meter, 30kW, KCL-866F-7C2M",Heinz,KCL-866F-7C2M,specs
+4,37 EA ZEISS PART #FE028 FLUOROMETER,Zeiss,FE028,labelled
+5,P/N: E63 WIRE HARNESS QTY 11,,E63,missing
+6,"Charge amplifier spares, Ametek 3961F",Ametek,3961F,new_brand
+7,"DSC sample carrier, National Instruments K-497-R",National Instruments,K-497-R,two_meanings
+8,Procure 33 Rosemount THS555-5974 calibrators,Rosemount,THS555-5974,simple
+9,3M heat flux sensor 75in,3M,,missing
+10,REPAIR CANON 1125 MICROSCOPY CAMERA,Canon,1125,digits_only
+11,"Honeycomb panels, P/N 2T3842",,2T3842,missing
+12,LIPTON DECAF COFFEE P/N: 77407,Lipton,77407,digits_only
+13,"Aircraft carrier deck seismic accelerometer, National Instruments 571474-4171-2755",National Instruments,571474-4171-2755,two_meanings
+14,36 ea Zeiss part #3301H DC converter,Zeiss,3301H,labelled
+15,(25) Leica ADH327W67,Leica,ADH327W67,simple
+16,"3M,GC7798-NEH TURBO PUMPING STATION",3M,GC7798-NEH,messy
+17,"Leica 6778A storage array bldg 9, FY26",Leica,6778A,other_codes
+18,Carrier WAH-199G-6K7V ball valve,Carrier,WAH-199G-6K7V,two_meanings
+19,Crane hook digital manometer NetApp 673536-6232-2740,NetApp,673536-6232-2740,two_meanings
+20,"AMETEK CHARGE AMPLIFIER 1080P, 75IN, AN051-13-249V",Ametek,AN051-13-249V,new_brand
+21,"TE CONNECTIVITY DC CONVERTER 60 HZ, 1080P, BJ343-81-721N",TE Connectivity,BJ343-81-721N,specs
+22,"SEAGATE HYDROCARBON ANALYZER AC75P-U, INSTALLATION INCLUDED",Seagate,AC75P-U,simple
+23,"Linde seismic accelerometer HDMI 2.1, 60 Hz, XEE-386D-6F5T",Linde,XEE-386D-6F5T,specs
+24,P/N: KE482-96-017V Kulite butterfly valve QTY 2,Kulite,KE482-96-017V,labelled
+25,Replacement of Moog CC744 charge amplifier,Moog,CC744,simple
+26,"MODEL US710-99-644K DIGITAL MANOMETERS, 3M",3M,US710-99-644K,labelled
+27,Xerox UX6354KP44 seismic accelerometer FWR 4503049417,Xerox,UX6354KP44,other_codes
+28,ABB 5297218 sourcemeter,ABB,5297218,digits_only
+29,ABB SYSTEM UPGRADE WITH INSTRON RCB934-7681 HONEYCOMB PANEL,Instron,RCB934-7681,two_brands
+30,Instron T31 hydrocarbon analyzer,Instron,T31,simple
+31,"Swagelok 3642S fluorometer bldg 22, FY25",Swagelok,3642S,other_codes
+32,GARMIN CN389 REPLACES OBSOLETE BRUKER MOTOR CONTROLLER,Garmin,CN389,two_brands
+33,MITUTOYO RJ759-46-273T FLUOROMETER FOR GROUND WATERS STUDY,Mitutoyo,RJ759-46-273T,two_meanings
+34,38 EA OATLY PART #CU113 FRUIT JUICE,Oatly,CU113,new_brand
+35,3m #f-022-l sourcemeter qty 8,3M,F-022-L,messy
+36,"SCHNEIDER 485012-2822-2849 HEAT FLUX SENSOR BLDG 3, FY25",Schneider,485012-2822-2849,other_codes
+37,"HOT CHOCOLATE, LAVAZZA P/N KL26B-P",Lavazza,KL26B-P,labelled
+38,"DSC SAMPLE CARRIER, BRUKER GV568",Bruker,GV568,two_meanings
+39,(9) MOTOROLA AH304-28-451J,Motorola,AH304-28-451J,simple
+40,CRANE HOOK MOTOR CONTROLLER ALLEN-BRADLEY 4303F,Allen-Bradley,4303F,two_meanings
+41,ABB PE70C-A HEAT FLUX SENSOR QTY 17,ABB,PE70C-A,simple
+42,"XEROX MSU970E85 HEAT FLUX SENSOR BLDG 11, FY25",Xerox,MSU970E85,other_codes
+43,"CANNED BEANS SPARES, TWININGS P92",Twinings,P92,simple
+44,"TE Connectivity storage array GK3316DW69, NetApp mount",TE Connectivity,GK3316DW69,two_brands
+45,10 Setra turbo pumping stations,Setra,,missing
+46,Repair Twinings 975749 hot chocolate,Twinings,975749,digits_only
+47,"Honeywell calibrator 6 meter, 1080p, TUS-810C-0T1B",Honeywell,TUS-810C-0T1B,specs
+48,CANON HEAT FLUX SENSOR CALIBRATION SERVICES,Canon,,missing
+49,"FLUOROMETER, NETAPP P/N 4083R",NetApp,4083R,labelled
+50,(2) honeywell #fv8667wm03,Honeywell,FV8667WM03,messy
+51,HPE SYSTEM UPGRADE WITH BRUKER 530029-4686-5070 MOTOR CONTROLLER,Bruker,530029-4686-5070,two_brands
+52,vaisala wire harness u73 and accessories,Vaisala,U73,messy
+53,Siemens butterfly valve XGS-02 and accessories,Siemens,XGS-02,simple
+54,"Antenna brackets, P/N EX17F-P",,EX17F-P,missing
+55,(21) KIKKOMAN TJX-45,Kikkoman,TJX-45,new_brand
+56,"Danone hot chocolate W-869-U, installation included",Danone,W-869-U,simple
+57,"Honeycomb panel, Kulite P/N 155293-0126-7081",Kulite,155293-0126-7081,labelled
+58,Canon P-683-D DC converter FWR 4530405418,Canon,P-683-D,other_codes
+59,replacement of abb #k-875-k wheel assembly,ABB,K-875-K,messy
+60,19 ea Xerox part #P-770-J calibrator,Xerox,P-770-J,labelled
+61,P/N: 947221-5943-1562 CALIBRATOR QTY 8,,947221-5943-1562,missing
+62,"flir fluorometer #ga4288-npx, installation included",FLIR,GA4288-NPX,messy
+63,FY26 GARMIN CHARGE AMPLIFIER PK413,Garmin,PK413,other_codes
+64,PR 4592710017 HEINZ OAT MILK 4210G,Heinz,4210G,other_codes
+65,APPLE HG52C-J BUTTERFLY VALVE,Apple,HG52C-J,two_meanings
+66,NETAPP DIGITAL MANOMETER 12-BIT,NetApp,,missing
+67,SOURCEMETER CAT7 60 HZ MENSOR 1J4326,Mensor,1J4326,new_brand
+68,"KEYSIGHT,E08 BUTTERFLY VALVE",Keysight,E08,messy
+69,"setra display #0t7035, installation included",Setra,0T7035,messy
+70,"NESTLÉ SOY SAUCE AU244-56-078R, INSTALLATION INCLUDED",Nestlé,AU244-56-078R,simple
+71,Display 75in 1.5 mil Cisco XT300,Cisco,XT300,specs
+72,EMERSON HONEYCOMB PANEL CALIBRATION SERVICES,Emerson,,missing
+73,2K decaf coffee (0916U),,0916U,missing
+74,PR PR-206176 SWAGELOK WIRE HARNESS FHD-80,Swagelok,FHD-80,other_codes
+75,Turbo pumping station 256GB 30kW Dell LUV-204F-0J6U,Dell,LUV-204F-0J6U,specs
+76,NIKON 929541 ANTENNA BRACKET,Nikon,929541,digits_only
+77,Allen-Bradley system upgrade with Kulite NC203 charge amplifier,Kulite,NC203,two_brands
+78,LIPTON 0J4224 CANNED BEANS,Lipton,0J4224,simple
+79,"Quaker fruit juice 256GB, 2K, FR973-67-666W",Quaker,FR973-67-666W,specs
+80,CRANE HOOK MOTOR CONTROLLER MOOG RN355,Moog,RN355,two_meanings
+81,NIKON A-637-S BUTTERFLY VALVE FWR PR-649335,Nikon,A-637-S,other_codes
+82,"Swagelok seismic accelerometer KU0761-HKF, serial number 76677634",Swagelok,KU0761-HKF,other_codes
+83,"75in Samsung BS7257-LMB digital manometer, 60 Hz",Samsung,BS7257-LMB,specs
+84,DC CONVERTER 802.11AC 1.5 MIL MENSOR VMH-63,Mensor,VMH-63,new_brand
+85,Mfr FLIR mfr part EJE-764C-2W7K wheel assembly,FLIR,EJE-764C-2W7K,labelled
+86,Dell butterfly valve P/N: 943751,Dell,943751,digits_only
+87,Bosch S-093-S turbo pumping station (works with Instron),Bosch,S-093-S,two_brands
+88,SIEMENS CHARGE AMPLIFIER S/N 25569469,Siemens,,missing
+89,"Vaisala antenna bracket 453708-6728-2047, serial number 67378530",Vaisala,453708-6728-2047,other_codes
+90,Carrier DC converter P/N SLR-317D-6E1U QTY 7,Carrier,SLR-317D-6E1U,two_meanings
+91,TRANE 208495-1553-2614 FLUOROMETER,Trane,208495-1553-2614,new_brand
+92,EDWARDS SF98S-D DC CONVERTER QTY 35,Edwards,SF98S-D,simple
+93,EXCHANGE OF ABB CHARGE AMPLIFIER P/N: XD243,ABB,XD243,labelled
+94,REPAIR FLUKE 6052252 CALIBRATOR,Fluke,6052252,digits_only
+95,"Seismic accelerometer, ABB P/N 554850-6635-1676",ABB,554850-6635-1676,labelled
+96,HEXAGON SYSTEM UPGRADE WITH TSI N-834-D DC CONVERTER,TSI,N-834-D,two_brands
+97,REPLACEMENT OF ZEISS 5N0 144 ANTENNA BRACKET,Zeiss,5N0144,messy
+98,CALL ORDER #19 - INSTRON K09 WIRE HARNESS,Instron,K09,other_codes
+99,SOY SAUCE TWININGS 97895 QTY 8,Twinings,97895,digits_only
+100,Swagelok sourcemeter P/N: 3764,Swagelok,3764,digits_only
+101,Vaisala A-026-J microscopy camera 802.11ac with 75in,Vaisala,A-026-J,specs
+102,"802.11ac Emerson L-708-G microscopy camera, 30kW",Emerson,L-708-G,specs
+103,replacement of shimadzu km984-30-291e fluorometer,Shimadzu,KM984-30-291E,messy
+104,"DSC SAMPLE CARRIER, EMERSON VL099",Emerson,VL099,two_meanings
+105,39 Samsung DC converters,Samsung,,missing
+106,EXCHANGE OF STRATASYS TURBO PUMPING STATION P/N: RG653,Stratasys,RG653,new_brand
+107,"Honeycomb panel for 3M analyzer, Nikon P/N EA3514-FDV",Nikon,EA3514-FDV,two_brands
+108,"Model EA4262TH70 calibrators, Hexagon",Hexagon,EA4262TH70,labelled
+109,(22) FLOWSERVE 86 89D,Flowserve,8689D,messy
+110,CRANE HOOK HEAT FLUX SENSOR LEICA WR646,Leica,WR646,two_meanings
+111,"CALIBRATOR SPARES, ALLEN-BRADLEY EXV128B84",Allen-Bradley,EXV128B84,simple
+112,replacement of edwards sa7211ls16 microscopy camera,Edwards,SA7211LS16,messy
+113,PROCURE 39 STRATASYS J38 BALL VALVES,Stratasys,J38,new_brand
+114,FY26 Supermicro charge amplifier PU370,Supermicro,PU370,other_codes
+115,Procure 37 Kulite XJH528-1449 honeycomb panels,Kulite,XJH528-1449,simple
+116,NETAPP HL1406VL53 REPLACES OBSOLETE HONEYWELL DISPLAY,NetApp,HL1406VL53,two_brands
+117,"DN40 HARDINGE JH63T-R HYDROCARBON ANALYZER, 12-BIT",Hardinge,JH63T-R,new_brand
+118,heinz #ck246 canned beans qty 22,Heinz,CK246,messy
+119,"WHEEL ASSEMBLY, ABB P/N 5538J",ABB,5538J,labelled
+120,HEXAGON HYDROCARBON ANALYZER (5718),Hexagon,5718,digits_only
+121,Procure 22 Starbucks NG544 hot chocolates,Starbucks,NG544,new_brand
+122,REPLACEMENT OF GARMIN LG071 83-016B BUTTERFLY VALVE,Garmin,LG071-83-016B,messy
+123,ZEISS 354869 DISPLAY,Zeiss,354869,digits_only
+124,PR 4554914652 3M SEISMIC ACCELEROMETER AT828,3M,AT828,other_codes
+125,Kellogg's FC4584ED08 hot chocolate,Kellogg's,FC4584ED08,simple
+126,"30KW BRUKER L-117-V WIRE HARNESS, 6 METER",Bruker,L-117-V,specs
+127,FY26 Knorr decaf coffee FSR-51,Knorr,FSR-51,other_codes
+128,HOT CHOCOLATE NESCAFÉ 22582 QTY 18,Nescafé,22582,digits_only
+129,CANON DISPLAY P/N: 9941340,Canon,9941340,digits_only
+130,Repair Supermicro 4102 seismic accelerometer,Supermicro,4102,digits_only
+131,ALLEN-BRADLEY 2296178 SEISMIC ACCELEROMETER,Allen-Bradley,2296178,digits_only
+132,"NESCAFÉ HOT CHOCOLATE AH74U-J, SERIAL NUMBER 24932796",Nescafé,AH74U-J,other_codes
+133,"OAT MILK, KIKKOMAN P/N EA7453-LVT",Kikkoman,EA7453-LVT,new_brand
+134,"CONTRACT # 80NSSC25BG023E, EMERSON DG057 CHARGE AMPLIFIER",Emerson,DG057,other_codes
+135,2K sourcemeter (XU5352-VDD),,XU5352-VDD,missing
+136,"DSC SAMPLE CARRIER, NATIONAL INSTRUMENTS PV467-53-315S",National Instruments,PV467-53-315S,two_meanings
+137,"Teledyne calibrator 802.11ac, HDMI 2.1, 9N6636",Teledyne,9N6636,new_brand
+138,Siemens 83601 digital manometer,Siemens,83601,digits_only
+139,Procure 38 FLIR JCA-646A-0D3A microscopy cameras,FLIR,JCA-646A-0D3A,simple
+140,P/N: K45 motor controller QTY 22,,K45,missing
+141,Replacement of Bosch C82 wheel assembly,Bosch,C82,simple
+142,LINDE DIGITAL MANOMETER BUM-38 AND ACCESSORIES,Linde,BUM-38,simple
+143,Crane hook butterfly valve Mitutoyo CLW-888E-6R6U,Mitutoyo,CLW-888E-6R6U,two_meanings
+144,"EMERSON ANTENNA BRACKET RRH872B76, ZEISS MOUNT",Emerson,RRH872B76,two_brands
+145,cisco #781402-0311-5359 heat flux sensor,Cisco,781402-0311-5359,messy
+146,"6 METER LINDE HLB191V65 DIGITAL MANOMETER, 75IN",Linde,HLB191V65,specs
+147,Siemens wire harness (PN: XTW049-9531),Siemens,XTW049-9531,labelled
+148,"Aircraft carrier deck sourcemeter, Leica GD8599CN58",Leica,GD8599CN58,two_meanings
+149,P/N: BE9006-AFN KIKKOMAN FRUIT JUICE QTY 12,Kikkoman,BE9006-AFN,new_brand
+150,"EDWARDS WHEEL ASSEMBLY JD0351-SBK, SERIAL NUMBER PM308280",Edwards,JD0351-SBK,other_codes
+151,"SAMSUNG HYDROCARBON ANALYZER UH040, FLIR MOUNT",Samsung,UH040,two_brands
+152,"XEROX TURBO PUMPING STATION,PJW-114H-2J3B AND ACCESSORIES",Xerox,PJW-114H-2J3B,messy
+153,(4) nestlé #mf428,Nestlé,MF428,messy
+154,Service Kellogg's VVG-35 canned beans S/N 39769981,Kellogg's,VVG-35,other_codes
+155,FLUKE CB0 4P-W DC CONVERTER,Fluke,CB04P-W,messy
+156,ROSEMOUNT FLUOROMETER P/N: 688351,Rosemount,688351,digits_only
+157,TSI TP6941-LMG display FWR PR-408862,TSI,TP6941-LMG,other_codes
+158,PR PR-298733 Xerox display GUL153-4828,Xerox,GUL153-4828,other_codes
+159,"AIRCRAFT CARRIER DECK MICROSCOPY CAMERA, ALLEN-BRADLEY N-054-U",Allen-Bradley,N-054-U,two_meanings
+160,Repair of Waters wire harness VX1279PC18,Waters,VX1279PC18,two_meanings
+161,Honeywell 2257 antenna bracket,Honeywell,2257,digits_only
+162,"Model EP686 motor controllers, Bruker",Bruker,EP686,labelled
+163,"SEISMIC ACCELEROMETER FOR 3M ANALYZER, LEICA P/N 6F8343",Leica,6F8343,two_brands
+164,CALL ORDER #27 - CISCO 489919-7951-0054 MICROSCOPY CAMERA,Cisco,489919-7951-0054,other_codes
+165,"motor controller spares, bruker tk9090uf08",Bruker,TK9090UF08,messy
+166,Moog 345880-5154-4940 butterfly valve for Keysight server,Moog,345880-5154-4940,two_brands
+167,"6 meter Zeiss FL88H-X wheel assembly, 256GB",Zeiss,FL88H-X,specs
+168,"HONEYCOMB PANEL, SHIMADZU P/N EL2845-PCT",Shimadzu,EL2845-PCT,labelled
+169,Lavazza decaf coffee (55441),Lavazza,55441,digits_only
+170,"Danone soy sauce, model JCK881U13",Danone,JCK881U13,labelled
+171,P/N: 2A7244 digital manometer QTY 27,,2A7244,missing
+172,"75in HPE AU753 honeycomb panel, 256GB",HPE,AU753,specs
+173,Service Supermicro FJ56L-A storage array S/N EV432144,Supermicro,FJ56L-A,other_codes
+174,AMETEK 6128W SEISMIC ACCELEROMETER HDMI 2.1 WITH 256GB,Ametek,6128W,new_brand
+175,Fluke system upgrade with Zeiss 5X8664 ball valve,Zeiss,5X8664,two_brands
+176,KELLOGG'S JAB 19 SOY SAUCE QTY 20,Kellogg's,JAB-19,messy
+177,"DISPLAYS, P/N VRH-31",,VRH-31,missing
+178,NETAPP HONEYCOMB PANEL 40A,NetApp,,missing
+179,"Model RND-341J-6C7L calibrators, Siemens",Siemens,RND-341J-6C7L,labelled
+180,18 ea Leica part #TG6708US85 hydrocarbon analyzer,Leica,TG6708US85,labelled
+181,"SOURCEMETER FOR FLOWSERVE ANALYZER, SEAGATE P/N EJW-02",Seagate,EJW-02,two_brands
+182,"MODEL 2B9876 WIRE HARNESSS, SAMSUNG",Samsung,2B9876,labelled
+183,(32) SUPERMICRO 1610M,Supermicro,1610M,simple
+184,CRANE HOOK CALIBRATOR XEROX XD839-87-997R,Xerox,XD839-87-997R,two_meanings
+185,FLUKE GWU52 9-6334 HYDROCARBON ANALYZER QTY 33,Fluke,GWU529-6334,messy
+186,Replacement of Mensor UMH794B71 calibrator,Mensor,UMH794B71,new_brand
+187,"150 PSI DELL PD9227-MLH DIGITAL MANOMETER, 12-BIT",Dell,PD9227-MLH,specs
+188,"256GB MCCAIN D-317-L HOT CHOCOLATE, 30KW",McCain,D-317-L,specs
+189,PFEIFFER UN301-34-354K WIRE HARNESS FOR BOSCH SERVER,Pfeiffer,UN301-34-354K,two_brands
+190,"Kikkoman soy sauce Cat7, 75in, UCL-00",Kikkoman,UCL-00,new_brand
+191,"charge amplifier spares, bruker #ctw432-8420",Bruker,CTW432-8420,messy
+192,PR PR-976565 SAMSUNG SEISMIC ACCELEROMETER HKG125L90,Samsung,HKG125L90,other_codes
+193,"DSC sample carrier, TE Connectivity RC2834BW12",TE Connectivity,RC2834BW12,two_meanings
+194,Mitutoyo MMR-61 charge amplifier,Mitutoyo,MMR-61,simple
+195,P/N: 778545-7910-1699 Siemens heat flux sensor QTY 10,Siemens,778545-7910-1699,labelled
+196,CANON UG775 DC CONVERTER FOR 3M SERVER,Canon,UG775,two_brands
+197,"Hydrocarbon analyzer, Supermicro P/N EJ4317-RJP",Supermicro,EJ4317-RJP,labelled
+198,"40A SWAGELOK 3407L MICROSCOPY CAMERA, 355NM",Swagelok,3407L,specs
+199,MOOG L82 SOURCEMETER,Moog,L82,simple
+200,SIEMENS HONEYCOMB PANEL (PN: VN1213-TMN),Siemens,VN1213-TMN,labelled
+201,Honeycomb panel DN40 2K Pfeiffer N81,Pfeiffer,N81,specs
+202,"CHARGE AMPLIFIER SPARES, NATIONAL INSTRUMENTS SF8 5B-B",National Instruments,SF85B-B,messy
+203,"heinz fruit juice #gm57h-u, installation included",Heinz,GM57H-U,messy
+204,R52 seismic accelerometer,,R52,missing
+205,"Starbucks oat milk GEM017P57, installation included",Starbucks,GEM017P57,new_brand
+206,"MITUTOYO STORAGE ARRAY 150 PSI, 802.11AC, 2683R",Mitutoyo,2683R,specs
+207,MFR SHIMADZU MFR PART N23 CHARGE AMPLIFIER,Shimadzu,N23,labelled
+208,EMERSON DK098 CALIBRATOR (WORKS WITH NETAPP),Emerson,DK098,two_brands
+209,Moog KSK459-2945 sourcemeter for ground waters study,Moog,KSK459-2945,two_meanings
+210,KULITE S-967-T WHEEL ASSEMBLY QTY 4,Kulite,S-967-T,simple
+211,MFR SCHNEIDER MFR PART DC4829-XJD TURBO PUMPING STATION,Schneider,DC4829-XJD,labelled
+212,SETRA SEISMIC ACCELEROMETER P/N: 7359,Setra,7359,digits_only
+213,Allen-Bradley SS446 hydrocarbon analyzer FWR PR-908173,Allen-Bradley,SS446,other_codes
+214,EXCHANGE OF TWININGS FRUIT JUICE P/N: HB57B-G,Twinings,HB57B-G,labelled
+215,BRUKER WHEEL ASSEMBLY S/N 20861863,Bruker,,missing
+216,"BUTTERFLY VALVE FOR EDWARDS ANALYZER, BRUKER P/N 0H7652",Bruker,0H7652,two_brands
+217,SUPERMICRO BPK-388N-6X6U ANTENNA BRACKET FOR GROUND WATERS STUDY,Supermicro,BPK-388N-6X6U,two_meanings
+218,seagate fluorometer kt5542nb87 and accessories,Seagate,KT5542NB87,messy
+219,KNORR FRUIT JUICE S/N WN846104,Knorr,,missing
+220,LAVAZZA DECAF COFFEE P/N: 36543,Lavazza,36543,digits_only
+221,Repair Pfeiffer 9407604 wire harness,Pfeiffer,9407604,digits_only
+222,INSTRON 8095 TURBO PUMPING STATION,Instron,8095,digits_only
+223,"Hardinge digital manometer WNV055D21, installation included",Hardinge,WNV055D21,new_brand
+224,Keysight R64 replaces obsolete TSI heat flux sensor,Keysight,R64,two_brands
+225,SAMSUNG 6692S TURBO PUMPING STATION (WORKS WITH SIEMENS),Samsung,6692S,two_brands
+226,"Calibrators, P/N TS5585AK29",,TS5585AK29,missing
+227,procure 15 hexagon uu19g-x motor controllers,Hexagon,UU19G-X,messy
+228,"TEKTRONIX CHARGE AMPLIFIER 30KW, 75IN, JX5633-TPJ",Tektronix,JX5633-TPJ,new_brand
+229,"30KW HEINZ AKB574-4486 FRUIT JUICE, 256GB",Heinz,AKB574-4486,specs
+230,"Storage arrays, P/N ME4622DT55",,ME4622DT55,missing
+231,TWININGS CANNED BEANS S/N 12581791,Twinings,,missing
+232,Mfr Tektronix mfr part MBW645W90 butterfly valve,Tektronix,MBW645W90,new_brand
+233,APPLE STORAGE ARRAY P/N 640256-4143-4926 QTY 14,Apple,640256-4143-4926,two_meanings
+234,SUPERMICRO RBL362-3374 SOURCEMETER FOR VAISALA SERVER,Supermicro,RBL362-3374,two_brands
+235,"Ametek digital manometer UVB548-1133, installation included",Ametek,UVB548-1133,new_brand
+236,Soy sauce 2K NEMA 4X Perrier 7822F,Perrier,7822F,new_brand
+237,APPLE DIGITAL MANOMETER P/N P66 QTY 24,Apple,P66,two_meanings
+238,MW350 motor controller,,MW350,missing
+239,"SUPERMICRO MICROSCOPY CAMERA,TS194 AND ACCESSORIES",Supermicro,TS194,messy
+240,Garmin MDX224H89 DC converter for ABB server,Garmin,MDX224H89,two_brands
+241,P/N: XL45J-M seismic accelerometer QTY 30,,XL45J-M,missing
+242,"Digital manometer for Supermicro analyzer, Pfeiffer P/N V20",Pfeiffer,V20,two_brands
+243,Barilla oat milk (6185),Barilla,6185,digits_only
+244,Call order #39 - Flowserve BXD-486C-2J1M sourcemeter,Flowserve,BXD-486C-2J1M,other_codes
+245,Repair of Waters wire harness GSC-437W-0A0W,Waters,GSC-437W-0A0W,two_meanings
+246,"SAMSUNG TURBO PUMPING STATION 150 PSI, CAT7, VV9619-LGB",Samsung,VV9619-LGB,specs
+247,4 MCCAIN CANNED BEANSS,McCain,,missing
+248,"Cat7 Stratasys EU191-98-799C seismic accelerometer, 40A",Stratasys,EU191-98-799C,new_brand
+249,"canned beans spares, barilla blv097-0292",Barilla,BLV097-0292,messy
+250,Replacement of Allen-Bradley FDW-80 wheel assembly,Allen-Bradley,FDW-80,simple
+251,39 EA TWININGS PART #6D3516 CANNED BEANS,Twinings,6D3516,labelled
+252,Hexagon wheel assembly ELF-78 and accessories,Hexagon,ELF-78,simple
+253,HEINZ 600121-2066-6120 DECAF COFFEE 150 PSI WITH 60 HZ,Heinz,600121-2066-6120,specs
+254,KNORR HOT CHOCOLATE CALIBRATION SERVICES,Knorr,,missing
+255,FY25 SHIMADZU BUTTERFLY VALVE 7407U,Shimadzu,7407U,other_codes
+256,WATERS 354051-8602-9815 FLUOROMETER,Waters,354051-8602-9815,two_meanings
+257,(7) setra #7t3151,Setra,7T3151,messy
+258,"TRANE STORAGE ARRAY WJ464, INSTALLATION INCLUDED",Trane,WJ464,new_brand
+259,P/N: S39 fluorometer QTY 7,,S39,missing
+260,(8) MITUTOYO 9R9780,Mitutoyo,9R9780,simple
+261,"NETAPP DISPLAY 4358W, DELL MOUNT",NetApp,4358W,two_brands
+262,"Aircraft carrier deck digital manometer, Kulite F-485-X",Kulite,F-485-X,two_meanings
+263,PROCURE 10 ABB CM327 CHARGE AMPLIFIERS,ABB,CM327,simple
+264,Sourcemeter 256GB 30kW Edwards AXK-915G-2D6T,Edwards,AXK-915G-2D6T,specs
+265,SHIMADZU MICROSCOPY CAMERA (2347),Shimadzu,2347,digits_only
+266,TSI SYSTEM UPGRADE WITH FLOWSERVE JP861-52-418S DC CONVERTER,Flowserve,JP861-52-418S,two_brands
+267,PR 4513311145 ABB CALIBRATOR DN17L-V,ABB,DN17L-V,other_codes
+268,OATLY MGN-208G-0K1E HOT CHOCOLATE,Oatly,MGN-208G-0K1E,new_brand
+269,EXCHANGE OF HEINZ DECAF COFFEE P/N: 638869-1804-4186,Heinz,638869-1804-4186,labelled
+270,TE CONNECTIVITY 300949 DC CONVERTER,TE Connectivity,300949,digits_only
+271,QUAKER 1319732 OAT MILK,Quaker,1319732,digits_only
+272,Canned beans 12-bit 1080p McCain UA7826WM50,McCain,UA7826WM50,specs
+273,CARRIER CHARGE AMPLIFIER P/N 662818-5458-0716 QTY 17,Carrier,662818-5458-0716,two_meanings
+274,"FLIR storage array HW784, Emerson mount",FLIR,HW784,two_brands
+275,(35) MOTOROLA VAU538B12,Motorola,VAU538B12,simple
+276,36 ea Trane part #BW03F-N motor controller,Trane,BW03F-N,new_brand
+277,SHIMADZU MICROSCOPY CAMERA CALIBRATION SERVICES,Shimadzu,,missing
+278,"Contract # 80NSSC25ST326X, Flowserve V84 fluorometer",Flowserve,V84,other_codes
+279,"OATLY OAT MILK, MODEL VV607",Oatly,VV607,new_brand
+280,Nestlé 4M2877 decaf coffee 40A with NEMA 4X,Nestlé,4M2877,specs
+281,"INSTRON DISPLAY 086652-9601-1194, HPE MOUNT",Instron,086652-9601-1194,two_brands
+282,FLUKE FBS776G89 REPLACES OBSOLETE BRUKER BALL VALVE,Fluke,FBS776G89,two_brands
+283,6 METER MICROSCOPY CAMERA (X09),,X09,missing
+284,"McCain hot chocolate 150 psi, 256GB, CHD-78",McCain,CHD-78,specs
+285,"355nm Xerox GDB-417F-6C4E fluorometer, 150 psi",Xerox,GDB-417F-6C4E,specs
+286,(31) Setra KU8766GK40,Setra,KU8766GK40,simple
+287,"TELEDYNE TURBO PUMPING STATION, MODEL SE578-63-905S",Teledyne,SE578-63-905S,new_brand
+288,BALL VALVE CANON 8609730 QTY 10,Canon,8609730,digits_only
+289,BRUKER 526805-7860-5183 BUTTERFLY VALVE 256GB WITH HDMI 2.1,Bruker,526805-7860-5183,specs
+290,"Model 0J6271 digital manometers, Keithley",Keithley,0J6271,new_brand
+291,WATERS STORAGE ARRAY P/N U-030-V QTY 2,Waters,U-030-V,two_meanings
+292,Turbo pumping station Swagelok 8379112 QTY 33,Swagelok,8379112,digits_only
+293,"SETRA TURBO PUMPING STATION T5 1, INSTALLATION INCLUDED",Setra,T51,messy
+294,"Motorola heat flux sensor 18 AWG, HDMI 2.1, LA526-51-703H",Motorola,LA526-51-703H,specs
+295,XEROX 612629 DIGITAL MANOMETER,Xerox,612629,digits_only
+296,Mfr Dell mfr part LX1566-WRW charge amplifier,Dell,LX1566-WRW,labelled
+297,BUTTERFLY VALVE 40A HDMI 2.1 SAMSUNG 4997V,Samsung,4997V,specs
+298,Repair of Apple charge amplifier 605967-2772-7765,Apple,605967-2772-7765,two_meanings
+299,CRANE HOOK ANTENNA BRACKET NATIONAL INSTRUMENTS E49,National Instruments,E49,two_meanings
+300,2 ea Heinz part #7J7818 canned beans,Heinz,7J7818,labelled
