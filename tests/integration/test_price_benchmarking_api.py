@@ -101,3 +101,23 @@ def test_uploaded_file_has_price_points_and_no_date_is_fine():
     assert undated["counts"]["savings"] == 1
     assert undated["price_points"] == []
     assert undated["opportunities"][0]["price_change"] is None
+
+
+def test_nasa_summary_adds_up():
+    summary = api.get_nasa_summary()
+
+    assert summary["totals"]["spend"] == pytest.approx(sum(g["spend"] for g in summary["groups"].values()), abs=0.1)
+    assert summary["totals"]["to_review"] == pytest.approx(sum(c["to_review"] for c in summary["categories"]), abs=0.1)
+    assert len(summary["suppliers"]) == api.TOP_NASA_SUPPLIERS
+
+
+def test_nasa_contract_filters():
+    everything = api.get_nasa_contracts(None, None, None, 10, 0)
+    boeing = api.get_nasa_contracts(None, "Not competed", "boeing", 100, 0)
+    category = api.get_nasa_contracts("IT services", None, None, 5, 0)
+
+    assert everything["total"] == api.get_nasa_summary()["totals"]["to_review_contracts"]
+    assert 0 < boeing["total"] < everything["total"]
+    assert {row["how_bought"] for row in boeing["rows"]} == {"Not competed"}
+    assert {row["category"] for row in category["rows"]} == {"IT services"}
+    assert api.get_nasa_contracts(None, None, "no such supplier", 10, 0)["rows"] == []

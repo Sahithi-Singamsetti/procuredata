@@ -4,9 +4,50 @@
 
 **Goal:** find items bought at very different prices and estimate how much could be saved.
 
-**Status:** done. The calculation, its checks and the Price Comparison page in the React app are complete.
+**Status:** done. Both parts, their checks and the **Savings** page in the React app are complete.
 
-## Results at a glance
+The module answers *"Where could we spend less?"* in two ways:
+
+| | NASA contracts | Price check |
+|---|---|---|
+| Question | Where did suppliers not really compete? | Which items cost more than their normal price? |
+| Data | The same NASA FY2025 file as Module 1 | UCI Online Retail II, or any uploaded purchase file |
+| Answer | A list of contracts worth reviewing | An amount that could have been saved |
+
+NASA publishes contract totals but no quantities or unit prices, so a price per item can't be compared on its data.
+
+## NASA contracts worth reviewing
+
+| | |
+|---|---:|
+| Contracts with money spent in FY2025 | 6,627 ($15.84 billion) |
+| **Worth reviewing** | **2,750 ($3.55 billion, 22%)** |
+| of which not competed | 2,224 ($2.54 billion) |
+| of which only one offer | 526 ($1.01 billion) |
+| Set apart for a special reason | 613 ($2.99 billion) |
+
+**How it works** (`src/competition.py`):
+1. Add up each contract's payments for the year. Contracts whose total is zero or negative are left out, so the spend is slightly higher than Module 1's net total.
+2. Give the supplier its clean name from **Module 4**, so all of Boeing's records count as one supplier ($1.54 billion to review).
+3. Give the contract its category from **Module 5** (`product_categories.py`).
+4. Label how it was bought, using NASA's own recorded fields. The first rule that fits wins:
+
+| Label | Meaning | Review? |
+|---|---|---|
+| Special reason | Not competed for a reason a buyer can't simply change: a law, a utility, a sponsored research centre such as JPL, national security, urgency | No |
+| Not competed | One supplier was chosen directly, including orders under a shared contract that went to one supplier | **Yes** |
+| One offer | Open to competition, but only one supplier made an offer | **Yes** |
+| Not recorded | Open to competition, but the number of offers is blank | No |
+| Competed | Two or more offers | No |
+
+**Limits**
+- This is a list of places to look, **not proven savings**. A contract with one offer can still have a fair price.
+- Some listed work, such as rocket engines, may really have only one possible supplier. The recorded reason and a link to USAspending.gov are shown so a person can decide.
+- $1.15 billion has no number of offers, so some one-offer contracts may be missing.
+- For an order under a shared contract, the number of offers may describe the shared contract instead of the order.
+- "Ends" is the current end date in the data; NASA may have extended a contract since.
+
+## Price check: results at a glance
 
 | | |
 |---|---:|
@@ -106,6 +147,10 @@ An item is marked when at least 95% of its fair purchases (at or below the norma
 
 ## The page
 
+**NASA** (opens first): bars by category or supplier (click one to see its contracts), a searchable and downloadable contract list, and every label with its money.
+
+**Price check:**
+
 - **Top 20 map:** a bigger block means bigger savings; a stronger colour means further above the normal price. A table view is one click away.
 - **Price story:** click an item to see every purchase as a dot over time, with overpaid ones in red above the normal-price line, and a sentence that says whether the price simply changed. **Calculation** shows the same item step by step.
 - **What if:** drag from the normal price (the median) to the best quarter's price (the 25th percentile) and watch the possible savings grow from £106,704 to £193,785.
@@ -113,7 +158,7 @@ An item is marked when at least 95% of its fair purchases (at or below the norma
 
 ## Check your own file
 
-The page's **Check a file** view runs the same calculation on any purchase CSV, so the modules can be used one after another on the same file: Column Mapper → Data Quality → Price Comparison.
+The page's **Check a file** view runs the same calculation on any purchase CSV, so the modules can be used one after another on the same file: Column Mapper → Data Quality → Savings.
 
 | Column | Needed? | Examples |
 |---|---|---|
@@ -139,6 +184,12 @@ python modules/06_price_benchmarking/find_savings.py
 
 It takes about a minute the first time and about 30 seconds after that, because it keeps a quick copy in `data/interim/`.
 
+For the NASA contracts, with Module 1's raw file in `data/raw/spend_analytics/`:
+
+```powershell
+python modules/06_price_benchmarking/find_contracts_to_review.py
+```
+
 ```powershell
 python -m pytest modules/06_price_benchmarking/tests/ -v
 ```
@@ -147,6 +198,9 @@ python -m pytest modules/06_price_benchmarking/tests/ -v
 
 | Endpoint | What it returns |
 |---|---|
+| `GET /api/price-benchmarking/nasa-summary` | NASA totals by label, category, supplier and reason |
+| `GET /api/price-benchmarking/nasa-contracts` | Contracts to review. Filters: `category`, `how_bought`, `search`, `limit`, `offset` |
+| `GET /api/price-benchmarking/nasa-contracts/download` | The full review list (CSV) |
 | `GET /api/price-benchmarking/summary` | Headline numbers, top 20, slider totals, benchmark options, cleaning steps |
 | `GET /api/price-benchmarking/price-points` | Every purchase of one top 20 item (`item_key`, `year`), for the price story |
 | `GET /api/price-benchmarking/savings` | Overpaid purchases. Filters: `item_key`, `year`, `search`, `limit`, `offset` |
@@ -159,14 +213,18 @@ python -m pytest modules/06_price_benchmarking/tests/ -v
 
 ```
 06_price_benchmarking/
-├── find_savings.py            Runs everything and writes the reports
+├── find_contracts_to_review.py  NASA view: writes the nasa_* reports
+├── find_savings.py            Price check: writes the other reports
 ├── src/
+│   ├── competition.py         How each NASA contract was bought
 │   ├── retail_data.py         Reads and cleans the UCI data
 │   ├── units.py               Pack sizes and units
 │   ├── savings.py             The calculation (SQL steps) and its rules
 │   └── purchase_file.py       Reads an uploaded purchase file
 ├── data/input/sample_purchases.csv
 ├── reports/
+│   ├── nasa_contracts_to_review.csv  Most money first
+│   ├── nasa_spend_by_category.csv, nasa_spend_by_supplier.csv, nasa_reasons.csv
 │   ├── savings_table.csv      Every overpaid purchase, every step visible
 │   ├── top_20_savings.csv
 │   ├── top_20_price_points.csv  Every purchase of the top 20 items, for the price story
