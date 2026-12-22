@@ -1,0 +1,8 @@
+step,removed,left,why
+Rows in the file,0,1067371,Both sheets of the Excel file
+Repeated rows,34335,1033036,The two sheets overlap for 1-9 December 2010; the same line must not count twice
+Not a product,5980,1027056,"Postage, bank charges, vouchers, manual adjustments"
+Cancellation lines,17914,1009142,"Refunds, not purchases"
+Zero or negative quantity or price,5928,1003214,Stock corrections and free items
+No buyer,226637,776577,"Unknown buyers pay about twice the trade price, so they are not like-for-like"
+Orders cancelled later,6609,769968,"The buyer got the money back, so there is nothing to save"

@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.app.routers import (
     column_mapper,
     data_quality,
+    price_benchmarking,
     product_classification,
     spend_analytics,
     supplier_matching,
@@ -32,6 +33,7 @@ app.add_middleware(
 # Register API routers
 app.include_router(column_mapper.router)
 app.include_router(data_quality.router)
+app.include_router(price_benchmarking.router)
 app.include_router(product_classification.router)
 app.include_router(spend_analytics.router)
 app.include_router(supplier_matching.router)

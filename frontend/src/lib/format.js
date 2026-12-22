@@ -15,6 +15,19 @@ export function formatCompactCurrency(value, digits = 1) {
   }).format(Number(value || 0))
 }
 
+// Money in any currency symbol: formatMoney(1234.5, '£') -> "£1,234.50".
+export function formatMoney(value, symbol = '$', digits = 2) {
+  const number = Number(value || 0)
+  const text = Math.abs(number).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
+  return `${number < 0 ? '−' : ''}${symbol}${text}`
+}
+
+// A price for one item. Small prices keep up to 6 decimals, because the savings
+// are calculated from exactly this number.
+export function formatPriceEach(value, symbol = '$') {
+  return `${symbol}${Number(value || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 6 })}`
+}
+
 export function formatNumber(value) {
   return new Intl.NumberFormat('en-US').format(Number(value || 0))
 }

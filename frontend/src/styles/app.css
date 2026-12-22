@@ -1910,6 +1910,27 @@ kbd {
   margin-top: 1px;
 }
 
+.row-link {
+  cursor: pointer;
+}
+
+.row-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row-link-button:focus-visible {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: var(--focus);
+}
+
 .name-list {
   list-style: none;
   margin: 0;
@@ -3518,5 +3539,202 @@ kbd {
 
   .chart-box {
     height: 240px;
+  }
+}
+
+/* ---------- Price Comparison visuals ---------- */
+
+.map-wrap,
+.story {
+  padding: 0 20px 18px;
+}
+
+.map-box {
+  height: max(280px, calc(100vh - 560px));
+}
+
+.map-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.map-block:hover {
+  filter: brightness(1.08);
+}
+
+.map-block:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -4px;
+}
+
+.map-block strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.map-block span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 15px;
+  overflow-wrap: break-word;
+}
+
+.story-chart {
+  height: max(240px, calc(100vh - 625px));
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.map-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.map-legend .story-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.map-legend .story-diamond {
+  width: 9px;
+  height: 9px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+.map-legend .story-rule {
+  width: 16px;
+  height: 2px;
+}
+
+.story-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.story-line strong {
+  color: var(--text);
+}
+
+.story-line svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.whatif {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.whatif-result {
+  display: grid;
+  gap: 2px;
+}
+
+.whatif-result > span,
+.whatif-result small,
+.whatif-result dt,
+.range-ends {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.whatif-result > strong {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.whatif-result dl {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+}
+
+.whatif-result dd {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.whatif-chart {
+  height: 210px;
+}
+
+.range {
+  display: block;
+  width: 100%;
+  margin: 8px 0 6px;
+  accent-color: var(--text);
+  cursor: pointer;
+}
+
+.range:focus-visible {
+  outline: none;
+  border-radius: 8px;
+  box-shadow: var(--focus);
+}
+
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 760px) {
+  .whatif {
+    grid-template-columns: 1fr;
+  }
+
+  .map-box {
+    height: 460px;
+  }
+
+  .story-chart {
+    height: 300px;
   }
 }

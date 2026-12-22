@@ -5,6 +5,7 @@ import {
   Columns3,
   GitCompareArrows,
   Tags,
+  Scale,
 } from 'lucide-react'
 
 export const NAV_ITEMS = [
@@ -48,5 +49,12 @@ export const NAV_ITEMS = [
     icon: Tags,
     description: 'Put purchase descriptions into categories',
     keywords: 'categories classify model machine learning psc confidence',
+  },
+  {
+    name: 'Price Comparison',
+    path: '/price-benchmarking',
+    icon: Scale,
+    description: 'Find overpriced purchases and possible savings',
+    keywords: 'price benchmark savings overpaid median units outliers',
   },
 ]

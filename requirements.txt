@@ -14,5 +14,8 @@ python-dotenv
 fastapi
 uvicorn
 python-multipart
+# Module 6: SQL steps over the purchase data, and the cached copy of the raw file
+duckdb
+pyarrow
 # Module 5 bonus only (compare_embeddings.py): local sentence embeddings
 fastembed

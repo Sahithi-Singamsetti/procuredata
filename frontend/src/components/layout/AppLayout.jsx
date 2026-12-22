@@ -107,6 +107,20 @@ const SHORTCUT_MOD = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl+
 
 const API_LABELS = { online: 'API connected', offline: 'API unreachable', checking: 'Checking API…' }
 
+// The dataset behind the page. NASA publishes no item prices, so Price Comparison uses retail data.
+function DatasetCard() {
+  const { pathname } = useLocation()
+  const retail = pathname === '/price-benchmarking'
+
+  return (
+    <div className="dataset-card">
+      <span className="dataset-card-label">Active dataset</span>
+      <strong>{retail ? 'Online Retail II · 2009–11' : 'NASA contracts · FY2025'}</strong>
+      <span>Source: {retail ? 'UCI Repository' : 'USAspending.gov'}</span>
+    </div>
+  )
+}
+
 function Sidebar({ open, onClose, collapsed, onToggleCollapse }) {
   return (
     <>
@@ -141,11 +155,7 @@ function Sidebar({ open, onClose, collapsed, onToggleCollapse }) {
         </nav>
 
         <div className="sidebar-bottom">
-          <div className="dataset-card">
-            <span className="dataset-card-label">Active dataset</span>
-            <strong>NASA contracts · FY2025</strong>
-            <span>Source: USAspending.gov</span>
-          </div>
+          <DatasetCard />
 
           <a
             className="nav-link nav-link-muted"
