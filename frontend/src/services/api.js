@@ -261,6 +261,25 @@ export async function classifyDescriptionFile(file, column) {
   return response.json()
 }
 
+// Module 6, NASA view: money spent with little competition, by category, supplier and reason.
+export async function getNasaSummary() {
+  const response = await apiRequest('/api/price-benchmarking/nasa-summary')
+  return response.json()
+}
+
+// NASA contracts worth reviewing. Filters: category, how_bought, search, limit, offset.
+export async function getNasaContracts(params = {}) {
+  const used = Object.entries(params).filter(([, value]) => value !== undefined && value !== null && value !== '')
+  const response = await apiRequest(`/api/price-benchmarking/nasa-contracts?${new URLSearchParams(used)}`)
+  return response.json()
+}
+
+// The full review list as CSV.
+export async function downloadNasaContracts() {
+  const response = await apiRequest('/api/price-benchmarking/nasa-contracts/download')
+  return response.blob()
+}
+
 // Module 6: headline numbers, top 20 opportunities, benchmark options and cleaning steps.
 export async function getPriceSummary() {
   const response = await apiRequest('/api/price-benchmarking/summary')

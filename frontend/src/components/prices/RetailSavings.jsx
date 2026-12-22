@@ -440,7 +440,7 @@ export default function RetailSavings() {
           <CardHeader
             title="Top 20 savings opportunities"
             subtitle={`${formatMoney(m.top_n_savings, CURRENCY, 0)} of the ${formatMoney(m.savings, CURRENCY, 0)}`}
-            tip="Paid − should cost = savings. Click an item to see its price story and the calculation."
+            tip="A retail example (UCI Online Retail II), because NASA publishes no item prices. Paid − should cost = savings. Click an item to see its price story and the calculation."
             actions={
               <Segmented
                 label="Top 20 view"

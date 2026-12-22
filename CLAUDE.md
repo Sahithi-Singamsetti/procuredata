@@ -13,7 +13,7 @@ Context for Claude Code working in this repo. Keep it short and current.
 | 3 | Smart Column Mapper (rule-based header → standard schema, human review) | `modules/03_column_mapper` | Done |
 | 4 | Supplier Name Matching (normalize, fuzzy match, 200-pair answer key, precision/recall, master names, human review) | `modules/04_supplier_matching` | Done |
 | 5 | Product Classification (USAspending descriptions → 17 categories from PSC codes, keyword baseline vs TF-IDF + logistic regression, High/Medium/Low confidence) | `modules/05_product_classification` | Done (bonus embeddings comparison included) |
-| 6 | Price Comparison and Savings (UCI Online Retail II, equal units, outliers, median benchmark, savings map, price story, what-if slider, check any purchase CSV) | `modules/06_price_benchmarking` | Done |
+| 6 | Price Comparison and Savings (NASA contracts with little competition, using Modules 4 and 5; price check on UCI Online Retail II: equal units, outliers, median benchmark, savings map, price story, what-if slider, check any purchase CSV) | `modules/06_price_benchmarking` | Done |
 | 7 | Part Number Extraction | `modules/07_*` | Planned (stub) |
 
 ## Layout
@@ -41,7 +41,7 @@ cd frontend; npm run dev                           # UI on :5173
 ```
 
 - Legacy UI: `streamlit run app.py`
-- Python tests: `python -m pytest` from the root runs all 272 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
+- Python tests: `python -m pytest` from the root runs all 292 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
 - Frontend: `npm run build` / `npm run lint` (oxlint) in `frontend/`
 - Module 1 needs PostgreSQL configured through `.env` (copy `.env.example`: DB_HOST/PORT/NAME/USER/PASSWORD, DB `procureiq`). **Never commit `.env`.**
 
@@ -54,6 +54,7 @@ cd frontend; npm run dev                           # UI on :5173
 - Module 4's answer key `reports/supplier_evaluation_200_pairs.csv` holds hand-made labels: never regenerate it (the sample script refuses without `--force`). Match thresholds live only in `src/matching.py` (`REVIEW_THRESHOLD`, `MATCH_THRESHOLD`). After changing matching logic, re-run `notebooks/supplier_analysis.py` and `evaluate_matching.py` and check precision stays ≥ 95% and recall ≥ 85%.
 - Module 5's labels come from each contract's official PSC code (`src/product_categories.py`). Confidence cut-offs live only in `src/classifier.py` (`HIGH_CONFIDENCE`, `MEDIUM_CONFIDENCE`) and are chosen on training data. After changing the model or categories, re-run `classify_products.py` (it also saves the model the API loads from `models/product_classifier.joblib`, git-ignored) and check that the model still clearly beats the keyword baseline and that High-confidence answers stay ≥ 90% right. Never tune anything on the test set.
 - Module 6 uses UCI Online Retail II, because the NASA data has no quantities or unit prices. The rules (`MIN_PURCHASES`, `OUTLIER_FACTOR`, `BENCHMARK_QUANTILE`) live only in `src/savings.py`. Uploaded files run through the same `calculate_savings`. After changing a rule, re-run `find_savings.py`: the integration tests check that every row can be recalculated by hand and that no row compares different units.
+- Module 6's NASA view (`src/competition.py`, `find_contracts_to_review.py`) labels how each contract was bought. Call the result "worth reviewing", never "savings": the data has no unit prices. Re-run it after changing Module 4's master names or Module 5's categories.
 - Pydantic schemas go in `backend/app/schemas/`.
 - CORS only allows `localhost:5173` / `127.0.0.1:5173`.
 
@@ -63,7 +64,7 @@ cd frontend; npm run dev                           # UI on :5173
 - **No clutter:** don't add filler text under titles. `CardHeader`'s `subtitle` is only for live information (counts, an active filter). Explanations go in `tip` (`CardHeader`, `StatTile`), which shows on hover.
 - **One stylesheet:** `src/styles/app.css` holds every token (CSS variables on `:root` and `[data-theme='dark']`) and every component class. Use the tokens (`var(--text)`, `var(--surface)`, …) and never hard-code colours. Pages have no per-page CSS files.
 - **Shared components** (`src/components/ui.jsx`): `PageHeader`, `Card`/`CardHeader`, `StatTile`, `Button`/`IconButton`/`RefreshButton`, `Badge`, `Alert`, `EmptyState`, `Skeleton`, `ProgressBar`, `Field`, `Segmented`, `FileDrop`, `Pagination`, `ChartTooltip`. Use these before building anything new. Combine class names with `cx()` from `src/lib/cx.js`.
-- **Shell:** `src/components/layout/AppLayout.jsx` (sidebar, top bar, Alerts popup, profile menu with the API status dot, back-to-top) and `CommandPalette.jsx` (Ctrl+K). Nav items are in `src/lib/navigation.js`.
+- **Shell:** `src/components/layout/AppLayout.jsx` (sidebar, top bar, Alerts popup, profile menu with the API status dot, back-to-top) and `CommandPalette.jsx` (Ctrl+K). Nav items are in `src/lib/navigation.js`, in the order of the work; the ones with a `step` also form the dashboard's `Journey.jsx`.
 - **Pages:** `src/pages/*.jsx`. They are lazy-loaded routes in `App.jsx`: `/`, `/spend-analytics`, `/data-quality`, `/column-mapper`, `/supplier-matching`, `/product-classification`, `/price-benchmarking`, plus a 404.
 - **Helpers:** `src/lib/format.js` (currency, number and date formatting), `download.js` (`downloadBlob`), `theme.js` (`useTheme`, `useChartTheme` for recharts colours), `toast.js` (`useToast()`; `notify(msg, type, { action: { label, onClick } })` adds a button such as Undo), `popover.js` (`usePopover()`: closes on outside click, Esc or focus leaving), `profile.js` (`useProfile()`: name and role saved in localStorage, no login yet), `greeting.js` (dashboard greeting), `categoryNames.js` (short names for PSC codes), `pageState.js` (`usePageState(key, initial)`: state that survives switching pages, used for uploads, results and filters). Providers live in `src/components/ThemeProvider.jsx` and `toast.jsx`.
 - **Lint is clean (0 warnings).** Component files export only components, so hooks and contexts go in `src/lib/`. Don't call `setState` synchronously inside `useEffect`: fetch in the effect and set state in `.then()`, or set state in the event handler.

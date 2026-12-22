@@ -16,7 +16,7 @@ ProcureData currently includes six implemented modules. All six are available in
 | 3 | Smart Column Mapper | Implemented |
 | 4 | Supplier Name Matching | Implemented |
 | 5 | Product Classification | Implemented |
-| 6 | Price Comparison and Savings | Implemented |
+| 6 | Price Comparison and Savings (NASA contracts to review + price check) | Implemented |
 | 7 | Part Number Extraction | Planned |
 
 ## Implemented Modules
@@ -163,7 +163,11 @@ Puts each purchase description into one of 17 categories, with a High / Medium /
 
 ### Module 6: Price Comparison and Savings
 
-Finds items bought at very different prices and estimates how much could be saved, with every calculation step visible.
+Answers "Where could we spend less?" in two ways: NASA contracts where suppliers did not really compete, and items bought above their normal price.
+
+**NASA contracts worth reviewing:** $3.55 billion (22% of $15.84 billion) went to contracts that were not competed ($2.54 billion) or got only one offer ($1.01 billion). It uses the same NASA file as Module 1, the clean supplier names from Module 4 and the categories from Module 5. Contracts with a special reason, such as a law or a sponsored research centre, are set apart. The list shows where to look, not proven savings.
+
+**Price check:** finds items bought at very different prices and estimates how much could be saved, with every calculation step visible.
 
 **Key features:**
 - Uses UCI Online Retail II (1,067,371 invoice lines), because NASA publishes contract totals but no unit prices
@@ -171,9 +175,9 @@ Finds items bought at very different prices and estimates how much could be save
 - Unusual prices (over 10× above or below the usual price) set aside
 - Benchmark: the median price for the same item in the same year, compared with three other rules
 - Savings = (price paid − benchmark) × quantity, only when the price is above the benchmark; calculated in readable DuckDB SQL steps
-- A Price Comparison page: the top 20 savings, every overpaid purchase with its calculation, and a **Check a file** view that runs the same steps on any purchase CSV
+- A Savings page: the NASA review list, the top 20 savings, every overpaid purchase with its calculation, and a **Check a file** view that runs the same steps on any purchase CSV
 
-**Results:** £106,704 of possible savings (0.65% of £16.4 million) on 17,244 of 767,922 purchases compared. £46,655 of it comes from items whose price changed during the year, which the page marks.
+**Price check results:** £106,704 of possible savings (0.65% of £16.4 million) on 17,244 of 767,922 purchases compared. £46,655 of it comes from items whose price changed during the year, which the page marks.
 
 **Documentation:** `modules/06_price_benchmarking/README.md`
 
@@ -189,13 +193,13 @@ The newer unified web application provides a centralized dashboard for accessing
 
 | Page | URL | What it does |
 |---|---|---|
-| Dashboard | `/` | Spend KPIs, monthly spend chart, top suppliers, category mix, supplier review queue and quick actions |
+| Dashboard | `/` | Spend KPIs, monthly spend chart, top suppliers, category mix, supplier review queue, and the six steps from raw data to savings (Check → Organise → Clean up → Sort → Understand → Save), each linking to its page |
 | Spend Analytics | `/spend-analytics` | Four tabs (Overview, Suppliers, Categories, Transactions), so each section fits on one screen. Date, supplier and category filters; spending trend (monthly, running total or quarters); supplier concentration gauge; Top 10 suppliers and Top 10 PSC categories; category share donut; searchable transactions table with CSV download |
 | Data Quality | `/data-quality` | Pick a sample dataset or drop in a CSV (the picker shrinks to one line after a run); quality score, then Summary and Issue details tabs; Excel report |
 | Column Mapper | `/column-mapper` | Upload a CSV, automatic mapping, assign unclear columns in the table, export the mapping; Mapping and Data preview share one card |
 | Supplier Matching | `/supplier-matching` | **Review:** confirm or reject each fuzzy candidate and name collision; *My decisions* lists every decision, newest first, to change or undo it. **Results:** precision and recall against the targets, then tabs for a cut-off trade-off chart, every mistake with its reason, and the searchable master-name table |
 | Product Classification | `/product-classification` | **Classify:** type descriptions (or try an example) or upload a CSV; each gets a category, a High / Medium / Low confidence badge, the runner-up and the words behind the answer; filter by confidence and download the results. **Results:** model vs keyword-rule accuracy, then tabs for accuracy by category, how the confidence levels were chosen, the mix-ups with 10 example mistakes, and a bonus comparison of TF-IDF with sentence embeddings (accuracy, speed, cost) |
-| Price Comparison | `/price-benchmarking` | **Savings:** possible savings, then tabs for the top 20 items as a savings map (click one for its price story, every purchase as a dot over time, and its calculation), a **What if** slider for aiming at better prices, a searchable and downloadable table of every overpaid purchase, the benchmark options, and the data cleaning steps. **Check a file:** upload any purchase CSV (or try the sample) to get the same analysis |
+| Savings | `/price-benchmarking` | **NASA:** contracts worth reviewing by category or supplier, a searchable and downloadable list with NASA's reason and a link to the source, and how all the money was bought. **Price check:** possible savings, then tabs for the top 20 items as a savings map (click one for its price story, every purchase as a dot over time, and its calculation), a **What if** slider for aiming at better prices, a searchable and downloadable table of every overpaid purchase, the benchmark options, and the data cleaning steps. **Check a file:** upload any purchase CSV (or try the sample) to get the same analysis |
 
 **Interface features:** light and dark themes, a mobile-friendly layout, a collapsible sidebar (Ctrl+B), Ctrl+K search to jump between pages, a personal greeting and admin profile menu (with a live API status dot on the avatar), clickable Spend Analytics charts that filter the page, compact filter chips, tabbed sections and tables that scroll inside their card (so pages need little scrolling), results and filters that are kept when you switch pages, alerts for pending reviews, Undo on review decisions, a back-to-top button, and loading, empty and error states with retry.
 
@@ -502,7 +506,13 @@ Download [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retai
 python modules/06_price_benchmarking/find_savings.py
 ```
 
-The reports are saved in `modules/06_price_benchmarking/reports/` and are committed, so the Price Comparison page works without this step.
+For the NASA contracts, with Module 1's raw file in place:
+
+```powershell
+python modules/06_price_benchmarking/find_contracts_to_review.py
+```
+
+The reports are saved in `modules/06_price_benchmarking/reports/` and are committed, so the Savings page works without this step.
 
 ## Running Tests
 
@@ -523,7 +533,7 @@ python -m pytest modules/05_product_classification/tests/ -v
 python -m pytest modules/06_price_benchmarking/tests/ -v
 ```
 
-Current status: **272 tests, all passing**.
+Current status: **292 tests, all passing**.
 
 | Module | Tests |
 |---|---:|
@@ -532,8 +542,8 @@ Current status: **272 tests, all passing**.
 | 3 · Smart Column Mapper | 7 |
 | 4 · Supplier Name Matching | 76 |
 | 5 · Product Classification | 64 |
-| 6 · Price Comparison and Savings | 68 |
-| Repo-level (`tests/`: supplier review, supplier evaluation, product classification and price comparison API) | 32 |
+| 6 · Price Comparison and Savings | 86 |
+| Repo-level (`tests/`: supplier review, supplier evaluation, product classification and price comparison API) | 34 |
 
 Test discovery is configured in `pytest.ini`. It skips the `notebooks/` folders, which hold exploratory scripts rather than automated tests.
 

@@ -107,10 +107,10 @@ const SHORTCUT_MOD = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl+
 
 const API_LABELS = { online: 'API connected', offline: 'API unreachable', checking: 'Checking API…' }
 
-// The dataset behind the page. NASA publishes no item prices, so Price Comparison uses retail data.
+// The dataset behind the page. NASA publishes no item prices, so the price check uses retail data.
 function DatasetCard() {
-  const { pathname } = useLocation()
-  const retail = pathname === '/price-benchmarking'
+  const { pathname, search } = useLocation()
+  const retail = pathname === '/price-benchmarking' && new URLSearchParams(search).get('view') === 'prices'
 
   return (
     <div className="dataset-card">

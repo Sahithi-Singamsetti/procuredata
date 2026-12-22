@@ -7,7 +7,7 @@ st.success(
     "savings (0.65% of spend), and every row can be checked with a calculator."
 )
 st.info(
-    "This module is available in the React app (Price Comparison page), which shows "
+    "This module is available in the React app (Savings page), which shows "
     "the top 20 savings and can check an uploaded purchase file. This legacy Streamlit "
     "app is not being developed further. Details: modules/06_price_benchmarking/README.md"
 )

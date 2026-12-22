@@ -1,19 +1,16 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import {
   ArrowRight,
   ArrowUpRight,
   Building2,
-  ChevronRight,
-  Columns3,
   Download,
   FileText,
-  GitCompareArrows,
-  ShieldCheck,
   Wallet,
 } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
+import Journey from '../components/Journey.jsx'
 import { Alert, Button, Card, CardHeader, ChartTooltip, Skeleton, StatTile } from '../components/ui.jsx'
 import { useToast } from '../lib/toast.js'
 import { useChartTheme } from '../lib/theme.js'
@@ -29,46 +26,23 @@ import { getGreeting } from '../lib/greeting.js'
 import { firstName, useProfile } from '../lib/profile.js'
 import {
   exportSpendTransactions,
-  getDataQualityDatasets,
   getSpendDashboard,
   getSpendFilters,
   getSupplierMatchingSummary,
 } from '../services/api.js'
 
-const QUICK_ACTIONS = [
-  {
-    to: '/data-quality',
-    icon: ShieldCheck,
-    tone: 'tone-mint',
-    title: 'Run a quality check',
-  },
-  {
-    to: '/column-mapper',
-    icon: Columns3,
-    tone: 'tone-sky',
-    title: 'Map a new CSV',
-  },
-  {
-    to: '/supplier-matching',
-    icon: GitCompareArrows,
-    tone: 'tone-lavender',
-    title: 'Review supplier matches',
-  },
-]
-
 // Loads everything the dashboard shows. One failing source doesn't hide the others.
 async function fetchDashboard() {
-  const [spendResult, supplierResult, datasetResult] = await Promise.allSettled([
+  const [spendResult, supplierResult] = await Promise.allSettled([
     getSpendFilters().then(async (filters) => {
       const range = filters.date_range || {}
       const spend = await getSpendDashboard({ start_date: range.start_date, end_date: range.end_date })
       return { spend, range }
     }),
     getSupplierMatchingSummary(),
-    getDataQualityDatasets(),
   ])
 
-  const failed = [spendResult, supplierResult, datasetResult].find((r) => r.status === 'rejected')
+  const failed = [spendResult, supplierResult].find((r) => r.status === 'rejected')
 
   return {
     loading: false,
@@ -76,12 +50,11 @@ async function fetchDashboard() {
     spend: spendResult.status === 'fulfilled' ? spendResult.value.spend : null,
     range: spendResult.status === 'fulfilled' ? spendResult.value.range : null,
     suppliers: supplierResult.status === 'fulfilled' ? supplierResult.value : null,
-    datasets: datasetResult.status === 'fulfilled' ? datasetResult.value.datasets || [] : null,
   }
 }
 
 function useDashboardData() {
-  const [state, setState] = useState({ loading: true, error: '', spend: null, range: null, suppliers: null, datasets: null })
+  const [state, setState] = useState({ loading: true, error: '', spend: null, range: null, suppliers: null })
 
   useEffect(() => {
     let active = true
@@ -184,7 +157,7 @@ function CategoryDonut({ categories, loading }) {
 }
 
 export default function Dashboard() {
-  const { loading, error, spend, range, suppliers, datasets, reload } = useDashboardData()
+  const { loading, error, spend, range, suppliers, reload } = useDashboardData()
   const [exporting, setExporting] = useState(false)
   const navigate = useNavigate()
   const notify = useToast()
@@ -237,6 +210,8 @@ export default function Dashboard() {
         </Alert>
       )}
 
+      <Journey />
+
       <div className="dash">
         <div className="dash-main">
           <div className="stat-grid stat-grid-3" style={{ marginBottom: 0 }}>
@@ -266,50 +241,18 @@ export default function Dashboard() {
             />
           </div>
 
-          <div className="dash-split">
-            <Card>
-              <CardHeader
-                title="Monthly spend"
-                tip="Net procurement obligations by month"
-                actions={
-                  <Button size="sm" variant="accent" icon={Download} onClick={handleExport} loading={exporting} disabled={!range}>
-                    Export
-                  </Button>
-                }
-              />
-              <MonthlySpendChart data={monthly} loading={loading} />
-            </Card>
-
-            <Card>
-              <CardHeader title="Quick actions" />
-              <div className="quick-list">
-                {QUICK_ACTIONS.map((action) => {
-                  const Icon = action.icon
-                  return (
-                    <Link key={action.to} to={action.to} className="quick-item">
-                      <span className={`quick-item-icon ${action.tone}`}>
-                        <Icon size={17} />
-                      </span>
-                      <span className="quick-item-text">
-                        <strong>{action.title}</strong>
-                      </span>
-                      <ChevronRight size={17} />
-                    </Link>
-                  )
-                })}
-              </div>
-              <div className="mini-stats" style={{ marginTop: 14 }}>
-                <div className="mini-stat">
-                  <span>Sample datasets</span>
-                  <strong>{datasets ? datasets.length : '—'}</strong>
-                </div>
-                <div className="mini-stat">
-                  <span>Match candidates</span>
-                  <strong>{suppliers ? formatNumber(sm.total_fuzzy_candidates) : '—'}</strong>
-                </div>
-              </div>
-            </Card>
-          </div>
+          <Card>
+            <CardHeader
+              title="Monthly spend"
+              tip="Net procurement obligations by month"
+              actions={
+                <Button size="sm" variant="accent" icon={Download} onClick={handleExport} loading={exporting} disabled={!range}>
+                  Export
+                </Button>
+              }
+            />
+            <MonthlySpendChart data={monthly} loading={loading} />
+          </Card>
 
           <Card className="card-flush">
             <CardHeader
