@@ -5,7 +5,7 @@ ProcureData is a procurement analytics platform designed to transform raw procur
 
 The platform combines data processing, spend analytics, data quality validation, and automated column mapping to support better procurement analysis and data-driven decision-making.
 
-ProcureData currently includes five implemented modules. All five are available in the unified React + FastAPI web application; the original Streamlit application covers Modules 1–3.
+ProcureData currently includes six implemented modules. All six are available in the unified React + FastAPI web application; the original Streamlit application covers Modules 1–3.
 
 ## Project Modules
 
@@ -16,7 +16,7 @@ ProcureData currently includes five implemented modules. All five are available 
 | 3 | Smart Column Mapper | Implemented |
 | 4 | Supplier Name Matching | Implemented |
 | 5 | Product Classification | Implemented |
-| 6 | Price Benchmarking | Planned |
+| 6 | Price Comparison and Savings | Implemented |
 | 7 | Part Number Extraction | Planned |
 
 ## Implemented Modules
@@ -161,13 +161,29 @@ Puts each purchase description into one of 17 categories, with a High / Medium /
 
 **Documentation:** `modules/05_product_classification/README.md`
 
+### Module 6: Price Comparison and Savings
+
+Finds items bought at very different prices and estimates how much could be saved, with every calculation step visible.
+
+**Key features:**
+- Uses UCI Online Retail II (1,067,371 invoice lines), because NASA publishes contract totals but no unit prices
+- Units made equal first: a box of 12 at $24 is $2.00 each, and different units are never compared
+- Unusual prices (over 10× above or below the usual price) set aside
+- Benchmark: the median price for the same item in the same year, compared with three other rules
+- Savings = (price paid − benchmark) × quantity, only when the price is above the benchmark; calculated in readable DuckDB SQL steps
+- A Price Comparison page: the top 20 savings, every overpaid purchase with its calculation, and a **Check a file** view that runs the same steps on any purchase CSV
+
+**Results:** £106,704 of possible savings (0.65% of £16.4 million) on 17,244 of 767,922 purchases compared. £46,655 of it comes from items whose price changed during the year, which the page marks.
+
+**Documentation:** `modules/06_price_benchmarking/README.md`
+
 ## Application Interfaces
 
 ProcureData currently provides two application interfaces.
 
 ### 1. React + FastAPI Application
 
-The newer unified web application provides a centralized dashboard for accessing the five implemented modules.
+The newer unified web application provides a centralized dashboard for accessing the six implemented modules.
 
 **Pages:**
 
@@ -179,6 +195,7 @@ The newer unified web application provides a centralized dashboard for accessing
 | Column Mapper | `/column-mapper` | Upload a CSV, automatic mapping, assign unclear columns in the table, export the mapping; Mapping and Data preview share one card |
 | Supplier Matching | `/supplier-matching` | **Review:** confirm or reject each fuzzy candidate and name collision; *My decisions* lists every decision, newest first, to change or undo it. **Results:** precision and recall against the targets, then tabs for a cut-off trade-off chart, every mistake with its reason, and the searchable master-name table |
 | Product Classification | `/product-classification` | **Classify:** type descriptions (or try an example) or upload a CSV; each gets a category, a High / Medium / Low confidence badge, the runner-up and the words behind the answer; filter by confidence and download the results. **Results:** model vs keyword-rule accuracy, then tabs for accuracy by category, how the confidence levels were chosen, the mix-ups with 10 example mistakes, and a bonus comparison of TF-IDF with sentence embeddings (accuracy, speed, cost) |
+| Price Comparison | `/price-benchmarking` | **Savings:** possible savings, then tabs for the top 20 items as a savings map (click one for its price story, every purchase as a dot over time, and its calculation), a **What if** slider for aiming at better prices, a searchable and downloadable table of every overpaid purchase, the benchmark options, and the data cleaning steps. **Check a file:** upload any purchase CSV (or try the sample) to get the same analysis |
 
 **Interface features:** light and dark themes, a mobile-friendly layout, a collapsible sidebar (Ctrl+B), Ctrl+K search to jump between pages, a personal greeting and admin profile menu (with a live API status dot on the avatar), clickable Spend Analytics charts that filter the page, compact filter chips, tabbed sections and tables that scroll inside their card (so pages need little scrolling), results and filters that are kept when you switch pages, alerts for pending reviews, Undo on review decisions, a back-to-top button, and loading, empty and error states with retry.
 
@@ -248,7 +265,8 @@ ProcureData/
 │   ├── 03_column_mapper/
 │   ├── 04_supplier_matching/
 │   ├── 05_product_classification/
-│   └── 06–07_*/                    Planned modules (placeholders)
+│   ├── 06_price_benchmarking/
+│   └── 07_*/                       Planned module (placeholder)
 │
 ├── pages/                          Streamlit pages (legacy interface)
 │   ├── 01_Spend_Analytics.py
@@ -476,6 +494,16 @@ python modules/05_product_classification/compare_embeddings.py
 
 This builds the labelled set, trains and evaluates both classifiers (a few minutes) and writes the reports to `modules/05_product_classification/reports/`. The trained model is saved to `modules/05_product_classification/models/` (not committed). The Product Classification page needs this model: until the script has run, its Classify tab shows an error asking you to run it.
 
+## Module 6: Price Comparison and Savings
+
+Download [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) from UCI, put `online_retail_II.xlsx` in `data/raw/price_benchmarking/`, then run from the project root:
+
+```powershell
+python modules/06_price_benchmarking/find_savings.py
+```
+
+The reports are saved in `modules/06_price_benchmarking/reports/` and are committed, so the Price Comparison page works without this step.
+
 ## Running Tests
 
 Run the complete project test suite from the project root:
@@ -492,9 +520,10 @@ python -m pytest modules/02_data_quality/tests/ -v
 python -m pytest modules/03_column_mapper/tests/ -v
 python -m pytest modules/04_supplier_matching/tests/ -v
 python -m pytest modules/05_product_classification/tests/ -v
+python -m pytest modules/06_price_benchmarking/tests/ -v
 ```
 
-Current status: **192 tests, all passing**.
+Current status: **272 tests, all passing**.
 
 | Module | Tests |
 |---|---:|
@@ -503,7 +532,8 @@ Current status: **192 tests, all passing**.
 | 3 · Smart Column Mapper | 7 |
 | 4 · Supplier Name Matching | 76 |
 | 5 · Product Classification | 64 |
-| Repo-level (`tests/`: supplier review, supplier evaluation and product classification API) | 20 |
+| 6 · Price Comparison and Savings | 68 |
+| Repo-level (`tests/`: supplier review, supplier evaluation, product classification and price comparison API) | 32 |
 
 Test discovery is configured in `pytest.ini`. It skips the `notebooks/` folders, which hold exploratory scripts rather than automated tests.
 
@@ -524,6 +554,7 @@ Detailed documentation is maintained within each module:
 - Module 3: `modules/03_column_mapper/README.md`
 - Module 4: `modules/04_supplier_matching/README.md`
 - Module 5: `modules/05_product_classification/README.md`
+- Module 6: `modules/06_price_benchmarking/README.md`
 
 Additional project documentation:
 
@@ -536,7 +567,7 @@ Future development will focus on expanding the platform with additional procurem
 
 - **Module 4:** use the master names to roll up supplier spend in Module 1
 - **Module 5:** optionally switch the app to the TF-IDF + embeddings model if accuracy matters more than speed
-- **Module 6:** Price Benchmarking
+- **Module 6:** compare prices across several sellers, and allow for bulk discounts
 - **Module 7:** Part Number Extraction
 
 Further improvements will include expanded end-to-end testing, additional shared utilities, and enhanced cross-module functionality.
@@ -545,7 +576,8 @@ Further improvements will include expanded end-to-end testing, additional shared
 
 - Module 4's precision and recall are measured on the same 200 pairs used to choose the cut-off, and subsidiaries with a different name (such as *Boeing Aerospace Operations*) are not found by name matching.
 - Module 5's labels are NASA's own product codes, which are sometimes inconsistent (similar purchases coded differently), so some "mistakes" are arguable.
-- Modules 6–7 are planned and have not yet been implemented.
+- Module 6 uses public retail data from one seller, not NASA data, and its savings are possible savings: bulk discounts explain part of them.
+- Module 7 is planned and has not yet been implemented.
 - Module 1 transaction export is currently limited to the latest 500 matching records.
 - Additional shared utilities and integration tests are planned.
 - The application requires local backend, frontend, and database setup; deployment configuration is not currently included.

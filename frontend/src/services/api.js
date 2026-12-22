@@ -260,3 +260,52 @@ export async function classifyDescriptionFile(file, column) {
   })
   return response.json()
 }
+
+// Module 6: headline numbers, top 20 opportunities, benchmark options and cleaning steps.
+export async function getPriceSummary() {
+  const response = await apiRequest('/api/price-benchmarking/summary')
+  return response.json()
+}
+
+// Overpaid purchases with every calculation step. Filters: item_key, year, search, limit, offset.
+export async function getPriceSavings(params = {}) {
+  const used = Object.entries(params).filter(([, value]) => value !== undefined && value !== null && value !== '')
+  const response = await apiRequest(`/api/price-benchmarking/savings?${new URLSearchParams(used)}`)
+  return response.json()
+}
+
+// Every purchase of one top 20 item, by day and price.
+export async function getPricePoints(itemKey, year) {
+  const response = await apiRequest(`/api/price-benchmarking/price-points?${new URLSearchParams({ item_key: itemKey, year })}`)
+  return response.json()
+}
+
+// The full savings table as CSV.
+export async function downloadPriceSavings() {
+  const response = await apiRequest('/api/price-benchmarking/savings/download')
+  return response.blob()
+}
+
+// Prices left out because they are over 10 times off the usual price.
+export async function getPriceOutliers() {
+  const response = await apiRequest('/api/price-benchmarking/outliers')
+  return response.json()
+}
+
+// A small purchase file to try.
+export async function getPriceSampleFile() {
+  const response = await apiRequest('/api/price-benchmarking/sample-file')
+  return response.blob()
+}
+
+// Run the savings calculation on an uploaded CSV.
+export async function analysePriceFile(file) {
+  const formData = new FormData()
+  formData.append('file', file)
+
+  const response = await apiRequest('/api/price-benchmarking/analyse-file', {
+    method: 'POST',
+    body: formData,
+  })
+  return response.json()
+}

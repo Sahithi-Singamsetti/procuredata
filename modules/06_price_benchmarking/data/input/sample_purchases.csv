@@ -1,0 +1,23 @@
+order_id,date,supplier,item,quantity,unit,unit_price
+PO-1001,2026-01-12,Northwind Safety,Nitrile gloves,300,each,$1.50
+PO-1002,2026-01-28,Medline Direct,Nitrile gloves,40,box of 12,$17.40
+PO-1003,2026-02-16,Quick Supplies,Nitrile gloves,84,box of 12,$24.00
+PO-1004,2026-03-09,Northwind Safety,Nitrile gloves,200,each,$1.50
+PO-1005,2026-04-02,Medline Direct,Nitrile gloves,25,box of 12,$18.00
+PO-1006,2026-01-15,Office Hub,A4 copy paper,20,pack of 5,$22.50
+PO-1007,2026-02-11,Paper Direct,A4 copy paper,60,each,$4.60
+PO-1008,2026-03-20,Quick Supplies,A4 copy paper,50,each,$6.90
+PO-1009,2026-04-18,Office Hub,A4 copy paper,30,pack of 5,$22.50
+PO-1010,2026-05-06,Paper Direct,A4 copy paper,40,each,$460.00
+PO-1011,2026-01-20,TechSource,27 inch monitor,10,each,$210.00
+PO-1012,2026-02-24,City Electronics,27 inch monitor,6,each,$289.00
+PO-1013,2026-03-17,TechSource,27 inch monitor,15,each,$205.00
+PO-1014,2026-05-12,TechSource,27 inch monitor,8,each,$210.00
+PO-1015,2026-01-30,ChemWorks,Cleaning solvent,20,litre,$8.00
+PO-1016,2026-02-19,Quick Supplies,Cleaning solvent,60,500 ml,$6.25
+PO-1017,2026-04-07,ChemWorks,Cleaning solvent,25,litre,$8.20
+PO-1018,2026-05-21,ChemWorks,Cleaning solvent,4,box,$45.00
+PO-1019,2026-02-03,TechSource,USB-C cable,50,each,$7.00
+PO-1020,2026-03-11,City Electronics,USB-C cable,10,pack of 10,$65.00
+PO-1021,2026-04-25,Quick Supplies,USB-C cable,40,each,$11.50
+PO-1022,2026-05-30,TechSource,USB-C cable,30,each,$7.00

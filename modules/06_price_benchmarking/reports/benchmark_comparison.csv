@@ -1,0 +1,5 @@
+benchmark,meaning,chosen,savings,share_of_spend,overpaid_purchases
+"Median, same year",Chosen: a typical price from the same period,True,106704.37,0.0065,17244
+"Median, all years together",Counts normal price changes as overpaying,False,175038.36,0.0106,40765
+"25th percentile, same year",A stretch target: only a quarter of purchases were this cheap,False,193784.94,0.0118,41782
+"25th percentile, all years together",Both effects at once,False,335528.21,0.0204,66845

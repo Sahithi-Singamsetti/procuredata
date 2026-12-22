@@ -11,6 +11,7 @@ const DataQuality = lazy(() => import('./pages/DataQuality.jsx'))
 const ColumnMapper = lazy(() => import('./pages/ColumnMapper.jsx'))
 const SupplierMatching = lazy(() => import('./pages/SupplierMatching.jsx'))
 const ProductClassification = lazy(() => import('./pages/ProductClassification.jsx'))
+const PriceBenchmarking = lazy(() => import('./pages/PriceBenchmarking.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 function page(Component) {
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="column-mapper" element={page(ColumnMapper)} />
         <Route path="supplier-matching" element={page(SupplierMatching)} />
         <Route path="product-classification" element={page(ProductClassification)} />
+        <Route path="price-benchmarking" element={page(PriceBenchmarking)} />
         <Route path="*" element={page(NotFound)} />
       </Route>
     </Routes>
