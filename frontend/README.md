@@ -45,6 +45,7 @@ The backend only allows requests from `localhost:5173` (CORS), so run the dev se
 | Column Mapper | `/column-mapper` | `/api/column-mapper/*` |
 | Supplier Matching | `/supplier-matching` | `/api/supplier-matching/*`, including `GET /decisions`, `POST /review`, `GET /evaluation` and `GET /master-names` |
 | Product Classification | `/product-classification` | `/api/product-classification/*`: `GET /summary`, `GET /mistakes`, `POST /classify`, `POST /classify-file`, `GET /comparison` |
+| Part Numbers | `/part-numbers` | `/api/part-number-extraction/*`: `GET /summary`, `GET /predictions`, `GET /real-data`, `POST /extract` |
 | Savings | `/price-benchmarking` (`?view=prices`, `?view=file`) | `/api/price-benchmarking/*`: `GET /nasa-summary`, `GET /nasa-contracts`, `GET /nasa-contracts/download`, `GET /summary`, `GET /savings`, `GET /savings/download`, `GET /outliers`, `GET /sample-file`, `POST /analyse-file` |
 
 Any other URL shows a 404 page. Pages are lazy-loaded, so each one downloads only when it's first opened.
@@ -64,11 +65,12 @@ Any other URL shows a 404 page. Pages are lazy-loaded, so each one downloads onl
 - Supplier Matching: mark pairs as the same company or different (each with an **Undo** button in the confirmation), then find every decision under **My decisions**, newest first, to change or undo it
 - Supplier Matching **Results**: precision and recall against the targets, a precision vs recall chart for every cut-off, the mistakes with their reasons, and a searchable master-name table
 - Product Classification: type descriptions (with one-click examples) or upload a CSV, and see each one's category, a High / Medium / Low confidence badge, the runner-up category and the words behind the answer; filter by confidence and download the results as CSV. Its **Results** view shows model vs keyword-rule accuracy, accuracy by category, how the confidence cut-offs were chosen, the mix-ups with example mistakes, and a **Compare models** table (keyword rules vs TF-IDF vs embeddings: accuracy, speed, size, cost)
-- Dashboard: the six steps from raw data to savings (`Journey.jsx`), in the same order as the sidebar
+- Part Numbers: type descriptions and see the brand and part number highlighted, switching between the two methods. Its **Results** view compares them (accuracy, speed, cost), with accuracy by situation, the causes of every failure and all 300 test descriptions
+- Dashboard: the seven steps from raw data to savings (`Journey.jsx`). The sidebar follows the project brief instead: Module 1 to Module 7
 - Savings: opens on **NASA** contracts worth reviewing (bars by category or supplier that open their contracts). **Price check** shows the top 20 savings as a map or a table; click one for its **price story** (every purchase as a dot over time, with price drops and rises recognised) and its calculation. Also a **What if** slider for aiming at better prices, every overpaid purchase as a calculation you read from left to right, the benchmark options and the cleaning steps. **Check a file** runs the same analysis on an uploaded CSV
 - Spend Analytics filters sit behind one **Filters** button, with the active filters shown as removable chips
 - Uploads, results and filters are kept when you switch pages; each page fades in, and long tables keep their header row visible
-- Little scrolling: Spend Analytics (Overview · Suppliers · Categories · Transactions), Supplier Matching Results (Cut-off · Mistakes · Master names), Product Classification Results (By category · Confidence · Mistakes · Compare models), Savings (NASA: Where to look · Contracts · How it was bought; Price check: Top 20 · What if · All purchases · Benchmark · Data used), Data Quality (Summary · Issue details) and Column Mapper (Mapping · Data preview) show one section at a time. After a run, the dataset picker shrinks to one line and the mapper's upload card hides. Long tables scroll inside their card, sized to the window
+- Little scrolling: Spend Analytics (Overview · Suppliers · Categories · Transactions), Supplier Matching Results (Cut-off · Mistakes · Master names), Product Classification Results (By category · Confidence · Mistakes · Compare models), Part Numbers Results (Compare · By situation · When they fail · All descriptions · Real NASA data), Savings (NASA: Where to look · Contracts · How it was bought; Price check: Top 20 · What if · All purchases · Benchmark · Data used), Data Quality (Summary · Issue details) and Column Mapper (Mapping · Data preview) show one section at a time. After a run, the dataset picker shrinks to one line and the mapper's upload card hides. Long tables scroll inside their card, sized to the window
 - Loading skeletons, empty states, error messages with *Try again*, and toast confirmations
 
 ## Code structure
@@ -89,6 +91,11 @@ src/
 │   ├── products/
 │   │   ├── ClassificationResults.jsx  Product Classification Results view: scores, confidence chart, mix-ups
 │   │   └── ModelComparison.jsx  Compare models tab: TF-IDF vs embeddings (accuracy, speed, cost)
+│   ├── parts/
+│   │   ├── HighlightedText.jsx  A description with its brand and part number marked
+│   │   ├── ExtractionResults.jsx  Part Numbers Results view: the two methods compared
+│   │   ├── RealData.jsx      The check on 200 real NASA descriptions: longer list, first list, model
+│   │   └── RowsCard.jsx      Descriptions with each method's answer
 │   ├── prices/
 │   │   ├── RetailSavings.jsx  Savings view: top 20, all purchases, benchmark, data used
 │   │   ├── FileSavings.jsx   Check a file view: upload a CSV and see its savings
@@ -108,6 +115,7 @@ src/
 │   ├── confidenceLevels.js   Badge colours for High / Medium / Low confidence
 │   ├── download.js           downloadBlob() for CSV/Excel downloads
 │   ├── navigation.js         Sidebar and search items
+│   ├── partMethods.js        Names of the two part number methods
 │   ├── pageState.js          usePageState(): state kept while you switch pages
 │   ├── popover.js            usePopover(): popups that close on outside click or Esc
 │   ├── profile.js            useProfile(): the admin's name and role (saved in the browser)

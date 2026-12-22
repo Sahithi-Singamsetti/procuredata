@@ -1,0 +1,408 @@
+brand,source
+Dell,original
+Cisco,original
+Siemens,original
+HPE,original
+NetApp,original
+Keysight,original
+Fluke,original
+Motorola,original
+Hexagon,original
+Supermicro,original
+Schneider,original
+Edwards,original
+Vaisala,original
+Bruker,original
+Xerox,original
+Samsung,original
+Instron,original
+Seagate,original
+FLIR,original
+TSI,original
+TE Connectivity,original
+Nikon,original
+Moog,original
+Leica,original
+Zeiss,original
+Swagelok,original
+Rosemount,original
+Pfeiffer,original
+Kulite,original
+Honeywell,original
+Allen-Bradley,original
+ABB,original
+3M,original
+Shimadzu,original
+Setra,original
+Parker,original
+Mitutoyo,original
+Linde,original
+Garmin,original
+Flowserve,original
+Emerson,original
+Canon,original
+Bosch,original
+National Instruments,original
+Apple,original
+Carrier,original
+Crane,original
+Waters,original
+Nescafé,original
+Lavazza,original
+Lipton,original
+Nestlé,original
+Heinz,original
+Kellogg's,original
+Barilla,original
+McCain,original
+Danone,original
+Twinings,original
+Quaker,original
+Knorr,original
+Silicon Expert,first check
+SrinSoft,first check
+Check Point,first check
+Westlaw,first check
+SciTools,first check
+Flashpoint,first check
+Julabo,first check
+Oxford Instruments,first check
+Physical Electronics,first check
+Gulfstream,first check
+Rhode & Schwarz,first check
+Rohde & Schwarz,first check
+Kodak,first check
+VibroGo,first check
+Quintron,first check
+Freedom Photonics,first check
+Avnet,first check
+PolyWorks,first check
+Garland,first check
+Keyence,first check
+EXFO,first check
+PCB,first check
+Xact Metal,first check
+APC,first check
+Green Hills,first check
+Luna,first check
+Compunetix,first check
+Infotrend,first check
+Toshiba,first check
+Entrust,first check
+Veritas,first check
+Advanced Clustering,first check
+Medeco,first check
+A10,first check
+Precision Filters,first check
+RSA,first check
+Wind River,first check
+Kaye,first check
+Jama,first check
+Kron,first check
+Verkada,first check
+VPT,first check
+Koolant Koolers,first check
+Nextel,first check
+MSE Pro,first check
+Brocade,first check
+Graid Technology,first check
+TTTech,first check
+Viasat,first check
+Varonis,first check
+HP,first check
+Blackmagic,first check
+Technogym,first check
+Stahl,first check
+3D Systems,supplier
+3DCERAM,supplier
+3SAE,supplier
+3SL,supplier
+AIP,supplier
+AMIE,supplier
+ANRA,supplier
+ATA,supplier
+AVL,supplier
+Accelogic,supplier
+Accessagility,supplier
+Acuity Edge,supplier
+Adnet Systems,supplier
+Advanced Computer Concepts,supplier
+Advanced Rotorcraft Technology,supplier
+Aerojet Rocketdyne,supplier
+Aerolab,supplier
+Aetos Systems,supplier
+Affekta,supplier
+Agilent,supplier
+Aitech,supplier
+Aldec,supplier
+Alicat,supplier
+Aloft Sensing,supplier
+Alpha Space,supplier
+Altair,supplier
+American Autoclave,supplier
+Andymark,supplier
+Angstrom,supplier
+Ansys,supplier
+Armag,supplier
+Astroforge,supplier
+Astrofrontiers,supplier
+Atlas,supplier
+Atlas Devices,supplier
+Attollo Engineering,supplier
+Auxilium,supplier
+B-line Express,supplier
+Beckman Coulter,supplier
+Bentley Systems,supplier
+Bitly,supplier
+Blue Tech,supplier
+Bluefors,supplier
+Boeing,supplier
+Brimrose,supplier
+Brookhaven,supplier
+Bruker Biospin,supplier
+Bryce Solutions,supplier
+Buendea,supplier
+Bustec,supplier
+CDS,supplier
+CRFS,supplier
+Cami Research,supplier
+Capvidia,supplier
+Cascade Tek,supplier
+Centerpoint,supplier
+Cesiumastro,supplier
+Chemspeed,supplier
+Clarivate,supplier
+Classone,supplier
+Codeware,supplier
+Communique,supplier
+Concepts Nrec,supplier
+Concurrent Real-time,supplier
+Coolcad Electronics,supplier
+Coorstek,supplier
+Cosmed,supplier
+Creare,supplier
+Creative Solutions,supplier
+Crescent Electric,supplier
+Crothall,supplier
+Data Physics,supplier
+Datadog,supplier
+Dawn Vme,supplier
+Deltek,supplier
+Doodle,supplier
+Druck,supplier
+Dun Bradstreet,supplier
+Dynamic Aviation,supplier
+Dynovas,supplier
+EDAX,supplier
+ELMA,supplier
+EM Research,supplier
+EPSILON3,supplier
+ERAI,supplier
+ESI,supplier
+EX Libris,supplier
+Eastman,supplier
+Eci Software,supplier
+Economic Development Louisiana,supplier
+Edwards Vacuum,supplier
+Electroimpact,supplier
+Encore Analytics,supplier
+Energycap,supplier
+Epc Space,supplier
+Eta Space,supplier
+Everbridge,supplier
+Evoqua Water Technologies,supplier
+Experior,supplier
+Extende,supplier
+FEI,supplier
+Federal Express,supplier
+Fibertek,supplier
+Firefly,supplier
+Fishbowl,supplier
+Flite Test,supplier
+Forrester,supplier
+Four Points,supplier
+Galorath,supplier
+Gartner,supplier
+General Electric,supplier
+General Standards,supplier
+Geometrics,supplier
+Gohypersonic,supplier
+HSG,supplier
+Hagerman,supplier
+Hebi Robotics,supplier
+Helden Aerospace,supplier
+Hiden,supplier
+Hitachi,supplier
+Honeybee Robotics,supplier
+Hubbell,supplier
+Humanetics,supplier
+IPG,supplier
+Ibaset,supplier
+Ideal Vacuum,supplier
+Ihs Global,supplier
+Illumina,supplier
+Imatest,supplier
+Immixtechnology,supplier
+Infratec,supplier
+Instec,supplier
+Intelligent Optical,supplier
+Intelligent Optical Systems,supplier
+Intenna,supplier
+Intuitive Machines,supplier
+Inveris Training Solutions,supplier
+Iron Mountain,supplier
+JEOL,supplier
+Jama Software,supplier
+Jeppesen,supplier
+John Wiley Sons,supplier
+KIP,supplier
+KLA,supplier
+KPMG,supplier
+Kaymont,supplier
+Keltron,supplier
+Kinetx,supplier
+Knowinnovation,supplier
+Kratos,supplier
+Kurt J Lesker,supplier
+LACO,supplier
+LDRA,supplier
+LECO,supplier
+LPKF,supplier
+Lavision,supplier
+Legal Files,supplier
+Legal Files Software,supplier
+Leolabs Federal,supplier
+Linbit,supplier
+Live Wall Media,supplier
+Lumibird,supplier
+Lutron,supplier
+MAK,supplier
+MTS,supplier
+Maple Leaf,supplier
+Matchid,supplier
+Materialise,supplier
+Mathworks,supplier
+Mcallister,supplier
+Melttools,supplier
+Mentorcliq,supplier
+Microchip,supplier
+Mizar,supplier
+Moodle,supplier
+NILA,supplier
+NV5 Geospatial Solutions,supplier
+Nanoracks,supplier
+Nanoscience,supplier
+Nearmap,supplier
+Netzsch,supplier
+Nexolve,supplier
+Nikon SLM,supplier
+North Star,supplier
+Northrop Grumman,supplier
+Nsi-mi,supplier
+Nsi-mi Technologies,supplier
+Ntopology,supplier
+Nxcap,supplier
+O'reilly,supplier
+OPENC3,supplier
+Ontos Equipment,supplier
+Open IT,supplier
+Oxford,supplier
+Oxy-gon,supplier
+PATZ,supplier
+PPW Builders,supplier
+PRC,supplier
+PSSC Labs,supplier
+PTW,supplier
+Parraid,supplier
+Patten,supplier
+Peraton,supplier
+Perforce,supplier
+Phazzer,supplier
+Photomachining,supplier
+Picarro,supplier
+Pitchbook Data,supplier
+Pixxel,supplier
+Politico,supplier
+Precision Combustion,supplier
+Pulseforge,supplier
+Qellus,supplier
+Qiagen,supplier
+Qualcomm,supplier
+REI,supplier
+RPMC,supplier
+RTCA,supplier
+RTD Embedded Technologies,supplier
+Raptor Photonics,supplier
+Redwire,supplier
+Redwire Space Technologies,supplier
+Remcom,supplier
+Resono,supplier
+Riegl,supplier
+Rigaku,supplier
+Rimini Street,supplier
+Ringconn,supplier
+SAES,supplier
+SUSS,supplier
+SYFT,supplier
+Scanivalve,supplier
+Sequoia,supplier
+Sierra,supplier
+Sigma-netics,supplier
+Silver Fir Software,supplier
+Sisense,supplier
+Skillsoft,supplier
+Skydio,supplier
+Sloan,supplier
+Soliense,supplier
+Sonotec,supplier
+Space Exploration Technologies,supplier
+Space Micro,supplier
+Spatiam,supplier
+Speedgoat,supplier
+Spiral Technology,supplier
+Spirent Federal,supplier
+Springshare,supplier
+Starfish,supplier
+Starfish Space,supplier
+Steiger Dynamics,supplier
+Stein,supplier
+Steris,supplier
+Stratasys,supplier
+Sunpower,supplier
+Swabian Instruments,supplier
+Synopsys,supplier
+TA Instruments,supplier
+TA Instruments Waters,supplier
+TLD,supplier
+Tate Andale,supplier
+Taylor,supplier
+Tellabs,supplier
+Tescan,supplier
+Texas A&m,supplier
+Thermavant,supplier
+Thermo,supplier
+Thermo-calc,supplier
+Thundercat Technology,supplier
+Tobii,supplier
+Tormach,supplier
+Trane,supplier
+Tri-star,supplier
+Trident Sensing,supplier
+Trilion,supplier
+Troxel,supplier
+Tuxera,supplier
+Tyr Tactical,supplier
+Tyto Athene,supplier
+Umbra,supplier
+Unison,supplier
+United Parcel Service,supplier
+Uptodate,supplier
+VANA,supplier
+VELO3D,supplier
+Vacco Industries,supplier
+Ventraq,supplier
+Vista Photonics,supplier
+Waukesha Bearings,supplier
+World 50,supplier
+ZAYO,supplier
+Zuken,supplier

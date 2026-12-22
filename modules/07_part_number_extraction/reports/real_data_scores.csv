@@ -1,0 +1,4 @@
+method,descriptions,both_right,accuracy,likely_low,likely_high,with_brand,brand_found,with_part,part_found,brand_given,brand_given_right,part_given,part_given_right,made_up
+rules,200,125,0.625,0.5561,0.6891,90,32,36,25,33,32,48,29,16
+model,200,65,0.325,0.2639,0.3927,90,57,36,21,158,63,75,25,94
+nothing,200,107,0.535,0.4659,0.6028,90,0,36,0,0,0,0,0,0

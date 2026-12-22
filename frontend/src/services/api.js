@@ -261,6 +261,34 @@ export async function classifyDescriptionFile(file, column) {
   return response.json()
 }
 
+// Module 7: find the brand and part number in up to 200 descriptions, with both methods.
+export async function extractPartNumbers(descriptions) {
+  const response = await apiRequest('/api/part-number-extraction/extract', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ descriptions }),
+  })
+  return response.json()
+}
+
+// Both methods scored on the same 300 descriptions, why each fails, and the recommendation.
+export async function getPartNumberSummary() {
+  const response = await apiRequest('/api/part-number-extraction/summary')
+  return response.json()
+}
+
+// The 300 descriptions with the right answers and what each method said.
+export async function getPartNumberPredictions() {
+  const response = await apiRequest('/api/part-number-extraction/predictions')
+  return response.json()
+}
+
+// Both methods on 200 real NASA descriptions, checked by hand.
+export async function getPartNumberRealData() {
+  const response = await apiRequest('/api/part-number-extraction/real-data')
+  return response.json()
+}
+
 // Module 6, NASA view: money spent with little competition, by category, supplier and reason.
 export async function getNasaSummary() {
   const response = await apiRequest('/api/price-benchmarking/nasa-summary')

@@ -1,0 +1,16 @@
+method,field,reason,times,example,answer,found
+rules,brand,New brand not recognised,30,"Charge amplifier spares, Ametek 3961F",Ametek,
+rules,part_number,Very short part number,14,Instron T31 hydrocarbon analyzer,T31,
+rules,part_number,Took a size or another word as the part number,11,"AMETEK CHARGE AMPLIFIER 1080P, 75IN, AN051-13-249V",AN051-13-249V,1080P
+rules,part_number,Part number typed with a space inside,8,REPLACEMENT OF ZEISS 5N0 144 ANTENNA BRACKET,5N0144,
+rules,brand,Two brands: picked the one the item is for,6,ABB SYSTEM UPGRADE WITH INSTRON RCB934-7681 HONEYCOMB PANEL,Instron,ABB
+model,part_number,Part number not recognised,58,"Heinz decaf coffee 6 meter, 30kW, KCL-866F-7C2M",KCL-866F-7C2M,
+model,brand,Took an ordinary word as the brand,42,P/N: E63 WIRE HARNESS QTY 11,,WIRE
+model,part_number,Took a size or another word as the part number,20,"AMETEK CHARGE AMPLIFIER 1080P, 75IN, AN051-13-249V",AN051-13-249V,1080P
+model,part_number,"Part number found, with extra words attached",17,Xerox UX6354KP44 seismic accelerometer FWR 4503049417,UX6354KP44,UX6354KP44 seismic
+model,brand,Known brand not recognised,10,FY26 GARMIN CHARGE AMPLIFIER PK413,Garmin,
+model,part_number,Very short part number,7,P/N: E63 WIRE HARNESS QTY 11,E63,
+model,brand,"Brand found, with extra words attached",6,EXCHANGE OF STRATASYS TURBO PUMPING STATION P/N: RG653,Stratasys,STRATASYS TURBO
+model,part_number,Part number typed with a space inside,5,(22) FLOWSERVE 86 89D,8689D,
+model,brand,Two brands: picked the one the item is for,4,ABB SYSTEM UPGRADE WITH INSTRON RCB934-7681 HONEYCOMB PANEL,Instron,ABB
+model,brand,New brand not recognised,3,SOURCEMETER CAT7 60 HZ MENSOR 1J4326,Mensor,

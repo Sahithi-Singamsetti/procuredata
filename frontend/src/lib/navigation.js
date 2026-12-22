@@ -4,17 +4,28 @@ import {
   ShieldCheck,
   Columns3,
   GitCompareArrows,
+  Highlighter,
   Tags,
   Scale,
 } from 'lucide-react'
 
-// In the order of the work: each step uses the steps before it.
+// In the order of the project brief: Module 1 to Module 7.
 export const NAV_ITEMS = [
   {
     name: 'Dashboard',
     path: '/',
     icon: LayoutGrid,
     description: 'Overview of spend and review work',
+  },
+  {
+    name: 'Spend Analytics',
+    path: '/spend-analytics',
+    icon: ChartColumnBig,
+    description: 'Spending trends, top suppliers and categories',
+    keywords: 'spend money transactions suppliers categories export',
+    step: 'Understand',
+    question: 'Where did the money go?',
+    tone: 'sky',
   },
   {
     name: 'Data Quality',
@@ -57,16 +68,6 @@ export const NAV_ITEMS = [
     tone: 'peach',
   },
   {
-    name: 'Spend Analytics',
-    path: '/spend-analytics',
-    icon: ChartColumnBig,
-    description: 'Spending trends, top suppliers and categories',
-    keywords: 'spend money transactions suppliers categories export',
-    step: 'Understand',
-    question: 'Where did the money go?',
-    tone: 'sky',
-  },
-  {
     name: 'Savings',
     path: '/price-benchmarking',
     icon: Scale,
@@ -76,7 +77,19 @@ export const NAV_ITEMS = [
     question: 'Where could we spend less?',
     tone: 'mint',
   },
+  {
+    name: 'Part Numbers',
+    path: '/part-numbers',
+    icon: Highlighter,
+    description: 'Find the brand and part number in a description',
+    keywords: 'brand manufacturer model part number extract regex spacy highlight',
+    step: 'Identify',
+    question: 'Which exact product is it?',
+    tone: 'lavender',
+  },
 ]
 
-// The six steps shown on the dashboard.
-export const JOURNEY = NAV_ITEMS.filter((item) => item.step)
+// The seven steps shown on the dashboard, in the order of the work.
+const STEP_ORDER = ['Check', 'Organise', 'Clean up', 'Sort', 'Identify', 'Understand', 'Save']
+
+export const JOURNEY = STEP_ORDER.map((step) => NAV_ITEMS.find((item) => item.step === step))

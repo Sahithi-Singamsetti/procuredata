@@ -1319,6 +1319,7 @@ kbd {
 
 .card-actions {
   display: flex;
+  max-width: 100%;
   gap: 8px;
   align-items: center;
   flex-wrap: wrap;
@@ -3740,6 +3741,33 @@ kbd {
   color: var(--text);
 }
 
+/* ---------- Part numbers: highlighter marks ---------- */
+
+.marker {
+  padding: 2px 5px;
+  border-radius: 5px;
+  font-weight: 650;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.marker-brand {
+  background: var(--lavender);
+  color: var(--lavender-ink);
+}
+
+.marker-part {
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+
+.recommendation {
+  margin: 0;
+  max-width: 78ch;
+  color: var(--text-2);
+  line-height: 1.65;
+}
+
 /* ---------- Dashboard journey ---------- */
 
 .journey {
@@ -3748,7 +3776,7 @@ kbd {
 
 .journey ol {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -3803,9 +3831,16 @@ kbd {
   line-height: 1.4;
 }
 
+/* Seven steps side by side: the icon goes above its name. */
+@media (min-width: 1181px) and (max-width: 1560px) {
+  .journey a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 1180px) {
   .journey ol {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

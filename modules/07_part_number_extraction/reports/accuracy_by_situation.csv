@@ -1,0 +1,11 @@
+situation,label,rows,rules_right,model_right
+simple,Simple,30,26,18
+labelled,"Part number is labelled (P/N, Model)",30,29,17
+specs,Sizes and specs that look like part numbers,30,24,10
+other_codes,"Other codes: orders, serials, contracts",30,28,17
+digits_only,Part number is only digits,30,30,19
+new_brand,Brand neither method has seen,30,0,14
+two_meanings,Brand name is also an everyday word,30,29,6
+two_brands,"Two brands: the maker, and what it fits",30,23,16
+messy,Messy typing,30,20,15
+missing,Brand or part number is missing,30,27,17

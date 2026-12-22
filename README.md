@@ -5,7 +5,7 @@ ProcureData is a procurement analytics platform designed to transform raw procur
 
 The platform combines data processing, spend analytics, data quality validation, and automated column mapping to support better procurement analysis and data-driven decision-making.
 
-ProcureData currently includes six implemented modules. All six are available in the unified React + FastAPI web application; the original Streamlit application covers Modules 1–3.
+ProcureData currently includes seven implemented modules. All seven are available in the unified React + FastAPI web application; the original Streamlit application covers Modules 1–3.
 
 ## Project Modules
 
@@ -17,7 +17,7 @@ ProcureData currently includes six implemented modules. All six are available in
 | 4 | Supplier Name Matching | Implemented |
 | 5 | Product Classification | Implemented |
 | 6 | Price Comparison and Savings (NASA contracts to review + price check) | Implemented |
-| 7 | Part Number Extraction | Planned |
+| 7 | Part Number Extraction | Implemented |
 
 ## Implemented Modules
 
@@ -181,24 +181,49 @@ Answers "Where could we spend less?" in two ways: NASA contracts where suppliers
 
 **Documentation:** `modules/06_price_benchmarking/README.md`
 
+### Module 7: Part Number Extraction
+
+Finds the brand and the part number in a free-text description ("**Bosch** 20V drill **BX771C2** with case"), and compares two ways of doing it on the same 300 descriptions.
+
+**Key features:**
+- 300 made-up descriptions with an answer key, 30 for each of 10 situations, using real brand names from NASA's contracts and Open Food Facts
+- Method A: a brand list plus regex patterns. Method B: a spaCy model trained on 2,700 separate practice sentences
+- Both methods were locked before the test descriptions were written, then scored once
+- A Part Numbers page: highlights the brand and part number in any text, and a **Results** view with the comparison, accuracy by situation and every failure with its cause
+
+| | Brand list + patterns | Trained model |
+|---|---:|---:|
+| Brand and part number both right | **78.7%** | 49.7% |
+| Brands neither had seen (30 rows) | 0 right | **14 right** |
+| Time per description | about 0.04 ms | about 0.8 ms |
+| Cost to run | Free | Free |
+| Both right on 200 real NASA descriptions, with a longer brand list (all blank would score 55.5%) | **73.5%** | 33.0% |
+
+The brand list grew from 60 to 407 names using Module 4's clean supplier names. On the same 200 real descriptions, the first list gets 67.0%.
+
+**Recommendation:** use the brand list with patterns, keep the list up to date, and send descriptions with no brand found to a person.
+
+**Documentation:** `modules/07_part_number_extraction/README.md`
+
 ## Application Interfaces
 
 ProcureData currently provides two application interfaces.
 
 ### 1. React + FastAPI Application
 
-The newer unified web application provides a centralized dashboard for accessing the six implemented modules.
+The newer unified web application provides a centralized dashboard for accessing the seven implemented modules.
 
 **Pages:**
 
 | Page | URL | What it does |
 |---|---|---|
-| Dashboard | `/` | Spend KPIs, monthly spend chart, top suppliers, category mix, supplier review queue, and the six steps from raw data to savings (Check → Organise → Clean up → Sort → Understand → Save), each linking to its page |
+| Dashboard | `/` | Spend KPIs, monthly spend chart, top suppliers, category mix, supplier review queue, and the seven steps from raw data to savings (Check → Organise → Clean up → Sort → Identify → Understand → Save), each linking to its page |
 | Spend Analytics | `/spend-analytics` | Four tabs (Overview, Suppliers, Categories, Transactions), so each section fits on one screen. Date, supplier and category filters; spending trend (monthly, running total or quarters); supplier concentration gauge; Top 10 suppliers and Top 10 PSC categories; category share donut; searchable transactions table with CSV download |
 | Data Quality | `/data-quality` | Pick a sample dataset or drop in a CSV (the picker shrinks to one line after a run); quality score, then Summary and Issue details tabs; Excel report |
 | Column Mapper | `/column-mapper` | Upload a CSV, automatic mapping, assign unclear columns in the table, export the mapping; Mapping and Data preview share one card |
 | Supplier Matching | `/supplier-matching` | **Review:** confirm or reject each fuzzy candidate and name collision; *My decisions* lists every decision, newest first, to change or undo it. **Results:** precision and recall against the targets, then tabs for a cut-off trade-off chart, every mistake with its reason, and the searchable master-name table |
 | Product Classification | `/product-classification` | **Classify:** type descriptions (or try an example) or upload a CSV; each gets a category, a High / Medium / Low confidence badge, the runner-up and the words behind the answer; filter by confidence and download the results. **Results:** model vs keyword-rule accuracy, then tabs for accuracy by category, how the confidence levels were chosen, the mix-ups with 10 example mistakes, and a bonus comparison of TF-IDF with sentence embeddings (accuracy, speed, cost) |
+| Part Numbers | `/part-numbers` | **Try it:** type descriptions and see the brand and part number highlighted, by either method. **Results:** the two methods compared on accuracy, speed and cost with a recommendation, accuracy by situation, when each one fails, all 300 test descriptions, and a check on 200 real NASA descriptions |
 | Savings | `/price-benchmarking` | **NASA:** contracts worth reviewing by category or supplier, a searchable and downloadable list with NASA's reason and a link to the source, and how all the money was bought. **Price check:** possible savings, then tabs for the top 20 items as a savings map (click one for its price story, every purchase as a dot over time, and its calculation), a **What if** slider for aiming at better prices, a searchable and downloadable table of every overpaid purchase, the benchmark options, and the data cleaning steps. **Check a file:** upload any purchase CSV (or try the sample) to get the same analysis |
 
 **Interface features:** light and dark themes, a mobile-friendly layout, a collapsible sidebar (Ctrl+B), Ctrl+K search to jump between pages, a personal greeting and admin profile menu (with a live API status dot on the avatar), clickable Spend Analytics charts that filter the page, compact filter chips, tabbed sections and tables that scroll inside their card (so pages need little scrolling), results and filters that are kept when you switch pages, alerts for pending reviews, Undo on review decisions, a back-to-top button, and loading, empty and error states with retry.
@@ -234,7 +259,7 @@ It provides the earlier interfaces for the three implemented modules and their a
 | Data Processing | Pandas, NumPy |
 | Database | PostgreSQL, Psycopg |
 | Visualization | Streamlit, Plotly |
-| Machine Learning | Scikit-learn |
+| Machine Learning | Scikit-learn, spaCy |
 | Data Generation | Faker |
 | Reporting | OpenPyXL |
 | Testing | Pytest |
@@ -270,14 +295,14 @@ ProcureData/
 │   ├── 04_supplier_matching/
 │   ├── 05_product_classification/
 │   ├── 06_price_benchmarking/
-│   └── 07_*/                       Planned module (placeholder)
+│   └── 07_part_number_extraction/
 │
 ├── pages/                          Streamlit pages (legacy interface)
 │   ├── 01_Spend_Analytics.py
 │   ├── 02_Data_Quality_Checker.py
 │   ├── 03_Smart_Column_Mapper.py
 │   ├── 04_Supplier_Name_Matching.py
-│   └── 05–07_*.py                  Placeholders
+│   └── 05–07_*.py                  Short pages that point to the React app
 │
 ├── shared/                         Shared database, validation, visualization code
 ├── data/
@@ -531,9 +556,10 @@ python -m pytest modules/03_column_mapper/tests/ -v
 python -m pytest modules/04_supplier_matching/tests/ -v
 python -m pytest modules/05_product_classification/tests/ -v
 python -m pytest modules/06_price_benchmarking/tests/ -v
+python -m pytest modules/07_part_number_extraction/tests/ -v
 ```
 
-Current status: **292 tests, all passing**.
+Current status: **350 tests, all passing**.
 
 | Module | Tests |
 |---|---:|
@@ -543,7 +569,8 @@ Current status: **292 tests, all passing**.
 | 4 · Supplier Name Matching | 76 |
 | 5 · Product Classification | 64 |
 | 6 · Price Comparison and Savings | 86 |
-| Repo-level (`tests/`: supplier review, supplier evaluation, product classification and price comparison API) | 34 |
+| 7 · Part Number Extraction | 49 |
+| Repo-level (`tests/`: supplier review, supplier evaluation, product classification, price comparison and part number API) | 42 |
 
 Test discovery is configured in `pytest.ini`. It skips the `notebooks/` folders, which hold exploratory scripts rather than automated tests.
 
