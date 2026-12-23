@@ -1,13 +1,14 @@
 import { Fragment, useMemo, useState } from 'react'
 import { ArrowRight, CircleAlert, CircleCheck, Columns3, Download, RotateCcw, Rows3, Table2, WandSparkles, Check } from 'lucide-react'
 
+import MapperResults from '../components/mapper/MapperResults.jsx'
 import { Alert, Badge, Button, Card, CardHeader, EmptyState, FileDrop, PageHeader, ProgressBar, Segmented, StatTile } from '../components/ui.jsx'
 import { cx } from '../lib/cx.js'
 import { useToast } from '../lib/toast.js'
 import { downloadBlob } from '../lib/download.js'
 import { usePageState } from '../lib/pageState.js'
 import { formatNumber, humanize } from '../lib/format.js'
-import { exportColumnMappings, mapColumnFile, reviewColumnMappings } from '../services/api.js'
+import { exportColumnMappings, getMapperSampleFile, mapColumnFile, reviewColumnMappings } from '../services/api.js'
 
 const STANDARD_FIELDS = ['description', 'quantity', 'unit_price', 'total_spend', 'supplier', 'manufacturer', 'part_number', 'date']
 
@@ -47,6 +48,7 @@ export default function ColumnMapper() {
   const [applied, setApplied] = usePageState('columnMapper.applied', false)
   const [exported, setExported] = usePageState('columnMapper.exported', false)
   const [view, setView] = usePageState('columnMapper.view', 'mapping')
+  const [page, setPage] = usePageState('columnMapper.page', 'map')
 
   const [mapping, setMapping] = useState(false)
   const [reviewing, setReviewing] = useState(false)
@@ -80,11 +82,23 @@ export default function ColumnMapper() {
     setError('')
   }
 
-  async function runMapping() {
+  async function runSample() {
+    try {
+      const blob = await getMapperSampleFile()
+      const sample = new File([blob], 'sample_export.csv', { type: 'text/csv' })
+      reset()
+      setFile(sample)
+      await runMapping(sample)
+    } catch (err) {
+      setError(err.message || 'Unable to load the sample file.')
+    }
+  }
+
+  async function runMapping(chosen = file) {
     setMapping(true)
     setError('')
     try {
-      const result = await mapColumnFile(file)
+      const result = await mapColumnFile(chosen)
       const mappings = result.mappings || []
       setData(result)
       setOriginal(mappings)
@@ -159,23 +173,34 @@ export default function ColumnMapper() {
         title="Column Mapper"
         actions={
           <>
-            <Steps current={step} />
-            {data && (
+            {page === 'map' && <Steps current={step} />}
+            {page === 'map' && data && (
               <Button variant="secondary" icon={RotateCcw} onClick={reset}>
                 Start over
               </Button>
             )}
+            <Segmented
+              label="Page view"
+              value={page}
+              onChange={setPage}
+              options={[
+                { value: 'map', label: 'Try it' },
+                { value: 'results', label: 'Results' },
+              ]}
+            />
           </>
         }
       />
 
-      {error && (
+      {page === 'results' && <MapperResults />}
+
+      {page === 'map' && error && (
         <Alert onClose={() => setError('')}>
           {error}
         </Alert>
       )}
 
-      {!data && (
+      {page === 'map' && !data && (
         <Card style={{ marginBottom: 16 }}>
           <CardHeader
             icon={Table2}
@@ -184,14 +209,17 @@ export default function ColumnMapper() {
           />
           <FileDrop file={file} onFile={chooseFile} disabled={mapping} hint="CSV files with a header row" />
           <div className="card-footer">
-            <Button variant="primary" icon={WandSparkles} onClick={runMapping} loading={mapping} disabled={!file || mapping || !!data}>
+            <Button variant="ghost" onClick={runSample} disabled={mapping}>
+              Try a sample
+            </Button>
+            <Button variant="primary" icon={WandSparkles} onClick={() => runMapping()} loading={mapping} disabled={!file || mapping || !!data}>
               {mapping ? 'Mapping…' : 'Map columns'}
             </Button>
           </div>
         </Card>
       )}
 
-      {!data && !mapping && (
+      {page === 'map' && !data && !mapping && (
         <Card>
           <EmptyState icon={Columns3} title="Nothing mapped yet">
             Upload a CSV to see how each of its columns lines up with the standard procurement schema.
@@ -199,7 +227,7 @@ export default function ColumnMapper() {
         </Card>
       )}
 
-      {data && (
+      {page === 'map' && data && (
         <div className="stack">
           <div className="stat-grid" style={{ marginBottom: 0 }}>
             <StatTile tone="sky" icon={Rows3} label="Rows" value={formatNumber(data.total_rows)} tip={data.filename} />

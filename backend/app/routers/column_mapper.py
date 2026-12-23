@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 from io import BytesIO
 
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
 
 import pandas as pd
 from fastapi import APIRouter, File, HTTPException, UploadFile
@@ -28,6 +28,9 @@ MAPPER_SRC = (
     / "03_column_mapper"
     / "src"
 )
+
+RESULTS_DIR = MAPPER_SRC.parent / "results"
+SAMPLE_FILE = MAPPER_SRC.parent / "data" / "input" / "sample_export.csv"
 
 sys.path.insert(0, str(MAPPER_SRC))
 
@@ -305,3 +308,62 @@ def export_column_mappings(request: ReviewRequest):
             )
         },
     )
+
+
+# --------------------------------------------------
+# 4. Sample file and test results
+# --------------------------------------------------
+
+@router.get("/sample-file")
+def get_sample_file():
+    """A small purchase export with unusual headers, to try the mapper with."""
+
+    return FileResponse(SAMPLE_FILE, media_type="text/csv", filename="sample_export.csv")
+
+
+def summarise(rows: pd.DataFrame) -> dict:
+    matched = rows["status"] == "matched"
+
+    return {
+        "headers": len(rows),
+        "right": int(rows["correct"].sum()),
+        "wrong": int((matched & ~rows["correct"]).sum()),
+        "review": int((~matched).sum()),
+    }
+
+
+@router.get("/results")
+def get_results():
+    """Both methods on the brief's 20 files and on 20 new files."""
+
+    try:
+        first = {
+            "original": pd.read_csv(RESULTS_DIR / "evaluation_results.csv"),
+            "rules": pd.read_csv(RESULTS_DIR / "rule_based_evaluation_results.csv"),
+        }
+        new = pd.read_csv(RESULTS_DIR / "new_test_results.csv", keep_default_na=False)
+    except FileNotFoundError:
+        raise HTTPException(
+            status_code=503,
+            detail="The test results are missing. Run the evaluation scripts in modules/03_column_mapper/src first.",
+        )
+
+    # Rows without a field are other columns, which must be left alone.
+    others = new[new["actual_field"] == ""]
+    fields = new[new["actual_field"] != ""]
+    rules = fields[fields["method"] == "Rule-based"]
+    asked = rules[rules["status"] != "matched"]
+
+    return {
+        "first": {method: summarise(rows) for method, rows in first.items()},
+        "new": {
+            "original": summarise(fields[fields["method"] == "Original"]),
+            "rules": summarise(rules),
+        },
+        "other_columns": int((others["method"] == "Rule-based").sum()),
+        "other_columns_mapped": int(((others["method"] == "Rule-based") & ~others["correct"]).sum()),
+        "asked": [
+            {"field": field, "headers": list(dict.fromkeys(part["original_header"]))}
+            for field, part in asked.groupby("actual_field", sort=False)
+        ],
+    }

@@ -215,7 +215,7 @@ The newer unified web application provides a centralized dashboard for accessing
 | Dashboard | `/` | Spend KPIs, monthly spend chart, top suppliers, category mix, supplier review queue, and the seven steps from raw data to savings (Check → Organise → Clean up → Sort → Identify → Understand → Save), each linking to its page |
 | Spend Analytics | `/spend-analytics` | Four tabs (Overview, Suppliers, Categories, Transactions), so each section fits on one screen. Date, supplier and category filters; spending trend (monthly, running total or quarters); supplier concentration gauge; Top 10 suppliers and Top 10 PSC categories; category share donut; searchable transactions table with CSV download |
 | Data Quality | `/data-quality` | Pick a sample dataset or drop in a CSV (the picker shrinks to one line after a run); quality score, then Summary and Issue details tabs; Excel report |
-| Column Mapper | `/column-mapper` | Upload a CSV, automatic mapping, assign unclear columns in the table, export the mapping; Mapping and Data preview share one card |
+| Column Mapper | `/column-mapper` | Upload a CSV or try the sample, automatic mapping, assign unclear columns in the table, export the mapping; Results shows the accuracy on both sets of 20 files |
 | Supplier Matching | `/supplier-matching` | **Review:** confirm or reject each fuzzy candidate and name collision; *My decisions* lists every decision, newest first, to change or undo it. **Results:** precision and recall against the targets, then tabs for a cut-off trade-off chart, every mistake with its reason, and the searchable master-name table |
 | Product Classification | `/product-classification` | **Classify:** type descriptions (or try an example) or upload a CSV; each gets a category, a High / Medium / Low confidence badge, the runner-up and the words behind the answer; filter by confidence and download the results. **Results:** model vs keyword-rule accuracy, then tabs for accuracy by category, how the confidence levels were chosen, the mix-ups with 10 example mistakes, and a bonus comparison of TF-IDF with sentence embeddings (accuracy, speed, cost) |
 | Part Numbers | `/part-numbers` | **Try it:** type descriptions and see the brand and part number highlighted, by either method. **Results:** the two methods compared on accuracy, speed and cost with a recommendation, accuracy by situation, when each one fails, all 300 test descriptions, and a check on 200 real NASA descriptions |
@@ -554,7 +554,7 @@ python -m pytest modules/06_price_benchmarking/tests/ -v
 python -m pytest modules/07_part_number_extraction/tests/ -v
 ```
 
-Current status: **363 tests, all passing**.
+Current status: **366 tests, all passing**.
 
 | Module | Tests |
 |---|---:|
@@ -565,7 +565,7 @@ Current status: **363 tests, all passing**.
 | 5 · Product Classification | 64 |
 | 6 · Price Comparison and Savings | 86 |
 | 7 · Part Number Extraction | 49 |
-| Repo-level (`tests/`: supplier review, supplier evaluation, product classification, price comparison and part number API) | 42 |
+| Repo-level (`tests/`: supplier review, supplier evaluation, product classification, price comparison, part number and column mapper API) | 45 |
 
 Test discovery is configured in `pytest.ini`. It skips the `notebooks/` folders, which hold exploratory scripts rather than automated tests.
 

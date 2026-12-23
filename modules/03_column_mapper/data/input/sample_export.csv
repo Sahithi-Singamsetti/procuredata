@@ -1,0 +1,13 @@
+Item Information,Count,Unit Cost,Line Total,Sold By,Company,Mfr Part #,Date,Department
+"Nitrile gloves, blue, L, box of 100",50,12.00,600.00,ACME Industrial Supply,SafeHands,NG-100-BL,2026-03-14,Lab
+"Safety glasses, clear",40,6.50,260.00,ACME Industrial Supply,ClearView,SG-2210,2026-03-16,Lab
+"Copy paper, A4, 500 sheets",120,4.25,510.00,Northside Office,PaperWorks,A4-500W,2026-03-18,Office
+"Laptop, 14 inch",8,899.00,7192.00,BrightTech Store,Corvex,CX14-G3,2026-03-19,IT
+"Docking station, USB-C",8,139.00,1112.00,BrightTech Store,Corvex,DK-USB4,2026-03-19,IT
+"Cordless drill, 20V",5,129.00,645.00,Toolhouse,Ridgeway,BX771C2,2026-03-23,Workshop
+"Drill bit set, 21 pieces",10,24.90,249.00,Toolhouse,Ridgeway,DB-21S,2026-03-23,Workshop
+"Hand sanitiser, 500 ml",60,3.80,228.00,ACME Industrial Supply,SafeHands,HS-500,2026-03-27,Lab
+"Desk chair, black",12,145.00,1740.00,Northside Office,Seatwell,DC-881B,2026-04-01,Office
+"Monitor, 27 inch",15,219.00,3285.00,BrightTech Store,Viewlink,VL27-4K,2026-04-02,IT
+"LED work light",9,38.50,346.50,Toolhouse,Lumio,WL-3000,2026-04-07,Workshop
+"Printer toner, black",20,64.00,1280.00,Northside Office,PaperWorks,TN-450K,2026-04-09,Office

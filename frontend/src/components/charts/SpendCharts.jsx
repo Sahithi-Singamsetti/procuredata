@@ -21,6 +21,7 @@ import {
 
 import { ChartTooltip, Segmented } from '../ui.jsx'
 import { cx } from '../../lib/cx.js'
+import { formatSupplierName } from '../../lib/supplierName.js'
 import { useChartTheme } from '../../lib/theme.js'
 import { formatCompactCurrency, formatCurrency, formatPercent } from '../../lib/format.js'
 
@@ -222,7 +223,7 @@ export function ConcentrationGauge({ suppliers, total, supplierCount }) {
         <li>
           <i style={{ background: chart.highlight }} />
           <span className="clip" title={suppliers[0]?.name}>
-            Largest: {suppliers[0]?.name || '—'}
+            Largest: {formatSupplierName(suppliers[0]?.name) || '—'}
           </span>
           <b>{share(topOne, total)}</b>
         </li>
@@ -256,11 +257,11 @@ export function SupplierLeaderboard({ suppliers, total, active, onPick, columns 
             className={cx('leader-row', active === s.name && 'active')}
             onClick={() => onPick(s.name)}
             aria-pressed={active === s.name}
-            title={`${s.name}: ${money(s.value)}. Click to filter.`}
+            title={`${formatSupplierName(s.name)}: ${money(s.value)}. Click to filter.`}
           >
             <span className={cx('leader-rank', i < 3 && `leader-rank-${i + 1}`)}>{i + 1}</span>
             <span className="leader-main">
-              <span className="leader-name">{s.name}</span>
+              <span className="leader-name">{formatSupplierName(s.name)}</span>
               <span className="leader-track">
                 <span className="leader-fill" style={{ width: `${max > 0 ? Math.max(2, (Math.max(0, s.value) / max) * 100) : 0}%` }} />
               </span>

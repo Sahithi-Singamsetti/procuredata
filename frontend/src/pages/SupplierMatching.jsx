@@ -34,6 +34,7 @@ import {
 } from '../components/ui.jsx'
 import MatchingResults from '../components/supplier/MatchingResults.jsx'
 import { cx } from '../lib/cx.js'
+import { formatSupplierName } from '../lib/supplierName.js'
 import { formatDateTime, formatNumber, formatRelativeTime } from '../lib/format.js'
 import { usePageState } from '../lib/pageState.js'
 import { useToast } from '../lib/toast.js'
@@ -68,8 +69,8 @@ function useDebounced(value, delay = 300) {
 function SupplierCell({ name, suffix }) {
   return (
     <div className="cell-stack">
-      <strong>{name}</strong>
-      <small>{suffix ? `Suffix: ${suffix}` : 'No legal suffix'}</small>
+      <strong>{formatSupplierName(name)}</strong>
+      <small>{suffix ? `Suffix: ${formatSupplierName(suffix)}` : 'No legal suffix'}</small>
     </div>
   )
 }
@@ -80,7 +81,7 @@ function pairId(row) {
 
 // Same / Different buttons for a pending pair, or the saved decision with an undo button.
 function DecisionCell({ row, saving, onDecide }) {
-  const label = `${row.supplier_name_1} and ${row.supplier_name_2}`
+  const label = `${formatSupplierName(row.supplier_name_1)} and ${formatSupplierName(row.supplier_name_2)}`
 
   if (row.decision === 'same' || row.decision === 'different') {
     return (
@@ -234,17 +235,17 @@ function DecisionsPanel({ reloadCount, saving, onDecide, onStartReviewing }) {
                   const busy = !!saving[id]
                   const other = d.decision === 'same' ? 'different' : 'same'
                   const score = Number(d.final_score)
-                  const label = d.in_report ? `${d.supplier_name_1} and ${d.supplier_name_2}` : `${d.uei_1} and ${d.uei_2}`
+                  const label = d.in_report ? `${formatSupplierName(d.supplier_name_1)} and ${formatSupplierName(d.supplier_name_2)}` : `${d.uei_1} and ${d.uei_2}`
                   return (
                     <tr key={id} className={cx(busy && 'row-busy')}>
                       <td>
                         {d.in_report ? (
                           <div className="pair-names">
-                            <strong>{d.supplier_name_1}</strong>
+                            <strong>{formatSupplierName(d.supplier_name_1)}</strong>
                             <span className="pair-link" aria-hidden="true">
                               <ArrowLeftRight size={12} />
                             </span>
-                            <strong>{d.supplier_name_2}</strong>
+                            <strong>{formatSupplierName(d.supplier_name_2)}</strong>
                           </div>
                         ) : (
                           <div className="pair-names">
@@ -443,7 +444,7 @@ export default function SupplierMatching() {
     try {
       await saveSupplierReview({ pairType, uei1: row.uei_1, uei2: row.uei_2, decision })
       if (!quiet) {
-        const names = row.supplier_name_1 && row.supplier_name_2 ? `${row.supplier_name_1} and ${row.supplier_name_2}` : 'This pair'
+        const names = row.supplier_name_1 && row.supplier_name_2 ? `${formatSupplierName(row.supplier_name_1)} and ${formatSupplierName(row.supplier_name_2)}` : 'This pair'
         const messages = {
           same: `${names} marked as the same company. It's saved under My decisions.`,
           different: `${names} marked as different companies. It's saved under My decisions.`,
@@ -722,9 +723,9 @@ export default function SupplierMatching() {
                         <tbody>
                           {records.map((r) => (
                             <tr key={pairId(r)}>
-                              <td className="strong">{r.normalized_name}</td>
-                              <td>{r.supplier_name_1}</td>
-                              <td>{r.supplier_name_2}</td>
+                              <td className="strong">{formatSupplierName(r.normalized_name)}</td>
+                              <td>{formatSupplierName(r.supplier_name_1)}</td>
+                              <td>{formatSupplierName(r.supplier_name_2)}</td>
                               <td className="mono">{r.uei_1}</td>
                               <td className="mono">{r.uei_2}</td>
                               <td>

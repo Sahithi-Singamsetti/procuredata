@@ -120,6 +120,18 @@ export async function mapColumnFile(file) {
   return response.json()
 }
 
+// A small purchase export to try the mapper with.
+export async function getMapperSampleFile() {
+  const response = await apiRequest('/api/column-mapper/sample-file')
+  return response.blob()
+}
+
+// How many headers each method mapped correctly, on both sets of 20 files.
+export async function getMapperResults() {
+  const response = await apiRequest('/api/column-mapper/results')
+  return response.json()
+}
+
 export async function reviewColumnMappings(payload) {
   const response = await apiRequest('/api/column-mapper/review', {
     method: 'POST',

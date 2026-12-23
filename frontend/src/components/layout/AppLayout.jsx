@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   ArrowUp,
   Bell,
@@ -34,9 +34,9 @@ import { firstName, initials, useProfile } from '../../lib/profile.js'
 import CommandPalette from './CommandPalette.jsx'
 
 // Three friendly rising bars with a little sparkle: data that keeps getting better.
-function Logo() {
+function Logo({ onClick }) {
   return (
-    <div className="logo">
+    <Link to="/" className="logo" onClick={onClick} aria-label="ProcureData, go to the dashboard">
       <span className="logo-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" width="24" height="24">
           <rect className="logo-bar logo-bar-1" x="6" y="17" width="5.5" height="9" rx="2.75" />
@@ -50,7 +50,7 @@ function Logo() {
       <span className="logo-text">
         Procure<span>Data</span>
       </span>
-    </div>
+    </Link>
   )
 }
 
@@ -107,20 +107,22 @@ const SHORTCUT_MOD = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl+
 
 const API_LABELS = { online: 'API connected', offline: 'API unreachable', checking: 'Checking API…' }
 
+// Pages that don't use the NASA contracts.
+const OTHER_DATA = {
+  '/data-quality': ['Made-up purchase files', 'made for this project'],
+  '/column-mapper': ['Any purchase file', 'upload or sample'],
+  '/part-numbers': ['300 test descriptions', 'made for this project'],
+}
+
 // The dataset behind the page. NASA publishes no item prices, so the price check uses retail data.
 function DatasetCard() {
   const { pathname, search } = useLocation()
   const retail = pathname === '/price-benchmarking' && new URLSearchParams(search).get('view') === 'prices'
-  const madeUp = pathname === '/part-numbers'
+  let [name, source] = OTHER_DATA[pathname] || ['NASA contracts · FY2025', 'USAspending.gov']
 
-  let name = 'NASA contracts · FY2025'
-  let source = 'USAspending.gov'
   if (retail) {
     name = 'Online Retail II · 2009–11'
     source = 'UCI Repository'
-  } else if (madeUp) {
-    name = '300 test descriptions'
-    source = 'made for this project'
   }
 
   return (
@@ -138,7 +140,7 @@ function Sidebar({ open, onClose, collapsed, onToggleCollapse }) {
       <div className={cx('sidebar-scrim', open && 'visible')} onClick={onClose} aria-hidden="true" />
       <aside className={cx('sidebar', open && 'open')} aria-label="Main navigation">
         <div className="sidebar-top">
-          <Logo />
+          <Logo onClick={onClose} />
           <button className="sidebar-close" onClick={onClose} aria-label="Close menu">
             <X size={18} />
           </button>

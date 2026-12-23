@@ -7,6 +7,7 @@ import { CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContai
 
 import { Alert, Badge, Card, CardHeader, ChartTooltip, EmptyState, Pagination, Segmented, Skeleton, StatTile } from '../ui.jsx'
 import { formatNumber, formatPercent } from '../../lib/format.js'
+import { formatSupplierName } from '../../lib/supplierName.js'
 import { usePageState } from '../../lib/pageState.js'
 import { useChartTheme } from '../../lib/theme.js'
 import { getSupplierEvaluation, getSupplierMasterNames } from '../../services/api.js'
@@ -109,9 +110,9 @@ function MistakesTable({ mistakes }) {
             <tr key={`${m.cutoff}-${m.pair_id}`}>
               <td>
                 <div className="cell-stack" title={m.reviewer_notes}>
-                  <strong>{m.supplier_name_1}</strong>
+                  <strong>{formatSupplierName(m.supplier_name_1)}</strong>
                   <small>vs</small>
-                  <strong>{m.supplier_name_2}</strong>
+                  <strong>{formatSupplierName(m.supplier_name_2)}</strong>
                 </div>
               </td>
               <td className="mono">{m.final_score == null ? 'Skipped' : Number(m.final_score).toFixed(1)}</td>
@@ -204,7 +205,7 @@ function MasterNames() {
                 <tr key={c.master_id}>
                   <td>
                     <div className="cell-stack">
-                      <strong>{c.master_name}</strong>
+                      <strong>{formatSupplierName(c.master_name)}</strong>
                       <small>
                         {c.master_id} · {c.group_size} records
                       </small>
@@ -215,7 +216,7 @@ function MasterNames() {
                       {groupSpellings(c.records).map((n) => (
                         <li key={n.name} title={`${formatNumber(n.transactions)} transactions`}>
                           <span>
-                            {n.name}
+                            {formatSupplierName(n.name)}
                             {n.ueis > 1 && <small> · {n.ueis} UEIs</small>}
                           </span>
                           {n.name !== c.master_name && n.link && <Badge tone={n.link.tone}>{n.link.label}</Badge>}
