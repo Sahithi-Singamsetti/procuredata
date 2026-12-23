@@ -1,6 +1,7 @@
 
 from header_aliases import HEADER_ALIASES, AMBIGUOUS_HEADERS
 from normalize_headers import normalize_header
+from word_rules import word_rules_match
 
 
 # Specific procurement phrases with clear field meanings
@@ -226,6 +227,12 @@ def rule_based_match(header):
 
     # Exact matching
     field, score, status = exact_match(header)
+
+    if status != "unmatched":
+        return field, score, status
+
+    # What the words mean
+    field, score, status = word_rules_match(normalized_header)
 
     if status != "unmatched":
         return field, score, status

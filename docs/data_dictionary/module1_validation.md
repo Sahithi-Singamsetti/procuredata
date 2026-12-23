@@ -47,18 +47,18 @@ The original dataset was retained in the raw data directory. Ten relevant column
 
 The original dataset contains 297 columns. The following 10 columns were selected as relevant to procurement spend analysis.
 
-| Column Name | PostgreSQL Data Type | Description | Unit / Format | Usage |
-|---|---|---|---|---|
-| contract_transaction_unique_key | TEXT (Primary Key) | Unique identifier for each contract transaction | Text identifier | Transaction identification |
-| award_id_piid | TEXT (NOT NULL) | Procurement Instrument Identifier (PIID) of the award | Text identifier | Award counting |
-| federal_action_obligation | NUMERIC(20, 2) (NOT NULL) | Amount obligated or de-obligated by a transaction | USD, 2 decimal places | Spending calculations |
-| action_date | DATE (NOT NULL) | Date on which the transaction action occurred | YYYY-MM-DD | Date filtering and monthly analysis |
-| recipient_uei | TEXT (NOT NULL) | Unique Entity Identifier of the supplier | Text identifier | Unique supplier counting |
-| recipient_name | TEXT (NOT NULL) | Name of the supplier or recipient | Text | Supplier analysis |
-| product_or_service_code | TEXT (Nullable) | Federal Product Service Code (PSC) | Text code | Procurement category analysis |
-| product_or_service_code_description | TEXT (Nullable) | Description of the PSC | Text | Category identification |
-| naics_code | TEXT (Nullable) | North American Industry Classification System code | Text code | Industry classification |
-| naics_description | TEXT (Nullable) | Description of the NAICS code | Text | Industry identification ||
+| Column Name | PostgreSQL Data Type | Description | Unit / Format | Usage | Example |
+|---|---|---|---|---|---|
+| contract_transaction_unique_key | TEXT (Primary Key) | Unique identifier for each contract transaction | Text identifier | Transaction identification | 8000_-NONE-_80GSFC18C0083_P00099_-NONE-_0 |
+| award_id_piid | TEXT (NOT NULL) | Procurement Instrument Identifier (PIID) of the award | Text identifier | Award counting | 80GSFC18C0083 |
+| federal_action_obligation | NUMERIC(20, 2) (NOT NULL) | Amount obligated or de-obligated by a transaction | USD, 2 decimal places | Spending calculations | 0.0 |
+| action_date | DATE (NOT NULL) | Date on which the transaction action occurred | YYYY-MM-DD | Date filtering and monthly analysis | 2024-12-04 |
+| recipient_uei | TEXT (NOT NULL) | Unique Entity Identifier of the supplier | Text identifier | Unique supplier counting | C8ZLJ61YJ528 |
+| recipient_name | TEXT (NOT NULL) | Name of the supplier or recipient | Text | Supplier analysis | BAE SYSTEMS SPACE & MISSION SYSTEMS INC. |
+| product_or_service_code | TEXT (Nullable) | Federal Product Service Code (PSC) | Text code | Procurement category analysis | 1675 |
+| product_or_service_code_description | TEXT (Nullable) | Description of the PSC | Text | Category identification | SPACE VEHICLE COMPONENTS |
+| naics_code | TEXT (Nullable) | North American Industry Classification System code | Text code | Industry classification | 336414 |
+| naics_description | TEXT (Nullable) | Description of the NAICS code | Text | Industry identification | GUIDED MISSILE AND SPACE VEHICLE MANUFACTURING |
 
 ## 4. Data Preparation and Cleaning
 

@@ -11,7 +11,7 @@ This module analyses NASA federal procurement contract transactions from FY2025 
 
 | Parameter | Details |
 |---|---|
-| Source | USAspending.gov |
+| Source | [USAspending.gov custom award data](https://www.usaspending.gov/download_center/custom_award_data) |
 | Agency | NASA |
 | Award Type | Contracts |
 | Fiscal Year | FY2025 |
@@ -250,17 +250,21 @@ Detailed financial reconciliation, business definitions, and validation findings
 
 `docs/data_dictionary/module1_validation.md`
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Overview](../../docs/screenshots/spend_overview.jpg) | ![Top 10 suppliers](../../docs/screenshots/spend_suppliers.jpg) |
+| ![Categories](../../docs/screenshots/spend_categories.jpg) | ![Transactions](../../docs/screenshots/spend_transactions.jpg) |
+
+The brief's three questions, answered on the first two tabs: the top month is September 2025 ($3.3B), the top supplier is the California Institute of Technology ($2.4B), and the top 10 suppliers get 56.9% of the spend.
+
 ## Current Limitations
 
-- Supplier names are not always unique identifiers; 40 supplier names are associated with multiple UEIs. Module 4 (Supplier Name Matching) flags these for human review.
-- Supplier identity definitions require consistent treatment across supplier rankings and concentration analysis.
-- The dashboard transaction export is limited to the latest 500 matching records.
-- The Pareto analysis is available in the SQL analysis, but its dashboard presentation is still pending.
-- The category breakdown represents the selected top ten categories rather than the complete category distribution.
-- Additional cleaning edge-case tests and integration tests are planned.
+- 40 supplier names belong to more than one UEI. Module 4 (Supplier Name Matching) handles these.
+- The transactions table and its export show the latest 500 matching records.
+- The category charts show the top 10 categories, not all of them.
 
 ## Status
 
-Core data preparation, cleaning, PostgreSQL loading, analytical SQL queries, and dashboard functionality are implemented.
-
-Initial unit testing and dashboard validation have been completed. Final audit refinements, additional test coverage, and documentation improvements are underway.
+Done. The dashboard total equals the SQL total to the cent: $15,704,952,068.38.

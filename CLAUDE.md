@@ -41,7 +41,7 @@ cd frontend; npm run dev                           # UI on :5173
 ```
 
 - Legacy UI: `streamlit run app.py`
-- Python tests: `python -m pytest` from the root runs all 350 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
+- Python tests: `python -m pytest` from the root runs all 363 tests. `pytest.ini` limits discovery to `modules/` and `tests/` and skips `notebooks/` (exploratory scripts, some named `test_*.py`). Keep test file names unique across modules, because duplicates break collection.
 - Frontend: `npm run build` / `npm run lint` (oxlint) in `frontend/`
 - Module 1 needs PostgreSQL configured through `.env` (copy `.env.example`: DB_HOST/PORT/NAME/USER/PASSWORD, DB `procureiq`). **Never commit `.env`.**
 
@@ -52,6 +52,7 @@ cd frontend; npm run dev                           # UI on :5173
 - Put DB access through `shared/database/connection.get_connection`.
 - Supplier review decisions are saved to `modules/04_supplier_matching/data/reviews/review_decisions.csv` (git-ignored user data, separate from the generated reports).
 - Module 4's answer key `reports/supplier_evaluation_200_pairs.csv` holds hand-made labels: never regenerate it (the sample script refuses without `--force`). Match thresholds live only in `src/matching.py` (`REVIEW_THRESHOLD`, `MATCH_THRESHOLD`). After changing matching logic, re-run `notebooks/supplier_analysis.py` and `evaluate_matching.py` and check precision stays ≥ 95% and recall ≥ 85%.
+- Module 3: `src/new_test_files.py` was written after the rules were locked and scored once. Never tune on it; use `practice_headers.py`, then write new files. After changing a rule, re-run `evaluate_rule_based_mapper.py` (≥ 90% mapped correctly, nothing wrong) and `evaluate_new_files.py`.
 - Module 5's labels come from each contract's official PSC code (`src/product_categories.py`). Confidence cut-offs live only in `src/classifier.py` (`HIGH_CONFIDENCE`, `MEDIUM_CONFIDENCE`) and are chosen on training data. After changing the model or categories, re-run `classify_products.py` (it also saves the model the API loads from `models/product_classifier.joblib`, git-ignored) and check that the model still clearly beats the keyword baseline and that High-confidence answers stay ≥ 90% right. Never tune anything on the test set.
 - Module 6 uses UCI Online Retail II, because the NASA data has no quantities or unit prices. The rules (`MIN_PURCHASES`, `OUTLIER_FACTOR`, `BENCHMARK_QUANTILE`) live only in `src/savings.py`. Uploaded files run through the same `calculate_savings`. After changing a rule, re-run `find_savings.py`: the integration tests check that every row can be recalculated by hand and that no row compares different units.
 - Module 6's NASA view (`src/competition.py`, `find_contracts_to_review.py`) labels how each contract was bought. Call the result "worth reviewing", never "savings": the data has no unit prices. Re-run it after changing Module 4's master names or Module 5's categories.

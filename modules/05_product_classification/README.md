@@ -27,7 +27,7 @@ Measured on **1,705 test descriptions** that the model never saw while it was be
 
 ## Data
 
-- **Source:** the USAspending NASA FY2025 contract transactions used by Module 1 (`data/raw/spend_analytics/All_Contracts_PrimeTransactions_*.csv`, 21,051 transactions, downloaded 2 November 2026).
+- **Source:** the [USAspending](https://www.usaspending.gov/download_center/custom_award_data) NASA FY2025 contract transactions used by Module 1 (`data/raw/spend_analytics/All_Contracts_PrimeTransactions_*.csv`, 21,051 transactions, downloaded 2 November 2026).
 - **Fields used:**
 
 | Field | Use |

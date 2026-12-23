@@ -82,7 +82,7 @@ Everything is made up by `src/generate_descriptions.py`, so the right answer is 
 
 - **300 test descriptions** (`data/generated/test_descriptions_300.csv`): 30 for each of 10 situations, such as simple, labelled, sizes that look like part numbers, only digits, two brands, messy typing, and brand or part number missing.
 - **2,700 practice descriptions** (`practice_descriptions.csv`): Method B learned from these, and Method A's rules were adjusted on them. They use other sentence patterns and items, and 40% use invented brand names so the model can't just memorise a list.
-- **Real brand names** from two places: equipment brands that appear in NASA's contracts (Module 5's data), and food brands from [Open Food Facts](https://openfoodfacts.org) (Open Database License).
+- **Real brand names** from two places: equipment brands that appear in NASA's contracts (Module 5's data), and food brands from [Open Food Facts](https://openfoodfacts.org) (downloaded 22 December 2026) (Open Database License).
 
 ## How the comparison was kept fair
 

@@ -38,6 +38,8 @@ The module uses PostgreSQL to store and retrieve procurement transaction data.
 
 **Dataset:** NASA FY2025 contract transaction data obtained from USAspending.gov.
 
+![Spend Analytics overview](docs/screenshots/spend_overview.jpg)
+
 **Documentation:** `modules/01_spend_analytics/README.md`
 
 ### Module 2: Data Quality Checker
@@ -91,19 +93,12 @@ An automated column-mapping tool that identifies and maps inconsistent procureme
 
 **Evaluation results:**
 
-The original matching approach was compared with the improved rule-based approach using the same generated evaluation dataset.
-
-| Metric | Original Method | Rule-Based Method |
+| Headers mapped correctly | Original method | Rule-based method |
 |---|---:|---:|
-| Total headers evaluated | 160 | 160 |
-| Automatically mapped | 107 | 142 |
-| Correct automatic mappings | 106 | 142 |
-| Incorrect automatic mappings | 1 | 0 |
-| Sent for human review | 53 | 18 |
-| Automatic mapping accuracy | 99.07% | 100.00% |
-| Mapping coverage | 66.88% | 88.75% |
+| The brief's 20 files (160 headers, target 90%) | 66.9% | **95.0%** |
+| 20 new files, written after the rules were locked | 50.6% | **81.9%** |
 
-The improved approach achieved 100% accuracy among automatically accepted mappings, while increasing mapping coverage to 88.75%. Ambiguous headers are retained for human review rather than being assigned potentially incorrect fields.
+The rule-based method mapped nothing wrong in either test. Unclear headers go to a person instead of being guessed.
 
 The mapper was also validated using a sample of NASA procurement transaction data.
 
@@ -559,13 +554,13 @@ python -m pytest modules/06_price_benchmarking/tests/ -v
 python -m pytest modules/07_part_number_extraction/tests/ -v
 ```
 
-Current status: **350 tests, all passing**.
+Current status: **363 tests, all passing**.
 
 | Module | Tests |
 |---|---:|
 | 1 · Spend Analytics | 14 |
 | 2 · Data Quality Checker | 11 |
-| 3 · Smart Column Mapper | 7 |
+| 3 · Smart Column Mapper | 20 |
 | 4 · Supplier Name Matching | 76 |
 | 5 · Product Classification | 64 |
 | 6 · Price Comparison and Savings | 86 |
@@ -595,7 +590,9 @@ Detailed documentation is maintained within each module:
 
 Additional project documentation:
 
+- Module 7: `modules/07_part_number_extraction/README.md`
 - Architecture: `docs/architecture/README.md`
+- Weekly progress: `docs/weekly_reports/README.md`
 - Module 1 validation: `docs/data_dictionary/module1_validation.md`
 
 ## Development Roadmap
@@ -605,7 +602,7 @@ Future development will focus on expanding the platform with additional procurem
 - **Module 4:** use the master names to roll up supplier spend in Module 1
 - **Module 5:** optionally switch the app to the TF-IDF + embeddings model if accuracy matters more than speed
 - **Module 6:** compare prices across several sellers, and allow for bulk discounts
-- **Module 7:** Part Number Extraction
+- **Module 7:** combine both methods, and add more brands
 
 Further improvements will include expanded end-to-end testing, additional shared utilities, and enhanced cross-module functionality.
 
@@ -614,7 +611,8 @@ Further improvements will include expanded end-to-end testing, additional shared
 - Module 4's precision and recall are measured on the same 200 pairs used to choose the cut-off, and subsidiaries with a different name (such as *Boeing Aerospace Operations*) are not found by name matching.
 - Module 5's labels are NASA's own product codes, which are sometimes inconsistent (similar purchases coded differently), so some "mistakes" are arguable.
 - Module 6 uses public retail data from one seller, not NASA data, and its savings are possible savings: bulk discounts explain part of them.
-- Module 7 is planned and has not yet been implemented.
+- Module 3 maps about 8 in 10 headers in files it has never seen; a person decides the rest.
+- Module 7 only finds brands that are on its list (407 names).
 - Module 1 transaction export is currently limited to the latest 500 matching records.
 - Additional shared utilities and integration tests are planned.
 - The application requires local backend, frontend, and database setup; deployment configuration is not currently included.
