@@ -32,7 +32,7 @@ Merging two different companies by mistake is worse than missing a match. So the
 
 ## Dataset
 
-- **Source:** the cleaned NASA FY2025 contract transactions from Module 1 (`data/processed/spend_analytics/spend_cleaned.csv`), originally from USAspending.gov.
+- **Source:** the cleaned NASA FY2025 contract transactions from Module 1 (`data/processed/spend_analytics/spend_cleaned.csv`), originally from [USAspending.gov](https://www.usaspending.gov/download_center/custom_award_data), downloaded 2 November 2026.
 - **Fields used for matching:** `recipient_name` (supplier name) and `recipient_uei` (Unique Entity ID).
 
 | Measure | Value |

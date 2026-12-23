@@ -1,0 +1,3 @@
+method,headers,mapped_correctly,mapped_wrong,needs_review,share_correct,other_columns,other_columns_wrongly_mapped
+Original,160,81,7,72,0.5062,40,1
+Rule-based,160,131,0,29,0.8188,40,0

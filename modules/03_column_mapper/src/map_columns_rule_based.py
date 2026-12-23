@@ -2,6 +2,7 @@
 import numpy as np
 import pandas as pd
 
+from normalize_headers import normalize_header
 from rule_based_matcher import rule_based_match
 from match_headers import get_confidence_level
 
@@ -66,6 +67,20 @@ def relationship_is_valid(df, quantity_col, value_col, total_col):
     return matches.mean() >= 0.95
 
 
+def looks_like_dates(column):
+    """At least 95% of the filled values are dates such as 2026-03-14 or 14/03/2026."""
+
+    values = column.dropna().astype(str).str.strip()
+
+    if len(values) < 10:
+        return False
+
+    date_shaped = values.str.match(r"\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}")
+    parsed = pd.to_datetime(values, errors="coerce", format="mixed")
+
+    return (date_shaped & parsed.notna()).mean() >= 0.95
+
+
 def apply_contextual_matching(df, candidates):
     """
     Resolve selected ambiguous headers using relationships
@@ -128,6 +143,45 @@ def apply_contextual_matching(df, candidates):
                     candidate["standard_field"] = "unit_price"
                     candidate["score"] = 95
                     candidate["status"] = "matched"
+
+        # Resolve Count -> quantity
+        elif header == "count":
+
+            unit_price_col = get_unique_mapped_column(
+                candidates, "unit_price"
+            )
+
+            total_spend_col = get_unique_mapped_column(
+                candidates, "total_spend"
+            )
+
+            if unit_price_col and total_spend_col:
+
+                valid = relationship_is_valid(
+                    df,
+                    candidate["original_header"],
+                    unit_price_col,
+                    total_spend_col
+                )
+
+                if valid:
+                    candidate["standard_field"] = "quantity"
+                    candidate["score"] = 95
+                    candidate["status"] = "matched"
+
+        # Resolve Date -> date, when it holds dates and is the only date column
+        elif header == "date":
+
+            other_dates = [
+                other for other in candidates
+                if other is not candidate
+                and "date" in normalize_header(other["original_header"]).split()
+            ]
+
+            if not other_dates and looks_like_dates(df[candidate["original_header"]]):
+                candidate["standard_field"] = "date"
+                candidate["score"] = 95
+                candidate["status"] = "matched"
 
     return candidates
 

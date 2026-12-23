@@ -1,0 +1,401 @@
+method,file_name,original_header,actual_field,predicted_field,score,status,correct
+Original,new_01.csv,Short Text,description,,50,needs_review,False
+Original,new_01.csv,PO Quantity,quantity,quantity,84,matched,True
+Original,new_01.csv,Net Price,unit_price,unit_price,84,matched,True
+Original,new_01.csv,Net Order Value,total_spend,,64,needs_review,False
+Original,new_01.csv,Vendor Name,supplier,supplier,100,matched,True
+Original,new_01.csv,Mfr Name,manufacturer,,63,needs_review,False
+Original,new_01.csv,Mfr Part No,part_number,part_number,78,matched,True
+Original,new_01.csv,Document Date,date,date,83,matched,True
+Original,new_01.csv,Plant,,,50,needs_review,True
+Original,new_01.csv,Purchasing Group,,,55,needs_review,True
+Original,new_02.csv,Item Description,description,description,100,matched,True
+Original,new_02.csv,Quantity,quantity,quantity,100,matched,True
+Original,new_02.csv,Price,unit_price,,0,needs_review,False
+Original,new_02.csv,Amount,total_spend,,0,needs_review,False
+Original,new_02.csv,Supplier,supplier,supplier,100,matched,True
+Original,new_02.csv,Manufacturer,manufacturer,manufacturer,100,matched,True
+Original,new_02.csv,Supplier Item,part_number,,77,needs_review,False
+Original,new_02.csv,Creation Date,date,date,76,matched,True
+Original,new_02.csv,Requisition,,,64,needs_review,True
+Original,new_02.csv,Ship To,,,56,needs_review,True
+Original,new_03.csv,Line Item Description,description,description,86,matched,True
+Original,new_03.csv,Qty.,quantity,quantity,100,matched,True
+Original,new_03.csv,Unit Price,unit_price,unit_price,100,matched,True
+Original,new_03.csv,Line Amount,total_spend,total_spend,100,matched,True
+Original,new_03.csv,Supplier Name,supplier,supplier,100,matched,True
+Original,new_03.csv,Manufacturer Name,manufacturer,manufacturer,83,matched,True
+Original,new_03.csv,Manufacturer Part Number,part_number,part_number,86,matched,True
+Original,new_03.csv,Order Date,date,date,100,matched,True
+Original,new_03.csv,Commodity Code,,,62,needs_review,True
+Original,new_03.csv,Cost Centre,,,67,needs_review,True
+Original,new_04.csv,Product,description,description,74,matched,True
+Original,new_04.csv,Units Ordered,quantity,quantity,75,matched,True
+Original,new_04.csv,Cost/Unit,unit_price,unit_price,82,matched,True
+Original,new_04.csv,Total Cost,total_spend,total_spend,100,matched,True
+Original,new_04.csv,Vendor,supplier,supplier,100,matched,True
+Original,new_04.csv,Brand,manufacturer,manufacturer,100,matched,True
+Original,new_04.csv,SKU,part_number,,36,needs_review,False
+Original,new_04.csv,Purchased On,date,date,72,matched,True
+Original,new_04.csv,Warehouse,,,43,needs_review,True
+Original,new_04.csv,Notes,,,62,needs_review,True
+Original,new_05.csv,Memo/Description,description,description,88,matched,True
+Original,new_05.csv,Qty,quantity,quantity,100,matched,True
+Original,new_05.csv,Sales Price,unit_price,,57,needs_review,False
+Original,new_05.csv,Amount,total_spend,,0,needs_review,False
+Original,new_05.csv,Name,supplier,,0,needs_review,False
+Original,new_05.csv,Manufacturer,manufacturer,manufacturer,100,matched,True
+Original,new_05.csv,Item No,part_number,,67,needs_review,False
+Original,new_05.csv,Date,date,,0,needs_review,False
+Original,new_05.csv,Balance,,,50,needs_review,True
+Original,new_05.csv,Class,,,33,needs_review,True
+Original,new_06.csv,Title,description,,50,needs_review,False
+Original,new_06.csv,Item Quantity,quantity,quantity,76,matched,True
+Original,new_06.csv,Purchase PPU,unit_price,,72,needs_review,False
+Original,new_06.csv,Item Net Total,total_spend,,56,needs_review,False
+Original,new_06.csv,Seller Name,supplier,supplier,75,matched,True
+Original,new_06.csv,Manufacturer,manufacturer,manufacturer,100,matched,True
+Original,new_06.csv,ASIN,part_number,,44,needs_review,False
+Original,new_06.csv,Order Date,date,date,100,matched,True
+Original,new_06.csv,Order ID,,,78,needs_review,True
+Original,new_06.csv,Account Group,,,46,needs_review,True
+Original,new_07.csv,ITEM_DESC,description,description,100,matched,True
+Original,new_07.csv,ORDER_QTY,quantity,quantity,78,matched,True
+Original,new_07.csv,UNIT_COST,unit_price,unit_price,100,matched,True
+Original,new_07.csv,EXT_COST,total_spend,total_spend,76,matched,True
+Original,new_07.csv,VENDOR_NM,supplier,supplier,90,matched,True
+Original,new_07.csv,MFR_NM,manufacturer,,67,needs_review,False
+Original,new_07.csv,MFR_PART_NBR,part_number,,70,needs_review,False
+Original,new_07.csv,PO_DT,date,date,83,matched,True
+Original,new_07.csv,BUYER_ID,,,46,needs_review,True
+Original,new_07.csv,DEPT_CD,,,53,needs_review,True
+Original,new_08.csv,ProductName,description,description,100,matched,True
+Original,new_08.csv,QuantityOrdered,quantity,quantity,81,matched,True
+Original,new_08.csv,PricePerUnit,unit_price,unit_price,86,matched,True
+Original,new_08.csv,LineTotal,total_spend,,67,needs_review,False
+Original,new_08.csv,SupplierName,supplier,supplier,100,matched,True
+Original,new_08.csv,BrandName,manufacturer,,67,needs_review,False
+Original,new_08.csv,PartNumber,part_number,part_number,100,matched,True
+Original,new_08.csv,PurchaseDate,date,date,100,matched,True
+Original,new_08.csv,OrderId,,,78,needs_review,True
+Original,new_08.csv,IsActive,,,50,needs_review,True
+Original,new_09.csv,What we bought,description,,44,needs_review,False
+Original,new_09.csv,How many,quantity,,45,needs_review,False
+Original,new_09.csv,Price each,unit_price,unit_price,100,matched,True
+Original,new_09.csv,Total paid,total_spend,total_spend,76,matched,True
+Original,new_09.csv,Bought from,supplier,,43,needs_review,False
+Original,new_09.csv,Made by,manufacturer,manufacturer,100,matched,True
+Original,new_09.csv,Model no.,part_number,,53,needs_review,False
+Original,new_09.csv,Date bought,date,,53,needs_review,False
+Original,new_09.csv,Paid by,,,71,needs_review,True
+Original,new_09.csv,Comments,,,48,needs_review,True
+Original,new_10.csv,Goods/Services,description,,58,needs_review,False
+Original,new_10.csv,No. of Units,quantity,quantity,82,matched,True
+Original,new_10.csv,Rate per Unit,unit_price,unit_price,77,matched,True
+Original,new_10.csv,Gross Amount,total_spend,,67,needs_review,False
+Original,new_10.csv,Name of Supplier,supplier,,67,needs_review,False
+Original,new_10.csv,Make,manufacturer,,55,needs_review,False
+Original,new_10.csv,Model,part_number,,50,needs_review,False
+Original,new_10.csv,Bill Date,date,,62,needs_review,False
+Original,new_10.csv,GST %,,,33,needs_review,True
+Original,new_10.csv,Bill No.,,,43,needs_review,True
+Original,new_11.csv,Material Description,description,description,100,matched,True
+Original,new_11.csv,Ordered Quantity,quantity,quantity,93,matched,True
+Original,new_11.csv,Unit Price (USD),unit_price,unit_price,83,matched,True
+Original,new_11.csv,Total Price (USD),total_spend,,69,needs_review,False
+Original,new_11.csv,Vendor,supplier,supplier,100,matched,True
+Original,new_11.csv,MFG,manufacturer,,67,needs_review,False
+Original,new_11.csv,Part No,part_number,part_number,100,matched,True
+Original,new_11.csv,Entry Date,date,date,70,matched,True
+Original,new_11.csv,UOM,,,67,needs_review,True
+Original,new_11.csv,Vendor ID,,,80,needs_review,True
+Original,new_12.csv,Item,description,,62,needs_review,False
+Original,new_12.csv,Count,quantity,,0,needs_review,False
+Original,new_12.csv,Unit Cost,unit_price,unit_price,100,matched,True
+Original,new_12.csv,Subtotal,total_spend,,56,needs_review,False
+Original,new_12.csv,Store,supplier,,50,needs_review,False
+Original,new_12.csv,Brand,manufacturer,manufacturer,100,matched,True
+Original,new_12.csv,Item #,part_number,part_number,100,matched,True
+Original,new_12.csv,Date,date,,0,needs_review,False
+Original,new_12.csv,Payment Method,,,53,needs_review,True
+Original,new_12.csv,Receipt #,,,72,needs_review,True
+Original,new_13.csv,Description of Item,description,description,73,matched,True
+Original,new_13.csv,Quantity Purchased,quantity,,69,needs_review,False
+Original,new_13.csv,Item Unit Price,unit_price,unit_price,80,matched,True
+Original,new_13.csv,Extended Amt,total_spend,total_spend,80,matched,True
+Original,new_13.csv,Supplier Legal Name,supplier,supplier,81,matched,True
+Original,new_13.csv,Original Equipment Manufacturer,manufacturer,,56,needs_review,False
+Original,new_13.csv,OEM Part Number,part_number,part_number,85,matched,True
+Original,new_13.csv,Award Date,date,date,70,matched,True
+Original,new_13.csv,Contract Number,,,69,needs_review,True
+Original,new_13.csv,Agency,,,46,needs_review,True
+Original,new_14.csv,Product Details,description,part_number,74,matched,False
+Original,new_14.csv,Order Quantity,quantity,quantity,100,matched,True
+Original,new_14.csv,Unit Value,unit_price,,60,needs_review,False
+Original,new_14.csv,Order Value,total_spend,date,76,matched,False
+Original,new_14.csv,Supplier Name,supplier,supplier,100,matched,True
+Original,new_14.csv,Producer,manufacturer,,70,needs_review,False
+Original,new_14.csv,Product Number,part_number,description,85,matched,False
+Original,new_14.csv,Date of Transaction,date,,63,needs_review,False
+Original,new_14.csv,Region,,,47,needs_review,True
+Original,new_14.csv,Supplier Country,,,69,needs_review,True
+Original,new_15.csv,Item Specification,description,description,71,matched,True
+Original,new_15.csv,Total Units,quantity,total_spend,78,matched,False
+Original,new_15.csv,Price per Piece,unit_price,unit_price,83,matched,True
+Original,new_15.csv,Overall Cost,total_spend,,73,needs_review,False
+Original,new_15.csv,Distributor,supplier,,55,needs_review,False
+Original,new_15.csv,Manufacturer,manufacturer,manufacturer,100,matched,True
+Original,new_15.csv,Catalogue Number,part_number,part_number,93,matched,True
+Original,new_15.csv,Requisition Date,date,,69,needs_review,False
+Original,new_15.csv,Approved By,,,56,needs_review,True
+Original,new_15.csv,Delivery Date,,,70,needs_review,True
+Original,new_16.csv,Long Description,description,description,81,matched,True
+Original,new_16.csv,Invoiced Qty,quantity,,46,needs_review,False
+Original,new_16.csv,Invoiced Price,unit_price,,67,needs_review,False
+Original,new_16.csv,Invoice Line Amount,total_spend,total_spend,73,matched,True
+Original,new_16.csv,Remit To Vendor,supplier,,57,needs_review,False
+Original,new_16.csv,Mfg Company,manufacturer,,69,needs_review,False
+Original,new_16.csv,Stock Number,part_number,,70,needs_review,False
+Original,new_16.csv,Invoice Date,date,,64,needs_review,False
+Original,new_16.csv,Tax Code,,,60,needs_review,True
+Original,new_16.csv,Invoice Number,,part_number,72,matched,False
+Original,new_17.csv,Part Description,description,description,86,matched,True
+Original,new_17.csv,Qty Purchased,quantity,,69,needs_review,False
+Original,new_17.csv,Cost Per Item,unit_price,unit_price,85,matched,True
+Original,new_17.csv,Total Purchase Cost,total_spend,,69,needs_review,False
+Original,new_17.csv,Vendor Company,supplier,,64,needs_review,False
+Original,new_17.csv,Manufacturer,manufacturer,manufacturer,100,matched,True
+Original,new_17.csv,Part Num,part_number,part_number,84,matched,True
+Original,new_17.csv,Date of PO,date,,57,needs_review,False
+Original,new_17.csv,Currency Code,,,56,needs_review,True
+Original,new_17.csv,PO Line Number,,,72,needs_review,True
+Original,new_18.csv,Service or Product,description,,50,needs_review,False
+Original,new_18.csv,Volume,quantity,,47,needs_review,False
+Original,new_18.csv,Agreed Rate,unit_price,,57,needs_review,False
+Original,new_18.csv,Contract Value,total_spend,,53,needs_review,False
+Original,new_18.csv,Provider,supplier,,53,needs_review,False
+Original,new_18.csv,Brand/Make,manufacturer,,67,needs_review,False
+Original,new_18.csv,Reference Number,part_number,,59,needs_review,False
+Original,new_18.csv,Signed Date,date,,59,needs_review,False
+Original,new_18.csv,Expiry Date,,,67,needs_review,True
+Original,new_18.csv,Owner,,,50,needs_review,True
+Original,new_19.csv,Item Name,description,part_number,80,matched,False
+Original,new_19.csv,Quantity Bought,quantity,,70,needs_review,False
+Original,new_19.csv,Each Price,unit_price,,60,needs_review,False
+Original,new_19.csv,Total Expenditure,total_spend,total_spend,71,matched,True
+Original,new_19.csv,Supplier Company Name,supplier,supplier,76,matched,True
+Original,new_19.csv,Manufacturer/Brand,manufacturer,manufacturer,80,matched,True
+Original,new_19.csv,Item ID,part_number,description,75,matched,False
+Original,new_19.csv,Transaction Date,date,date,100,matched,True
+Original,new_19.csv,Category,,,50,needs_review,True
+Original,new_19.csv,Unit of Measure,,,58,needs_review,True
+Original,new_20.csv,Commodity,description,,43,needs_review,False
+Original,new_20.csv,Pack Qty,quantity,,55,needs_review,False
+Original,new_20.csv,Unit Amount,unit_price,total_spend,86,matched,False
+Original,new_20.csv,Spend Amount (USD),total_spend,,62,needs_review,False
+Original,new_20.csv,Vendor Name,supplier,supplier,100,matched,True
+Original,new_20.csv,Brand Name,manufacturer,,67,needs_review,False
+Original,new_20.csv,Material No.,part_number,,65,needs_review,False
+Original,new_20.csv,Fiscal Date,date,,58,needs_review,False
+Original,new_20.csv,Company Code,,,50,needs_review,True
+Original,new_20.csv,GL Account,,,67,needs_review,True
+Rule-based,new_01.csv,Short Text,description,,0,needs_review,False
+Rule-based,new_01.csv,PO Quantity,quantity,quantity,85,matched,True
+Rule-based,new_01.csv,Net Price,unit_price,unit_price,85,matched,True
+Rule-based,new_01.csv,Net Order Value,total_spend,total_spend,85,matched,True
+Rule-based,new_01.csv,Vendor Name,supplier,supplier,100,matched,True
+Rule-based,new_01.csv,Mfr Name,manufacturer,manufacturer,85,matched,True
+Rule-based,new_01.csv,Mfr Part No,part_number,part_number,85,matched,True
+Rule-based,new_01.csv,Document Date,date,date,85,matched,True
+Rule-based,new_01.csv,Plant,,,0,needs_review,True
+Rule-based,new_01.csv,Purchasing Group,,,0,needs_review,True
+Rule-based,new_02.csv,Item Description,description,description,100,matched,True
+Rule-based,new_02.csv,Quantity,quantity,quantity,100,matched,True
+Rule-based,new_02.csv,Price,unit_price,,0,needs_review,False
+Rule-based,new_02.csv,Amount,total_spend,,0,needs_review,False
+Rule-based,new_02.csv,Supplier,supplier,supplier,100,matched,True
+Rule-based,new_02.csv,Manufacturer,manufacturer,manufacturer,100,matched,True
+Rule-based,new_02.csv,Supplier Item,part_number,,85,needs_review,False
+Rule-based,new_02.csv,Creation Date,date,date,85,matched,True
+Rule-based,new_02.csv,Requisition,,,0,needs_review,True
+Rule-based,new_02.csv,Ship To,,,0,needs_review,True
+Rule-based,new_03.csv,Line Item Description,description,description,85,matched,True
+Rule-based,new_03.csv,Qty.,quantity,quantity,100,matched,True
+Rule-based,new_03.csv,Unit Price,unit_price,unit_price,100,matched,True
+Rule-based,new_03.csv,Line Amount,total_spend,total_spend,100,matched,True
+Rule-based,new_03.csv,Supplier Name,supplier,supplier,100,matched,True
+Rule-based,new_03.csv,Manufacturer Name,manufacturer,manufacturer,85,matched,True
+Rule-based,new_03.csv,Manufacturer Part Number,part_number,part_number,85,matched,True
+Rule-based,new_03.csv,Order Date,date,date,100,matched,True
+Rule-based,new_03.csv,Commodity Code,,,0,needs_review,True
+Rule-based,new_03.csv,Cost Centre,,,0,needs_review,True
+Rule-based,new_04.csv,Product,description,,0,needs_review,False
+Rule-based,new_04.csv,Units Ordered,quantity,quantity,85,matched,True
+Rule-based,new_04.csv,Cost/Unit,unit_price,unit_price,85,matched,True
+Rule-based,new_04.csv,Total Cost,total_spend,total_spend,100,matched,True
+Rule-based,new_04.csv,Vendor,supplier,supplier,100,matched,True
+Rule-based,new_04.csv,Brand,manufacturer,manufacturer,100,matched,True
+Rule-based,new_04.csv,SKU,part_number,part_number,85,matched,True
+Rule-based,new_04.csv,Purchased On,date,,0,needs_review,False
+Rule-based,new_04.csv,Warehouse,,,0,needs_review,True
+Rule-based,new_04.csv,Notes,,,0,needs_review,True
+Rule-based,new_05.csv,Memo/Description,description,description,85,matched,True
+Rule-based,new_05.csv,Qty,quantity,quantity,100,matched,True
+Rule-based,new_05.csv,Sales Price,unit_price,unit_price,85,matched,True
+Rule-based,new_05.csv,Amount,total_spend,total_spend,95,matched,True
+Rule-based,new_05.csv,Name,supplier,,0,needs_review,False
+Rule-based,new_05.csv,Manufacturer,manufacturer,manufacturer,100,matched,True
+Rule-based,new_05.csv,Item No,part_number,part_number,85,matched,True
+Rule-based,new_05.csv,Date,date,date,95,matched,True
+Rule-based,new_05.csv,Balance,,,0,needs_review,True
+Rule-based,new_05.csv,Class,,,0,needs_review,True
+Rule-based,new_06.csv,Title,description,,0,needs_review,False
+Rule-based,new_06.csv,Item Quantity,quantity,quantity,85,matched,True
+Rule-based,new_06.csv,Purchase PPU,unit_price,,50,needs_review,False
+Rule-based,new_06.csv,Item Net Total,total_spend,total_spend,85,matched,True
+Rule-based,new_06.csv,Seller Name,supplier,supplier,85,matched,True
+Rule-based,new_06.csv,Manufacturer,manufacturer,manufacturer,100,matched,True
+Rule-based,new_06.csv,ASIN,part_number,,0,needs_review,False
+Rule-based,new_06.csv,Order Date,date,date,100,matched,True
+Rule-based,new_06.csv,Order ID,,,0,needs_review,True
+Rule-based,new_06.csv,Account Group,,,0,needs_review,True
+Rule-based,new_07.csv,ITEM_DESC,description,description,100,matched,True
+Rule-based,new_07.csv,ORDER_QTY,quantity,quantity,85,matched,True
+Rule-based,new_07.csv,UNIT_COST,unit_price,unit_price,100,matched,True
+Rule-based,new_07.csv,EXT_COST,total_spend,total_spend,85,matched,True
+Rule-based,new_07.csv,VENDOR_NM,supplier,supplier,85,matched,True
+Rule-based,new_07.csv,MFR_NM,manufacturer,manufacturer,85,matched,True
+Rule-based,new_07.csv,MFR_PART_NBR,part_number,part_number,85,matched,True
+Rule-based,new_07.csv,PO_DT,date,,0,needs_review,False
+Rule-based,new_07.csv,BUYER_ID,,,0,needs_review,True
+Rule-based,new_07.csv,DEPT_CD,,,0,needs_review,True
+Rule-based,new_08.csv,ProductName,description,description,100,matched,True
+Rule-based,new_08.csv,QuantityOrdered,quantity,quantity,85,matched,True
+Rule-based,new_08.csv,PricePerUnit,unit_price,unit_price,85,matched,True
+Rule-based,new_08.csv,LineTotal,total_spend,total_spend,85,matched,True
+Rule-based,new_08.csv,SupplierName,supplier,supplier,100,matched,True
+Rule-based,new_08.csv,BrandName,manufacturer,manufacturer,85,matched,True
+Rule-based,new_08.csv,PartNumber,part_number,part_number,100,matched,True
+Rule-based,new_08.csv,PurchaseDate,date,date,100,matched,True
+Rule-based,new_08.csv,OrderId,,,0,needs_review,True
+Rule-based,new_08.csv,IsActive,,,0,needs_review,True
+Rule-based,new_09.csv,What we bought,description,,0,needs_review,False
+Rule-based,new_09.csv,How many,quantity,,0,needs_review,False
+Rule-based,new_09.csv,Price each,unit_price,unit_price,100,matched,True
+Rule-based,new_09.csv,Total paid,total_spend,total_spend,85,matched,True
+Rule-based,new_09.csv,Bought from,supplier,supplier,85,matched,True
+Rule-based,new_09.csv,Made by,manufacturer,manufacturer,100,matched,True
+Rule-based,new_09.csv,Model no.,part_number,part_number,85,matched,True
+Rule-based,new_09.csv,Date bought,date,date,85,matched,True
+Rule-based,new_09.csv,Paid by,,,85,needs_review,True
+Rule-based,new_09.csv,Comments,,,0,needs_review,True
+Rule-based,new_10.csv,Goods/Services,description,,50,needs_review,False
+Rule-based,new_10.csv,No. of Units,quantity,quantity,85,matched,True
+Rule-based,new_10.csv,Rate per Unit,unit_price,unit_price,85,matched,True
+Rule-based,new_10.csv,Gross Amount,total_spend,,50,needs_review,False
+Rule-based,new_10.csv,Name of Supplier,supplier,supplier,85,matched,True
+Rule-based,new_10.csv,Make,manufacturer,,0,needs_review,False
+Rule-based,new_10.csv,Model,part_number,,0,needs_review,False
+Rule-based,new_10.csv,Bill Date,date,date,85,matched,True
+Rule-based,new_10.csv,GST %,,,0,needs_review,True
+Rule-based,new_10.csv,Bill No.,,,0,needs_review,True
+Rule-based,new_11.csv,Material Description,description,description,100,matched,True
+Rule-based,new_11.csv,Ordered Quantity,quantity,quantity,85,matched,True
+Rule-based,new_11.csv,Unit Price (USD),unit_price,unit_price,85,matched,True
+Rule-based,new_11.csv,Total Price (USD),total_spend,total_spend,85,matched,True
+Rule-based,new_11.csv,Vendor,supplier,supplier,100,matched,True
+Rule-based,new_11.csv,MFG,manufacturer,manufacturer,85,matched,True
+Rule-based,new_11.csv,Part No,part_number,part_number,100,matched,True
+Rule-based,new_11.csv,Entry Date,date,date,85,matched,True
+Rule-based,new_11.csv,UOM,,,0,needs_review,True
+Rule-based,new_11.csv,Vendor ID,,,0,needs_review,True
+Rule-based,new_12.csv,Item,description,,0,needs_review,False
+Rule-based,new_12.csv,Count,quantity,,0,needs_review,False
+Rule-based,new_12.csv,Unit Cost,unit_price,unit_price,100,matched,True
+Rule-based,new_12.csv,Subtotal,total_spend,,0,needs_review,False
+Rule-based,new_12.csv,Store,supplier,,0,needs_review,False
+Rule-based,new_12.csv,Brand,manufacturer,manufacturer,100,matched,True
+Rule-based,new_12.csv,Item #,part_number,part_number,100,matched,True
+Rule-based,new_12.csv,Date,date,date,95,matched,True
+Rule-based,new_12.csv,Payment Method,,,0,needs_review,True
+Rule-based,new_12.csv,Receipt #,,,0,needs_review,True
+Rule-based,new_13.csv,Description of Item,description,description,85,matched,True
+Rule-based,new_13.csv,Quantity Purchased,quantity,quantity,85,matched,True
+Rule-based,new_13.csv,Item Unit Price,unit_price,unit_price,85,matched,True
+Rule-based,new_13.csv,Extended Amt,total_spend,total_spend,85,matched,True
+Rule-based,new_13.csv,Supplier Legal Name,supplier,supplier,85,matched,True
+Rule-based,new_13.csv,Original Equipment Manufacturer,manufacturer,manufacturer,85,matched,True
+Rule-based,new_13.csv,OEM Part Number,part_number,part_number,85,matched,True
+Rule-based,new_13.csv,Award Date,date,date,85,matched,True
+Rule-based,new_13.csv,Contract Number,,,0,needs_review,True
+Rule-based,new_13.csv,Agency,,,0,needs_review,True
+Rule-based,new_14.csv,Product Details,description,description,85,matched,True
+Rule-based,new_14.csv,Order Quantity,quantity,quantity,100,matched,True
+Rule-based,new_14.csv,Unit Value,unit_price,unit_price,85,matched,True
+Rule-based,new_14.csv,Order Value,total_spend,total_spend,85,matched,True
+Rule-based,new_14.csv,Supplier Name,supplier,supplier,100,matched,True
+Rule-based,new_14.csv,Producer,manufacturer,manufacturer,85,matched,True
+Rule-based,new_14.csv,Product Number,part_number,part_number,85,matched,True
+Rule-based,new_14.csv,Date of Transaction,date,date,85,matched,True
+Rule-based,new_14.csv,Region,,,0,needs_review,True
+Rule-based,new_14.csv,Supplier Country,,,0,needs_review,True
+Rule-based,new_15.csv,Item Specification,description,description,85,matched,True
+Rule-based,new_15.csv,Total Units,quantity,quantity,85,matched,True
+Rule-based,new_15.csv,Price per Piece,unit_price,unit_price,85,matched,True
+Rule-based,new_15.csv,Overall Cost,total_spend,total_spend,85,matched,True
+Rule-based,new_15.csv,Distributor,supplier,,0,needs_review,False
+Rule-based,new_15.csv,Manufacturer,manufacturer,manufacturer,100,matched,True
+Rule-based,new_15.csv,Catalogue Number,part_number,part_number,85,matched,True
+Rule-based,new_15.csv,Requisition Date,date,date,85,matched,True
+Rule-based,new_15.csv,Approved By,,,0,needs_review,True
+Rule-based,new_15.csv,Delivery Date,,,0,needs_review,True
+Rule-based,new_16.csv,Long Description,description,description,85,matched,True
+Rule-based,new_16.csv,Invoiced Qty,quantity,quantity,85,matched,True
+Rule-based,new_16.csv,Invoiced Price,unit_price,unit_price,85,matched,True
+Rule-based,new_16.csv,Invoice Line Amount,total_spend,total_spend,85,matched,True
+Rule-based,new_16.csv,Remit To Vendor,supplier,supplier,85,matched,True
+Rule-based,new_16.csv,Mfg Company,manufacturer,manufacturer,85,matched,True
+Rule-based,new_16.csv,Stock Number,part_number,,0,needs_review,False
+Rule-based,new_16.csv,Invoice Date,date,date,85,matched,True
+Rule-based,new_16.csv,Tax Code,,,0,needs_review,True
+Rule-based,new_16.csv,Invoice Number,,,0,needs_review,True
+Rule-based,new_17.csv,Part Description,description,description,85,matched,True
+Rule-based,new_17.csv,Qty Purchased,quantity,quantity,85,matched,True
+Rule-based,new_17.csv,Cost Per Item,unit_price,unit_price,85,matched,True
+Rule-based,new_17.csv,Total Purchase Cost,total_spend,total_spend,85,matched,True
+Rule-based,new_17.csv,Vendor Company,supplier,supplier,85,matched,True
+Rule-based,new_17.csv,Manufacturer,manufacturer,manufacturer,100,matched,True
+Rule-based,new_17.csv,Part Num,part_number,part_number,85,matched,True
+Rule-based,new_17.csv,Date of PO,date,date,85,matched,True
+Rule-based,new_17.csv,Currency Code,,,0,needs_review,True
+Rule-based,new_17.csv,PO Line Number,,,0,needs_review,True
+Rule-based,new_18.csv,Service or Product,description,,0,needs_review,False
+Rule-based,new_18.csv,Volume,quantity,,0,needs_review,False
+Rule-based,new_18.csv,Agreed Rate,unit_price,unit_price,85,matched,True
+Rule-based,new_18.csv,Contract Value,total_spend,,50,needs_review,False
+Rule-based,new_18.csv,Provider,supplier,,0,needs_review,False
+Rule-based,new_18.csv,Brand/Make,manufacturer,manufacturer,85,matched,True
+Rule-based,new_18.csv,Reference Number,part_number,,0,needs_review,False
+Rule-based,new_18.csv,Signed Date,date,date,85,matched,True
+Rule-based,new_18.csv,Expiry Date,,,0,needs_review,True
+Rule-based,new_18.csv,Owner,,,0,needs_review,True
+Rule-based,new_19.csv,Item Name,description,description,85,matched,True
+Rule-based,new_19.csv,Quantity Bought,quantity,quantity,85,matched,True
+Rule-based,new_19.csv,Each Price,unit_price,unit_price,85,matched,True
+Rule-based,new_19.csv,Total Expenditure,total_spend,total_spend,85,matched,True
+Rule-based,new_19.csv,Supplier Company Name,supplier,supplier,85,matched,True
+Rule-based,new_19.csv,Manufacturer/Brand,manufacturer,manufacturer,85,matched,True
+Rule-based,new_19.csv,Item ID,part_number,part_number,85,matched,True
+Rule-based,new_19.csv,Transaction Date,date,date,100,matched,True
+Rule-based,new_19.csv,Category,,,0,needs_review,True
+Rule-based,new_19.csv,Unit of Measure,,,0,needs_review,True
+Rule-based,new_20.csv,Commodity,description,,0,needs_review,False
+Rule-based,new_20.csv,Pack Qty,quantity,quantity,85,matched,True
+Rule-based,new_20.csv,Unit Amount,unit_price,unit_price,85,matched,True
+Rule-based,new_20.csv,Spend Amount (USD),total_spend,total_spend,85,matched,True
+Rule-based,new_20.csv,Vendor Name,supplier,supplier,100,matched,True
+Rule-based,new_20.csv,Brand Name,manufacturer,manufacturer,85,matched,True
+Rule-based,new_20.csv,Material No.,part_number,part_number,85,matched,True
+Rule-based,new_20.csv,Fiscal Date,date,date,85,matched,True
+Rule-based,new_20.csv,Company Code,,,0,needs_review,True
+Rule-based,new_20.csv,GL Account,,,0,needs_review,True

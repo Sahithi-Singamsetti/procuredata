@@ -105,84 +105,51 @@ The page is backed by these API endpoints (`backend/app/routers/column_mapper.py
 
 **Streamlit (legacy):** `streamlit run app.py`
 
-## Comparative Evaluation
+## Results
 
-Both matching approaches were evaluated using the same 20 generated procurement datasets, containing 160 source-header mappings in total.
+### The 20 test files from the brief
 
-### Performance Comparison
+20 generated files, 160 headers. The brief asks for at least 90% of headers mapped correctly.
 
-| Evaluation Metric | Original Method | Rule-Based Method |
+| | Original method | Rule-based method |
 |---|---:|---:|
-| Total headers evaluated | 160 | 160 |
-| Automatically mapped | 107 | 142 |
-| Correct automatic mappings | 106 | 142 |
-| Incorrect automatic mappings | 1 | 0 |
-| Sent for human review | 53 | 18 |
-| Automatic mapping accuracy | 99.07% | 100.00% |
-| Mapping coverage | 66.88% | 88.75% |
+| **Headers mapped correctly** | 66.9% (107) | **95.0% (152)** |
+| Mapped wrong | 1 | 0 |
+| Sent to a person | 52 | 8 |
 
-### Evaluation Metrics
+The rules were improved while looking at these files, so 95% alone is not a fair test of new files.
 
-**Automatic mapping accuracy**
+### 20 new files (the fair test)
 
-The percentage of automatically mapped headers that were mapped correctly.
+`src/new_test_files.py` holds 20 more files with the kind of headers different purchasing systems export (`EXT_COST`, `PricePerUnit`, `Bought from`). They were written **after** the rules were locked and scored **once**. Nothing was changed afterwards. Each file also has two other columns, such as `Vendor ID` or `Tax Code`, that must be left alone.
 
-**Mapping coverage**
+| | Original method | Rule-based method |
+|---|---:|---:|
+| **Headers mapped correctly** | 50.6% (81 of 160) | **81.9% (131 of 160)** |
+| Mapped wrong | 7 | **0** |
+| Sent to a person | 72 | 29 |
+| Other columns wrongly mapped | 1 of 40 | **0 of 40** |
 
-The percentage of all evaluated headers that were automatically mapped.
+So on unseen headers the tool maps about 8 in 10 by itself and asks a person about the rest. It did not guess wrong once.
 
-### Key Findings
+### Examples of mistakes, and why
 
-The improved rule-based method demonstrated the following improvements:
+| Header | Should be | What happened | Why |
+|---|---|---|---|
+| Purchase Qty | quantity | Original method said date (80) | Its spelling is close to "Purchase Date" |
+| Code, Name, Company, Details | part_number, supplier, manufacturer, description | Sent to a person | One general word can mean several fields |
+| Price and Amount in one file | unit_price, total_spend | Sent to a person | Each needs the other to be known first |
+| PO_DT, ASIN, PPU | date, part_number, unit_price | Sent to a person | Abbreviations the rules don't know |
+| Store, Distributor, Provider | supplier | Sent to a person | Words for "supplier" the rules don't know |
 
-- Automatic mapping coverage increased from 66.88% to 88.75%, an improvement of 21.87 percentage points.
-- The number of automatically mapped headers increased from 107 to 142.
-- Incorrect automatic mappings decreased from 1 to 0.
-- Headers requiring human review decreased from 53 to 18.
-- Automatic mapping accuracy increased from 99.07% to 100%.
+### How the last gap was closed
 
-### Examples of Mapping Errors and Human Review
+The first version mapped 88.75%. Its headers were tested on a practice list (`src/practice_headers.py`), where it got 39 of 80. Two things were added:
 
-**Original method**
+- **Word rules** (`src/word_rules.py`): decide from what the words mean. A part word plus a number word is a part number, so `Mfr Part #` is no longer read as manufacturer. Columns about something else (`Supplier ID`, `Tax Amount`, `Delivery Date`) are never mapped.
+- **Looking at the values:** `Count` is a quantity when count x unit price = total. `Date` is the date when it holds dates and is the only date column.
 
-One incorrect automatic mapping was identified:
-
-| Source Header | Actual Field | Predicted Field | Confidence Score |
-|---|---|---|---:|
-| Purchase Qty | quantity | date | 80 |
-
-This demonstrates that a relatively high confidence score does not always guarantee a correct mapping.
-
-Other headers, including `Amount`, `Individual Cost`, and `Produced By`, were sent for human review.
-
-**Rule-based method**
-
-No incorrect automatic mappings were observed in the 160-header evaluation.
-
-The method successfully handled several headers that the original approach had sent for review, including:
-
-| Source Header | Standard Field | Confidence Score |
-|---|---|---:|
-| Amount | total_spend | 95 |
-| Stock Keeping Reference | part_number | 95 |
-| Individual Cost | unit_price | 95 |
-| Produced By | manufacturer | 95 |
-| No. of Items | quantity | 95 |
-
-Some inherently ambiguous headers remain flagged for human review, including `Code`, `Company`, `Name`, and `Count`.
-
-This behavior is intentional: uncertain headers should not be assigned automatically without sufficient evidence.
-
-### Evaluation Results
-
-The detailed evaluation outputs are saved in:
-
-- `results/evaluation_results.csv` — Original matching method.
-- `results/rule_based_evaluation_results.csv` — Improved rule-based method.
-
-**Important:** The rule-based method achieved 100% accuracy among automatically accepted mappings, not across all 160 headers. Its automatic mapping coverage was 88.75%, with 18 headers requiring human review.
-
-These results apply to the generated test datasets and do not guarantee the same performance on unseen procurement datasets.
+Files: `results/evaluation_results.csv`, `rule_based_evaluation_results.csv`, `new_test_results.csv`, `new_test_summary.csv`.
 
 ## Real-World Validation
 
@@ -221,13 +188,13 @@ The Streamlit interface was also manually tested for:
 - Manual correction of ambiguous mappings.
 - CSV export of reviewed results.
 
-Run the Module 3 tests (7 tests) from the project root:
+Run the Module 3 tests (20 tests) from the project root:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest modules/03_column_mapper/tests -v
 ```
 
-Or run the full project test suite (67 tests across all modules):
+Or run the full project test suite:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
@@ -247,6 +214,12 @@ Run the improved rule-based method evaluation:
 
 ```powershell
 .\.venv\Scripts\python.exe modules/03_column_mapper/src/evaluate_rule_based_mapper.py
+```
+
+Score both methods on the 20 new files:
+
+```powershell
+.\.venv\Scripts\python.exe modules/03_column_mapper/src/evaluate_new_files.py
 ```
 
 ## Project Structure
@@ -276,6 +249,10 @@ Run the improved rule-based method evaluation:
 |   |-- map_columns.py
 |   |-- evaluate_mapper.py
 |   |-- rule_based_matcher.py
+|   |-- word_rules.py
+|   |-- practice_headers.py
+|   |-- new_test_files.py
+|   |-- evaluate_new_files.py
 |   |-- map_columns_rule_based.py
 |   |-- evaluate_rule_based_mapper.py
 |
@@ -287,19 +264,12 @@ Run the improved rule-based method evaluation:
 
 ## Current Limitations
 
-- The current matching approach is rule-based and depends on predefined aliases and matching rules.
-- Unseen or context-dependent headers may require manual review.
-- Automatic mapping coverage on the generated evaluation dataset is currently 88.75%, below the project's 90% target.
-- Generated-dataset evaluation does not guarantee performance on every real-world procurement dataset.
-- Real-world validation has so far covered a focused four-column NASA sample rather than the complete dataset.
-- The current schema is designed around the procurement fields defined for this project.
+- Headers with one general word, unusual abbreviations or words the rules don't know go to a person.
+- The new test files were written by the same author as the rules (Claude), so files from a real company may score differently.
+- The new files were scored once and must not be used for tuning. To improve the mapper, use the practice headers, then write new files.
 
 ## Future Improvements
 
-- Expand alias coverage using additional real-world procurement datasets.
-- Improve contextual matching for ambiguous headers.
-- Investigate ways to improve automatic mapping coverage while preserving accuracy.
-- Add more diverse test cases and edge-case validation.
-- Explore machine-learning-assisted suggestions.
-- Improve the manual review workflow and user experience.
-- Evaluate the mapper on larger and more diverse real-world datasets.
+- Settle `Price` and `Amount` together when both are unclear, using quantity x price = amount.
+- Collect real headers from more purchasing systems.
+- Remember a person's choices and suggest them next time.

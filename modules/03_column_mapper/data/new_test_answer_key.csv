@@ -1,0 +1,201 @@
+file_name,original_header,standard_field
+new_01.csv,Short Text,description
+new_01.csv,PO Quantity,quantity
+new_01.csv,Net Price,unit_price
+new_01.csv,Net Order Value,total_spend
+new_01.csv,Vendor Name,supplier
+new_01.csv,Mfr Name,manufacturer
+new_01.csv,Mfr Part No,part_number
+new_01.csv,Document Date,date
+new_01.csv,Plant,
+new_01.csv,Purchasing Group,
+new_02.csv,Item Description,description
+new_02.csv,Quantity,quantity
+new_02.csv,Price,unit_price
+new_02.csv,Amount,total_spend
+new_02.csv,Supplier,supplier
+new_02.csv,Manufacturer,manufacturer
+new_02.csv,Supplier Item,part_number
+new_02.csv,Creation Date,date
+new_02.csv,Requisition,
+new_02.csv,Ship To,
+new_03.csv,Line Item Description,description
+new_03.csv,Qty.,quantity
+new_03.csv,Unit Price,unit_price
+new_03.csv,Line Amount,total_spend
+new_03.csv,Supplier Name,supplier
+new_03.csv,Manufacturer Name,manufacturer
+new_03.csv,Manufacturer Part Number,part_number
+new_03.csv,Order Date,date
+new_03.csv,Commodity Code,
+new_03.csv,Cost Centre,
+new_04.csv,Product,description
+new_04.csv,Units Ordered,quantity
+new_04.csv,Cost/Unit,unit_price
+new_04.csv,Total Cost,total_spend
+new_04.csv,Vendor,supplier
+new_04.csv,Brand,manufacturer
+new_04.csv,SKU,part_number
+new_04.csv,Purchased On,date
+new_04.csv,Warehouse,
+new_04.csv,Notes,
+new_05.csv,Memo/Description,description
+new_05.csv,Qty,quantity
+new_05.csv,Sales Price,unit_price
+new_05.csv,Amount,total_spend
+new_05.csv,Name,supplier
+new_05.csv,Manufacturer,manufacturer
+new_05.csv,Item No,part_number
+new_05.csv,Date,date
+new_05.csv,Balance,
+new_05.csv,Class,
+new_06.csv,Title,description
+new_06.csv,Item Quantity,quantity
+new_06.csv,Purchase PPU,unit_price
+new_06.csv,Item Net Total,total_spend
+new_06.csv,Seller Name,supplier
+new_06.csv,Manufacturer,manufacturer
+new_06.csv,ASIN,part_number
+new_06.csv,Order Date,date
+new_06.csv,Order ID,
+new_06.csv,Account Group,
+new_07.csv,ITEM_DESC,description
+new_07.csv,ORDER_QTY,quantity
+new_07.csv,UNIT_COST,unit_price
+new_07.csv,EXT_COST,total_spend
+new_07.csv,VENDOR_NM,supplier
+new_07.csv,MFR_NM,manufacturer
+new_07.csv,MFR_PART_NBR,part_number
+new_07.csv,PO_DT,date
+new_07.csv,BUYER_ID,
+new_07.csv,DEPT_CD,
+new_08.csv,ProductName,description
+new_08.csv,QuantityOrdered,quantity
+new_08.csv,PricePerUnit,unit_price
+new_08.csv,LineTotal,total_spend
+new_08.csv,SupplierName,supplier
+new_08.csv,BrandName,manufacturer
+new_08.csv,PartNumber,part_number
+new_08.csv,PurchaseDate,date
+new_08.csv,OrderId,
+new_08.csv,IsActive,
+new_09.csv,What we bought,description
+new_09.csv,How many,quantity
+new_09.csv,Price each,unit_price
+new_09.csv,Total paid,total_spend
+new_09.csv,Bought from,supplier
+new_09.csv,Made by,manufacturer
+new_09.csv,Model no.,part_number
+new_09.csv,Date bought,date
+new_09.csv,Paid by,
+new_09.csv,Comments,
+new_10.csv,Goods/Services,description
+new_10.csv,No. of Units,quantity
+new_10.csv,Rate per Unit,unit_price
+new_10.csv,Gross Amount,total_spend
+new_10.csv,Name of Supplier,supplier
+new_10.csv,Make,manufacturer
+new_10.csv,Model,part_number
+new_10.csv,Bill Date,date
+new_10.csv,GST %,
+new_10.csv,Bill No.,
+new_11.csv,Material Description,description
+new_11.csv,Ordered Quantity,quantity
+new_11.csv,Unit Price (USD),unit_price
+new_11.csv,Total Price (USD),total_spend
+new_11.csv,Vendor,supplier
+new_11.csv,MFG,manufacturer
+new_11.csv,Part No,part_number
+new_11.csv,Entry Date,date
+new_11.csv,UOM,
+new_11.csv,Vendor ID,
+new_12.csv,Item,description
+new_12.csv,Count,quantity
+new_12.csv,Unit Cost,unit_price
+new_12.csv,Subtotal,total_spend
+new_12.csv,Store,supplier
+new_12.csv,Brand,manufacturer
+new_12.csv,Item #,part_number
+new_12.csv,Date,date
+new_12.csv,Payment Method,
+new_12.csv,Receipt #,
+new_13.csv,Description of Item,description
+new_13.csv,Quantity Purchased,quantity
+new_13.csv,Item Unit Price,unit_price
+new_13.csv,Extended Amt,total_spend
+new_13.csv,Supplier Legal Name,supplier
+new_13.csv,Original Equipment Manufacturer,manufacturer
+new_13.csv,OEM Part Number,part_number
+new_13.csv,Award Date,date
+new_13.csv,Contract Number,
+new_13.csv,Agency,
+new_14.csv,Product Details,description
+new_14.csv,Order Quantity,quantity
+new_14.csv,Unit Value,unit_price
+new_14.csv,Order Value,total_spend
+new_14.csv,Supplier Name,supplier
+new_14.csv,Producer,manufacturer
+new_14.csv,Product Number,part_number
+new_14.csv,Date of Transaction,date
+new_14.csv,Region,
+new_14.csv,Supplier Country,
+new_15.csv,Item Specification,description
+new_15.csv,Total Units,quantity
+new_15.csv,Price per Piece,unit_price
+new_15.csv,Overall Cost,total_spend
+new_15.csv,Distributor,supplier
+new_15.csv,Manufacturer,manufacturer
+new_15.csv,Catalogue Number,part_number
+new_15.csv,Requisition Date,date
+new_15.csv,Approved By,
+new_15.csv,Delivery Date,
+new_16.csv,Long Description,description
+new_16.csv,Invoiced Qty,quantity
+new_16.csv,Invoiced Price,unit_price
+new_16.csv,Invoice Line Amount,total_spend
+new_16.csv,Remit To Vendor,supplier
+new_16.csv,Mfg Company,manufacturer
+new_16.csv,Stock Number,part_number
+new_16.csv,Invoice Date,date
+new_16.csv,Tax Code,
+new_16.csv,Invoice Number,
+new_17.csv,Part Description,description
+new_17.csv,Qty Purchased,quantity
+new_17.csv,Cost Per Item,unit_price
+new_17.csv,Total Purchase Cost,total_spend
+new_17.csv,Vendor Company,supplier
+new_17.csv,Manufacturer,manufacturer
+new_17.csv,Part Num,part_number
+new_17.csv,Date of PO,date
+new_17.csv,Currency Code,
+new_17.csv,PO Line Number,
+new_18.csv,Service or Product,description
+new_18.csv,Volume,quantity
+new_18.csv,Agreed Rate,unit_price
+new_18.csv,Contract Value,total_spend
+new_18.csv,Provider,supplier
+new_18.csv,Brand/Make,manufacturer
+new_18.csv,Reference Number,part_number
+new_18.csv,Signed Date,date
+new_18.csv,Expiry Date,
+new_18.csv,Owner,
+new_19.csv,Item Name,description
+new_19.csv,Quantity Bought,quantity
+new_19.csv,Each Price,unit_price
+new_19.csv,Total Expenditure,total_spend
+new_19.csv,Supplier Company Name,supplier
+new_19.csv,Manufacturer/Brand,manufacturer
+new_19.csv,Item ID,part_number
+new_19.csv,Transaction Date,date
+new_19.csv,Category,
+new_19.csv,Unit of Measure,
+new_20.csv,Commodity,description
+new_20.csv,Pack Qty,quantity
+new_20.csv,Unit Amount,unit_price
+new_20.csv,Spend Amount (USD),total_spend
+new_20.csv,Vendor Name,supplier
+new_20.csv,Brand Name,manufacturer
+new_20.csv,Material No.,part_number
+new_20.csv,Fiscal Date,date
+new_20.csv,Company Code,
+new_20.csv,GL Account,

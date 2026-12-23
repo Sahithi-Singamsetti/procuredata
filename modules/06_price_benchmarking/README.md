@@ -69,7 +69,7 @@ NASA publishes contract totals but no quantities or unit prices, so a price per 
 
 ## Data
 
-[UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii): two years of sales (1 December 2009 – 9 December 2011) from a UK online gift wholesaler, many of whose buyers are other shops. 1,067,371 invoice lines, licence CC BY 4.0. Citation: Chen, D. (2012), https://doi.org/10.24432/C5CG6D.
+[UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) (downloaded 22 December 2026): two years of sales (1 December 2009 – 9 December 2011) from a UK online gift wholesaler, many of whose buyers are other shops. 1,067,371 invoice lines, licence CC BY 4.0. Citation: Chen, D. (2012), https://doi.org/10.24432/C5CG6D.
 
 Each invoice line is read as **one buyer's purchase**, so the question becomes: who paid more than others for the same item?
 

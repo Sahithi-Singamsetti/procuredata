@@ -58,6 +58,10 @@ modules/*/data/*/*
 !modules/02_data_quality/data/generated/*.csv
 !modules/02_data_quality/data/input/*.csv
 
+# Module 3 new test files with their answer key
+!modules/03_column_mapper/data/new_test_answer_key.csv
+!modules/03_column_mapper/data/new_test/*.csv
+
 # Module 6 sample upload
 !modules/06_price_benchmarking/data/input/sample_purchases.csv
 
