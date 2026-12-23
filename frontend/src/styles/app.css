@@ -10,6 +10,8 @@
   --surface: #ffffff;
   --surface-2: #f6f7f9;
   --surface-3: #eef0f3;
+  /* Behind tabs: has to stand out on white cards and on the grey page. */
+  --track: #e4e7ec;
   --border: #e5e8ec;
   --border-strong: #d6dae0;
 
@@ -64,6 +66,7 @@
   --surface: #16191f;
   --surface-2: #1c2027;
   --surface-3: #232831;
+  --track: #232831;
   --border: #262b34;
   --border-strong: #333944;
 
@@ -245,6 +248,8 @@ a {
   display: flex;
   align-items: center;
   gap: 10px;
+  color: inherit;
+  text-decoration: none;
 }
 
 .logo-mark {
@@ -1693,7 +1698,8 @@ kbd {
   gap: 4px;
   padding: 4px;
   border-radius: 13px;
-  background: var(--surface-3);
+  background: var(--track);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
   max-width: 100%;
   overflow-x: auto;
 }
@@ -1723,7 +1729,7 @@ kbd {
   font-size: 11px;
   padding: 1px 7px;
   border-radius: 999px;
-  background: var(--surface-3);
+  background: var(--surface-2);
 }
 
 .segmented-item.active .segmented-count {

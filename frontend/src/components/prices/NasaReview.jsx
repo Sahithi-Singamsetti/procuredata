@@ -7,6 +7,7 @@ import { Alert, Badge, Button, Card, CardHeader, EmptyState, Pagination, Segment
 import { downloadBlob } from '../../lib/download.js'
 import { formatCompactCurrency, formatCurrency, formatDate, formatNumber, formatPercent } from '../../lib/format.js'
 import { usePageState } from '../../lib/pageState.js'
+import { formatSupplierName } from '../../lib/supplierName.js'
 import { useChartTheme } from '../../lib/theme.js'
 import { useToast } from '../../lib/toast.js'
 import { downloadNasaContracts, getNasaContracts, getNasaSummary } from '../../services/api.js'
@@ -45,10 +46,10 @@ function WhereToLook({ summary, onOpen }) {
             type="button"
             className="look-row"
             key={r[by]}
-            onClick={() => onOpen(by === 'category' ? { category: r.category } : { search: r.supplier })}
+            onClick={() => onOpen(by === 'category' ? { category: r.category } : { search: formatSupplierName(r.supplier) })}
             title={`Not competed ${formatCurrency(r['Not competed'])} · One offer ${formatCurrency(r['One offer'])}`}
           >
-            <span className="look-name">{r[by]}</span>
+            <span className="look-name">{by === 'supplier' ? formatSupplierName(r.supplier) : r.category}</span>
             <span className="look-track">
               <i style={{ width: `${(r['Not competed'] / max) * 100}%`, background: compare[0] }} />
               <i style={{ width: `${(r['One offer'] / max) * 100}%`, background: compare[1] }} />
@@ -198,7 +199,7 @@ function Contracts({ categories, filters, onFilters }) {
                     <td className="mono muted">{r.rank}</td>
                     <td>
                       <div className="cell-stack">
-                        <strong>{r.supplier}</strong>
+                        <strong>{formatSupplierName(r.supplier)}</strong>
                         <small className="clip-1" title={r.description || undefined}>
                           {r.category} · {r.description || r.contract}
                         </small>

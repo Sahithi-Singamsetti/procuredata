@@ -102,6 +102,8 @@ The page is backed by these API endpoints (`backend/app/routers/column_mapper.py
 | `POST /api/column-mapper/map` | Upload a CSV; returns a preview, automatic mappings and a summary |
 | `POST /api/column-mapper/review` | Apply manual assignments to the mappings |
 | `POST /api/column-mapper/export` | Download the final mapping as CSV |
+| `GET /api/column-mapper/sample-file` | The small sample behind "Try a sample" (`data/input/sample_export.csv`) |
+| `GET /api/column-mapper/results` | Accuracy of both methods on both sets of 20 files, for the Results view |
 
 **Streamlit (legacy):** `streamlit run app.py`
 

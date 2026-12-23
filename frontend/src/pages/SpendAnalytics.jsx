@@ -26,6 +26,7 @@ import {
 import { useToast } from '../lib/toast.js'
 import { downloadBlob } from '../lib/download.js'
 import { usePageState } from '../lib/pageState.js'
+import { formatSupplierName } from '../lib/supplierName.js'
 import { usePopover } from '../lib/popover.js'
 import { cx } from '../lib/cx.js'
 import { formatCompactCurrency, formatCurrency, formatDate, formatMonth, formatNumber } from '../lib/format.js'
@@ -173,7 +174,7 @@ export default function SpendAnalytics() {
       })
     }
     if (applied.supplier) {
-      activeChips.push({ key: 'supplier', icon: Building2, label: applied.supplier, remove: () => load({ ...applied, supplier: '' }) })
+      activeChips.push({ key: 'supplier', icon: Building2, label: formatSupplierName(applied.supplier), remove: () => load({ ...applied, supplier: '' }) })
     }
     if (applied.category) {
       activeChips.push({ key: 'category', icon: Layers, label: `Category ${applied.category}`, remove: () => load({ ...applied, category: '' }) })
@@ -331,7 +332,7 @@ export default function SpendAnalytics() {
                         .filter((s) => s !== 'All Suppliers')
                         .map((s) => (
                           <option key={s} value={s}>
-                            {s}
+                            {formatSupplierName(s)}
                           </option>
                         ))}
                     </select>
@@ -462,7 +463,7 @@ export default function SpendAnalytics() {
               suppliers={suppliers}
               total={Number(metrics.total_spending || 0)}
               active={applied?.supplier}
-              onPick={(name) => drill({ supplier: name }, `Showing ${name} only.`)}
+              onPick={(name) => drill({ supplier: name }, `Showing ${formatSupplierName(name)} only.`)}
             />
           ) : (
             <EmptyState compact icon={Building2} title="No supplier data" />
@@ -555,7 +556,7 @@ export default function SpendAnalytics() {
                         <td className="nowrap">{formatDate(t.action_date)}</td>
                         <td className="mono">{t.award_id || '—'}</td>
                         <td className="strong clip" title={t.supplier}>
-                          {t.supplier || '—'}
+                          {formatSupplierName(t.supplier) || '—'}
                         </td>
                         <td>
                           <div className="cell-stack">

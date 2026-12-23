@@ -22,6 +22,7 @@ import {
   formatNumber,
 } from '../lib/format.js'
 import { shortCategoryName } from '../lib/categoryNames.js'
+import { formatSupplierName } from '../lib/supplierName.js'
 import { getGreeting } from '../lib/greeting.js'
 import { firstName, useProfile } from '../lib/profile.js'
 import {
@@ -289,7 +290,7 @@ export default function Dashboard() {
                           <tr key={s.supplier}>
                             <td className="muted">{i + 1}</td>
                             <td className="strong clip" title={s.supplier}>
-                              {s.supplier}
+                              {formatSupplierName(s.supplier)}
                             </td>
                             <td>
                               <div className="progress" style={{ height: 6 }}>

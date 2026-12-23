@@ -42,7 +42,7 @@ The backend only allows requests from `localhost:5173` (CORS), so run the dev se
 | Dashboard | `/` | Spend, supplier-matching and data-quality endpoints |
 | Spend Analytics | `/spend-analytics` | `/api/spend-analytics/*` (needs PostgreSQL) |
 | Data Quality | `/data-quality` | `/api/data-quality/*` |
-| Column Mapper | `/column-mapper` | `/api/column-mapper/*` |
+| Column Mapper | `/column-mapper` | `/api/column-mapper/*`: `POST /map`, `POST /review`, `POST /export`, `GET /sample-file`, `GET /results` |
 | Supplier Matching | `/supplier-matching` | `/api/supplier-matching/*`, including `GET /decisions`, `POST /review`, `GET /evaluation` and `GET /master-names` |
 | Product Classification | `/product-classification` | `/api/product-classification/*`: `GET /summary`, `GET /mistakes`, `POST /classify`, `POST /classify-file`, `GET /comparison` |
 | Part Numbers | `/part-numbers` | `/api/part-number-extraction/*`: `GET /summary`, `GET /predictions`, `GET /real-data`, `POST /extract` |
